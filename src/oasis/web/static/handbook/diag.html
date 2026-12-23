@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIAG · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>DIAG</h1>
+  <p class="lede">Why a service is running, or why it is not: who holds it, and the evidence.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>When a card on the dashboard is not green, DIAG says why. For every service it asks the same questions OASIS asks
+    before it starts one, in the same order, and shows the first answer that is no. Under that it shows the service's
+    chain of programs, their log, and the settings OASIS handed them.</p>
+  <p>DIAG looks at services, never at a device itself: whether a radio or an SDR works is the <a href="/plugins/bench/handbook/bench.html">BENCH</a>'s
+    job. DIAG also checks the station as a whole (its files, its permissions, its disk) and the machine it runs on.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <p>DIAG has four views, chosen in <b class="ui" data-key="diag.cell.view">View</b>:
+    <b class="ui" data-key="diag.view.services">SERVICES</b>, <b class="ui" data-key="diag.view.station">STATION</b>,
+    <b class="ui" data-key="diag.view.host">HOST</b> and <b class="ui" data-key="diag.view.installs">INSTALLS</b>.</p>
+
+  <h3 id="services">SERVICES</h3>
+  <figure class="shot" data-legend="legend-services">
+    <div class="frame">
+      <img src="img/diag-services.jpg" alt="DIAG's SERVICES view, ADS-B chosen and running" data-taken="2.278.6" data-screen="web/panels/diag">
+      <a class="mk" data-n="1" href="#s1" style="left:3.8%;top:2.9%">1</a>
+      <a class="mk" data-n="2" href="#s2" style="left:11.3%;top:2.2%">2</a>
+      <a class="mk" data-n="3" href="#s3" style="left:34.0%;top:9.7%">3</a>
+      <a class="mk" data-n="4" href="#s4" style="left:60.4%;top:2.2%">4</a>
+      <a class="mk" data-n="5" href="#s5" style="left:90.6%;top:2.2%">5</a>
+      <a class="mk" data-n="6" href="#s6" style="left:10.4%;top:17.0%">6</a>
+      <a class="mk" data-n="7" href="#s7" style="left:33%;top:12.4%">7</a>
+      <a class="mk" data-n="8" href="#s8" style="left:48%;top:40%">8</a>
+      <a class="mk" data-n="9" href="#s9" style="left:27.5%;top:60.2%">9</a>
+      <a class="mk" data-n="10" href="#s10" style="left:49.5%;top:60.2%">10</a>
+      <a class="mk" data-n="11" href="#s11" style="left:96.2%;top:12.6%">11</a>
+      <a class="mk" data-n="12" href="#s12" style="left:96.2%;top:61.5%">12</a>
+    </div>
+    <figcaption>DIAG on the SERVICES view, ADS-B chosen. Point at a number to find its line. <a href="img/diag-services.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-services">
+    <li data-n="1" id="s1"><span class="num">1</span><span><b>DIAG</b> over its link to the station: <b class="ui ok" data-key="stream.live">LIVE</b> while what you see is current.</span></li>
+    <li data-n="2" id="s2"><span class="num">2</span><span><b class="ui" data-key="diag.cell.view">View</b>: <b class="ui" data-key="diag.view.services">SERVICES</b>, <b class="ui" data-key="diag.view.station">STATION</b>, <b class="ui" data-key="diag.view.host">HOST</b> or <b class="ui" data-key="diag.view.installs">INSTALLS</b>.</span></li>
+    <li data-n="3" id="s3"><span class="num">3</span><span>How many services each holder has: <b class="ui bad" data-key="diag.section.fault">FAULT</b> (the service itself), <b class="ui warn" data-key="diag.owner.system">SYSTEM</b>, <b class="ui" data-key="diag.owner.operator">OPERATOR</b>, <b class="ui ok" data-key="diag.owner.running">RUNNING</b>, and <b class="ui" data-key="diag.owner.nothing">SETUP · HARDWARE</b> (nothing to run yet).</span></li>
+    <li data-n="4" id="s4"><span class="num">4</span><span><b class="ui" data-key="diag.cell.chosen">Chosen</b>: the service you clicked and its state. <b class="ui info" data-key="layout.panel.syslog">SYSLOG</b> opens its events, which outlast a reboot.</span></li>
+    <li data-n="5" id="s5"><span class="num">5</span><span><b class="ui" data-key="diag.cell.boot">Boot</b>: when the station last started.</span></li>
+    <li data-n="6" id="s6"><span class="num">6</span><span><b class="ui" data-key="diag.services">Services</b>: every service and the station's own programs, under who holds them, faults first. Each row has its programs' names and a short reason.</span></li>
+    <li data-n="7" id="s7"><span class="num">7</span><span><b class="ui" data-key="diag.why">Why</b>: OASIS's questions in its order, each with its answer, and a sentence under them. The first no is what holds the service.</span></li>
+    <li data-n="8" id="s8"><span class="num">8</span><span><b class="ui" data-key="diag.chain">Chain</b>: the device, then the programs in the order they start. Click one for its log alone.</span></li>
+    <li data-n="9" id="s9"><span class="num">9</span><span><b class="ui" data-key="diag.journal">Journal</b>: the programs' own log.</span></li>
+    <li data-n="10" id="s10"><span class="num">10</span><span>Which part of the log: <b class="ui" data-key="diag.since.start">LAST START</b> or <b class="ui" data-key="diag.since.boot">THIS BOOT</b>, <b class="ui" data-key="diag.level.all">ALL</b> or <b class="ui" data-key="diag.level.problems">PROBLEMS</b>, <b class="ui" data-key="diag.follow">FOLLOW</b> (new lines as they come) and <b class="ui" data-key="diag.reload">RELOAD</b>.</span></li>
+    <li data-n="11" id="s11"><span class="num">11</span><span><b class="ui" data-key="diag.settings">Settings</b> <b class="ui" data-key="diag.settings.oasis">from OASIS</b>: what OASIS handed the service: its device, and the station's details it uses.</span></li>
+    <li data-n="12" id="s12"><span class="num">12</span><span><b class="ui" data-key="diag.settings">Settings</b> <b class="ui" data-key="diag.settings.host">on the host</b>: the files OASIS wrote for the service, each with its state. Click one to read it where the log was.</span></li>
+  </ol>
+
+  <h3 id="why">Reading WHY</h3>
+  <p>The questions, in the order OASIS asks them. A service runs only when every one answers yes.</p>
+  <table class="words">
+    <tr><td><b class="ui" data-key="diag.gate.installed">INSTALLED</b></td><td>Its feature is installed in Setup.</td></tr>
+    <tr><td><b class="ui" data-key="diag.gate.connected">CONNECTED</b></td><td>A device is connected to it in STATION.</td></tr>
+    <tr><td><b class="ui" data-key="diag.gate.present">PRESENT</b></td><td>That device is plugged in now.</td></tr>
+    <tr><td><b class="ui" data-key="diag.gate.operator">NOT STOPPED</b></td><td>Nobody pressed <b class="ui bad" data-key="layout.service.stop">STOP</b>. A stop lasts through a reboot.</td></tr>
+    <tr><td><b class="ui" data-key="diag.gate.safety">SAFETY</b></td><td>Safety has not stopped it and does not hold the station.</td></tr>
+    <tr><td><b class="ui" data-key="diag.gate.with">NEEDED SERVICE</b></td><td>A service it needs on the same radio runs (for example CAT, which keys the radio).</td></tr>
+    <tr><td><b class="ui" data-key="diag.gate.human">OPERATOR START</b></td><td>A service that transmits has been started by a person since this boot. OASIS never starts one alone.</td></tr>
+    <tr><td><b class="ui" data-key="diag.gate.units">UNITS</b></td><td>Its programs are running.</td></tr>
+    <tr><td><b class="ui" data-key="diag.gate.data">DATA</b></td><td>Something is flowing: samples or audio, not silence.</td></tr>
+  </table>
+  <p>Each answer is <b class="ui" data-key="diag.answer.yes">yes</b>, <b class="ui" data-key="diag.answer.no">no</b>,
+    <b class="ui" data-key="diag.answer.wait">cannot tell</b>, <b class="ui" data-key="diag.answer.skip">not asked</b>
+    (it does not apply to this service) or <b class="ui" data-key="diag.answer.off">not reached</b> (an earlier question said no).</p>
+
+  <h3 id="station">STATION</h3>
+  <figure class="shot" data-legend="legend-station">
+    <div class="frame">
+      <img src="img/diag-station.jpg" alt="DIAG's STATION view: verify, storage and the report" data-taken="2.278.44" data-screen="web/panels/diag">
+      <a class="mk" data-n="1" href="#t1" style="left:25.0%;top:2.2%">1</a>
+      <a class="mk" data-n="2" href="#t2" style="left:24.5%;top:12.6%">2</a>
+      <a class="mk" data-n="3" href="#t3" style="left:26.6%;top:67.7%">3</a>
+      <a class="mk" data-n="4" href="#t4" style="left:63.6%;top:12.6%">4</a>
+      <a class="mk" data-n="5" href="#t5" style="left:98.1%;top:12.6%">5</a>
+      <a class="mk" data-n="6" href="#t6" style="left:94.3%;top:71.8%">6</a>
+    </div>
+    <figcaption>DIAG on the STATION view. <a href="img/diag-station.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-station">
+    <li data-n="1" id="t1"><span class="num">1</span><span>The last results at a glance: <b class="ui" data-key="diag.cell.tree">Tree</b>, <b class="ui" data-key="diag.cell.grants">Grants</b>, <b class="ui" data-key="diag.cell.disk">Disk</b>, <b class="ui" data-key="diag.cell.verified">Verified</b> (when, and which version) and <b class="ui" data-key="diag.cell.report">Last report</b>.</span></li>
+    <li data-n="2" id="t2"><span class="num">2</span><span><b class="ui" data-key="diag.verify">Verify</b> <b class="ui" data-key="diag.verify.tree.sub">the tree against MANIFEST.json</b>: every file of OASIS against the list this version shipped with. <b class="ui ok" data-key="diag.tally.as_released">AS RELEASED</b>, <b class="ui" data-key="diag.tally.missing">MISSING</b>, <b class="ui" data-key="diag.tally.altered">ALTERED</b>, <b class="ui" data-key="diag.tally.extra">NOT IN THE RELEASE</b>. <b class="ui info" data-key="diag.verify.run">VERIFY</b> reads them again.</span></li>
+    <li data-n="3" id="t3"><span class="num">3</span><span><b class="ui" data-key="diag.verify">Verify</b> <b class="ui" data-key="diag.verify.grants.sub">the grants against privileges.json</b>: what OASIS may start and stop on the station. <b class="ui ok" data-key="diag.tally.units">UNITS GRANTED</b>, <b class="ui ok" data-key="diag.tally.helpers">HELPERS GRANTED</b>, <b class="ui" data-key="diag.tally.not_granted">NOT GRANTED</b>, <b class="ui" data-key="diag.tally.older">OLDER COPY</b>.</span></li>
+    <li data-n="4" id="t4"><span class="num">4</span><span><b class="ui" data-key="diag.storage">Storage</b>: the disk on safety's own scale (it warns at 90 %, stops services at 97 %), then what uses it: the station's own folders, and what is beside them. <b class="ui info" data-key="diag.storage.read">READ</b> measures again.</span></li>
+    <li data-n="5" id="t5"><span class="num">5</span><span><b class="ui" data-key="diag.report">Report</b>: what goes into a report file, one button per part. <b class="ui ok" data-key="diag.report.save">SAVE REPORT</b> writes it, <b class="ui" data-key="diag.report.note">secrets masked</b>.</span></li>
+    <li data-n="6" id="t6"><span class="num">6</span><span><b class="ui" data-key="diag.saved">Saved</b>: the reports on the station, newest first.</span></li>
+  </ol>
+
+  <h3 id="host">HOST</h3>
+  <figure class="shot" data-legend="legend-host">
+    <div class="frame">
+      <img src="img/diag-host.jpg" alt="DIAG's HOST view: the machine, its power, USB, boards, disks and network" data-taken="2.278.3" data-screen="web/panels/diag">
+      <a class="mk" data-n="1" href="#h1" style="left:25.3%;top:2.2%">1</a>
+      <a class="mk" data-n="2" href="#h2" style="left:21.5%;top:12.6%">2</a>
+      <a class="mk" data-n="3" href="#h3" style="left:21.8%;top:61.8%">3</a>
+      <a class="mk" data-n="4" href="#h4" style="left:49.1%;top:12.6%">4</a>
+      <a class="mk" data-n="5" href="#h5" style="left:63.8%;top:63%">5</a>
+      <a class="mk" data-n="6" href="#h6" style="left:97.2%;top:12.6%">6</a>
+      <a class="mk" data-n="7" href="#h7" style="left:97.2%;top:34.0%">7</a>
+    </div>
+    <figcaption>DIAG on the HOST view, a Raspberry Pi 5. <a href="img/diag-host.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-host">
+    <li data-n="1" id="h1"><span class="num">1</span><span>The machine at a glance: <b class="ui" data-key="diag.cell.board">Board</b>, <b class="ui" data-key="diag.cell.cpu">CPU</b>, <b class="ui" data-key="diag.cell.memory">Memory</b>, <b class="ui" data-key="diag.cell.disk">Disk</b>, <b class="ui" data-key="diag.cell.usb">USB</b>, <b class="ui" data-key="diag.cell.power">Power</b>, and <b class="ui" data-key="diag.cell.read">Read</b> with <b class="ui info" data-key="diag.host.refresh">REFRESH</b>.</span></li>
+    <li data-n="2" id="h2"><span class="num">2</span><span><b class="ui" data-key="diag.host.machine">Machine</b>: the board, the processor and its cores, the memory.</span></li>
+    <li data-n="3" id="h3"><span class="num">3</span><span><b class="ui" data-key="diag.host.power">Power</b> <b class="ui" data-key="diag.host.power.sub">the firmware's own flags</b>: <b class="ui" data-key="diag.host.flag.under_voltage">Under-voltage</b>, <b class="ui" data-key="diag.host.flag.freq_capped">Freq capped</b>, <b class="ui" data-key="diag.host.flag.throttled">Throttled</b>, <b class="ui" data-key="diag.host.flag.soft_temp">Temp limit</b>, and the voltages.</span></li>
+    <li data-n="4" id="h4"><span class="num">4</span><span><b class="ui" data-key="diag.host.usb">USB</b>: every device on every bus, the current each one declares against what the ports may give, and which service uses it. <b class="ui" data-key="diag.host.not_oasis">NOT OASIS'S</b> marks one no service uses.</span></li>
+    <li data-n="5" id="h5"><span class="num">5</span><span><b class="ui" data-key="diag.host.boards">Boards</b>: the sound cards, the boot configuration's settings, and the header's pins in use.</span></li>
+    <li data-n="6" id="h6"><span class="num">6</span><span><b class="ui" data-key="diag.host.disks">Disks</b> <b class="ui" data-key="diag.host.disks.sub">where OASIS lives</b>: the disk, its kind, and its parts.</span></li>
+    <li data-n="7" id="h7"><span class="num">7</span><span><b class="ui" data-key="diag.host.network">Network</b>: each interface, up or down, and its address.</span></li>
+  </ol>
+
+  <h3 id="installs">INSTALLS</h3>
+  <p>What the installer did: every job it ran in the last 7 days, from SETUP, from <code>install.sh</code> or from the
+    nightly refresh. When a feature will not install, the reason is here.</p>
+  <figure class="shot" data-legend="legend-installs">
+    <div class="frame">
+      <img src="img/diag-installs.jpg" alt="DIAG's INSTALLS view: the installer's jobs at the left, the chosen job's log at the right" data-taken="2.319.5" data-screen="web/panels/diag">
+      <a class="mk" data-n="1" href="#n1" style="left:31.6%;top:6.5%">1</a>
+      <a class="mk" data-n="2" href="#n2" style="left:29%;top:12.6%">2</a>
+      <a class="mk" data-n="3" href="#n3" style="left:16%;top:19%">3</a>
+      <a class="mk" data-n="4" href="#n4" style="left:55%;top:12.6%">4</a>
+    </div>
+    <figcaption>DIAG on the INSTALLS view, after a nightly refresh. <a href="img/diag-installs.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-installs">
+    <li data-n="1" id="n1"><span class="num">1</span><span><b class="ui" data-key="diag.cell.jobs">Jobs</b> kept, how many <b class="ui" data-key="diag.cell.failed">Failed</b>, and the <b class="ui" data-key="diag.cell.last_job">Last job</b>. <b class="ui" data-key="diag.host.refresh">REFRESH</b> reads them again; the view never polls.</span></li>
+    <li data-n="2" id="n2"><span class="num">2</span><span><b class="ui" data-key="diag.installs">Installs</b>: the jobs, newest first.</span></li>
+    <li data-n="3" id="n3"><span class="num">3</span><span>A job: what it did (<b class="ui" data-key="diag.installs.install">Install</b>, <b class="ui" data-key="diag.installs.remove">Remove</b>, <b class="ui" data-key="diag.installs.refresh">Refresh</b>, <b class="ui" data-key="diag.installs.reset">Factory reset</b>) and to which feature, when, and its result: <b class="ui ok" data-key="diag.installs.ok">OK</b>, <b class="ui" data-key="diag.installs.queued">QUEUED</b>, or <b class="ui bad" data-key="diag.installs.failed">FAILED</b> in red with the error's first line.</span></li>
+    <li data-n="4" id="n4"><span class="num">4</span><span><b class="ui" data-key="diag.installs.log">Log</b>: the chosen job's every line, masked as DIAG's reports are. In a failed job the first failing line is marked.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw r"></span><b class="ui bad" data-key="diag.section.fault">FAULT</b></td><td>The service itself is the problem: a program stopped, or it runs and nothing flows. OASIS restarts it by itself.</td></tr>
+    <tr><td><span class="sw a"></span><b class="ui warn" data-key="diag.owner.system">SYSTEM</b></td><td>The station holds it on purpose: safety, a needed service, a transmitter waiting for a person, an install running, or a question nobody can answer right now.</td></tr>
+    <tr><td><b class="ui" data-key="diag.owner.operator">OPERATOR</b></td><td>Someone pressed STOP. No colour: nothing is wrong.</td></tr>
+    <tr><td><span class="sw g"></span><b class="ui ok" data-key="diag.owner.running">RUNNING</b></td><td>Every question answers yes.</td></tr>
+    <tr><td><span class="sw d"></span><b class="ui" data-key="diag.owner.nothing">SETUP · HARDWARE</b></td><td>Nothing to run yet: not installed, or no device connected or plugged in. Not a fault.</td></tr>
+    <tr><td><b class="ui" data-key="diag.kind.base">ALWAYS ON</b> · <b class="ui" data-key="diag.kind.core">CORE</b></td><td>In the list, after the services: the ones always running, and OASIS's own programs.</td></tr>
+    <tr><td><b class="ui warn" data-key="diag.ladder">RETRY</b></td><td>On a chain: OASIS is restarting it, which attempt this is and when the next comes.</td></tr>
+    <tr><td><b class="ui bad" data-key="diag.first">FIRST ERROR AFTER THE LAST START</b></td><td>In the log: the first line that went wrong. Usually the one to read.</td></tr>
+    <tr><td><b class="ui ok" data-key="diag.file.as_generated">AS GENERATED</b> · <b class="ui ok" data-key="diag.file.as_started">AS STARTED</b></td><td>A settings file is the one OASIS wrote, and the one the program started with.</td></tr>
+    <tr><td><b class="ui warn" data-key="diag.file.changed">CHANGED</b></td><td>The file changed after its program started: the program is not running what is in it.</td></tr>
+    <tr><td><b class="ui warn" data-key="diag.file.differs">DIFFERS</b></td><td>The file is not what OASIS would write now; the next start writes it again. The marked lines show both: − is there now, + is OASIS's.</td></tr>
+    <tr><td><b class="ui bad" data-key="diag.file.missing">MISSING</b> · <b class="ui bad" data-key="diag.file.unreadable">UNREADABLE</b></td><td>The file is not there, or cannot be read.</td></tr>
+    <tr><td><b class="ui" data-key="diag.host.flag.no">NO</b> · <b class="ui bad" data-key="diag.host.flag.now">NOW</b> · <b class="ui warn" data-key="diag.host.flag.boot">SINCE BOOT</b></td><td>A power flag: never, happening now, or happened since the station started.</td></tr>
+  </table>
+  <p>The four colours and the words every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-why">Find out why a service does not run</h3>
+  <ol class="steps">
+    <li>Open DIAG on <b class="ui" data-key="diag.view.services">SERVICES</b>. The services with a problem are at the top of the list.</li>
+    <li>Click the service.
+      <span class="see">its name in Chosen, and WHY with one question answered no.</span></li>
+    <li>Read the sentence under the questions. It says what holds the service and whether that is a fault.</li>
+    <li>If it is a fault, choose <b class="ui" data-key="diag.since.start">LAST START</b> and <b class="ui" data-key="diag.level.problems">PROBLEMS</b> in the log, and read the line marked <b class="ui bad" data-key="diag.first">FIRST ERROR AFTER THE LAST START</b>.</li>
+    <li>For what happened before the last reboot, press <b class="ui info" data-key="layout.panel.syslog">SYSLOG</b> in Chosen.</li>
+  </ol>
+  <h3 id="howto-report">Keep the evidence before a reboot</h3>
+  <ol class="steps">
+    <li>Choose <b class="ui" data-key="diag.view.station">STATION</b>, and in <b class="ui" data-key="diag.report">Report</b> leave lit the parts you want.</li>
+    <li>Press <b class="ui ok" data-key="diag.report.save">SAVE REPORT</b>.
+      <span class="see">the report at the top of Saved.</span></li>
+    <li>The file is in the station's files (<code>reports</code>) and goes onto the stick with them. Passwords and keys are masked in it.</li>
+  </ol>
+  <h3 id="howto-verify">Check that OASIS is whole</h3>
+  <ol class="steps">
+    <li>Choose <b class="ui" data-key="diag.view.station">STATION</b> and press <b class="ui info" data-key="diag.verify.run">VERIFY</b>. It takes a few seconds.
+      <span class="see">AS RELEASED with every file counted, and every unit and helper granted.</span></li>
+    <li>Anything else is listed under the count, each with what puts it right.</li>
+  </ol>
+  <h3 id="howto-power">Check the power and the USB</h3>
+  <ol class="steps">
+    <li>Choose <b class="ui" data-key="diag.view.host">HOST</b>.</li>
+    <li>In <b class="ui" data-key="diag.host.power">Power</b>, every flag should read NO.</li>
+    <li>In <b class="ui" data-key="diag.host.usb">USB</b>, the bar shows the current the devices declare against what the ports may give. Amber means close to the limit.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">A service is under SYSTEM with "cannot tell"</div>
+    <p>OASIS could not ask whether its device is there, or could not ask the system about its programs. Until it can, it starts and stops nothing, on purpose. It usually clears in a minute; if it stays, look in <a href="syslog.html">SYSLOG</a> for the station's own programs.</p></div>
+  <div class="trouble"><div class="sym">A settings file reads CHANGED</div>
+    <p>The program is running an older version of its settings. Stop and start the service in <a href="station.html">STATION</a> so it reads the file again.</p></div>
+  <div class="trouble"><div class="sym">A settings file reads DIFFERS</div>
+    <p>Someone edited a file OASIS writes. The next start puts OASIS's version back; the marked lines show what will change.</p></div>
+  <div class="trouble"><div class="sym">The log shows only a few lines, with a note about permission</div>
+    <p>The station's user may read only its own lines of the system's log. Ask whoever installed the station to add that user to the log's readers.</p></div>
+  <div class="trouble"><div class="sym">VERIFY finds NOT GRANTED or OLDER COPY</div>
+    <p>The station's installer has not caught up with this version: Setup reads SYNC NEEDED. See <a href="setup.html">SETUP</a>.</p></div>
+  <div class="trouble"><div class="sym">Power shows Under-voltage, or USB is amber</div>
+    <p>The power supply is too weak for what is plugged in. Radios and SDRs drop out when the voltage sags: use a stronger supply, or a powered USB hub for the SDRs.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>DIAG has no section in Setup.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>DIAG only looks. Nothing in it starts, stops or changes a service; VERIFY and READ only read, and SAVE REPORT only writes the report.</li>
+    <li>The log is kept in memory and a reboot loses it. A report keeps it; <a href="syslog.html">SYSLOG</a>'s events survive anyway.</li>
+    <li>A device that is unplugged is not a fault: its service waits under SETUP · HARDWARE and starts again when the device is back.</li>
+    <li>A service that transmits waits for a person to press START after every reboot, except those allowed to run alone (APRS and its digipeater, the RMS gateway).</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

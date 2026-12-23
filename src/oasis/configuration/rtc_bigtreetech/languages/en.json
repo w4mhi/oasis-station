@@ -1,0 +1,9 @@
+{
+  "rtc_bigtreetech.caution": "Needs the BigTreeTech 7-inch panel: the clock is on its ribbon, not on the header.",
+  "rtc_bigtreetech.handbook.rtc-bigtreetech": "BigTreeTech panel clock",
+  "rtc_bigtreetech.setup.absent": "Not seen yet: reboot after installing, and check the panel's ribbon.",
+  "rtc_bigtreetech.setup.invalid": "{name}: its time is not valid (battery low or never set); it is set at the next sync.",
+  "rtc_bigtreetech.setup.ok": "{name} · {time} UTC · {offset} s from the system",
+  "rtc_bigtreetech.summary": "The battery-backed clock (PCF8563) built into the BigTreeTech 7-inch panel: the station starts with the right time after a power loss, with no network and no GPS fix yet.",
+  "rtc_bigtreetech.title": "BigTreeTech 7-inch panel clock"
+}

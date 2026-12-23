@@ -1,0 +1,88 @@
+<!-- SETUP: what this station has and how it is set. The features as one ticked
+     list (INSTALL does the difference), the station or the chosen feature in the
+     middle over what the station can run, Wi-Fi and the queue's log at the right
+     (INSTALL, CLEAR and REBOOT in its header). -->
+<div class="panel-hdr su-head con-head">
+  <div class="con-bar">
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="layout.panel.setup"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box" id="su-state"></span></div>
+    </div>
+    <div class="con-cell su-go" data-go="station">
+      <div class="con-cell-l" data-text="setup.cell.station"></div>
+      <div class="con-cell-v" id="su-c-station">&mdash;</div>
+    </div>
+    <div class="con-cell su-go" data-go="station">
+      <div class="con-cell-l" data-text="setup.cell.region"></div>
+      <div class="con-cell-v" id="su-c-region">&mdash;</div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="setup.cell.wifi"></div>
+      <div class="con-cell-v" id="su-c-wifi">&mdash;</div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="setup.cell.offline"></div>
+      <div class="con-cell-v" id="su-c-offline">&mdash;</div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="setup.cell.features"></div>
+      <div class="con-cell-v" id="su-c-features">&mdash;</div>
+    </div>
+    <div class="con-cell su-go" data-go="devices">
+      <div class="con-cell-l" data-text="access.devices.title"></div>
+      <div class="con-cell-v"><span id="su-c-devices">&mdash;</span> <span class="su-wait" id="su-c-devices-wait" hidden></span></div>
+    </div>
+    <div class="con-cell con-grow"></div>
+    <div class="con-cell" id="su-lock-cell" data-title="access.unlocked.tip" hidden>
+      <div class="con-cell-l" data-text="access.unlocked"></div>
+      <div class="con-cell-v con-cell-ctl">
+        <button type="button" class="sbtn close" id="su-lock-btn" data-text="access.lock" data-title="access.lock.title"></button>
+      </div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="setup.cell.queue"></div>
+      <div class="con-cell-v con-cell-ctl">
+        <span class="su-qn" id="su-c-queue"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="con-card su-lock" id="su-lock" hidden>
+  <div class="con-card-h"><b data-lock="title"></b></div>
+  <p data-lock="why"></p>
+  <code data-lock="cmd" hidden></code>
+  <button type="button" class="sbtn ok" data-lock="open" data-text="access.pin.ok"></button>
+</section>
+<div class="su-body">
+  <section class="con-card su-feat">
+    <div class="con-card-h"><b data-text="setup.features"></b><span class="su-sp"></span>
+      <button type="button" class="sbtn ok" id="su-update-all" hidden></button><span class="su-dim" id="su-f-count"></span></div>
+    <div class="su-warn" id="su-update-note" data-text="setup.update.all_note" hidden></div>
+    <div class="su-scroll" id="su-list"></div>
+  </section>
+  <div class="su-mid" id="su-mid">
+    <section class="con-card su-top" id="su-top"></section>
+    <section class="con-card su-canrun" data-title="setup.canrun.note">
+      <div class="con-card-h"><b data-text="setup.canrun"></b><span class="su-sp"></span><span class="su-dim" id="su-cr-sum"></span></div>
+      <div class="su-cr" id="su-canrun"></div>
+    </section>
+  </div>
+  <div class="su-right">
+    <section class="con-card su-wifi" id="su-wifi">
+      <div class="con-card-h"><b data-text="setup.wifi"></b><span class="su-sp"></span>
+        <button type="button" class="sbtn nav" data-wifi="scan" data-text="setup.wifi.scan"></button>
+        <button type="button" class="sbtn cancel" data-wifi="forget" data-text="setup.wifi.forget" hidden></button></div>
+      <div id="su-wifi-now"></div>
+      <div id="su-offline"></div>
+    </section>
+    <section class="con-card su-log">
+      <div class="con-card-h"><b data-text="setup.log"></b><span class="su-sp"></span>
+        <button type="button" class="sbtn ok" id="su-run" data-text="setup.queue.run" disabled></button>
+        <button type="button" class="sbtn cancel" id="su-clear" data-text="setup.queue.clear" disabled></button>
+        <button type="button" class="sbtn cancel" id="su-reboot" data-text="setup.reboot" data-title="setup.reboot.ask"></button></div>
+      <div class="su-queue" id="su-queue"></div>
+      <div class="su-warn" id="su-warn" hidden></div>
+      <pre class="su-term" id="su-log" aria-live="polite"></pre>
+    </section>
+  </div>
+</div>

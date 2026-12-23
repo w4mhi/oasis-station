@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICS-214</title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="./ics-214.css">
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js. It resolves the section from location.pathname, so
+         this page declares nothing and cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title">ICS-214</h1>
+      <span class="ph-sub">Activity Log</span>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span>HOME</span></a>
+    </div>
+  </div>
+  <!-- /js/form-toolbar.js renders into .actions. It is found by
+       querySelector('.actions') and its buttons by id, so both follow the
+       element here with no JavaScript change. -->
+  <div class="actions"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="save-ts" id="save-ts"></div>
+  <div class="lib-status" id="lib-status"></div>
+
+  <!-- Blocks 1-5. The labels, the FEMA wording and everything that goes into
+       the PDF and the CSV stay English by design: it is the form. -->
+  <div class="sec">
+    <div class="form-title">ICS 214 — Activity Log</div>
+    <div class="fg fg-gap">
+      <div class="fld"><label for="f-inc">1. Incident Name</label><input type="text" id="f-inc" placeholder="Enter incident name" title="Enter incident name"></div>
+    </div>
+    <span class="sec-lbl">2. Operational Period</span>
+    <div class="fg g4 fg-gap-lg">
+      <div class="fld"><label for="f-df">Date From</label><input type="date" id="f-df" title="Operational period start date"></div>
+      <div class="fld"><label for="f-dt">Date To</label><input type="date" id="f-dt" title="Operational period end date"></div>
+      <div class="fld"><label for="f-tf">Time From</label><input type="text" id="f-tf" placeholder="HHmmL" title="Operational period start time, 24-hour local (HHmmL)"></div>
+      <div class="fld"><label for="f-tt">Time To</label><input type="text" id="f-tt" placeholder="HHmmL" title="Operational period end time, 24-hour local (HHmmL). Click to stamp the time now."></div>
+    </div>
+    <div class="fg g3">
+      <div class="fld"><label for="f-name">3. Name / Unit</label><input type="text" id="f-name" placeholder="Unit or resource designator"></div>
+      <div class="fld"><label for="f-pos">4. ICS Position</label><input type="text" id="f-pos" placeholder="e.g. Safety Officer"></div>
+      <div class="fld"><label for="f-agency">5. Home Agency (and Unit)</label><input type="text" id="f-agency" placeholder="Home agency"></div>
+    </div>
+  </div>
+
+  <!-- Block 6: Resources -->
+  <div class="sec">
+    <span class="sec-lbl">6. Resources Assigned</span>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th class="cn"></th><th>Name</th><th>ICS Position</th><th>Home Agency (and Unit)</th><th class="cd"></th></tr></thead>
+        <tbody id="res-body"></tbody>
+      </table>
+    </div>
+    <button type="button" class="sbtn nav add-row" id="add-res">+ Add Resource</button>
+  </div>
+
+  <!-- Block 7: Activity Log -->
+  <div class="sec" id="sec-act">
+    <span class="sec-lbl">7. Activity Log</span>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th class="cn"></th><th class="cdt">Date/Time</th><th>Notable Activities</th><th class="cd"></th></tr></thead>
+        <tbody id="act-body"></tbody>
+      </table>
+    </div>
+    <button type="button" class="sbtn nav add-row" id="add-act">+ Add Entry</button>
+  </div>
+
+  <!-- Block 8: Prepared By -->
+  <div class="sec">
+    <span class="sec-lbl">8. Prepared By</span>
+    <div class="fg g4">
+      <div class="fld"><label for="f-pn">Name</label><input type="text" id="f-pn" placeholder="First Last"></div>
+      <div class="fld"><label for="f-pp">Position / Title</label><input type="text" id="f-pp" placeholder="e.g. Net Control"></div>
+      <div class="fld"><label for="f-ps">Signature</label><input type="text" id="f-ps" placeholder="&#8212;"></div>
+      <div class="fld"><label for="f-pd">Date / Time</label><input type="text" id="f-pd" placeholder="YYYYMMDD HHmmL"></div>
+    </div>
+  </div>
+
+  <!-- Instructions (FEMA's own wording) -->
+  <div class="inst">
+    <button type="button" class="inst-tog" id="i-tog" aria-expanded="false">
+      <span>ICS 214 Field Instructions</span><span id="i-arrow">&#9660;</span>
+    </button>
+    <div class="inst-body" id="i-body">
+      <table class="inst-tbl">
+        <thead><tr><th>Block</th><th>Title</th><th>Instructions</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Incident Name</td><td>Enter the name assigned to the incident.</td></tr>
+          <tr><td>2</td><td>Operational Period</td><td>Enter the start date (month/day/year) and time (24-hour clock) and end date and time for the operational period. Example: Date 11/14/2012, Time 0700.</td></tr>
+          <tr><td>3</td><td>Name</td><td>Enter the title of the organizational unit or resource designator (e.g., Facilities Unit, Safety Officer, Strike Team).</td></tr>
+          <tr><td>4</td><td>ICS Position</td><td>Enter the name and ICS position of the individual in charge of the unit.</td></tr>
+          <tr><td>5</td><td>Home Agency (and Unit)</td><td>Enter the home agency of the individual completing the ICS 214. Enter a unit designator if utilized by the jurisdiction or discipline.</td></tr>
+          <tr><td>6</td><td>Resources Assigned</td><td>Enter name, ICS position, and home agency/unit for each assigned resource. For individuals, use at least first initial and last name. Cell phone number may be added optionally.</td></tr>
+          <tr><td>7</td><td>Activity Log</td><td>Enter the time (24-hour clock) and briefly describe individual notable activities. Note the date if the operational period covers more than one day. Activities may include task assignments, completions, injuries, difficulties encountered, etc.</td></tr>
+          <tr><td>8</td><td>Prepared By</td><td>Enter the name, ICS position/title, and signature of the person preparing the form. Enter date (month/day/year) and time prepared (24-hour clock).</td></tr>
+        </tbody>
+      </table>
+      <p class="inst-note">
+        <strong>Purpose:</strong> Records details of notable activities at any ICS level, including single resources, equipment, Task Forces, etc. Provides basic incident activity documentation and a reference for after-action reports.<br><br>
+        <strong>Distribution:</strong> Completed ICS 214s are submitted to supervisors, who forward to the Documentation Unit. All completed originals must be given to the Documentation Unit. Individuals should retain a copy for their own records.<br><br>
+        <strong>Notes:</strong> The ICS 214 can be printed as a two-sided form. Use additional copies as continuation sheets as needed.
+      </p>
+    </div>
+  </div>
+
+</div>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="./ics-214.js"></script>
+</body>
+</html>

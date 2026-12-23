@@ -1,0 +1,12 @@
+/* The EP-0152's section of the Setup page. */
+@layer plugin {
+  .ep-note, .ep-steps { color: var(--text-dim); font-size: var(--fs-small); margin: 0 0 .5rem; max-width: 72ch; }
+  .ep-steps { margin-top: .5rem; font-variant-numeric: tabular-nums; }
+  .ep-grid { display: grid; grid-template-columns: max-content minmax(0, 16rem); gap: .4rem .8rem; align-items: center; }
+  .ep-grid label { font-size: var(--fs-small); color: var(--blue); }
+  .ep-grid select { font-size: var(--fs-small); padding: 3px 7px; border-radius: 4px; }
+  .ep-row { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
+  .ep-msg { color: var(--text-dim); font-size: var(--fs-small); }
+  .ep-msg.ok { color: var(--accent); }
+  .ep-msg.err { color: var(--red); }
+}

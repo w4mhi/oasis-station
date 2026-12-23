@@ -1,0 +1,42 @@
+/* SOUND, the speaker glyph in the clock's corner (sound.js), and its drawer (drawer.js). */
+@layer plugin {
+  /* A glyph alone, like Refresh: no word, no border; its colour is its state. */
+  .sound-pill {
+    --state: var(--text-dim);
+    color: var(--state); background: none; border: 0; padding: 0; cursor: pointer; line-height: 0;
+    display: inline-flex; align-items: center;
+  }
+  /* The press lands on the button, never on the glyph inside it (see sound.js paint). */
+  .sound-pill .ico { width: 20px; height: 20px; pointer-events: none; }   /* the size Refresh had there */
+  .sound-pill[data-state="on"] { --state: var(--accent); }
+  /* On, the clock silent: no green, so a silent clock never reads as a speaking one. */
+  .sound-pill[data-state="on"][data-face="quiet"] { --state: var(--text-dim); }
+  .sound-pill[data-state="wait"] { --state: var(--amber); }
+  .sound-pill[data-state="none"] { opacity: .45; }
+  .sound-pill:hover { filter: brightness(1.25); }
+  /* First in every page's header: a small square button in its state's colour. */
+  .ph-items .sound-pill { width: 30px; height: 22px; justify-content: center; border: 1px solid var(--state); border-radius: 5px; }
+  .ph-items .sound-pill .ico { width: 16px; height: 16px; }
+  /* In the dashboard's clock corner: a square for a finger. */
+  .clk-items .sound-pill { width: 40px; height: 40px; justify-content: center; border: 1px solid var(--state);
+    border-radius: 6px; background: var(--panel); }
+  .clk-items .sound-pill .ico { width: 22px; height: 22px; }
+  /* In the kiosk's bar: a lamp, not a key (the kiosk changes sound in control mode's SOUND). */
+  .k-items .sound-pill { width: 18px; height: 18px; justify-content: center; cursor: default; }
+  .k-items .sound-pill .ico { width: 16px; height: 16px; }
+  .sound-inline { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-height: 0; }
+  .sound-drawer {
+    position: fixed; z-index: 50; min-width: 16rem; max-width: min(22rem, calc(100vw - 16px)); padding: .6rem .75rem;
+    overflow: auto;   /* drawer.js caps its height at the screen's */
+    display: flex; flex-direction: column; gap: .45rem;
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px;
+    font-size: var(--fs-small); color: var(--text);
+  }
+  .sound-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+  .sound-row:has(input) { justify-content: flex-start; }
+  .sound-row:has(select) > span { white-space: nowrap; }   /* the label keeps its line; the select gives way */
+  .sound-row select { min-width: 0; }
+  .sound-head { font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); }
+  .sound-note { margin: 0; font-size: var(--fs-micro); color: var(--text-dim); }
+  .sound-note.warn { color: var(--amber); }
+}

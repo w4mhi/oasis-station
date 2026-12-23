@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "_comment": "The index layout: the panels, their groups, the page links and the masthead's service cards. The rail at the board's left holds a button per group of panels (groups: each names its panels, in the order its drawer lists them; every panel is in exactly one; names are layout.group.<id>) and one per section of page links; a panel with \"alert\": true has a tag that counts what waits for the operator (WEATHER), so its group's mark is amber. One file is the source for both. Names are text in the language files: layout.panel.<id>, layout.nav.<section>, layout.nav.<section>.<item> (and .meta), layout.service.<id>. A panel appears only when its code is present (core: web/panels/<id>/panel.js; plugin: an installed plugin that declares it). A nav item appears only when its page exists in web/, or when the plugin or country pack it requires is installed. A panel with \"tag\": true has a tag.js beside its panel.js (a page's: in its page's folder) that fills its tab tag at load, before the panel is opened. A section of page links with \"break\": true has a line above its button on the rail. An entry with a page is a whole page framed in the centre, present when its page is. service_cards are the masthead's service row, in order: provider is \"core\" or the plugin that brings the service; a card whose provider is not installed is drawn dimmed as NOT INSTALLED. open_port gives a card its OPEN button; page, when set, is where OPEN goes, in a new tab: an OASIS page that frames the service under its header, whose HOME closes the tab. service names the hardware service (hardware.json) a card shows; the masthead paints it from hardware.services, as STATION does. link names the topic saying whether a service that runs alone reaches out over the internet (Winlink over telnet): with no radio connected the card reads ACTIVE on INTERNET, or with no internet the dimmed NO DEVICE of a card with nothing connected. A panel with \"side\": true has a column of its own at its right, as wide as the rail, filled once by its panel.js overlay(el) (BENCH: the run, the best, the saved sweeps; TRAFFIC: what the station's own radios hear; SIGINT and RADIO: their memories). A panel with \"when\" is shown only while an installed feature provides that capability (TRAFFIC and its map: stations_heard, from APRS or ADS-B; NWR alone pulls the traffic bus in but lists no station). default_panel opens first, or with no feature installed yet first_run_panel (SETUP, over the panel a browser last used). A panel with \"full\": true takes the whole board (TRAFFIC and the rail hidden, the masthead kept) with CLOSE in its header and Esc, both refused while the panel says it is busy (BENCH during a run; STOP ends it). \"help\" names a panel's or a page's handbook page: HELP at the end of its bar or in its header (a new tab), shown while that page is there.",
+  "panels": [
+    {
+      "id": "traffic",
+      "detached": true,
+      "side": true,
+      "when": "stations_heard",
+      "help": "/plugins/traffic/handbook/traffic.html"
+    },
+    {
+      "id": "sigint",
+      "side": true,
+      "help": "/plugins/receiver/handbook/monitor.html"
+    },
+    {
+      "id": "radio",
+      "side": true,
+      "help": "/plugins/cat/handbook/radio.html"
+    },
+    {
+      "id": "weather",
+      "tag": true,
+      "alert": true,
+      "help": "/plugins/nwr/handbook/weather.html"
+    },
+    {
+      "id": "winlink",
+      "tag": true,
+      "help": "/plugins/winlink/handbook/winlink.html"
+    },
+    {
+      "id": "netlog",
+      "tag": true,
+      "portable": true,
+      "help": "/static/handbook/netlog.html"
+    },
+    {
+      "id": "survey",
+      "help": "/plugins/survey/handbook/survey.html"
+    },
+    {
+      "id": "setup",
+      "help": "/static/handbook/setup.html"
+    },
+    {
+      "id": "station",
+      "help": "/static/handbook/station.html"
+    },
+    {
+      "id": "syslog",
+      "tag": true,
+      "help": "/static/handbook/syslog.html"
+    },
+    {
+      "id": "bench",
+      "tag": true,
+      "side": true,
+      "full": true,
+      "help": "/plugins/bench/handbook/bench.html"
+    },
+    {
+      "id": "map",
+      "page": "/plugins/traffic/map/",
+      "when": "stations_heard",
+      "help": "/plugins/traffic/handbook/traffic-map.html"
+    },
+    {
+      "id": "satellites",
+      "page": "/plugins/satellites/map/",
+      "tag": true,
+      "help": "/plugins/satellites/handbook/satellites.html"
+    },
+    {
+      "id": "diag",
+      "tag": true,
+      "help": "/static/handbook/diag.html"
+    }
+  ],
+  "groups": [
+    {
+      "id": "air",
+      "panels": ["traffic", "sigint", "radio", "netlog", "survey"]
+    },
+    {
+      "id": "messages",
+      "panels": ["winlink", "weather"]
+    },
+    {
+      "id": "maps",
+      "panels": ["map", "satellites"]
+    },
+    {
+      "id": "sysop",
+      "panels": ["setup", "station", "bench", "diag", "syslog"]
+    }
+  ],
+  "default_panel": "traffic",
+  "first_run_panel": "setup",
+  "nav": [
+    {
+      "key": "forms",
+      "items": [
+        {
+          "id": "ics205",
+          "href": "/countries/us/ics/ics-205/",
+          "help": "/countries/us/handbook/ics-forms.html"
+        },
+        {
+          "id": "ics213",
+          "href": "/countries/us/ics/ics-213/",
+          "help": "/countries/us/handbook/ics-forms.html"
+        },
+        {
+          "id": "ics214",
+          "href": "/countries/us/ics/ics-214/",
+          "help": "/countries/us/handbook/ics-forms.html"
+        },
+        {
+          "id": "ics309",
+          "href": "/countries/us/ics/ics-309/",
+          "help": "/countries/us/handbook/ics-forms.html"
+        }
+      ]
+    },
+    {
+      "key": "procedure",
+      "break": true,
+      "items": [
+        {
+          "id": "phonetic",
+          "href": "/static/quick-ref/phonetic.html",
+          "help": "/static/handbook/quick-references.html"
+        },
+        {
+          "id": "prowords",
+          "href": "/static/quick-ref/prowords.html",
+          "help": "/static/handbook/quick-references.html"
+        },
+        {
+          "id": "qcodes",
+          "href": "/static/quick-ref/qcodes.html",
+          "help": "/static/handbook/quick-references.html"
+        },
+        {
+          "id": "rst",
+          "href": "/static/quick-ref/rst.html",
+          "help": "/static/handbook/quick-references.html"
+        }
+      ]
+    },
+    {
+      "key": "lookup",
+      "items": [
+        {
+          "id": "itu",
+          "href": "/static/quick-ref/itu-prefixes.html",
+          "help": "/static/handbook/quick-references.html"
+        },
+        {
+          "id": "band_plan",
+          "href": "/static/tools/band-plan/",
+          "children": ["/static/tools/band-plan/band.html"],
+          "help": "/static/handbook/quick-references.html"
+        },
+        {
+          "id": "fcc",
+          "href": "/countries/us/lookup/",
+          "help": "/countries/us/handbook/fcc-lookup.html"
+        },
+        {
+          "id": "repeaterbook",
+          "href": "/countries/us/repeaterbook/",
+          "help": "/countries/us/handbook/repeaterbook.html"
+        },
+        {
+          "id": "radio_cards",
+          "href": "/static/radio-cards/",
+          "children": ["/static/radio-cards/radio.html"],
+          "help": "/static/handbook/library.html"
+        }
+      ]
+    },
+    {
+      "key": "library",
+      "items": [
+        {
+          "id": "handbook",
+          "href": "/static/handbook/introduction.html"
+        },
+        {
+          "id": "manuals",
+          "href": "/files/?root=manuals",
+          "help": "/static/handbook/library.html"
+        },
+        {
+          "id": "repeater_guide",
+          "href": "/static/repeater-guide/index.html",
+          "children": ["/static/repeater-guide/kenwood-tm-v71.html", "/static/repeater-guide/yaesu-ftm-500dr.html"],
+          "help": "/static/handbook/library.html"
+        }
+      ]
+    },
+    {
+      "key": "tools",
+      "items": [
+        {
+          "id": "antenna",
+          "href": "/static/tools/antenna-calc.html",
+          "help": "/static/handbook/tools.html"
+        },
+        {
+          "id": "files",
+          "href": "/files/",
+          "help": "/static/handbook/library.html"
+        },
+        {
+          "id": "grayline",
+          "href": "/static/tools/grayline.html",
+          "help": "/static/handbook/tools.html"
+        },
+        {
+          "id": "grid",
+          "href": "/static/tools/grid-calc.html",
+          "help": "/static/handbook/tools.html"
+        },
+        {
+          "id": "power",
+          "href": "/static/tools/power-calc.html",
+          "help": "/static/handbook/tools.html"
+        },
+        {
+          "id": "solar",
+          "href": "/static/tools/solar.html",
+          "help": "/static/handbook/tools.html"
+        }
+      ]
+    }
+  ],
+  "service_cards": [
+    {
+      "id": "wlrf",
+      "panel": "winlink",
+      "provider": "winlink",
+      "service": "winlink",
+      "link": "winlink.link"
+    },
+    {
+      "id": "rmsgw",
+      "panel": "winlink",
+      "provider": "rmsgw",
+      "service": "winlink-gw"
+    },
+    {
+      "id": "gw",
+      "provider": "aprs",
+      "service": "aprs",
+      "open_port": 8080,
+      "page": "/services/frame/?card=gw"
+    },
+    {
+      "id": "feed",
+      "provider": "aprs",
+      "service": "feed"
+    },
+    {
+      "id": "adsb",
+      "provider": "adsb",
+      "service": "adsb"
+    },
+    {
+      "id": "nwr",
+      "panel": "weather",
+      "provider": "nwr",
+      "service": "nwr"
+    },
+    {
+      "id": "webssh",
+      "provider": "core",
+      "open_port": 7681,
+      "page": "/services/frame/?card=webssh"
+    }
+  ]
+}

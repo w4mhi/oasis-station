@@ -1,0 +1,172 @@
+@import url("/css/map.css");
+/* TRAFFIC panel: the list (../list/list.css) and one station's records over
+   it. @layer plugin, as SYSLOG's, so it overrides @layer common. */
+@import url('../list/list.css');
+@layer plugin {
+  /* The side column (scope.js): what the station's own radios hear, north up. */
+  .tr-side-h { min-height: 1.6rem; justify-content: space-between; gap: .6rem; padding: 0 .6rem;
+               overflow: hidden; }
+  .tr-scopebox { padding: .4rem .5rem; }
+  .tr-around { display: block; width: 100%; max-height: 60vh; }
+  .tr-mapped .tr-around-card { display: none; }
+  /* TRACKED, under the scope (tracked.js). */
+  .tr-side-rule { border-top: 1px solid var(--border); }
+  .tr-track-add { display: flex; gap: .4rem; padding: .4rem .5rem 0; }
+  .tr-track-in { flex: 1 1 auto; min-width: 0; font: inherit; font-size: var(--fs-small); color: var(--text); background: var(--bg);
+                 border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; text-transform: uppercase; }
+  .tr-track-in::placeholder { color: var(--text-dim); }
+  .tr-track-msg { margin: .3rem .6rem 0; font-size: var(--fs-small); color: var(--red); }
+  .tr-track-msg[hidden] { display: none; }
+  .tr-track-pats { display: flex; flex-wrap: wrap; gap: .3rem; padding: .4rem .5rem 0; }
+  .tr-track-pats:empty { display: none; }
+  .tr-pat { display: inline-flex; align-items: stretch; padding-left: .4rem; border: 1px solid var(--blue); border-radius: 3px;
+            font-size: var(--fs-small); line-height: 1.5rem; letter-spacing: .04em; color: var(--blue); white-space: nowrap; }
+  /* The x is a finger's target: as tall as the chip, wider than the glyph. */
+  .tr-pat-x { min-width: 1.6rem; margin-left: .3rem; padding: 0; background: none; border: 0; border-left: 1px solid var(--border);
+              color: var(--text); font-size: var(--fs-subtitle); line-height: 1; cursor: pointer; }
+  .tr-pat-x:hover { color: var(--bg); background: var(--red); }
+  /* A callsign left out of the pattern that covers it: dim and struck; its + tracks it again. */
+  .tr-pat-out { border-color: var(--border); color: var(--text-dim); text-decoration: line-through; }
+  .tr-pat-in:hover { background: var(--green); }
+  .tr-tcard-x { align-self: stretch; margin-left: auto; }
+  .tr-track-cards { display: grid; gap: .4rem; padding: .5rem; }
+  .tr-track-cards > .tr-side-note { margin: 0; }
+  .tr-tcard { min-width: 0; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--src); cursor: pointer;
+              font-variant-numeric: tabular-nums; }
+  .tr-tcard:hover { border-color: var(--src); }
+  .tr-tcard:focus-visible { outline: 1px solid var(--text); outline-offset: -1px; }
+  .tr-tcard-none { border-left-color: var(--border); cursor: default; }
+  /* Being announced (list/spoken.js): amber for as long as the voice says it. */
+  .tr-tcard.speaking { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, var(--bg)); }
+  .tr-tcard-none .tr-tcard-name { color: var(--text-dim); font-weight: 600; }
+  .tr-tcard-h { display: flex; align-items: center; gap: .5rem; padding: 2px .5rem; }
+  .tr-tcard-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tr-tcard-st { margin-left: auto; padding: 0 .3rem; border: 1px solid currentColor; border-radius: 3px; white-space: nowrap;
+                 font-size: var(--fs-micro); letter-spacing: .1em; color: var(--text-dim); }
+  .tr-tgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: var(--border); border-top: 1px solid var(--border); }
+  .tr-tcell { min-width: 0; padding: 1px .5rem 2px; background: var(--bg); }
+  .tr-tcell-l { font-size: var(--fs-micro); letter-spacing: .12em; color: var(--text-dim); text-transform: uppercase; white-space: nowrap; }
+  .tr-tcell-v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+  .tr-side-note { margin: 0 .6rem; font-size: var(--fs-small); color: var(--text-dim); }
+  .tr-side-note[hidden] { display: none; }
+  .tr-ring { fill: none; stroke: var(--border); stroke-width: .6; }
+  .tr-ring-edge { stroke: var(--text-dim); stroke-width: .8; }
+  .tr-ring-l { fill: var(--text-dim); font: 6px var(--mono); }
+  .tr-spoke { stroke: var(--border); stroke-width: .4; }
+  .tr-card { fill: var(--text); font: 600 10px var(--mono); text-anchor: middle; dominant-baseline: central; }
+  .tr-card-q { font-size: 7.5px; font-weight: 500; opacity: .55; }
+  .tr-home { fill: none; stroke: var(--amber); stroke-width: 1.4; stroke-linejoin: round; }
+  .tr-around g[data-key] { cursor: pointer; }
+  .tr-blip { fill: var(--src); stroke: var(--bg); stroke-width: 1; paint-order: stroke; }
+  .tr-blip-alert { fill: var(--red); }
+  .tr-blip-ring { fill: none; stroke: var(--blue); stroke-width: 1.2; }
+  .tr-blip-l { fill: var(--src); font: 600 7px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 2.5px; }
+
+  .tr-ov-title .tr-call.tr-hex { color: var(--text-dim); font-weight: 400; }
+  .tr-ov-title .tr-op { letter-spacing: normal; font-weight: 400; }
+  /* The panel is already position: absolute (css/layout.css .panel-wrap > .panel): the
+     overlay anchors to it. Setting position: relative here collapsed it to its header (.46). */
+  .tr-overlay { position: absolute; inset: .4rem; z-index: 20; display: flex; flex-direction: column;
+                background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
+  .tr-overlay[hidden] { display: none; }
+  .tr-ov-head { display: flex; align-items: center; gap: .8rem; padding: .5rem .8rem; border-bottom: 1px solid var(--border); }
+  .tr-ov-title { font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+  .tr-ov-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.2rem; padding: .35rem .8rem; border-bottom: 1px solid var(--border);
+               font-size: var(--fs-small); color: var(--text-dim); }
+  .tr-ov-who[hidden] { display: none; }
+  .tr-ov-who b { color: var(--text); letter-spacing: .04em; }
+  .tr-ov-meta { color: var(--text-dim); font-size: var(--fs-small); flex: 1; min-width: 0; }
+  .tr-ov-flight { background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: var(--mono);
+                  font-size: var(--fs-small); padding: 2px 6px; border-radius: 4px; max-width: 22rem; }
+  .tr-ov-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+  .tr-ov-body tbody tr { cursor: default; }
+  .tr-overlay.tr-no-vs .tr-vs { display: none; }
+  .tr-rec-via { color: var(--src); font-weight: 700; }
+  .tr-ov-body tbody tr.tk-cur td { background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+
+  /* An aircraft's track (track.js): the scope is the largest square the body
+     allows (--tk-size, set from the body's size), the readout, the profile
+     and the records beside it; stacked when narrow. Not an aircraft
+     (.tk-none): the records alone. */
+  .tk-ctl { display: inline-flex; gap: .4rem; }
+  .tk-body { flex: 1 1 auto; min-height: 0; display: grid; gap: .6rem; padding: .6rem;
+             grid-template-columns: var(--tk-size, 50%) minmax(0, 1fr); }
+  .tk-body.tk-stack { grid-template-columns: minmax(0, 1fr); overflow: auto; }
+  .tk-body.tk-stack .tr-ov-body { flex: none; max-height: 22rem; }
+  .tk-body.tk-none { grid-template-columns: minmax(0, 1fr); padding: 0 .6rem; }
+  .tr-overlay:has(.tk-none) .tk-ctl, .tk-none .tk-scope-col, .tk-none .tk-read, .tk-none .tk-prof { display: none; }
+  .tk-scope-col { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+  .tk-scope { position: relative; width: var(--tk-size, 100%); height: var(--tk-size, 20rem);
+              background: var(--bg); border: 1px solid var(--border); border-radius: 6px; }
+  .tk-scope canvas, .tk-prof canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  .tk-legend { display: flex; align-items: flex-start; gap: .6rem; width: var(--tk-size, 100%);
+               font: var(--fs-micro) var(--mono); color: var(--text-dim); }
+  .tk-ramp-wrap { flex: 1; }
+  .tk-ramp { height: 8px; border-radius: 2px; }
+  /* each tick at the top of its band: ground 4%, then 8.6% a band (track.js) */
+  .tk-ramp-ticks { position: relative; height: 1.2em; margin-top: 2px; }
+  .tk-ramp-ticks span { position: absolute; transform: translateX(-50%); }
+  .tk-ramp-ticks span:nth-child(1) { left: 0; transform: none; }
+  .tk-ramp-ticks span:nth-child(2) { left: 21.2%; }
+  .tk-ramp-ticks span:nth-child(3) { left: 38.4%; }
+  .tk-ramp-ticks span:nth-child(4) { left: 55.6%; }
+  .tk-ramp-ticks span:nth-child(5) { left: 72.8%; }
+  .tk-ramp-ticks span:nth-child(6) { left: 90%; }
+  .tk-ramp-ticks span:nth-child(7) { left: auto; right: 0; transform: none; }
+  .tk-side { display: flex; flex-direction: column; gap: .6rem; min-height: 0; min-width: 0; }
+  /* flex: none: with overflow hidden its min-height is 0, and a long record list squeezed it to a sliver. */
+  .tk-read { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0;
+             background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .tk-read div { background: var(--panel-2); padding: .3rem .5rem; min-width: 0; }
+  .tk-read dt { font-size: var(--fs-micro); color: var(--text-dim); letter-spacing: .08em; }
+  .tk-read dd { margin: 0; font-family: var(--mono); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tk-prof { position: relative; flex: 0 0 clamp(7rem, 28%, 12rem);
+             background: var(--bg); border: 1px solid var(--border); border-radius: 6px; }
+  .tk-body:not(.tk-none) .tr-ov-body { border: 1px solid var(--border); border-radius: 6px; }
+  .tk-body.tk-stack .tk-read { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tk-body.tk-stack .tk-prof { flex-basis: 10rem; }
+}
+@layer plugin {
+  #tr-map { flex: 1 1 0; min-height: 0; }
+  #tr-list[hidden], #tr-map[hidden], .tr-field [hidden] { display: none; }
+  .tr-field { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .2rem .5rem; }
+  .tr-local .tr-cell:not(:has(.tr-view, .tr-switch)) { display: none; }
+  /* Nothing to show (the list is open): no empty strip under the bar. */
+  .tr-field:not(:has(> :not([hidden], :empty))) { display: none; }
+  .tr-field [role=status] { color: var(--amber); }
+}
+@layer plugin {
+  .ij-log { flex: none; border-top: 1px solid var(--border); background: var(--panel-2); }
+  .ij-log .con-card-h, .ij-log form, .ij-download { display: flex; align-items: center; gap: .35rem; }
+  .ij-log .con-card-h { overflow-x: auto; }
+  .ij-log select, #ij-note input { width: auto; font-size: var(--fs-small); padding: 2px .35rem; }
+  .ij-log select, .ij-download { flex: none; }
+  #ij-start { flex-wrap: wrap; }
+  .ij-log .con-card-h, #ij-start, #ij-alert { padding: .3rem .5rem; }
+  .ij-log [hidden], #ij-start[hidden] { display: none; }
+  #ij-note { flex: 1 1 16rem; min-width: 15rem; }
+  #ij-note input { min-width: 6rem; flex: 1 1 0; }
+  #ij-alert, #ij-watch { color: var(--amber); }
+  #ij-name { min-width: 4rem; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; }
+  #ij-rows { max-height: min(25vh, 15rem); overflow: auto; font-size: var(--fs-small); }
+  #ij-rows > div { display: grid; grid-template-columns: 5rem 7rem 8rem minmax(0, 1fr) auto;
+    gap: .4rem; padding: .25rem .5rem; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  @media (max-width: 850px) {
+    #ij-rows > div { grid-template-columns: auto auto 1fr; }
+    #ij-rows span:nth-child(4) { grid-column: 1 / -1; }
+  }
+}
+@layer plugin {
+  .tr-wall.with-side { grid-template-columns: minmax(0, 1fr) clamp(14rem, var(--right-w), 40vw); }
+  .tr-wall:has(#tr-watch-body[hidden]) { grid-template-columns: minmax(0, 1fr) 2.5rem; }
+  .tr-watch .tr-side-h { padding-block: .35rem; }
+  .tr-watch:has(#tr-watch-body[hidden]) .tr-side-h { flex-direction: column-reverse; padding-inline: 0; }
+  .tr-watch:has(#tr-watch-body[hidden]) b { writing-mode: vertical-rl; }
+  .tr-watch.pending .tr-watch-count, .tr-watch time, .tr-watch-status { color: var(--amber); }
+  .tr-watch.stale .tr-watch-count::after { content: ' !'; color: var(--red); }
+  #tr-watch-body { overflow: auto; padding: .5rem; overflow-wrap: anywhere; }
+  .tr-watch-items { display: grid; gap: .5rem; color: var(--text-dim); }
+  .tr-watch article { padding: .5rem; border-left: 3px solid var(--amber); background: var(--bg); color: var(--text); }
+  .tr-watch time { display: block; margin-bottom: .3rem; font-size: var(--fs-small); }
+  .tr-watch-status:not(:empty), #tr-watch-body button { margin-bottom: .5rem; }
+}

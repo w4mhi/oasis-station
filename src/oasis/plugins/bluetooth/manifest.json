@@ -1,0 +1,52 @@
+{
+  "id": "bluetooth",
+  "kind": "platform",
+  "group": "boards",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.bluetooth.install:install",
+  "remove": "oasis.plugins.bluetooth.install:remove",
+  "apt": [
+    "bluez"
+  ],
+  "routes": "oasis.plugins.bluetooth.routes:bp",
+  "access": {
+    "POST /api/bluetooth/<action>": "master"
+  },
+  "capabilities": [
+    "bluetooth_pairing"
+  ],
+  "detect": {
+    "bluetooth": "oasis.plugins.bluetooth.detect:Watcher"
+  },
+  "provides": {
+    "handler": "oasis.plugins.bluetooth.pairing:Pairing",
+    "calls": [
+      "bluetooth.scan",
+      "bluetooth.pair",
+      "bluetooth.answer",
+      "bluetooth.cancel",
+      "bluetooth.remove",
+      "bluetooth.connect",
+      "bluetooth.disconnect",
+      "bluetooth.refresh"
+    ],
+    "activity": [
+      "bluetooth.scan",
+      "bluetooth.pairing"
+    ],
+    "retained": [
+      "bluetooth.bonds"
+    ],
+    "logged": [
+      "bluetooth.paired",
+      "bluetooth.unpaired",
+      "bluetooth.pair_failed",
+      "bluetooth.connected",
+      "bluetooth.connect_failed",
+      "bluetooth.disconnected",
+      "bluetooth.unblocked"
+    ]
+  },
+  "setup": "section"
+}

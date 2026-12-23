@@ -1,0 +1,22 @@
+/* The on-screen keyboard (js/osk.js): a sheet over the bottom of the page, the
+   station's look; keys a finger can hit (2.6rem high, 44 px at 16 px). */
+@layer common {
+  /* Above every dialog (the Wi-Fi picker's at 1000, Winlink's send at 9999): it
+     types into them. */
+  .osk { position: fixed; z-index: 10000; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: .3rem;
+         padding: .4rem .5rem .5rem; background: var(--panel-2); border-top: 1px solid var(--border);
+         box-shadow: 0 -8px 24px rgba(0, 0, 0, .45); font-family: var(--mono); user-select: none; touch-action: manipulation; }
+  .osk[hidden] { display: none; }
+  .osk-row { display: flex; gap: .3rem; justify-content: center; }
+  .osk-key { flex: 1 1 0; max-width: 5rem; min-height: 2.6rem; display: inline-flex; align-items: center; justify-content: center;
+             font: 600 1rem/1 var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--border);
+             border-radius: .35rem; cursor: pointer; padding: 0; }
+  .osk-key:active { background: color-mix(in srgb, var(--accent) 25%, var(--panel)); border-color: var(--accent); }
+  .osk-shift, .osk-back, .osk-123, .osk-abc, .osk-sym, .osk-hide { flex-grow: 1.4; max-width: 7rem; color: var(--text-dim); font-size: .85rem; }
+  .osk-shift[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+  .osk-space { flex-grow: 5; max-width: 22rem; color: var(--text-dim); font-size: .75rem; letter-spacing: .1em; }
+  .osk-ok { flex-grow: 1.6; max-width: 7rem; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+            letter-spacing: .1em; font-size: .85rem; }
+  /* What the sheet covers can still be scrolled to. */
+  body.osk-open { padding-bottom: 14rem; }
+}

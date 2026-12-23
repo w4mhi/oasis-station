@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="radiocards.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/static/radio-cards/cards.css">
+<style>
+
+/* The intro prose. Monospace at a full column width is punishing to read, so
+   cap the measure and open the leading a little. */
+.intro {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.1rem;
+}
+.intro p {
+  max-width: 78ch;
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+.intro p + p { margin-top: .8rem; }
+.intro strong { color: var(--text); font-weight: 600; }
+/* Wide screens: a 78ch measure inside a 1280px card left the right half of the
+   card empty, and text with a short left padding and a vast right gutter reads
+   as trimmed against the border rather than as a deliberate margin. Flow it
+   into columns rather than centring the measure — centring would lift the
+   first line off the left edge that the header and the card grid both sit on,
+   and that misalignment is the more obvious fault. Two columns keep the
+   measure short (~49ch at 900px, ~71ch at full width), fill the card, and
+   leave the alignment alone. Below 900px the single capped column stands. */
+@media (min-width: 900px) {
+  .intro { columns: 2; column-gap: 2.25rem; }
+  .intro p { max-width: none; }
+}
+
+.group-label {
+  font-size: var(--fs-subtitle);   /* matches .card-model */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--cardaccent, var(--accent));
+  margin: 1.3rem .2rem .6rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .7rem;
+}
+@media (min-width: 560px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+a.card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--cardaccent, var(--accent)) 35%, transparent);
+  border-radius: 6px;
+  background: var(--panel);
+  padding: .9rem 1rem;
+  transition: border-color .3s, background .15s;
+}
+a.card:hover { background: var(--panel-2); border-color: var(--cardaccent, var(--accent)); }
+/* Light mode: bright per-card accents glow on the pale background — mix each
+   with charcoal so the hue stays but renders dark and readable. */
+.card-model {
+  font-size: var(--fs-subtitle);
+  font-weight: 700;
+  color: var(--cardaccent, var(--accent));
+  letter-spacing: .03em;
+}
+.card-type {
+  font-size: var(--fs-label);
+  color: var(--text-dim);
+  margin-top: .3rem;
+}
+#content-error {
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  padding: 1rem .2rem;
+}
+</style>
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- /js/page-nav.js inserts the section menu here, found from the URL. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" data-text="radiocards.heading"></h1>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+
+  <div class="intro" data-html="radiocards.intro.html"></div>
+
+  <div id="content"></div>
+
+  <footer style="text-align:center;color:var(--text-dim);font-size:var(--fs-small);margin-top:1.8rem;padding-bottom:1rem;" data-text="radiocards.footer"></footer>
+
+</div>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="/static/radio-cards/index.js"></script>
+</body>
+</html>

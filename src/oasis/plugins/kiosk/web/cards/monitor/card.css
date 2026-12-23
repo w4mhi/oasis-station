@@ -1,0 +1,37 @@
+/* Card 4's own parts: the dial, the squelch, the activity (a canvas), the signal, the foot. */
+@layer plugin {
+  .k-mon { display: flex; flex-direction: column; }
+  .k-mon .last .mode { margin-left: 6px; font-size: var(--k-fs-line); color: var(--text-dim); font-weight: 600; }
+  .k-mon .last .kl-listen { margin-left: auto; }
+  /* RDS: MONITOR's line (receiver rds.js; its mechanics rds.css); the card's sizes. An alarm
+     keeps its one line here and slides like any long one. */
+  .k-mon .k-rds { min-width: 0; font-size: var(--k-fs-line); color: var(--text); }
+  .k-mon .cs-rds-pty { color: var(--blue); }
+  .k-mon .cs-rds.cs-rds-dim, .k-mon .cs-rds-tag { font-size: var(--k-fs-src); }
+  .k-mon .sql-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+  .k-mon .sql.open .sql-dot { background: var(--green); }
+  .k-mon .sql-k { display: inline-flex; align-items: center; gap: 6px; }
+  .k-mon .sql.open, .k-mon .sql.open .sig-v { color: var(--green); }
+  /* The signal, as MONITOR's: 30 lamps in a row, the squelch's mark, the scale; in the card's middle. */
+  .k-mon .act { flex: 1 1 0; min-height: 0; width: 100%; display: block; margin: 4px 0; }
+  .k-mon .sig { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; }
+  .k-mon .sig-l { position: relative; display: flex; gap: 2px; height: 22px; cursor: pointer; }
+  .k-mon .sig-l::before { content: ""; position: absolute; inset: -8px 0; }   /* a finger's height to tap the squelch */
+  .k-mon .sig-l b { flex: 1 1 0; min-width: 0; background: color-mix(in srgb, var(--border) 60%, transparent); border-radius: 1px; }
+  .k-mon .sig-l b.b { background: var(--blue); }
+  .k-mon .sig-l b.g { background: var(--green); }
+  .k-mon .sig-l b.a { background: var(--amber); }
+  .k-mon .sig-l b.q { opacity: .3; }                /* under the squelch, as MONITOR's */
+  .k-mon .sqmk { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--blue); pointer-events: none; }
+  .k-mon .sig-s { display: flex; justify-content: space-between; font-size: var(--k-fs-src); color: var(--text-dim); }
+  /* VOLUME in the foot: MONITOR's 20 lamps, a finger's height to tap. */
+  .k-mon .vol { display: flex; align-items: center; gap: 8px; font-size: var(--k-fs-src); color: var(--text-dim); }
+  .k-mon .vol-k { letter-spacing: .12em; }
+  .k-mon .vol-l { position: relative; flex: 1 1 auto; display: flex; gap: 2px; height: 14px; cursor: pointer; }
+  .k-mon .vol-l::before { content: ""; position: absolute; inset: -8px 0; }
+  .k-mon .vol-l b { flex: 1 1 0; min-width: 0; background: color-mix(in srgb, var(--border) 60%, transparent); border-radius: 1px; }
+  .k-mon .vol-l b.b { background: var(--blue); }
+  .k-mon .vol-l b.a { background: var(--amber); }
+  .k-mon .vol-l b.r { background: var(--red); }
+  .k-mon .vol-v { min-width: 4ch; text-align: right; color: var(--text); }
+}

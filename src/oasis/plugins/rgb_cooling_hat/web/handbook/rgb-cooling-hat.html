@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGB Cooling HAT · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>RGB Cooling HAT</h1>
+  <p class="lede">Yahboom's RGB Cooling HAT on the Pi's header: its fan by the CPU's temperature, its three LEDs, and its small screen.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>A Pi in a closed box at a field station runs hot. With this feature installed, OASIS runs the HAT for you: the fan
+    comes on when the CPU is warm and goes off when it has cooled, the LEDs show the temperature at a glance, and the
+    small screen shows CPU, temperature and memory, then the station's name and address. That last line is handy on a
+    station with no display: it tells you where to point the browser.</p>
+  <p>The HAT talks over I²C (GPIO 2 and 3). It has no radio part: it never touches what the station hears or sends.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <h3 id="see-setup">In SETUP</h3>
+  <p>The feature sits under <b class="ui" data-key="setup.group.station">Machine · cooling, clock</b>. Click its name for
+    its settings.</p>
+  <figure class="shot" data-legend="legend-setup">
+    <div class="frame">
+      <img src="img/rgb-setup.jpg" alt="SETUP with RGB Cooling HAT chosen: its summary, a note, the fan's two temperatures, the LEDs and SAVE" data-taken="2.303.4" data-screen="plugins/rgb_cooling_hat/web">
+      <a class="mk" data-n="1" href="#u1" style="left:48.5%;top:5%">1</a>
+      <a class="mk" data-n="2" href="#u2" style="left:97.5%;top:22%">2</a>
+      <a class="mk" data-n="3" href="#u3" style="left:83.5%;top:48%">3</a>
+      <a class="mk" data-n="4" href="#u4" style="left:47%;top:65%">4</a>
+      <a class="mk" data-n="5" href="#u5" style="left:47%;top:73.5%">5</a>
+      <a class="mk" data-n="6" href="#u6" style="left:47%;top:82.5%">6</a>
+      <a class="mk" data-n="7" href="#u7" style="left:11.5%;top:92.5%">7</a>
+    </div>
+    <figcaption>The HAT's settings, as installed. <a href="img/rgb-setup.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-setup">
+    <li data-n="1" id="u1"><span class="num">1</span><span><b class="ui ok" data-key="setup.state.installed">Installed</b>: the feature's state.</span></li>
+    <li data-n="2" id="u2"><span class="num">2</span><span>What the feature does, in a few lines.</span></li>
+    <li data-n="3" id="u3"><span class="num">3</span><span>How the fan works: on or off, no speed.</span></li>
+    <li data-n="4" id="u4"><span class="num">4</span><span><b class="ui" data-key="rgb_cooling_hat.setup.fan_on">Fan on at (°C)</b>: the fan starts at this CPU temperature.</span></li>
+    <li data-n="5" id="u5"><span class="num">5</span><span><b class="ui" data-key="rgb_cooling_hat.setup.fan_off">Fan off at (°C)</b>: it stops again once the CPU is down to this one.</span></li>
+    <li data-n="6" id="u6"><span class="num">6</span><span><b class="ui" data-key="rgb_cooling_hat.setup.leds">LEDs</b>: what the three LEDs show.</span></li>
+    <li data-n="7" id="u7"><span class="num">7</span><span><b class="ui ok" data-key="rgb_cooling_hat.setup.save">SAVE</b>: the HAT follows within seconds. No reboot.</span></li>
+  </ol>
+
+  <h3 id="see-diag">In DIAG</h3>
+  <p>The program that runs the HAT, <code>oasis-rgb-fan</code>, is a service of its own. It needs no device or wire in
+    STATION: it runs as long as the feature is installed, and the station starts it again if it stops.</p>
+  <figure class="shot" data-legend="legend-diag">
+    <div class="frame">
+      <img src="img/rgb-diag.jpg" alt="DIAG with RGB Cooling HAT chosen: ALWAYS ON in the list, its WHY, its one program and its journal" data-taken="2.303.4" data-screen="web/panels/diag">
+      <a class="mk" data-n="1" href="#d1" style="left:11%;top:44%">1</a>
+      <a class="mk" data-n="2" href="#d2" style="left:11%;top:52.5%">2</a>
+      <a class="mk" data-n="3" href="#d3" style="left:33%;top:9%">3</a>
+      <a class="mk" data-n="4" href="#d4" style="left:30%;top:35%">4</a>
+      <a class="mk" data-n="5" href="#d5" style="left:50%;top:48%">5</a>
+      <a class="mk" data-n="6" href="#d6" style="left:97%;top:67%">6</a>
+    </div>
+    <figcaption>DIAG, SERVICES view, the HAT chosen. <a href="img/rgb-diag.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-diag">
+    <li data-n="1" id="d1"><span class="num">1</span><span><b class="ui" data-key="diag.kind.base">ALWAYS ON</b>: what runs because a feature is installed, with no device to connect.</span></li>
+    <li data-n="2" id="d2"><span class="num">2</span><span>RGB Cooling HAT and its program, <code>oasis-rgb-fan</code>. Click it to choose it.</span></li>
+    <li data-n="3" id="d3"><span class="num">3</span><span><b class="ui" data-key="diag.why">Why</b>: only two questions count here, installed and <b class="ui" data-key="diag.gate.units">UNITS</b>; the rest read "not asked".</span></li>
+    <li data-n="4" id="d4"><span class="num">4</span><span><b class="ui" data-key="diag.chain">Chain</b>: the one program, its state and when it started.</span></li>
+    <li data-n="5" id="d5"><span class="num">5</span><span><b class="ui" data-key="diag.journal">Journal</b>: its starts and stops, and a line when the fan, the LEDs or the screen stops answering (once), and again when it works.</span></li>
+    <li data-n="6" id="d6"><span class="num">6</span><span><b class="ui" data-key="diag.settings">Settings</b> <b class="ui" data-key="diag.settings.host">on the host</b>: the service file OASIS wrote for it.</span></li>
+  </ol>
+
+  <h3 id="see-hat">On the HAT</h3>
+  <ul>
+    <li>The small screen, every two seconds: <code>CPU 23%  52C  RAM 31%</code> on the top line, then the station's name
+      and its address on the network (<code>no address</code> when it has none).</li>
+    <li>The LEDs, with <b class="ui" data-key="rgb_cooling_hat.setup.leds.thermal">By temperature: blue, amber, red</b>:
+      blue below the fan's on temperature, amber from there to 68 °C, red above. They are kept dim on purpose.</li>
+    <li>The fan: on or off. There is no speed.</li>
+  </ul>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td>LEDs blue</td><td>Cool: below <b class="ui" data-key="rgb_cooling_hat.setup.fan_on">Fan on at (°C)</b>. With <b class="ui" data-key="rgb_cooling_hat.setup.leds.fan">Amber while the fan runs</b>: the fan is off.</td></tr>
+    <tr><td>LEDs amber</td><td>Warm: the fan's on temperature up to 68 °C. Or the fan is running, in the fan mode.</td></tr>
+    <tr><td>LEDs red</td><td>Hot: above 68 °C. Look at the box, the air and the load.</td></tr>
+    <tr><td>LEDs breathing colours</td><td>The HAT's own start-up show: OASIS's program is not driving it (not started yet, or the HAT does not answer).</td></tr>
+    <tr><td><b class="ui" data-key="diag.kind.base">ALWAYS ON</b></td><td>In DIAG: runs while the feature is installed.</td></tr>
+  </table>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-install">Install it</h3>
+  <ol class="steps">
+    <li>Fit the HAT with the Pi off.</li>
+    <li>In <a href="/static/handbook/setup.html#howto-install">SETUP</a>, tick RGB Cooling HAT and press
+      <b class="ui ok" data-key="setup.queue.run">INSTALL</b>.
+      <span class="see">the log turns I²C on and writes the HAT's program.</span></li>
+    <li>If I²C was off before, press <b class="ui bad" data-key="setup.reboot">REBOOT</b>.
+      <span class="see">after the reboot, the small screen shows the CPU line and the station's address.</span></li>
+  </ol>
+  <h3 id="howto-temps">Change when the fan runs</h3>
+  <ol class="steps">
+    <li>Open RGB Cooling HAT in SETUP.</li>
+    <li>Set <b class="ui" data-key="rgb_cooling_hat.setup.fan_on">Fan on at (°C)</b> and
+      <b class="ui" data-key="rgb_cooling_hat.setup.fan_off">Fan off at (°C)</b>: 35 to 85 °C, the off one lower.</li>
+    <li>Press <b class="ui ok" data-key="rgb_cooling_hat.setup.save">SAVE</b>.
+      <span class="see"><b class="ui" data-key="rgb_cooling_hat.setup.saved">Saved: the HAT follows it within seconds.</b></span></li>
+  </ol>
+  <h3 id="howto-leds">Turn the LEDs off</h3>
+  <ol class="steps">
+    <li>In the same settings, choose <b class="ui" data-key="rgb_cooling_hat.setup.leds.off">Off</b> under
+      <b class="ui" data-key="rgb_cooling_hat.setup.leds">LEDs</b>, then <b class="ui ok" data-key="rgb_cooling_hat.setup.save">SAVE</b>.
+      <span class="see">the LEDs go dark within seconds; the fan and the screen carry on.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">The small screen is blank, the LEDs breathe colours</div>
+    <p>OASIS's program is not driving the HAT. If SETUP asked for a reboot, do it. Otherwise look at RGB Cooling HAT in
+      <a href="/static/handbook/diag.html#services">DIAG</a>: its journal says which part does not answer.</p></div>
+  <div class="trouble"><div class="sym">The screen works, the fan and LEDs do not (or the other way)</div>
+    <p>The fan and LEDs answer on one I²C address, the screen on another; each fails on its own and the journal names
+      which. Seat the HAT again with the Pi off. A Pi short of power at boot can leave the bus stuck: check the power supply.</p></div>
+  <div class="trouble"><div class="sym">The fan turns on and off too often</div>
+    <p>Widen the gap between the two temperatures, for example on at 60 °C and off at 48 °C.</p></div>
+  <div class="trouble"><div class="sym">"Not saved: …"</div>
+    <p>A temperature outside 35 to 85 °C, or the off one not below the on one. The message says which.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="rgb_cooling_hat.setup.fan_on">Fan on at (°C)</b></td><td>The fan starts at this CPU temperature. 60 °C unless you change it.</td></tr>
+    <tr><td><b class="ui" data-key="rgb_cooling_hat.setup.fan_off">Fan off at (°C)</b></td><td>It stops at this one. 50 °C unless you change it.</td></tr>
+    <tr><td><b class="ui" data-key="rgb_cooling_hat.setup.leds">LEDs</b></td><td><b class="ui" data-key="rgb_cooling_hat.setup.leds.thermal">By temperature: blue, amber, red</b> (the default), <b class="ui" data-key="rgb_cooling_hat.setup.leds.fan">Amber while the fan runs</b>, or <b class="ui" data-key="rgb_cooling_hat.setup.leds.off">Off</b>.</td></tr>
+  </table>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>When the program stops, it leaves the fan on and blanks the screen: a stopped program never leaves a hot Pi
+      without air. Removing the feature does the same: the fan is left running.</li>
+    <li>The fan is OASIS's to run: it only turns while <code>oasis-rgb-fan</code> runs. The station's safety service
+      still watches the temperature on its own (see <a href="/static/handbook/safety-battery.html#limits">Safety and the battery</a>).</li>
+    <li>Not with the 52Pi Fan HAT (EP-0152): both are cooling HATs with a screen at the same I²C address. SETUP
+      greys out the one you cannot add.</li>
+    <li>Installing it replaces old oasis's own fan program if one is still on the card: two programs must never drive
+      one fan.</li>
+    <li>Removing it takes out only the I²C line OASIS added; if something else turned I²C on, it stays on.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

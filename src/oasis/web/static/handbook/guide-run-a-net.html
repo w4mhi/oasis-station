@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run a net · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Run a net</h1>
+  <p class="lede">From the net's opening call to its ICS-309: listen, log every check-in, close, and hand the log on.</p>
+  <div class="guide-meta"><span>TIME <b>the net, and five minutes after it</b></span><span>YOU NEED <b>the net's name and frequency, net control's call</b></span><span>SCREENS <b>NET LOGGER, MONITOR, ICS forms, WINLINK</b></span></div>
+  <div class="note">One screen logs, others may watch: every screen on the station shows the same net log as it is written.</div>
+
+  <h2 id="before">1 · Before the net</h2>
+  <ol class="steps">
+    <li>Open <a href="netlog.html">NET LOGGER</a>. If an old net is still there, press CLEAR, then CONFIRM (save it first with SAVE LOG if you want it).</li>
+    <li>In the NET card type the net's name, the frequency and net control's call (NCS).
+      <span class="see">the date and the start time filled in UTC; the state <b class="ui" data-key="netlog.state.ready">READY</b>.</span></li>
+    <li>To listen on the station, open MONITOR and tune the frequency (an SDR on the receiver), or listen on your radio.</li>
+  </ol>
+
+  <h2 id="checkins">2 · Log the check-ins</h2>
+  <ol class="steps">
+    <li>As each station checks in, type its call in Call and press Enter.
+      <span class="see">name, city and grid filled in from the callsign database, marked ✓, when it knows the call.</span></li>
+    <li>Add a note if there is one (mobile, traffic, short time), then press Enter in Notes, or <b class="ui ok" data-key="netlog.log">+ Log check-in</b>.
+      <span class="see">the line at the end of the log, in UTC and local time; the state <b class="ui ok" data-key="netlog.state.open">OPEN</b>; the count one higher.</span></li>
+    <li>A wrong line: EDIT it in place, or DEL it (a second press confirms).</li>
+    <li>With the SCRIBE option of MONITOR, each over is written as text once it ends: a check-in you missed is there to read back.</li>
+  </ol>
+
+  <h2 id="close">3 · Close the net</h2>
+  <ol class="steps">
+    <li>Press <b class="ui bad" data-key="netlog.close">Close net</b>, then CONFIRM.
+      <span class="see">net control as the last line, "Net closed at" and the time; the state <b class="ui" data-key="netlog.state.closed">CLOSED</b>.</span></li>
+  </ol>
+
+  <h2 id="handoff">4 · Hand the log on</h2>
+  <ol class="steps">
+    <li>For the incident's records: SEND TO ICS-309. The ICS-309 opens in a new tab, filled from the log. Add the operator's name, then SAVE PDF or SEND VIA WINLINK. See <a href="/countries/us/handbook/ics-forms.html#ics309">ICS forms</a>.</li>
+    <li>For a mail to the net manager: SEND VIA WINLINK in NET LOGGER (the log as a CSV attachment). Then connect in <a href="/plugins/winlink/handbook/winlink.html">WINLINK</a> to send it.</li>
+    <li>For your logbook: EXPORT ADIF, a file for your logging program.</li>
+    <li>To keep it on the station: SAVE LOG.</li>
+  </ol>
+
+  <h2 id="know">Good to know</h2>
+  <ul>
+    <li>Any call goes in the log, found in the database or not.</li>
+    <li>The net log is kept on the station as you type: a closed browser or a swapped tablet loses nothing.</li>
+    <li>Connecting in WINLINK needs an approved device or the station's own screen: approve the tablet that will send before the net.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

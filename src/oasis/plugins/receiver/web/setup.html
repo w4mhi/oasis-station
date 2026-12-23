@@ -1,0 +1,16 @@
+<!-- The receiver in Setup: how long SCRIBE's transcripts are kept, and its glossary (the receiver.scribe option). -->
+<p class="rx-set-note" data-text="receiver.setup.scribe_note"></p>
+<div class="rx-set-row">
+  <label for="rx-keep" data-text="receiver.setup.keep_days"></label>
+  <input type="number" id="rx-keep" min="1" max="366" step="1" inputmode="numeric">
+  <button type="button" class="sbtn ok" id="rx-keep-save" data-text="receiver.setup.save"></button>
+  <span class="rx-set-msg" id="rx-keep-msg" aria-live="polite"></span>
+</div>
+<p class="rx-set-note" id="rx-keep-days"></p>
+<h4 class="rx-set-h" data-text="receiver.setup.glossary"></h4>
+<p class="rx-set-note" data-text="receiver.setup.glossary_note"></p>
+<textarea id="rx-gloss" class="rx-gloss" rows="8" spellcheck="false" data-aria-label="receiver.setup.glossary"></textarea>
+<div class="rx-set-row">
+  <button type="button" class="sbtn ok" id="rx-gloss-save" data-text="receiver.setup.save"></button>
+  <span class="rx-set-msg" id="rx-gloss-msg" aria-live="polite"></span>
+</div>

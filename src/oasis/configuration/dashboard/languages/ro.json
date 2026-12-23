@@ -1,0 +1,5 @@
+{
+  "dashboard.handbook.web-dashboard": "Tablou de bord web",
+  "dashboard.summary": "Tot tabloul de bord pe propriul ecran al stației: Chromium deschide http://localhost:8083/ pe tot ecranul odată cu desktopul, cu sunet (Jenny vorbește). F11 iese din ecranul complet. Nu împreună cu chioșcul: ecranul arată o singură pagină.",
+  "dashboard.title": "Tablou de bord web"
+}

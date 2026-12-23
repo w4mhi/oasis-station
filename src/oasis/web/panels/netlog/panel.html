@@ -1,0 +1,113 @@
+<div class="panel-hdr con-head nl-head">
+  <div class="con-bar">
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="layout.panel.netlog"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box" id="nl-state"></span></div>
+    </div>
+    <div class="con-cell con-grow">
+      <div class="con-cell-l" data-text="netlog.net"></div>
+      <div class="con-cell-v con-cell-ctl nl-ident" id="nl-identity">&mdash;</div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="netlog.cell.stations"></div>
+      <div class="con-cell-v con-cell-ctl" id="nl-count">0</div>
+    </div>
+  </div>
+  <div class="actions" id="nl-actions"></div>
+</div>
+<div class="nl-wrap">
+  <div class="nl-rail">
+    <!-- NET: typed once at the top of the operation. Name, NCS and Mode are
+         uppercased as typed (UPPER_IDS); autocapitalize only moves a soft
+         keyboard's shift key and does nothing to a physical one. -->
+    <div class="sub-card">
+      <div class="sub-card-hdr"><span class="sub-card-title" data-text="netlog.net"></span></div>
+      <div class="sub-card-body">
+        <div class="nl-field"><label for="nl-nn" data-text="netlog.field.name"></label>
+          <input class="nl-in" type="text" id="nl-nn" data-placeholder="netlog.net_name.placeholder"
+                 autocorrect="off" autocapitalize="characters"></div>
+        <div class="nl-field"><label for="nl-nf" data-text="netlog.field.freq"></label>
+          <input class="nl-in" type="text" id="nl-nf" data-placeholder="netlog.freq.placeholder"></div>
+        <div class="nl-field"><label for="nl-nc" data-text="netlog.field.ncs"></label>
+          <input class="nl-in" type="text" id="nl-nc" data-placeholder="netlog.ncs.placeholder"
+                 autocorrect="off" autocapitalize="characters"></div>
+        <div class="nl-field"><label for="nl-nd" data-text="netlog.field.date"></label>
+          <input class="nl-in" type="text" id="nl-nd" data-placeholder="netlog.date.placeholder"></div>
+        <!-- Start: the net's own opening time, stamped UTC on first open. It is
+             not the first check-in's time; it wins over it as the ICS-309
+             from-time. -->
+        <div class="nl-field"><label for="nl-nt" data-text="netlog.field.start"></label>
+          <input class="nl-in" type="text" id="nl-nt" data-placeholder="netlog.start.placeholder"
+                 data-title="netlog.start.title"></div>
+        <!-- Mode is derived from the frequency until the operator types here. -->
+        <div class="nl-field"><label for="nl-nm" data-text="netlog.field.mode"></label>
+          <input class="nl-in" type="text" id="nl-nm" data-placeholder="netlog.mode.placeholder"
+                 autocorrect="off" autocapitalize="characters"
+                 data-title="netlog.mode.title"></div>
+        <!-- Close net stamps net control as the last line ("Net closed at ..."),
+             so the log says the net closed rather than just stopping. Red: it
+             ends the thing already running. -->
+        <div class="nl-logrow">
+          <button type="button" class="ctl-btn cancel" id="nl-close-btn"
+                  data-title="netlog.close.title" data-text="netlog.close"></button>
+        </div>
+      </div>
+    </div>
+    <!-- CHECK-IN: Enter or Tab in Call looks the callsign up (when a lookup is
+         installed) and fills Name, City, ST and Grid; filled fields are marked. -->
+    <div class="sub-card nl-grow" id="nl-checkin">
+      <div class="sub-card-hdr"><span class="sub-card-title" data-text="netlog.checkin"></span></div>
+      <div class="sub-card-body">
+        <div class="nl-field"><label for="nl-fc" data-text="netlog.field.call"></label>
+          <div class="nl-callwrap">
+            <input class="nl-in" type="text" id="nl-fc" data-placeholder="netlog.call.placeholder"
+                   autocomplete="off" autocapitalize="characters">
+            <span id="nl-lkstat" class="nl-lkstat"></span>
+            <div id="nl-suggest"></div>
+          </div>
+        </div>
+        <div class="nl-field"><label for="nl-fn" data-text="netlog.field.name"></label>
+          <input class="nl-in" type="text" id="nl-fn" data-placeholder="netlog.name.placeholder"></div>
+        <div class="nl-field"><label for="nl-fci" data-text="netlog.field.city"></label>
+          <div class="nl-pair">
+            <input class="nl-in" type="text" id="nl-fci" data-placeholder="netlog.city.placeholder">
+            <input class="nl-in nl-w-st" type="text" id="nl-fs" data-placeholder="netlog.state.placeholder"
+                   data-title="netlog.state.title" data-aria-label="netlog.state.title">
+          </div>
+        </div>
+        <!-- RST is prefilled 59 rather than assumed: clearing it leaves RST out
+             of that record's ADIF instead of writing a number nobody measured. -->
+        <div class="nl-field"><label for="nl-fg" data-text="netlog.field.grid"></label>
+          <div class="nl-pair">
+            <input class="nl-in nl-w-grid" type="text" id="nl-fg" data-placeholder="netlog.grid.placeholder">
+            <span class="nl-sub">RST</span>
+            <input class="nl-in nl-w-rst" type="text" id="nl-frs" data-placeholder="netlog.rst_sent.placeholder"
+                   data-title="netlog.rst_sent.title"
+                   data-aria-label="netlog.rst_sent.aria">
+            <input class="nl-in nl-w-rst" type="text" id="nl-frr" data-placeholder="netlog.rst_rcvd.placeholder"
+                   data-title="netlog.rst_rcvd.title"
+                   data-aria-label="netlog.rst_rcvd.aria">
+          </div>
+        </div>
+        <div class="nl-field"><label for="nl-fo" data-text="netlog.field.notes"></label>
+          <input class="nl-in" type="text" id="nl-fo" data-placeholder="netlog.notes.placeholder"></div>
+        <div class="nl-logrow">
+          <button type="button" class="ctl-btn ok" id="nl-log-btn" data-text="netlog.log"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-table nl-log">
+    <!-- UTC first and Local beside it: a net is logged in UTC and handed to
+         people who work in local time. RST is one column; editing splits it. -->
+    <table id="nl-table">
+      <thead><tr><th data-sort="seq">#</th><th data-sort="utc">UTC</th><th data-text="netlog.col.local"></th>
+                 <th data-sort="call" data-text="netlog.col.call"></th><th data-sort="name" data-text="netlog.col.name"></th>
+                 <th data-sort="city" data-text="netlog.col.city"></th><th data-sort="state" data-text="netlog.col.state"></th>
+                 <th data-text="netlog.col.grid"></th><th data-title="netlog.rst_column.title">RST</th>
+                 <th class="nl-notes-h" data-text="netlog.col.notes"></th>
+                 <th class="nl-acts-h"></th></tr></thead>
+      <tbody id="nl-tbody"><tr><td colspan="11" class="nl-empty" data-text="netlog.empty"></td></tr></tbody>
+    </table>
+  </div>
+</div>

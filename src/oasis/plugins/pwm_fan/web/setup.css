@@ -1,0 +1,12 @@
+/* PWM Cooling's section of the Setup page. */
+@layer plugin {
+  .pwmf-note, .pwmf-steps { color: var(--text-dim); font-size: var(--fs-small); margin: 0 0 .5rem; max-width: 72ch; }
+  .pwmf-steps { margin-top: .5rem; font-variant-numeric: tabular-nums; }
+  .pwmf-grid { display: grid; grid-template-columns: max-content minmax(0, 16rem); gap: .4rem .8rem; align-items: center; }
+  .pwmf-grid label { font-size: var(--fs-small); color: var(--blue); }
+  .pwmf-grid select { font-size: var(--fs-small); padding: 3px 7px; border-radius: 4px; }
+  .pwmf-row { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
+  .pwmf-msg { color: var(--text-dim); font-size: var(--fs-small); }
+  .pwmf-msg.ok { color: var(--accent); }
+  .pwmf-msg.err { color: var(--red); }
+}

@@ -1,0 +1,22 @@
+{
+  "ep0152.error.leds": "choose what the LEDs show from the list.",
+  "ep0152.error.preset": "choose a preset from the list.",
+  "ep0152.error.settings": "the settings must be a set of fields.",
+  "ep0152.handbook.ep0152": "52Pi Fan HAT (EP-0152)",
+  "ep0152.preset.cool": "Cool: on from 35 °C",
+  "ep0152.preset.max": "Max: earlier and faster",
+  "ep0152.preset.quiet": "Quiet: the Pi 5 firmware's own curve",
+  "ep0152.setup.leds": "LEDs",
+  "ep0152.setup.leds.fan": "All lit while the fan runs",
+  "ep0152.setup.leds.off": "Off",
+  "ep0152.setup.leds.thermal": "By temperature: one for each step of the fan's curve reached",
+  "ep0152.setup.note": "The kernel runs the fan in four steps by the CPU's temperature, each dropping back 5 °C lower, so it keeps the Pi cool even when OASIS is stopped. A new preset takes effect after a reboot. The small screen shows CPU, temperature and RAM, then the station's address; the LEDs change within seconds.",
+  "ep0152.setup.preset": "Fan preset",
+  "ep0152.setup.save": "SAVE",
+  "ep0152.setup.saved": "Saved: the LEDs follow it within seconds.",
+  "ep0152.setup.saved_reboot": "Saved: the fan's new preset takes effect after a reboot (REBOOT below).",
+  "ep0152.setup.step": "{c} °C: {pct} %",
+  "ep0152.summary": "The 52Pi EP-0152 fan HAT: its fan's speed set by the kernel on GPIO 14 from the CPU's temperature, on a preset, its four LEDs, and its small screen showing CPU, temperature, RAM and the station's address. Turns I²C on. Not with the L76X GPS (GPIO 14 is the serial port's) or the DRA-Pi (GPIO 5).",
+  "ep0152.title": "52Pi Fan HAT (EP-0152)",
+  "error.ep0152.bad_setting": "Not saved: {field_text}"
+}

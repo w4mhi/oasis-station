@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading OASIS · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Reading OASIS</h1>
+  <p class="lede">The colours, words and buttons every screen shares. Each screen's page lists only its own words; the shared ones are here.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>Every screen of OASIS speaks the same way: the same colours, the same words for a service's state, the same buttons.
+    Read this once and every screen's page needs to list only its own words.</p>
+
+  <h2 id="words"><span class="n">2</span>Colours and words</h2>
+  <h3 id="colours">Four colours</h3>
+  <p>OASIS uses four colours for state, the same everywhere. A colour always comes with a word: the word says what, the colour says how urgent.</p>
+  <table class="words">
+    <tr><td><span class="sw g"></span>Green</td><td>Working, healthy, go. A running service, a good reading, a button that starts or saves.</td></tr>
+    <tr><td><span class="sw a"></span>Amber</td><td>Look at it: a warning, something waiting, a fault that has not stopped anything yet.</td></tr>
+    <tr><td><span class="sw r"></span>Red</td><td>An error, or past a limit. On a button: stop, cancel, delete.</td></tr>
+    <tr><td><span class="sw b"></span>Blue</td><td>Information and moving around: a page to open, a choice, a link. Never a state that needs you.</td></tr>
+    <tr><td><span class="sw d"></span>Dim grey</td><td>Not there: not installed, no device, nothing heard yet. Shown anyway, so you see what the station could do.</td></tr>
+  </table>
+  <p>No colour at all means no answer yet, or a service you stopped yourself: OASIS never colours what it does not know.
+    A teal mark is the voice: what OASIS will say aloud.</p>
+
+  <h3 id="cards">Cards and tiles</h3>
+  <p>The dashboard's tiles and the cards inside panels take one state at a time, shown by their border, their tint and their word.</p>
+  <table class="words">
+    <tr><td><span class="sw g"></span>Green</td><td>Running and healthy. A service with a page of its own is blue instead, with OPEN.</td></tr>
+    <tr><td><span class="sw a"></span>Amber</td><td>Running, but with a fault, or a reading past its warning.</td></tr>
+    <tr><td><span class="sw r"></span>Red</td><td>Stopped by a problem, or a reading past its limit.</td></tr>
+    <tr><td><span class="sw d"></span>Dim, dashed</td><td>Not installed, or no device connected to it.</td></tr>
+  </table>
+
+  <h3 id="services">A service's words</h3>
+  <p>A service is what a device feeds: ADS-B, the weather radio, APRS, Winlink. Wherever one is shown, it says one of these.</p>
+  <table class="words">
+    <tr><td><b class="ui ok" data-key="state.active">ACTIVE</b></td><td>Running, and its device sends what it should.</td></tr>
+    <tr><td><b class="ui" data-key="state.starting">STARTING</b></td><td>Just started: give it a few seconds.</td></tr>
+    <tr><td><b class="ui warn" data-key="state.silent">SILENT</b></td><td>Running, but its device sends nothing: the samples or the audio measure zero. A cable, an antenna, a gain. Never judged on whether anything was decoded: a quiet band is not silence.</td></tr>
+    <tr><td><b class="ui warn">WAITING FOR …</b></td><td>Ready, but it needs another service first (for example a radio's CAT). It starts when that one does.</td></tr>
+    <tr><td><b class="ui warn" data-key="state.paused">PAUSED</b></td><td>A service that transmits, held after a restart or a reboot: OASIS never puts a radio on the air by itself. START it when you are there.</td></tr>
+    <tr><td><b class="ui bad" data-key="state.stopped">STOPPED</b></td><td>Not running. SYSLOG says why. Red when it failed or safety stopped it; no colour when you stopped it yourself, and then it stays stopped, even after a reboot. A failed one is tried again by itself: at once, then after 2, 6 and 14 minutes, then every 30.</td></tr>
+    <tr><td><b class="ui" data-key="state.no_device">NO DEVICE</b></td><td>Installed, but nothing is connected to it in <a href="station.html">STATION</a>.</td></tr>
+    <tr><td><b class="ui" data-key="state.not_installed">NOT INSTALLED</b></td><td>Not chosen in <a href="setup.html">SETUP</a>.</td></tr>
+  </table>
+  <p>Why a service is in its state is on <a href="diag.html">DIAG</a>: the first thing holding it.</p>
+
+  <h3 id="bar">A panel's bar</h3>
+  <p>Every panel opens with the same bar. Its first cell is the panel's name over its state, in a box; then the panel's own cells; then
+    <b class="ui" data-key="access.cell">This device</b> where the panel has protected actions; then <b class="ui info" data-key="page.help">HELP</b>, which opens the panel's page here.</p>
+  <table class="words">
+    <tr><td><b class="ui ok" data-key="stream.live">LIVE</b></td><td>The screen hears the station: what it shows is now.</td></tr>
+    <tr><td><b class="ui warn" data-key="stream.reconnecting">RECONNECTING</b></td><td>The link to the station dropped and the screen is trying again. What it shows may be old.</td></tr>
+    <tr><td><b class="ui bad" data-key="stream.offline">OFFLINE</b></td><td>The screen cannot reach the station: nothing it shows is current.</td></tr>
+  </table>
+  <p>A page outside the panels (the map, the tools, the forms) has a header instead: the speaker first, the page's name, its controls,
+    <b class="ui info" data-key="page.settings.button">SETTINGS</b> where it has some, its section menu and <b class="ui info" data-key="page.home">HOME</b>.</p>
+
+  <h3 id="buttons">Buttons</h3>
+  <table class="words">
+    <tr><td><b class="ui ok">START</b> <b class="ui ok">SAVE</b></td><td>Green: does it, or keeps it.</td></tr>
+    <tr><td><b class="ui bad">STOP</b> <b class="ui bad">CANCEL</b></td><td>Red: stops, cancels or deletes.</td></tr>
+    <tr><td><b class="ui info">OPEN</b> <b class="ui info">CLOSE</b></td><td>Blue: goes somewhere, shows or hides something. Nothing on the station changes.</td></tr>
+    <tr><td><b class="ui" data-key="layout.service.stop_confirm">CONFIRM</b></td><td>A button that stops, clears or deletes asks twice: press it, it reads CONFIRM, press again within 4 seconds. Wait, and it goes back by itself. No pop-up windows, ever.</td></tr>
+  </table>
+  <p>Buttons are words in capitals, and a button whose word changes keeps its width, so the next thing to press never moves under your finger.</p>
+
+  <h3 id="access">Who may do what</h3>
+  <p>Listening, the maps, the net log and the pages are open to every screen on the station's network.</p>
+  <table class="words">
+    <tr><td><b class="ui ok" data-key="access.cell.ask">REQUEST ACCESS</b></td><td>This device may not transmit or send ICS forms yet. Name it and ask; the station's operator approves it in SETUP, DEVICES, after checking the code it shows.</td></tr>
+    <tr><td><b class="ui info" data-key="access.cell.waiting">WAITING</b></td><td>Asked: show the code to the operator.</td></tr>
+    <tr><td><b class="ui info" data-key="access.pin.ok">UNLOCK</b></td><td>Setup and whatever changes the station need the station PIN, kept by the operator.</td></tr>
+    <tr><td><b class="ui" data-key="access.lock">LOCK</b></td><td>Unlocked on this screen: LOCK ends it. It locks by itself after 15 minutes unused.</td></tr>
+  </table>
+  <p>The station's own screen may transmit without asking. Pressing a protected button on any screen asks for what it needs by itself.</p>
+
+  <h2 id="know"><span class="n">3</span>Good to know</h2>
+  <ul>
+    <li><b>Lamps</b>: a level is a row of small lamps, lit from the left, green, then amber, then red as it rises.</li>
+    <li><b>Times</b>: logs and forms use UTC, as hams do; the clock shows both UTC and local time.</li>
+    <li><b class="ui warn">NEW VERSION …</b> with <b class="ui" data-key="version.reload">RELOAD</b>: the station was upgraded while this page was open. Reload it, or it runs the old version.</li>
+    <li><b>Dim text</b>: a label, a unit or something that does not matter now. Bright text is the value.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

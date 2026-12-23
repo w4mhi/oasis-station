@@ -1,0 +1,17 @@
+Device 90:CE:B8:D7:A4:EB TH-D75
+Device 34:81:F4:33:AC:D5 TNC3 Mobilinkd
+===
+Device 90:CE:B8:D7:A4:EB (public)
+	Name: TH-D75
+	Alias: TH-D75
+	Class: 0x00620204 (6423044)
+	Icon: phone
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: yes
+	LegacyPairing: no
+	UUID: Serial Port               (00001101-0000-1000-8000-00805f9b34fb)
+	UUID: Headset AG                (00001112-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Audio             (00001203-0000-1000-8000-00805f9b34fb)

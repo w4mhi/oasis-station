@@ -1,0 +1,245 @@
+    <!-- RADIO: the station's radios (the cat plugin), the mock-up of 2026-10-18 (specs/2026-10-18-radio-cat-mockup/). -->
+    <div class="panel-hdr con-head rd-bar">
+      <div class="con-bar">
+        <div class="con-cell">
+          <div class="con-cell-l" data-text="layout.panel.radio"></div>
+          <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box rd-state" id="rd-state"></span></div>
+        </div>
+        <div class="con-cell">
+          <div class="con-cell-l" data-text="cat.radio.held_by"></div>
+          <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box rd-holder" id="rd-holder"></span></div>
+          <div class="rd-calls" id="rd-calls" hidden>
+            <div class="rd-calls-h" data-text="cat.radio.calls.title"></div>
+            <div class="rd-calls-list" id="rd-calls-list"></div>
+            <div class="rd-calls-hint" id="rd-calls-hint" data-text="cat.radio.calls.hint"></div>
+            <button type="button" class="sbtn nav" id="rd-calls-open" data-text="cat.radio.open_winlink"></button>
+            <button type="button" class="sbtn cancel" id="rd-calls-release" data-text="cat.radio.calls.release"
+              data-title="cat.radio.calls.release_tip"></button>
+          </div>
+        </div>
+        <div class="con-cell">
+          <div class="con-cell-l" data-text="cat.radio.ptt"></div>
+          <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box up rd-ptt" id="rd-ptt" data-text="cat.radio.rx"></span><small id="rd-ptt-s"></small></div>
+        </div>
+        <div class="con-cell con-grow">
+          <div class="con-cell-l" data-text="cat.radio.dial"></div>
+          <div class="con-cell-v con-cell-ctl"><span id="rd-dial">&mdash;</span><small id="rd-dial-band"></small></div>
+        </div>
+        <div class="con-cell">
+          <div class="con-cell-l" data-text="cat.radio.repeater"></div>
+          <div class="con-cell-v con-cell-ctl" id="rd-bar-rep"><span class="rd-dash">&mdash;</span></div>
+        </div>
+        <div class="con-cell">
+          <div class="con-cell-l" id="rd-bar-vd-l" data-text="cat.radio.supply"></div>
+          <div class="con-cell-v con-cell-ctl" id="rd-bar-vd"><span class="rd-dash">&mdash;</span></div>
+        </div>
+        <div class="con-cell">
+          <div class="con-cell-l" data-text="cat.radio.gps"></div>
+          <div class="con-cell-v con-cell-ctl" id="rd-bar-gps"><span class="rd-dash">&mdash;</span></div>
+        </div>
+        <div class="con-cell">
+          <div class="con-cell-l" data-text="cat.radio.cat"></div>
+          <div class="con-cell-v con-cell-ctl"><button type="button" class="sbtn cancel" id="rd-power" data-text="cat.radio.stop"></button></div>
+        </div>
+        <!-- RADIO SETUP's one door, where other panels keep SETTINGS: its drawer opens under this bar. -->
+        <div class="con-cell settings-cell">
+          <div class="con-cell-l" aria-hidden="true">&nbsp;</div>
+          <div class="con-cell-v con-cell-ctl"><button type="button" class="sbtn nav rd-setup-open" data-text="cat.setup.open"></button></div>
+        </div>
+      </div>
+      <!-- RADIO SETUP (setup.js): any radio Hamlib knows, as WSJT-X's settings: port, radio, baud, PTT, TEST, SAVE. -->
+      <div class="settings-drawer" id="rd-setup" hidden>
+        <div class="settings-bar"><b data-text="cat.setup.title"></b><span class="settings-sp"></span>
+          <button type="button" class="sbtn close" id="rd-setup-close" data-text="cat.setup.close"></button></div>
+        <p class="settings-body rd-hint" id="rd-setup-empty" hidden data-text="cat.setup.no_ports"></p>
+        <div class="settings-cols" id="rd-setup-form">
+          <section class="settings-card">
+            <div class="settings-card-h" data-text="cat.setup.radio"></div>
+            <div class="settings-body rd-setup-grid">
+              <label class="rd-lbl" for="rd-setup-port" data-text="cat.setup.port"></label><select id="rd-setup-port"></select>
+              <label class="rd-lbl" for="rd-setup-find" data-text="cat.setup.rig"></label>
+              <input type="search" id="rd-setup-find" autocomplete="off" data-placeholder="cat.setup.find">
+              <span></span><select id="rd-setup-rig" size="8" data-aria-label="cat.setup.rig"></select>
+              <label class="rd-lbl" for="rd-setup-baud" data-text="cat.setup.baud"></label><select id="rd-setup-baud"></select>
+              <span class="rd-lbl" data-text="cat.setup.ptt"></span>
+              <span class="seg con-seg rd-eq" id="rd-setup-ptt"><button type="button" data-v="cat" data-text="cat.setup.ptt.cat"></button><button type="button" data-v="rts" data-text="cat.setup.ptt.rts"></button><button type="button" data-v="dtr" data-text="cat.setup.ptt.dtr"></button><button type="button" data-v="vox" data-text="cat.setup.ptt.vox"></button></span>
+              <span></span><span><button type="button" class="sbtn nav" id="rd-setup-more" data-text="cat.setup.more"></button></span>
+              <div class="rd-setup-grid rd-setup-extra" id="rd-setup-extra" hidden>
+                <label class="rd-lbl" for="rd-setup-serial" data-text="cat.setup.serial"></label><select id="rd-setup-serial"></select>
+                <label class="rd-lbl" for="rd-setup-handshake" data-text="cat.setup.handshake"></label><select id="rd-setup-handshake"></select>
+                <label class="rd-lbl" for="rd-setup-civ" data-text="cat.setup.civ"></label><input type="text" id="rd-setup-civ" autocomplete="off" maxlength="4">
+              </div>
+            </div>
+          </section>
+          <section class="settings-card">
+            <div class="settings-card-h" data-text="cat.setup.check"></div>
+            <div class="settings-body">
+              <dl class="con-facts" id="rd-setup-caps"></dl>
+              <div class="rd-line"><button type="button" class="sbtn ok" id="rd-setup-connect" data-text="cat.setup.connect"></button>
+                <button type="button" class="sbtn ok" id="rd-setup-test" data-text="cat.setup.test"></button>
+                <button type="button" class="sbtn ok" id="rd-setup-save" data-text="cat.setup.save"></button></div>
+              <p class="rd-hint" data-text="cat.setup.steps"></p>
+              <dl class="con-facts" id="rd-setup-result"></dl>
+              <div class="rd-line"><span class="rd-hint" id="rd-setup-note"></span></div>
+            </div>
+          </section>
+          <section class="settings-card">
+            <div class="settings-card-h" data-text="cat.setup.mine"></div>
+            <div class="settings-body">
+              <p class="rd-hint" id="rd-mine-none" data-text="cat.setup.mine_none"></p>
+              <div class="rd-mine" id="rd-mine"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="rd-body">
+      <div class="rd-main">
+        <!-- One strip per radio connected in STATION; a click chooses the one below. -->
+        <div class="rd-row rd-strips" id="rd-strips"></div>
+        <!-- A click on the radio's strip: disconnect it from CAT (STATION's DROP), its settings kept. -->
+        <div class="con-card rd-offer" id="rd-offer" hidden><span id="rd-offer-q"></span><span class="rd-sp"></span>
+          <button type="button" class="sbtn cancel" id="rd-disconnect" data-text="cat.radio.disconnect"></button>
+          <button type="button" class="sbtn close" id="rd-offer-keep" data-text="cat.radio.keep"></button></div>
+        <p class="rd-none" id="rd-none" hidden data-text="cat.radio.none"></p>
+
+        <!-- RADIO's layout (the maintainer, 2026-10-31), top to bottom: TUNE, REPEATER, MODE, FILTERS and a
+             free card; the main area (free for now); TRANSMIT, WHO HOLDS IT, SERVICES and CAT over the four
+             columns of the controls; the controls, two by two, at MONITOR's widths. -->
+        <div class="rd-row rd-top">
+          <section class="con-card rd-tune" id="rd-tune">
+            <div class="con-card-h"><b data-text="cat.radio.tune"></b><span class="rd-sp"></span><span class="rd-hint" id="rd-tune-hint" data-text="cat.radio.tune_hint"></span></div>
+            <div class="rd-b">
+              <div class="rd-freq rd-ctl" id="rd-freq"></div>
+              <div class="rd-tape rd-ctl" id="rd-tape" tabindex="0" role="slider" data-aria-label="cat.radio.aria.dial"><canvas id="rd-tape-cv" aria-hidden="true"></canvas></div>
+            </div>
+          </section>
+          <section class="con-card rd-repeater" id="rd-repeater">
+            <div class="con-card-h"><b data-text="cat.radio.repeater"></b><span class="rd-sp"></span><span class="rd-hint" id="rd-rep-hint"></span></div>
+            <div class="rd-b">
+              <div class="rd-grp"><div class="rd-lbl" data-text="cat.radio.operation"></div>
+                <span class="seg con-seg rd-ctl rd-eq rd-pm" id="rd-shift"><button type="button" data-v="S" data-text="cat.radio.simplex"></button><button type="button" data-v="-">&minus;</button><button type="button" data-v="+">+</button></span></div>
+              <div class="rd-grp"><div class="rd-lbl" data-text="cat.radio.offset"></div>
+                <div class="rd-knob rd-ctl"><button type="button" class="nudge" data-k="offset" data-by="-1" data-aria-label="cat.radio.aria.down">&minus;</button>
+                  <span class="rd-read rd-grow" id="rd-offset"></span>
+                  <button type="button" class="nudge" data-k="offset" data-by="1" data-aria-label="cat.radio.aria.up">+</button></div></div>
+              <div class="rd-grp"><div class="rd-lbl" data-text="cat.radio.tone"></div>
+                <span class="seg con-seg rd-ctl rd-eq" id="rd-tones"><button type="button" data-v="OFF" data-text="cat.radio.off"></button><button type="button" data-v="TONE" data-text="cat.radio.tone_tone"></button><button type="button" data-v="TSQL" data-text="cat.radio.tsql"></button></span>
+                <div class="rd-knob rd-ctl"><button type="button" class="nudge" data-k="tone" data-by="-1" data-aria-label="cat.radio.aria.down">&minus;</button>
+                  <span class="rd-read rd-grow" id="rd-tone"></span>
+                  <button type="button" class="nudge" data-k="tone" data-by="1" data-aria-label="cat.radio.aria.up">+</button></div></div>
+            </div>
+          </section>
+          <section class="con-card rd-mode" id="rd-mode">
+            <div class="con-card-h"><b data-text="cat.radio.mode"></b><span class="rd-sp"></span><span class="rd-hint rd-lock-word" id="rd-mode-lock"></span></div>
+            <div class="rd-b">
+              <span class="seg con-seg rd-ctl rd-cols2" id="rd-modes"></span>
+              <span class="seg con-seg rd-ctl rd-eq" id="rd-data"><button type="button" data-v="voice" data-text="cat.radio.voice"></button><button type="button" data-v="data" data-text="cat.radio.data"></button></span>
+            </div>
+          </section>
+          <section class="con-card rd-filters" id="rd-filters">
+            <div class="con-card-h"><b data-text="cat.radio.filters"></b><span class="rd-sp"></span><span class="rd-hint rd-lock-word" id="rd-fil-lock"></span></div>
+            <div class="rd-b">
+              <div class="rd-lbl" id="rd-fil-mode">&nbsp;</div>
+              <span class="seg con-seg rd-ctl rd-stack" id="rd-fils"></span>
+            </div>
+          </section>
+          <section class="con-card rd-grow rd-free" id="rd-free">
+          </section>
+        </div>
+
+        <div class="rd-row rd-mid">
+          <section class="con-card rd-grow rd-free" id="rd-free-main">
+          </section>
+        </div>
+
+        <div class="rd-grid rd-info">
+          <section class="con-card" id="rd-transmit">
+            <div class="con-card-h"><b data-text="cat.radio.transmit"></b><span class="rd-sp"></span><span class="rd-hint" id="rd-keyed"></span></div>
+            <div class="rd-b rd-tx" id="rd-tx">
+              <div class="rd-grp"><div class="rd-line"><span class="rd-lbl" data-text="cat.radio.tx_time"></span><span class="rd-sp"></span><span class="rd-read" id="rd-txs"></span></div><span class="rd-lamps" id="rd-txs-lamps"></span></div>
+              <div class="rd-grp" id="rd-po-row"><div class="rd-line"><span class="rd-lbl" data-text="cat.radio.po"></span><span class="rd-sp"></span><span class="rd-read" id="rd-po"></span></div><span class="rd-lamps" id="rd-po-lamps"></span></div>
+              <div class="rd-grp" id="rd-swr-row"><div class="rd-line"><span class="rd-lbl" data-text="cat.radio.swr"></span><span class="rd-sp"></span><span class="rd-read" id="rd-swr"></span></div><span class="rd-lamps" id="rd-swr-lamps"></span></div>
+              <div class="rd-grp" id="rd-alc-row"><div class="rd-line"><span class="rd-lbl" data-text="cat.radio.alc"></span><span class="rd-sp"></span><span class="rd-read" id="rd-alc"></span></div><span class="rd-lamps" id="rd-alc-lamps"></span></div>
+            </div>
+          </section>
+          <section class="con-card rd-hold">
+            <div class="con-card-h"><b data-text="cat.radio.who_holds"></b></div>
+            <div class="rd-b"><dl class="con-facts" id="rd-hold"></dl></div>
+          </section>
+          <section class="con-card rd-services">
+            <div class="con-card-h"><b data-text="cat.radio.services"></b><span class="rd-sp"></span><span class="rd-hint" data-text="cat.radio.services_hint"></span></div>
+            <div class="rd-b">
+              <div class="rd-ports" id="rd-ports"></div>
+              <div class="rd-line rd-end"><span class="rd-hint" data-text="cat.radio.connect_hint"></span><span class="rd-sp"></span><button type="button" class="sbtn nav" id="rd-station" data-text="cat.radio.station"></button></div>
+            </div>
+          </section>
+          <section class="con-card rd-cat">
+            <div class="con-card-h"><b data-text="cat.radio.cat"></b></div>
+            <div class="rd-b"><dl class="con-facts" id="rd-facts"></dl></div>
+          </section>
+        </div>
+
+        <div class="rd-grid rd-low">
+          <div class="rd-col">
+            <section class="con-card" id="rd-signal">
+              <div class="con-card-h"><b data-text="cat.radio.signal"></b><span class="rd-read" id="rd-sig"></span><span class="rd-sp"></span><span class="rd-hint" id="rd-open"></span></div>
+              <div class="rd-b"><span class="rd-lamps rd-tall" id="rd-sig-lamps"></span>
+                <div class="rd-scale"><span>S1</span><span>S3</span><span>S5</span><span>S7</span><span>S9</span><span>+20</span><span>+40</span><span>+60</span></div></div>
+            </section>
+            <section class="con-card" id="rd-squelch">
+              <div class="con-card-h"><b data-text="cat.radio.squelch"></b><span class="rd-sp"></span><span class="rd-hint" id="rd-sql-hint"></span></div>
+              <div class="rd-b"><div class="rd-knob rd-ctl">
+                <button type="button" class="nudge" data-k="sql" data-by="-1" data-aria-label="cat.radio.aria.down">&minus;</button>
+                <span class="rd-lamps" id="rd-sql-lamps"></span>
+                <button type="button" class="nudge" data-k="sql" data-by="1" data-aria-label="cat.radio.aria.up">+</button>
+                <span class="rd-read" id="rd-sql"></span></div></div>
+            </section>
+          </div>
+          <div class="rd-col">
+            <section class="con-card" id="rd-af-row">
+              <div class="con-card-h"><b data-text="cat.radio.af"></b><span class="rd-sp"></span><span class="rd-hint" id="rd-af-row-hint"></span></div>
+              <div class="rd-b"><div class="rd-knob rd-ctl"><button type="button" class="nudge" data-k="AF" data-by="-1" data-aria-label="cat.radio.aria.down">&minus;</button>
+                <span class="rd-lamps" id="rd-af-lamps"></span>
+                <button type="button" class="nudge" data-k="AF" data-by="1" data-aria-label="cat.radio.aria.up">+</button><span class="rd-read" id="rd-af"></span></div></div>
+            </section>
+            <!-- RX GAIN: the radio interface's own sound card (a DigiRig's), live, kept as its RX gain; dim on others. -->
+            <section class="con-card" id="rd-rxg-row">
+              <div class="con-card-h"><b data-text="cat.radio.rx_gain"></b><span class="rd-sp"></span><span class="rd-hint" id="rd-rxg-row-hint"></span></div>
+              <div class="rd-b"><div class="rd-knob rd-ctl"><button type="button" class="nudge" data-k="rxgain" data-by="-1" data-aria-label="cat.radio.aria.down">&minus;</button>
+                <span class="rd-lamps" id="rd-rxg-lamps"></span>
+                <button type="button" class="nudge" data-k="rxgain" data-by="1" data-aria-label="cat.radio.aria.up">+</button><span class="rd-read" id="rd-rxg"></span></div></div>
+            </section>
+          </div>
+          <div class="rd-col">
+            <section class="con-card" id="rd-rf-row">
+              <div class="con-card-h"><b data-text="cat.radio.rf_gain"></b><span class="rd-sp"></span><span class="rd-hint" id="rd-rf-row-hint"></span></div>
+              <div class="rd-b"><div class="rd-knob rd-ctl"><button type="button" class="nudge" data-k="RF" data-by="-1" data-aria-label="cat.radio.aria.down">&minus;</button>
+                <span class="rd-lamps" id="rd-rf-lamps"></span>
+                <button type="button" class="nudge" data-k="RF" data-by="1" data-aria-label="cat.radio.aria.up">+</button><span class="rd-read" id="rd-rf"></span></div></div>
+            </section>
+            <section class="con-card" id="rd-pwr-row">
+              <div class="con-card-h"><b data-text="cat.radio.rf_power"></b><span class="rd-sp"></span><span class="rd-hint" id="rd-pwr-row-hint"></span></div>
+              <div class="rd-b"><div class="rd-knob rd-ctl"><button type="button" class="nudge" data-k="RFPOWER" data-by="-1" data-aria-label="cat.radio.aria.down">&minus;</button>
+                <span class="rd-lamps" id="rd-pwr-lamps"></span>
+                <button type="button" class="nudge" data-k="RFPOWER" data-by="1" data-aria-label="cat.radio.aria.up">+</button><span class="rd-read" id="rd-pwr"></span></div></div>
+            </section>
+          </div>
+          <div class="rd-col">
+            <section class="con-card" id="rd-audio">
+              <div class="con-card-h"><b data-text="cat.radio.audio"></b><span class="rd-read rd-dim" id="rd-playing" data-text="cat.radio.not_playing"></span><span class="rd-sp"></span>
+                <button type="button" class="sbtn ok" id="rd-listen" aria-pressed="false" data-text="cat.radio.listen"></button></div>
+              <div class="rd-b"><span class="rd-lamps rd-tall" id="rd-level"></span>
+                <div class="rd-scale"><span class="rd-hint" id="rd-listen-hint"></span></div></div>
+            </section>
+            <section class="con-card" id="rd-volume">
+              <div class="con-card-h"><b data-text="cat.radio.volume"></b></div>
+              <div class="rd-b"><div class="rd-knob"><button type="button" class="nudge" data-k="vol" data-by="-1" data-aria-label="cat.radio.aria.down">&minus;</button>
+                <span class="rd-lamps" id="rd-vol-lamps"></span>
+                <button type="button" class="nudge" data-k="vol" data-by="1" data-aria-label="cat.radio.aria.up">+</button><span class="rd-read" id="rd-vol"></span></div></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portable mode · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Portable mode</h1>
+  <p class="lede">OASIS from the USB stick on any laptop: the net logger, the forms, the tools and the library, with nothing installed and no radio.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>Away from the station, at a shelter's table or on a borrowed laptop, you can still log a net, fill an ICS form,
+    look up a callsign or read a manual. The offline stick carries its own copy of Python for Linux, macOS and Windows:
+    a double-click starts OASIS on that computer, for that computer only. When you stop it, nothing stays behind.</p>
+  <p>Portable mode has no services and no hardware: no radios, no SDRs, no maps of what is heard, no Setup. What you
+    write in it stays on the stick.</p>
+
+  <h2 id="words"><span class="n">2</span>Colours and words</h2>
+  <table class="words">
+    <tr><td>PORTABLE, beside the OASIS name</td><td><b class="ui" data-key="layout.portable">Portable: tools, forms and logs; no services, no hardware</b></td></tr>
+  </table>
+  <h3 id="what">What it has</h3>
+  <table class="words">
+    <tr><td>Has</td><td><a href="netlog.html">NET LOGGER</a>; the FORMS (ICS forms, with the US pack); PROCEDURES; LOOKUP (prefixes, band plan, FCC lookup with the US pack, RepeaterBook, radio cards); LIBRARY (this handbook, manuals, repeater guide); <a href="tools.html">TOOLS</a>.</td></tr>
+    <tr><td>Has not</td><td>TRAFFIC, MONITOR, RADIO, WINLINK, WEATHER, the maps, SATELLITES, SETUP, STATION, DIAG, SYSLOG; the tiles; the safety service.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">3</span>How to</h2>
+  <h3 id="howto-start">Start it</h3>
+  <ol class="steps">
+    <li>Plug the offline stick into the laptop and open its <code>oasis-station</code> folder.</li>
+    <li>Double-click the one for this computer: <code>run-portable.command</code> on a Mac, <code>run-portable.bat</code> on Windows, <code>run-portable.sh</code> on Linux.
+      <span class="see">a window saying "OASIS portable: http://127.0.0.1:8083/", and the browser opening on it after a moment.</span></li>
+    <li>On a Mac, the first time, macOS may refuse a script from a USB stick: right-click it, Open, once.</li>
+  </ol>
+  <h3 id="howto-stop">Stop it</h3>
+  <ol class="steps">
+    <li>Press Ctrl+C in its window, or close the window.</li>
+  </ol>
+  <h3 id="howto-take">Take the net log back to the station</h3>
+  <ol class="steps">
+    <li>In NET LOGGER, Export CSV: the file is saved on the stick.</li>
+    <li>At the station, NET LOGGER, Import CSV, and choose it.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">4</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"Port 8083 is in use on this computer"</div>
+    <p>Another OASIS is already running on this laptop, perhaps an earlier window. Close it and start again.</p></div>
+  <div class="trouble"><div class="sym">"OASIS portable has no Python for …"</div>
+    <p>The stick carries Python for Linux, macOS and Windows on Intel/AMD and ARM; anything else is not supported.</p></div>
+  <div class="trouble"><div class="sym">"OASIS portable could not start." (Windows)</div>
+    <p>Run it again: the first thing it does is clear what an earlier run left.</p></div>
+
+  <h2 id="settings"><span class="n">5</span>Settings</h2>
+  <p>None. The country pack and the files come from the stick.</p>
+
+  <h2 id="know"><span class="n">6</span>Good to know</h2>
+  <ul>
+    <li>It answers on this computer only (127.0.0.1): other devices on the network cannot reach it.</li>
+    <li>Your logs and saved forms are kept on the stick, in its <code>portable</code> folder; your manuals and files are read from its <code>user</code> folder.</li>
+    <li>Winlink is not available in portable mode.</li>
+    <li>Tested on a Mac (Apple Silicon). Linux and Windows are built the same way but have not been tried yet.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

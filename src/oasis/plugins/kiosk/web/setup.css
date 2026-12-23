@@ -1,0 +1,16 @@
+/* SHOW ON THE KIOSK (layout-picker.js), in Setup and on the kiosk's LAYOUT sheet. */
+@layer plugin {
+  .kl-title { margin: 0 0 8px; font-size: var(--fs-small, 13px); letter-spacing: .08em; color: var(--text-dim); }
+  .kl { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 16px; align-items: start; }
+  .kl-side { display: flex; flex-direction: column; gap: 6px; }
+  .kl-tag { color: var(--green); font-size: .85em; letter-spacing: .06em; }
+  .kl-row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; cursor: pointer; }
+  .kl-row.off { opacity: .5; cursor: default; }
+  .kl-inst { color: var(--text-dim); font-size: .85em; }
+  .kl-why, .kl-hint { margin: 0; color: var(--text-dim); font-size: .85em; }
+  .kl-hint:empty, .kl-why:empty { display: none; }
+  .kl-board { aspect-ratio: 800 / 450; display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr);
+    grid-template-rows: repeat(6, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 6px; }
+  .kl-board > div { display: grid; place-items: center; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--panel); font-size: 11px; letter-spacing: .04em; color: var(--text-dim); }
+}

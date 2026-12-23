@@ -1,0 +1,57 @@
+/* ICS-214 Activity Log (US pack). */
+@layer plugin {
+  body { font-size: var(--fs-subtitle); }
+  .fg-gap { margin-bottom: .7rem; }
+  .fg-gap-lg { margin-bottom: .8rem; }
+  .add-row { margin-top: .5rem; }
+  @media (max-width: 580px) { .g2, .g3, .g4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 380px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } }
+  /* Table fields: LAYOUT only. The box -- background, border, focus ring -- is
+     owned by css/common.css, for the input and the textarea alike.
+
+     It has to be, because of specificity, and that is the whole reason these two
+     looked like different kinds of thing. common.css styles them in one rule,
+     but the selectors do not weigh the same:
+
+       input[type=text]  (0,1,1)  -- an attribute selector counts at class level
+       td input          (0,0,2)  -- loses, so the input keeps common.css's box
+       textarea          (0,0,1)
+       td textarea       (0,0,2)  -- wins, so the textarea lost its box
+
+     So the old rule here reached ONLY the textarea. It stripped the border and
+     background from Notable Activities and left it looking like a label sitting
+     next to a Date/Time that looked like a field -- read-only, to anyone who had
+     not tried typing in it. The same asymmetry applied to the :focus override,
+     which reached the textarea and not the input.
+
+     Keep the table's tighter density here; leave the box alone. (In oasis this
+     file is @layer plugin, which beats @layer common whatever the specificity,
+     so the rule below now reaches both; it still sets no box.) */
+  td input, td textarea { font-family: var(--mono); font-size: var(--fs-base); padding: 3px 5px; border-radius: 3px; width: 100%; resize: none; }
+  td textarea { overflow: hidden; }
+  .cn { width: 28px; text-align: center; color: var(--text-dim); font-size: var(--fs-small); padding-top: 7px; user-select: none; }
+  .cd { width: 24px; text-align: center; }
+  .cdt { width: 165px; }
+
+  .fld input[type="date"] { color-scheme: dark; }
+  .save-ts { font-size: var(--fs-micro); color: var(--text-dim); opacity: .6; margin-top: .25rem; }
+  .inst-note strong { color: var(--text); }
+
+  /* The fallback print only: Print fills the FEMA PDF, and this styles the page
+     when pdf-lib or the template is missing. */
+  @media print {
+    body { background: #fff; color: #000; font-size: 9pt; padding: .25in; }
+    .wrap { max-width: 100%; }
+    .actions, .add-row, .del-btn, .inst { display: none !important; }
+    .sec { border: 1px solid #aaa; border-radius: 0; background: #fff; margin-bottom: .35in; page-break-inside: avoid; }
+    .form-title { color: #000; font-size: 11pt; }
+    .sec-lbl { color: #555; }
+    .fld label { color: #555; }
+    .fld input, .fld textarea { background: #fff; color: #000; border: none; border-bottom: 1px solid #aaa; border-radius: 0; padding: 2px 0; }
+    td input, td textarea { background: #fff; color: #000; border: none; border-bottom: 1px solid #ccc; border-radius: 0; }
+    th { color: #555; border-bottom: 1px solid #999; }
+    td { border-bottom: 1px solid #e0e0e0; }
+    .cn { color: #555; }
+    #sec-act { page-break-before: auto; }
+  }
+}

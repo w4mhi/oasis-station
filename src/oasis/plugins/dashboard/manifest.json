@@ -1,0 +1,21 @@
+{
+  "id": "dashboard",
+  "kind": "platform",
+  "group": "screen",
+  "countries": "*",
+  "linux_only": true,
+  "conflicts": [
+    "kiosk"
+  ],
+  "install": "oasis.plugins.dashboard.install:install",
+  "remove": "oasis.plugins.dashboard.install:remove",
+  "refresh": "oasis.plugins.dashboard.install:refresh",
+  "handbook": [
+    {
+      "page": "web-dashboard.html",
+      "group": "start",
+      "order": 35,
+      "portable": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "radio",
+  "kind": "radio",
+  "group": "shared",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.radio.install:install",
+  "remove": "oasis.plugins.radio.install:remove",
+  "apt": [
+    "python3-numpy"
+  ],
+  "needs": [
+    "sdr"
+  ],
+  "system_python": {
+    "numpy": "python3-numpy"
+  },
+  "capabilities": [
+    "radio",
+    "sat_rx"
+  ]
+}

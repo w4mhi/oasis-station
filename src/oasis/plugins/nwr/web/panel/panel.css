@@ -1,0 +1,77 @@
+/* WEATHER panel (the nwr plugin). @layer plugin, as TRAFFIC's. A bar of controls
+   on top (the header: the bus, the count, the channel, the watch's reading, TEST
+   and ACK ALL; under it the seven channels, the volume and COUNTIES), the alerts
+   across the width as TRAFFIC's list, the counties in a sheet over it (redesigned
+   2026-10-09: the side column did not fit a small screen). An alert in force for
+   a watched county is amber; one not acknowledged is underlined; over, or a test,
+   is dimmed. */
+@layer plugin {
+  .wx-hdr { flex-wrap: wrap; row-gap: .3rem; }
+  :has(> .wx-hdr) { position: relative; }        /* the sheet's frame: the panel, wherever it is mounted */
+  .wx-small { font-size: var(--fs-small); font-weight: 400; }
+  .wx-state { font-size: var(--fs-small); font-variant-numeric: tabular-nums; color: var(--text-dim); white-space: nowrap; }
+  .wx-state.warn { color: var(--amber); }
+  .wx-field { font-size: var(--fs-small); font-weight: 400; }
+  .wx-field select { font: inherit; background: var(--panel-2); border-radius: 4px; padding: 2px 6px; }
+
+  /* The second line: the channels, the volume, COUNTIES; it wraps on a narrow screen. */
+  .wx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; padding: .4rem .6rem;
+            border-bottom: 1px solid var(--border); flex: 0 0 auto; }
+  /* The seven channels, each a button: its level above the band, its name; a tap
+     hears it, a second stops (listen.js). Followed: green. Heard: outlined blue. */
+  .wx-band { display: inline-flex; gap: .25rem; }
+  .wx-ch { display: inline-flex; flex-direction: column; align-items: center; gap: .1rem; min-width: 2.6rem; min-height: 2.4rem;
+           padding: .15rem .25rem; font: inherit; font-size: var(--fs-micro); color: var(--text-dim); background: none;
+           border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
+  .wx-ch:hover { filter: brightness(1.25); }
+  .wx-ch-bar { width: 1.6rem; height: 1rem; background: var(--panel-2); border-radius: 2px; display: flex; align-items: flex-end; overflow: hidden; }
+  .wx-ch-bar > span { width: 100%; background: var(--text-dim); }
+  .wx-ch-name { display: inline-flex; align-items: center; gap: .15rem; font-weight: 700; letter-spacing: .04em; }
+  .wx-ch-spk { color: var(--blue); flex: 0 0 auto; }
+  .wx-ch.on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+  .wx-ch.on .wx-ch-bar > span { background: var(--accent); }
+  .wx-ch.heard { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); }
+  .wx-ch.quiet .wx-ch-spk { opacity: .35; }
+  .wx-vol { display: inline-flex; align-items: center; gap: .4rem; color: var(--text-dim); }
+  .wx-vol input { width: 7rem; accent-color: var(--blue); }
+  .wx-vol b { min-width: 2.6em; text-align: right; color: var(--text); font-weight: 400; font-size: var(--fs-small);
+              font-variant-numeric: tabular-nums; }
+  .wx-quiet, .wx-msg { font-size: var(--fs-small); color: var(--text-dim); }
+  .wx-counties-btn { margin-left: auto; }
+
+  /* The alerts, across the width as TRAFFIC's list. */
+  .wx-list { flex: 1 1 auto; min-height: 0; }
+  .wx-empty { color: var(--text-dim); padding: .8rem 0; }
+  .wx-table td { font-variant-numeric: tabular-nums; vertical-align: top; }
+  /* AREAS and FROM wrap (the panel table keeps a cell on one line): a long list of
+     counties must not push ISSUED and UNTIL off a small screen. */
+  .wx-table td:nth-child(2) { white-space: normal; width: 100%; min-width: 8rem; }   /* AREAS takes what is left */
+  .wx-table td:nth-child(5) { white-space: normal; min-width: 9rem; }
+  .wx-table td:last-child { white-space: normal; width: 1%; min-width: 6rem; }
+  .wx-event { font-weight: 700; }
+  .wx-code, .wx-when, .wx-acked { color: var(--text-dim); font-size: var(--fs-small); }
+  .wx-table tr.wx-force.wx-mine:not(.wx-info) .wx-event { color: var(--amber); }
+  .wx-table tr.wx-new .wx-event { text-decoration: underline; text-underline-offset: 3px; }
+  .wx-table tr.wx-over td, .wx-table tr.wx-info td { color: var(--text-dim); }
+  .wx-table tr:not(.wx-mine) td { opacity: .7; }
+
+  /* The counties' sheet, over the list (old oasis's one list), never a pop-up a box can clip. */
+  .wx-sheet { position: absolute; z-index: 20; top: 0; right: 0; bottom: 0; width: min(26rem, 100%); box-sizing: border-box;
+              display: flex; flex-direction: column; gap: .5rem; padding: .6rem .75rem;
+              background: var(--panel-2); border-left: 1px solid var(--border); box-shadow: -6px 0 18px rgba(0, 0, 0, .35); }
+  .wx-sheet[hidden] { display: none; }
+  .wx-sheet-hdr { display: flex; align-items: center; gap: .5rem; }
+  .wx-sheet-title { font-size: var(--fs-small); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .wx-sheet-hdr .sbtn { margin-left: auto; }
+  .wx-search { font: inherit; width: 100%; box-sizing: border-box; background: var(--panel); color: var(--text);
+               border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; }
+  .wx-counties { margin: 0; padding: 0; list-style: none; flex: 1 1 auto; min-height: 0; overflow: auto;
+                 border: 1px solid var(--border); border-radius: 4px; }
+  .wx-county { display: flex; align-items: center; gap: .5rem; min-height: 2rem; padding: 0 8px; cursor: pointer; font-size: var(--fs-small);
+               border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+  .wx-county:hover { background: var(--panel); }
+  .wx-county-mark { width: 1em; text-align: center; color: var(--text-dim); }
+  .wx-county.on, .wx-county.on .wx-county-mark { color: var(--accent); }
+  .wx-all { font-size: var(--fs-small); color: var(--text-dim); padding: 6px 8px; }
+  .wx-trunc { font-size: var(--fs-small); color: var(--amber); min-height: 1em; }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NET LOGGER · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>NET LOGGER</h1>
+  <p class="lede">The net control's log: who checked in, when, from where, kept on the station and handed on as CSV, ADIF, ICS-309 or Winlink.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>When you run a net, NET LOGGER is the sheet you write check-ins on. Type a call, press Enter, and the station
+    looks it up (when a callsign database is installed), fills in the name, city and grid, and stamps the time in UTC
+    and local. When the net closes, the log goes where it is needed: an ICS-309 communications log, a Winlink message,
+    a logging program.</p>
+  <p>The log is kept on the station as you type, so another screen shows the same net, and a closed browser loses
+    nothing.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-netlog">
+    <div class="frame">
+      <img src="img/netlog-main.jpg" alt="NET LOGGER: the bar and its toolbar, the NET and CHECK-IN cards, the log" data-taken="2.278.18" data-screen="web/panels/netlog">
+      <a class="mk" data-n="1" href="#l1" style="left:4%;top:12.5%">1</a>
+      <a class="mk" data-n="2" href="#l2" style="left:10.4%;top:12.5%">2</a>
+      <a class="mk" data-n="3" href="#l3" style="left:17.3%;top:12.5%">3</a>
+      <a class="mk" data-n="4" href="#l4" style="left:42.2%;top:4.9%">4</a>
+      <a class="mk" data-n="5" href="#l5" style="left:57.1%;top:4.9%">5</a>
+      <a class="mk" data-n="6" href="#l6" style="left:74.2%;top:4.9%">6</a>
+      <a class="mk" data-n="7" href="#l7" style="left:84%;top:4.9%">7</a>
+      <a class="mk" data-n="8" href="#l8" style="left:27.6%;top:13.6%">8</a>
+      <a class="mk" data-n="9" href="#l9" style="left:30.4%;top:52%">9</a>
+      <a class="mk" data-n="10" href="#l10" style="left:27.6%;top:60.6%">10</a>
+      <a class="mk" data-n="11" href="#l11" style="left:30.4%;top:93.8%">11</a>
+      <a class="mk" data-n="12" href="#l12" style="left:76%;top:13.2%">12</a>
+      <a class="mk" data-n="13" href="#l13" style="left:89.8%;top:18.3%">13</a>
+    </div>
+    <figcaption>NET LOGGER with a made-up net. <a href="img/netlog-main.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-netlog">
+    <li data-n="1" id="l1"><span class="num">1</span><span><b class="ui" data-key="layout.panel.netlog">NET LOGGER</b> over the net's state: <b class="ui" data-key="netlog.state.ready">READY</b> with no check-in, <b class="ui ok" data-key="netlog.state.open">OPEN</b>, <b class="ui" data-key="netlog.state.closed">CLOSED</b> once net control's closing line is in.</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span><b class="ui" data-key="netlog.net">Net</b>: its name.</span></li>
+    <li data-n="3" id="l3"><span class="num">3</span><span><b class="ui" data-key="netlog.cell.stations">Stations</b>: how many check-ins.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span>Hand-offs: <b class="ui ok" data-key="netlog.tool.send_309">Send to ICS-309</b> (with the US country pack) and <b class="ui ok" data-key="forms.toolbar.winlink">Send via Winlink</b> (with Winlink installed).</span></li>
+    <li data-n="5" id="l5"><span class="num">5</span><span><b class="ui ok" data-key="forms.toolbar.save_log">Save Log</b> a copy by name on the station; <b class="ui info" data-key="forms.toolbar.load_log">Load Log</b> one back.</span></li>
+    <li data-n="6" id="l6"><span class="num">6</span><span><b class="ui ok" data-key="forms.toolbar.export_csv">Export CSV</b> and <b class="ui info" data-key="forms.toolbar.import_csv">Import CSV</b> (on the station), <b class="ui ok" data-key="forms.toolbar.export_adif">Export ADIF</b> (to this computer, for a logging program).</span></li>
+    <li data-n="7" id="l7"><span class="num">7</span><span><b class="ui info" data-key="forms.toolbar.print">Print</b>, and <b class="ui bad" data-key="forms.toolbar.clear">Clear</b>: a new net. It reads <b class="ui bad" data-key="netlog.confirm">CONFIRM</b>: press again within 4 s.</span></li>
+    <li data-n="8" id="l8"><span class="num">8</span><span><b class="ui" data-key="netlog.net">Net</b>: name, frequency, net control (NCS), date, start time in UTC, and mode (taken from the frequency until you type one).</span></li>
+    <li data-n="9" id="l9"><span class="num">9</span><span><b class="ui bad" data-key="netlog.close">Close net</b>: net control's closing line, with the time.</span></li>
+    <li data-n="10" id="l10"><span class="num">10</span><span><b class="ui" data-key="netlog.checkin">Check-in</b>: call, name, city and state, grid, the signal reports sent and received (59 unless you change them), notes.</span></li>
+    <li data-n="11" id="l11"><span class="num">11</span><span><b class="ui ok" data-key="netlog.log">+ Log check-in</b>, or Enter in Notes.</span></li>
+    <li data-n="12" id="l12"><span class="num">12</span><span>The log, in the order checked in. Click a column's name (#, UTC, Callsign, Name, City, ST) to sort by it.</span></li>
+    <li data-n="13" id="l13"><span class="num">13</span><span><b class="ui info" data-key="netlog.row.edit">edit</b> a check-in in its line, or <b class="ui bad" data-key="netlog.row.delete">del</b> it (press again on <b class="ui bad" data-key="netlog.confirm">CONFIRM</b>).</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="netlog.lookup.found">✓</b> beside Call</td><td>Found in the callsign database: name, city, state and grid were filled in, and are marked.</td></tr>
+    <tr><td><b class="ui" data-key="netlog.lookup.not_found">?</b> beside Call</td><td>Not found: type the rest yourself. The check-in is logged all the same.</td></tr>
+    <tr><td><b class="ui" data-key="netlog.lookup.unavailable">no API</b></td><td>No callsign database on this station.</td></tr>
+    <tr><td>A call with ? in the log</td><td>Not in the FCC database: worth a second look at the spelling.</td></tr>
+    <tr><td>UTC and Local</td><td>Every check-in in both: nets are logged in UTC and read by people in local time.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-open">Open a net</h3>
+  <ol class="steps">
+    <li>In <b class="ui" data-key="netlog.net">Net</b>, type the net's name, the frequency and net control's call.
+      <span class="see">the date and the start time filled in UTC when the panel first opens; retype the time if the net started later.</span></li>
+  </ol>
+  <h3 id="howto-checkin">Log a check-in</h3>
+  <ol class="steps">
+    <li>Type the call in <b class="ui" data-key="netlog.field.call">Call</b> and press Enter or Tab.
+      <span class="see">✓ and the name, city and grid filled in, when the database knows the call.</span></li>
+    <li>Add a note if there is one (mobile, traffic, short time) and press Enter, or <b class="ui ok" data-key="netlog.log">+ Log check-in</b>.
+      <span class="see">the line at the end of the log, the count one higher, the boxes empty for the next.</span></li>
+  </ol>
+  <h3 id="howto-close">Close the net</h3>
+  <ol class="steps">
+    <li>Press <b class="ui bad" data-key="netlog.close">Close net</b>, then <b class="ui bad" data-key="netlog.confirm">CONFIRM</b>.
+      <span class="see">net control as the last line, "Net closed at" with the time; the state reads CLOSED.</span></li>
+  </ol>
+  <h3 id="howto-handoff">Hand the log on</h3>
+  <ol class="steps">
+    <li><b class="ui ok" data-key="netlog.tool.send_309">Send to ICS-309</b>: the log copied into an ICS-309, opened in a new tab to check and save.</li>
+    <li><b class="ui ok" data-key="forms.toolbar.winlink">Send via Winlink</b>: a message with the log and the CSV attached; type the recipient and queue it, then connect in <a href="/plugins/winlink/handbook/winlink.html">WINLINK</a>.</li>
+    <li><b class="ui ok" data-key="forms.toolbar.export_adif">Export ADIF</b>: a .adi file for your logging program. Lines without a call are left out.</li>
+  </ol>
+  <h3 id="howto-new">Start the next net</h3>
+  <ol class="steps">
+    <li><b class="ui ok" data-key="forms.toolbar.save_log">Save Log</b> if you want this one kept by name.</li>
+    <li>Press <b class="ui bad" data-key="forms.toolbar.clear">Clear</b>, then <b class="ui bad" data-key="netlog.confirm">CONFIRM</b>.
+      <span class="see">an empty log and empty net details.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"The station is not storing this net log"</div>
+    <p>The station did not answer: the log is safe in this browser only. Keep logging; it is copied to the station as soon as it answers again ("saving to the station again"). Export before closing the tab if it does not.</p></div>
+  <div class="trouble"><div class="sym">A log from this browser was copied to the station</div>
+    <p>This browser held check-ins the station had never seen, so they were sent up. Nothing was lost.</p></div>
+  <div class="trouble"><div class="sym">Close net says to set the NCS first</div>
+    <p>The closing line is net control's: type its call in NCS.</p></div>
+  <div class="trouble"><div class="sym">Send to ICS-309 or Send via Winlink is missing</div>
+    <p>They come with the US country pack and with Winlink: install them in <a href="setup.html">SETUP</a>.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>NET LOGGER has no section in Setup. The callsign lookup comes from the country pack.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>One net at a time per station: every screen shows and writes the same log.</li>
+    <li>Any call goes in the log, found or not: the lookup only fills in the boxes.</li>
+    <li>Clearing an RST box leaves that report out of the ADIF instead of writing a number nobody measured.</li>
+    <li>Clear, Import CSV (over a log), Close net and del take a second press: the first turns the button to <b class="ui bad" data-key="netlog.confirm">CONFIRM</b> and says what it will do. Left alone for 4 s, it goes back.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+
+Processed: 2026/10/21 00:17
+Re: INQUIRY LIST
+
+Global_Modified: 2026/09/28 16:43
+
+CATEGORY     INQUIRY_ID      SUBJECT                                                       SIZE    ORIGINATED       G/L
+PROPAGATION  IONOG_TUCU      "Ionogram from Tucumán,Argentina"                             18074   2026/05/14 08:59   [G]
+PROPAGATION  PROP_3DAY       "Three Day Space Weather Predictions"                         2631    2026/05/14 08:57   [G]
+PROPAGATION  PROP_WWV        "Daily WWV Solar Flux, A & K Index summary"                   577     2026/05/14 08:56   [G]
+SAT_KEPS     AMSAT.KEPS      "AMSAT 2 line KEP  elements for sats in NASA format"          15022   2026/08/17 20:36   [G]
+SAT_KEPS     HAM.2KEPS       "2 Line Keplerian Elements for Amateur Satellites"            15960   2026/07/15 16:49   [G]
+SAT_KEPS     ISS.2KEPS       "2 Line Keplerian Elements for the ISS (Space Station)"       2856    2026/07/15 16:49   [G]
+SAT_KEPS     WX.2KEPS        "2 Line Keplerian Elements for Weather Satellites"            12096   2026/07/15 16:49   [G]
+WL2K_USERS   WL2K_NEARBY     "Closest 30 WL2K Mobiles to Your Last Reported Position"      20000   2020/04/19 19:50   [G]
+WX_US_TN     TN_ZON_MORR     "Zone Forecast for Morristown TN Area"                        107708  2024/04/02 03:56   [G]
+WX_US_WA     WA_ZON_OLPWS    "Foothill of W & S Olympic Peninsula Washington Zone Forecast"1735    2025/10/21 19:54   [G]

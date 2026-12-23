@@ -1,0 +1,135 @@
+{
+  "announcements": [
+    {
+      "id": "tracked.heard",
+      "on": true,
+      "after_s": 1800,
+      "fresh_s": 120,
+      "say": "traffic.say.tracked",
+      "fields": [
+        "callsign",
+        "where",
+        "movement",
+        "grid",
+        "distance",
+        "bearing",
+        "course",
+        "speed"
+      ],
+      "sample": {
+        "callsign": "N zero C A L L dash nine",
+        "where": "five miles north-east.",
+        "movement": "Heading south at thirty-five miles per hour.",
+        "grid": "E M six six P D",
+        "distance": "five miles",
+        "bearing": "north-east",
+        "course": "south",
+        "speed": "thirty-five miles per hour"
+      }
+    },
+    {
+      "id": "tracked.moving",
+      "on": true,
+      "every_s": 300,
+      "say": "traffic.say.tracked_moving",
+      "fields": [
+        "callsign",
+        "where",
+        "movement",
+        "grid",
+        "distance",
+        "bearing",
+        "course",
+        "speed"
+      ],
+      "sample": {
+        "callsign": "N zero C A L L dash nine",
+        "where": "five miles north-east.",
+        "movement": "Heading south at thirty-five miles per hour.",
+        "grid": "E M six six P D",
+        "distance": "five miles",
+        "bearing": "north-east",
+        "course": "south",
+        "speed": "thirty-five miles per hour"
+      }
+    },
+    {
+      "id": "tracked.started",
+      "on": true,
+      "every_s": 120,
+      "say": "traffic.say.tracked_started",
+      "fields": [
+        "callsign",
+        "where",
+        "movement",
+        "grid",
+        "distance",
+        "bearing",
+        "course",
+        "speed"
+      ],
+      "sample": {
+        "callsign": "N zero C A L L dash nine",
+        "where": "five miles north-east.",
+        "movement": "Heading south at thirty-five miles per hour.",
+        "grid": "E M six six P D",
+        "distance": "five miles",
+        "bearing": "north-east",
+        "course": "south",
+        "speed": "thirty-five miles per hour"
+      }
+    },
+    {
+      "id": "tracked.stopped",
+      "on": true,
+      "every_s": 120,
+      "say": "traffic.say.tracked_stopped",
+      "fields": [
+        "callsign",
+        "where",
+        "movement",
+        "grid",
+        "distance",
+        "bearing",
+        "course",
+        "speed"
+      ],
+      "sample": {
+        "callsign": "N zero C A L L dash nine",
+        "where": "five miles north-east.",
+        "movement": "Heading south at thirty-five miles per hour.",
+        "grid": "E M six six P D",
+        "distance": "five miles",
+        "bearing": "north-east",
+        "course": "south",
+        "speed": "thirty-five miles per hour"
+      }
+    },
+    {
+      "id": "tracked.emergency",
+      "on": true,
+      "every_s": 300,
+      "say": "traffic.say.tracked_emergency",
+      "fields": [
+        "callsign",
+        "where",
+        "movement",
+        "grid",
+        "distance",
+        "bearing",
+        "course",
+        "speed"
+      ],
+      "sample": {
+        "callsign": "N zero C A L L dash nine",
+        "where": "five miles north-east.",
+        "movement": "Heading south at thirty-five miles per hour.",
+        "grid": "E M six six P D",
+        "distance": "five miles",
+        "bearing": "north-east",
+        "course": "south",
+        "speed": "thirty-five miles per hour"
+      }
+    }
+  ]
+}

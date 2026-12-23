@@ -1,0 +1,39 @@
+{
+  "announcements": [
+    {
+      "id": "stage_late",
+      "on": true,
+      "say": "survey.say.stage_late",
+      "fields": [
+        "team",
+        "stage"
+      ],
+      "sample": {
+        "team": "Team 1",
+        "stage": "travel"
+      }
+    },
+    {
+      "id": "report_late",
+      "on": true,
+      "say": "survey.say.report_late",
+      "fields": [
+        "team"
+      ],
+      "sample": {
+        "team": "Team 1"
+      }
+    },
+    {
+      "id": "wait_late",
+      "on": true,
+      "say": "survey.say.wait_late",
+      "fields": [
+        "team"
+      ],
+      "sample": {
+        "team": "Team 1"
+      }
+    }
+  ]
+}

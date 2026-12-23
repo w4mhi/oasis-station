@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<DIV8 N="97.305" TYPE="SECTION" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-47/section-97.305&quot;,&quot;citation&quot;:&quot;47 CFR 97.305&quot;}">
+<HEAD>§ 97.305 Authorized emission types.</HEAD>
+<P>(a) Except as specified elsewhere in this part, an amateur station may transmit a CW emission on any frequency authorized to the control operator.</P>
+<P>(b) A station may transmit a test emission on any frequency authorized to the control operator for brief periods for experimental purposes, except that no pulse modulation emission may be transmitted on any frequency where pulse is not specifically authorized and no SS modulation emission may be transmitted on any frequency where SS is not specifically authorized.</P>
+<P>(c) A station may transmit the following emission types on the frequencies indicated, as authorized to the control operator, subject to the standards specified in § 97.307(f):</P>
+<DIV width="100%"><DIV class="gpotbl_div">
+<TABLE border="1" cellpadding="1" cellspacing="1" class="gpo_table" frame="void" width="100%">
+<THEAD>
+<TR>
+<TH class="center border-top-single border-bottom-single border-right-single">Wavelength band</TH>
+<TH class="center border-top-single border-bottom-single border-right-single">Frequencies</TH>
+<TH class="center border-top-single border-bottom-single border-right-single">Emission types authorized</TH>
+<TH class="center border-top-single border-bottom-single">Standards see § 97.307,
+<br></br>paragraph(s):</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TD class="left border-right-single">(1) LF:</TD>
+<TD class="left border-right-single"></TD>
+<TD class="left border-right-single"></TD>
+<TD class="left"></TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(i) 2200 m</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(ii) 2200 m</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">(2) MF:</TD>
+<TD class="left border-right-single"></TD>
+<TD class="left border-right-single"></TD>
+<TD class="left"></TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(i) 630 m</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(ii) 630 m</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iii) 160 m</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iv) 160 m</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">(3) HF:</TD>
+<TD class="left border-right-single"></TD>
+<TD class="left border-right-single"></TD>
+<TD class="left"></TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(i) 80 m</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3), (9).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(ii) 75 m</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iii) 60 m</TD>
+<TD class="left border-right-single">5.332, 5.348, 5.3515-5.3665, 5.373, 5.405 MHz</TD>
+<TD class="left border-right-single">Phone, RTTY, data</TD>
+<TD class="left">(f)(14).
+</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iv) 40 m</TD>
+<TD class="left border-right-single">7.000-7.100 MHz</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3), (9).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(v) 40 m</TD>
+<TD class="left border-right-single">7.075-7.100 MHz</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2), (9), (11).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(vi) 40 m</TD>
+<TD class="left border-right-single">7.100-7.125 MHz</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3), (9).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(vii) 40 m</TD>
+<TD class="left border-right-single">7.125-7.300 MHz</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(viii) 30 m</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(ix) 20 m</TD>
+<TD class="left border-right-single">14.00-14.15 MHz</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(x) 20 m</TD>
+<TD class="left border-right-single">14.15-14.35 MHz</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xi) 17 m</TD>
+<TD class="left border-right-single">18.068-18.110 MHz</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xii) 17 m</TD>
+<TD class="left border-right-single">18.110-18.168 MHz</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xiii) 15 m</TD>
+<TD class="left border-right-single">21.0-21.2 MHz</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3), (9).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xiv) 15 m</TD>
+<TD class="left border-right-single">21.20-21.45 MHz</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xv) 12 m</TD>
+<TD class="left border-right-single">24.89-24.93 MHz</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xvi) 12 m</TD>
+<TD class="left border-right-single">24.93-24.99 MHz</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xvii) 10 m</TD>
+<TD class="left border-right-single">28.0-28.3 MHz</TD>
+<TD class="left border-right-single">RTTY, data</TD>
+<TD class="left">(f)(3).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xviii) 10 m</TD>
+<TD class="left border-right-single">28.3-28.5 MHz</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2), (10).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xix) 10 m</TD>
+<TD class="left border-right-single">28.5-29.0 MHz</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(1), (2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(xx) 10 m</TD>
+<TD class="left border-right-single">29.0-29.7 MHz</TD>
+<TD class="left border-right-single">Phone, image</TD>
+<TD class="left">(f)(2).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">(4) VHF:</TD>
+<TD class="left border-right-single"></TD>
+<TD class="left border-right-single"></TD>
+<TD class="left"></TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(i) 6 m</TD>
+<TD class="left border-right-single">50.1-51.0 MHz</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data</TD>
+<TD class="left">(f)(2), (5).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(ii) 6 m</TD>
+<TD class="left border-right-single">51.0-54.0 MHz</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, test</TD>
+<TD class="left">(f)(2), (5), (8).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iii) 2 m</TD>
+<TD class="left border-right-single">144.1-148.0 MHz</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, test</TD>
+<TD class="left">(f)(2), (5), (8).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iv) 1.25 m</TD>
+<TD class="left border-right-single">219-220 MHz</TD>
+<TD class="left border-right-single">Data</TD>
+<TD class="left">(f)(13).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(v) 1.25m</TD>
+<TD class="left border-right-single">222-225 MHz</TD>
+<TD class="left border-right-single">RTTY, data, test MCW, phone, SS, image</TD>
+<TD class="left">(f)(2), (6), (8).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">(5) UHF:</TD>
+<TD class="left border-right-single"></TD>
+<TD class="left border-right-single"></TD>
+<TD class="left"></TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(i) 70 cm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test</TD>
+<TD class="left">(f)(6), (8).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(ii) 33 cm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iii) 23 cm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iv) 13 cm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">(6) SHF:</TD>
+<TD class="left border-right-single"></TD>
+<TD class="left border-right-single"></TD>
+<TD class="left"></TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(i) 5 cm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(ii) 3 cm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iii) 1.2 cm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">(7) EHF:</TD>
+<TD class="left border-right-single"></TD>
+<TD class="left border-right-single"></TD>
+<TD class="left"></TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(i) 6 mm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(ii) 4 mm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iii) 2.5 mm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(iv) 2 mm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">(v) 1 mm</TD>
+<TD class="left border-right-single">Entire band</TD>
+<TD class="left border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left">(f)(7), (8), and (12).</TD>
+</TR>
+<TR>
+<TD class="left border-bottom-single border-right-single primary-indent-hanging-2">(vi) 1 mm</TD>
+<TD class="left border-bottom-single border-right-single">Above 275 GHz</TD>
+<TD class="left border-bottom-single border-right-single">MCW, phone, image, RTTY, data, SS, test, pulse</TD>
+<TD class="left border-bottom-single">(f)(7), (8), and (12).</TD>
+</TR>
+</TBODY>
+</TABLE>
+</DIV></DIV>
+<CITA TYPE="N">[54 FR 25857, June 20, 1989; 54 FR 39536, Sept. 27, 1989; 55 FR 22013, May 30, 1990, as amended at 55 FR 30457, July 26, 1990; 60 FR 15688, Mar. 27, 1995; 64 FR 51471, Sept. 23, 1999; 71 FR 66465, Nov. 15, 2006; 75 FR 27204, May 14, 2010; 77 FR 5412, Feb. 3, 2012; 82 FR 27215, June 14, 2017; 85 FR 64069, Oct. 9, 2020; 88 FR 85127, Dec. 7, 2023; 91 FR 1431, Jan. 14, 2026]
+</CITA>
+</DIV8>

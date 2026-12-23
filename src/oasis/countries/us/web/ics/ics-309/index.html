@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICS-309</title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="./ics-309.css">
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js. It resolves the section from location.pathname, so
+         this page declares nothing and cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title">ICS-309</h1>
+      <span class="ph-sub">Communications Log</span>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span>HOME</span></a>
+    </div>
+  </div>
+  <!-- /js/form-toolbar.js renders into .actions. It is found by
+       querySelector('.actions') and its buttons by id, so both follow the
+       element here with no JavaScript change. -->
+  <div class="actions"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="save-ts" id="save-ts"></div>
+
+  <div class="lib-status" id="lib-status"></div>
+
+  <!-- Blocks 1-2: Incident + Op Period. The labels, the FEMA wording and
+       everything that goes into the PDF and the CSV stay English by design:
+       it is the form. -->
+  <div class="sec">
+    <div class="form-title">ICS 309 — Communications Log</div>
+    <div class="fg fg-gap">
+      <div class="fld"><label for="f-inc">1. Incident Name</label>
+        <input type="text" id="f-inc" placeholder="Enter incident name" title="Enter incident name">
+      </div>
+    </div>
+    <span class="sec-lbl">2. Operational Period</span>
+    <div class="fg g4">
+      <div class="fld"><label for="f-df">Date From</label>
+        <input type="date" id="f-df" title="Operational period start date">
+      </div>
+      <div class="fld"><label for="f-dt">Date To</label>
+        <input type="date" id="f-dt" title="Operational period end date">
+      </div>
+      <div class="fld"><label for="f-tf">Time From</label>
+        <input type="text" id="f-tf" placeholder="HHmmL" title="Operational period start time, 24-hour local (HHmmL)">
+      </div>
+      <div class="fld"><label for="f-tt">Time To</label>
+        <input type="text" id="f-tt" placeholder="HHmmL" title="Operational period end time, 24-hour local (HHmmL). Click to stamp the time now.">
+      </div>
+    </div>
+  </div>
+
+  <!-- Blocks 3-5: Net, Operator, Signature -->
+  <div class="sec">
+    <div class="fg g5">
+      <div class="fld"><label for="f-net">3. Radio Net Name</label>
+        <input type="text" id="f-net" placeholder="Net name or designator">
+      </div>
+      <div class="fld"><label for="f-op-name">4. Operator Name</label>
+        <input type="text" id="f-op-name" placeholder="First Last">
+      </div>
+      <div class="fld"><label for="f-op-call">4. Operator Call Sign</label>
+        <input type="text" id="f-op-call" placeholder="N0CALL" autocorrect="off" autocapitalize="characters">
+      </div>
+      <div class="fld"><label for="f-op-sig">5. Signature</label>
+        <input type="text" id="f-op-sig" placeholder="&#8212;">
+      </div>
+      <div class="fld"><label>&nbsp;</label></div>
+    </div>
+  </div>
+
+  <!-- Communications Log Table -->
+  <div class="sec" id="sec-log">
+    <span class="sec-lbl">Communications Log</span>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-time">Time</th>
+            <th class="c-msg">Message</th>
+            <th class="c-cs">From — Call Sign/ID</th>
+            <th class="c-mn">From Msg #</th>
+            <th class="c-cs">To — Call Sign/ID</th>
+            <th class="c-mn">To Msg #</th>
+            <th class="cd"></th>
+          </tr>
+        </thead>
+        <tbody id="log-body"></tbody>
+      </table>
+    </div>
+    <button type="button" class="sbtn nav add-row" id="add-row">+ Add Entry</button>
+  </div>
+
+  <!-- Blocks 6-7: Prepared By -->
+  <div class="sec">
+    <span class="sec-lbl">6 &amp; 7. Prepared By</span>
+    <div class="fg g3">
+      <div class="fld"><label for="f-prep-name">6. Name</label>
+        <input type="text" id="f-prep-name" placeholder="First Last">
+      </div>
+      <div class="fld"><label for="f-prep-pos">6. Position</label>
+        <input type="text" id="f-prep-pos" placeholder="ICS Position">
+      </div>
+      <div class="fld"><label for="f-prep-dt">7. Date &amp; Time Prepared</label>
+        <input type="text" id="f-prep-dt" placeholder="YYYYMMDD HHmmL">
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions (FEMA's own wording) -->
+  <div class="inst">
+    <button type="button" class="inst-tog" id="i-tog" aria-expanded="false">
+      <span>ICS 309 Field Instructions</span><span id="i-arrow">&#9660;</span>
+    </button>
+    <div class="inst-body" id="i-body">
+      <table class="inst-tbl">
+        <thead><tr><th>Block</th><th>Title</th><th>Instructions</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Incident Name</td><td>Enter the name assigned to the incident.</td></tr>
+          <tr><td>2</td><td>Operational Period</td><td>Enter the start and end date (month/day/year) and time (24-hour clock) for the operational period to which the form applies.</td></tr>
+          <tr><td>3</td><td>Radio Net Name</td><td>Enter the name or designator of the radio net being logged.</td></tr>
+          <tr><td>4</td><td>Radio Operator</td><td>Enter the name and call sign of the radio operator maintaining this log.</td></tr>
+          <tr><td>5</td><td>Signature</td><td>Signature of the radio operator.</td></tr>
+          <tr><td>Log</td><td>Time</td><td>Enter the time (24-hour clock) of the message or activity being logged.</td></tr>
+          <tr><td>Log</td><td>Message</td><td>Enter the content of the message or a brief description of the activity.</td></tr>
+          <tr><td>Log</td><td>From — Call Sign / ID</td><td>Enter the call sign or identifier of the station originating the message.</td></tr>
+          <tr><td>Log</td><td>From Msg #</td><td>Enter the message number assigned by the originating station, if applicable.</td></tr>
+          <tr><td>Log</td><td>To — Call Sign / ID</td><td>Enter the call sign or identifier of the receiving station.</td></tr>
+          <tr><td>Log</td><td>To Msg #</td><td>Enter the message number assigned by the receiving station, if applicable.</td></tr>
+          <tr><td>6</td><td>Prepared By</td><td>Enter the name and ICS position of the person preparing the form.</td></tr>
+          <tr><td>7</td><td>Date &amp; Time Prepared</td><td>Enter date (month/day/year) and time prepared (24-hour clock).</td></tr>
+        </tbody>
+      </table>
+      <p class="inst-note">
+        <strong>Purpose:</strong> Records all radio communications activity for a given net and operational period. Provides a complete record for the Documentation Unit and supports after-action review.<br><br>
+        <strong>Distribution:</strong> Completed ICS 309s are submitted to the Communications Unit Leader and forwarded to the Documentation Unit. Operators should retain a copy.
+      </p>
+    </div>
+  </div>
+
+</div>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="./ics-309.js"></script>
+</body>
+</html>

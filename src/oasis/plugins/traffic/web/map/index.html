@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="traffic.map.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<!-- The panel's header, which the list's bar wears. -->
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/map.css">
+<link rel="stylesheet" href="../list/list.css">
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<div class="page-head" data-settings="aprs speech:traffic">
+  <div class="page-head-in">
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" data-text="traffic.map.title"></h1><span class="ph-sub" data-text="traffic.map.subtitle"></span>
+    </div>
+    <div class="ph-actions">
+      <span class="tm-coords" data-title="traffic.map.coords_tip"><span data-text="traffic.map.lat"></span><b id="tm-lat">—</b><span data-text="traffic.map.lon"></span><b id="tm-lon">—</b></span>
+      <button type="button" class="sbtn nav" id="tm-grid" aria-pressed="false" data-text="traffic.map.grid" data-title="traffic.map.grid_tip"></button>
+      <button type="button" class="sbtn nav" id="tm-auto" aria-pressed="true" data-text="traffic.map.auto" data-title="traffic.map.auto_tip"></button>
+      <!-- This page speaks (page-nav.js pageItems puts the speaker first in the header). -->
+      <span class="ph-items" data-page-items></span>
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+<!-- The TRAFFIC list's bar (../list/list.js): its filters decide what the map plots.
+     The list itself is the TRAFFIC tab's; here it is never drawn. -->
+<div class="panel-hdr" id="tm-bar"></div>
+<div class="panel-table" id="tm-list" hidden></div>
+<main class="tm-main">
+  <div class="tm-map" id="tm-map"></div>
+  <!-- Where the voice shows while it speaks (layout/corner.js): over the map's corner, empty otherwise. -->
+  <div class="tm-voice" data-voice-place></div>
+  <!-- The ruler's readout (grid.js), at the foot of the map while GRID is on. -->
+  <div class="tm-measure" id="tm-measure" aria-live="polite" hidden></div>
+  <aside class="map-cards" id="map-cards">
+    <!-- No map installed, or the map libraries did not load: the stations still show. -->
+    <p class="map-note" id="map-note" hidden></p>
+    <details class="map-card" data-card="region" open>
+      <summary class="map-card-head"><span class="map-card-title" data-text="traffic.map.card.region"></span></summary>
+      <div class="map-card-body tm-regions" id="tm-regions"></div>
+    </details>
+    <details class="map-card" data-card="layers">
+      <summary class="map-card-head"><span class="map-card-title" data-text="traffic.map.card.layers"></span><span class="map-n" id="tm-n-layers"></span></summary>
+      <div class="map-card-body" id="tm-body-layers"></div>
+    </details>
+    <!-- The operator's GeoJSON overlays and plugins' layers (overlays.js); hidden while there is none. -->
+    <details class="map-card" data-card="overlays" id="tm-overlays-card" hidden>
+      <summary class="map-card-head"><span class="map-card-title" data-text="traffic.map.overlays"></span><span class="map-n" id="tm-n-overlays"></span></summary>
+      <div class="map-card-body" id="tm-overlays"></div>
+    </details>
+    <details class="map-card" data-card="coverage" data-forget>
+      <summary class="map-card-head" data-title="traffic.map.coverage.tip"><span class="map-card-title" data-text="traffic.map.card.coverage"></span><span class="map-n" id="tm-n-coverage"></span></summary>
+      <div class="map-card-body" id="tm-body-coverage"></div>
+    </details>
+    <details class="map-card" data-card="types">
+      <summary class="map-card-head"><span class="map-card-title" data-text="traffic.map.card.types"></span><span class="map-n" id="tm-n-types"></span></summary>
+      <div class="map-card-body" id="tm-body-types"></div>
+    </details>
+    <details class="map-card" data-card="placed">
+      <summary class="map-card-head" data-title="traffic.map.place.hint"><span class="map-card-title" data-text="traffic.map.card.placed"></span><span class="map-n" id="tm-n-placed"></span></summary>
+      <div class="map-card-body" id="tm-body-placed"></div>
+    </details>
+    <!-- The tracked stations (tracked.js): a row flies to one and shows its track. -->
+    <details class="map-card" data-card="tracked">
+      <summary class="map-card-head" data-title="traffic.map.tracked.tip"><span class="map-card-title" data-text="traffic.map.card.tracked"></span><span class="map-n" id="tm-n-tracked"></span></summary>
+      <div class="map-card-body map-rows" id="tm-body-tracked"></div>
+    </details>
+    <details class="map-card" data-card="aprs">
+      <summary class="map-card-head"><span class="map-card-title"><span data-text="traffic.map.card.aprs"></span> <span class="tm-card-win" id="tm-win-aprs"></span></span><span class="map-n" id="tm-n-aprs"></span></summary>
+      <div class="map-card-body map-rows" id="tm-body-aprs"></div>
+    </details>
+    <details class="map-card" data-card="aprs-alerts">
+      <summary class="map-card-head"><span class="map-card-title" data-text="traffic.map.card.aprs_alerts"></span><span class="map-n" id="tm-n-aprs-alerts"></span></summary>
+      <div class="map-card-body" id="tm-body-aprs-alerts"></div>
+    </details>
+    <details class="map-card" data-card="adsb">
+      <summary class="map-card-head"><span class="map-card-title" data-text="traffic.map.card.adsb"></span><span class="map-n" id="tm-n-adsb"></span></summary>
+      <div class="map-card-body map-rows" id="tm-body-adsb"></div>
+    </details>
+    <details class="map-card" data-card="adsb-alerts">
+      <summary class="map-card-head"><span class="map-card-title" data-text="traffic.map.card.adsb_alerts"></span><span class="map-n" id="tm-n-adsb-alerts"></span></summary>
+      <div class="map-card-body" id="tm-body-adsb-alerts"></div>
+    </details>
+  </aside>
+</main>
+<!-- The map picker (picker.js): every map, by source, and an upload. -->
+<dialog class="tm-pick" id="tm-pick" data-aria-label="traffic.map.pick.title">
+  <div class="tm-pick-box">
+    <div class="tm-pick-top"><h2 class="tm-pick-title" data-text="traffic.map.pick.title"></h2>
+      <button type="button" class="sbtn nav tm-pick-refresh" data-text="traffic.map.pick.refresh" data-title="traffic.map.pick.refresh_tip"></button>
+      <button type="button" class="sbtn close tm-pick-close" data-text="traffic.close"></button></div>
+    <div class="tm-pick-list"></div>
+    <div class="tm-pick-foot">
+      <button type="button" class="sbtn ok tm-pick-upload" data-text="traffic.map.upload" data-title="traffic.map.upload_tip"></button>
+      <input type="file" class="tm-pick-file" accept=".pmtiles" hidden>
+      <span class="tm-pick-status" aria-live="polite"></span>
+    </div>
+  </div>
+</dialog>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="map.js"></script>
+</body>
+</html>

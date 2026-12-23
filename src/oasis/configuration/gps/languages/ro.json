@@ -1,0 +1,12 @@
+{
+  "gps.summary": "Citește un receptor GPS (gpsd, orice receptor USB cunoscut) și ține ceasul stației după el cu chrony, ca o stație fără internet să păstreze data și ora corecte. Înlocuiește systemd-timesyncd cu chrony și ține la zi pragul de timp de la pornire, ca un Pi fără baterie pentru ceas să nu pornească în trecut.",
+  "gps.syslog.clock_gps": "Ceas: ținut după GPS",
+  "gps.syslog.clock_holdover": "Ceas: nicio sursă de timp acum, merge singur (holdover)",
+  "gps.syslog.clock_none": "Ceas: nesetat de nicio sursă de timp de la pornire",
+  "gps.syslog.clock_ntp": "Ceas: ținut după ora de pe internet (NTP)",
+  "gps.syslog.clock_pps": "Ceas: ținut după GPS cu PPS (marginea secundei)",
+  "gps.syslog.fix_2d": "GPS: doar poziție 2D, {sats} sateliți folosiți: fără altitudine",
+  "gps.syslog.fix_3d": "GPS: poziție 3D, {sats} sateliți folosiți",
+  "gps.syslog.no_fix": "GPS: fără poziție",
+  "gps.title": "GPS și ceasul"
+}

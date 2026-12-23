@@ -1,0 +1,66 @@
+{
+  "announcements": [
+    {
+      "id": "pass.ten",
+      "on": true,
+      "at": "aos",
+      "lead_s": 600,
+      "say": "satellites.say.pass",
+      "fields": [
+        "name",
+        "el",
+        "minutes"
+      ],
+      "sample": {
+        "name": "ISS",
+        "el": "forty-two",
+        "minutes": "ten"
+      }
+    },
+    {
+      "id": "pass.five",
+      "on": true,
+      "at": "aos",
+      "lead_s": 300,
+      "say": "satellites.say.pass_soon",
+      "fields": [
+        "name",
+        "el",
+        "minutes"
+      ],
+      "sample": {
+        "name": "ISS",
+        "el": "forty-two",
+        "minutes": "five"
+      }
+    },
+    {
+      "id": "pass.aos",
+      "on": false,
+      "at": "aos",
+      "lead_s": 0,
+      "say": "satellites.say.aos",
+      "fields": [
+        "name",
+        "el"
+      ],
+      "sample": {
+        "name": "ISS",
+        "el": "forty-two"
+      }
+    },
+    {
+      "id": "pass.los",
+      "on": false,
+      "at": "los",
+      "lead_s": 0,
+      "say": "satellites.say.los",
+      "fields": [
+        "name"
+      ],
+      "sample": {
+        "name": "ISS"
+      }
+    }
+  ]
+}

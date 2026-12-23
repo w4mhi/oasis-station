@@ -1,0 +1,14 @@
+{
+  "error.l76x.pps_not_bool": "\"pps\" must be true or false.",
+  "l76x.handbook.l76x": "L76X GPS HAT",
+  "l76x.setup.no_port": "not there yet (the UART comes up after the reboot)",
+  "l76x.setup.note": "The HAT's GPS reaches gpsd on the header's UART; the clock follows it.",
+  "l76x.setup.port": "Port",
+  "l76x.setup.pps": "Its 1PPS is wired to GPIO 4",
+  "l76x.setup.pps_note": "Some revisions need pin 4 of Q1 soldered to GPIO 4 (Waveshare's FAQ). With it the clock takes the edge of each second; without it NMEA alone, to about half a second. Leave it off unless the wire is there.",
+  "l76x.setup.save": "SAVE",
+  "l76x.setup.saved_reboot": "Saved: the change is applied now and takes effect after a reboot.",
+  "l76x.setup.unchanged": "Nothing changed.",
+  "l76x.summary": "The Waveshare L76X GPS HAT (Quectel L76) on the 40-pin header: turns on the header's UART, takes the serial login console off it, and hands the GPS to gpsd, so the station keeps the time and its position from it. Its 1PPS on GPIO 4 when wired. A reboot finishes it. Not with a DRAWS.",
+  "l76x.title": "Waveshare L76X GPS HAT"
+}

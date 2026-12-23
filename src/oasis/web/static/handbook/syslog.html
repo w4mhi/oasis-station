@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYSLOG · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>SYSLOG</h1>
+  <p class="lede">What happened to the station, newest first: devices, services, safety, the station's own programs and who used it.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>SYSLOG is the station's diary. Every device plugged in or pulled out, every service started, stopped or restarted,
+    every safety warning and every change of who may use the station is a line here, with its time. It answers
+    "what happened while I was away" and "when did this start".</p>
+  <p>The lines are kept on the station's disk, so they are still there after a reboot. Click one and the column at the
+    right says how that service or device is <em>now</em>, read the way <a href="diag.html">DIAG</a> reads it.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-syslog">
+    <div class="frame">
+      <img src="img/syslog-station.jpg" alt="SYSLOG, nothing chosen: the events and the station at a glance" data-taken="2.278.8" data-screen="web/panels/syslog">
+      <a class="mk" data-n="1" href="#l1" style="left:4.7%;top:6.3%">1</a>
+      <a class="mk" data-n="2" href="#l2" style="left:10.4%;top:2.2%">2</a>
+      <a class="mk" data-n="3" href="#l3" style="left:22%;top:2.2%">3</a>
+      <a class="mk" data-n="4" href="#l4" style="left:70%;top:2.2%">4</a>
+      <a class="mk" data-n="5" href="#l5" style="left:91%;top:2.2%">5</a>
+      <a class="mk" data-n="6" href="#l6" style="left:21.2%;top:12.6%">6</a>
+      <a class="mk" data-n="7" href="#l7" style="left:90.1%;top:24.3%">7</a>
+      <a class="mk" data-n="8" href="#l8" style="left:96%;top:36.5%">8</a>
+    </div>
+    <figcaption>SYSLOG with nothing chosen: at the right, the station at a glance. <a href="img/syslog-station.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-syslog">
+    <li data-n="1" id="l1"><span class="num">1</span><span><b>SYSLOG</b> over its link to the station: <b class="ui ok" data-key="stream.live">LIVE</b> while new lines arrive. If it says otherwise, an empty list is not a quiet station.</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span><b class="ui" data-key="syslog.cell.level">Level</b>: how many lines of each level, <b class="ui bad" data-key="syslog.level.error">error</b>, <b class="ui warn" data-key="syslog.level.warning">warning</b>, <b class="ui ok" data-key="syslog.level.info">info</b>. Press one or more to show only those.</span></li>
+    <li data-n="3" id="l3"><span class="num">3</span><span><b class="ui" data-key="syslog.cell.from">From</b>: who the lines are about, each with its count: <b class="ui" data-key="syslog.family.hardware">HARDWARE</b>, <b class="ui" data-key="syslog.family.service">Services</b>, <b class="ui" data-key="syslog.family.safety">SAFETY</b>, <b class="ui" data-key="syslog.family.state">STATE</b> (the station's own programs), <b class="ui" data-key="syslog.family.access">ACCESS</b> (the PIN and the approved devices), and each feature that logs its own, by its name.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span><b class="ui" data-key="syslog.cell.events">Events</b>: how many lines are shown, and which service they are limited to when <b class="ui" data-key="syslog.dx.only">ONLY THIS</b> is on.</span></li>
+    <li data-n="5" id="l5"><span class="num">5</span><span><b class="ui" data-key="syslog.cell.since">Since</b>: the oldest line shown.</span></li>
+    <li data-n="6" id="l6"><span class="num">6</span><span>The lines, newest first: <b class="ui" data-key="syslog.col.time">Date/time</b>, <b class="ui" data-key="syslog.col.level">Level</b>, <b class="ui" data-key="syslog.col.topic">Topic</b> (coloured by who it is about), <b class="ui" data-key="syslog.col.source">Source</b> (the program that wrote it) and <b class="ui" data-key="syslog.col.what">What</b>. Click a line to read it at the right.</span></li>
+    <li data-n="7" id="l7"><span class="num">7</span><span><b class="ui" data-key="layout.panel.diag">DIAG</b> <b class="ui" data-key="syslog.dx.the_station">the station</b>: with no line chosen, DIAG's counts of who holds each service.</span></li>
+    <li data-n="8" id="l8"><span class="num">8</span><span><b class="ui" data-key="syslog.dx.not_running">Not running</b>: every service that is not running, faults first, and a sentence saying whether any of them is a fault. Click one to read it.</span></li>
+  </ol>
+
+  <h3 id="chosen">A line chosen</h3>
+  <figure class="shot" data-legend="legend-chosen">
+    <div class="frame">
+      <img src="img/syslog-event.jpg" alt="SYSLOG with an event chosen: the receiver as DIAG reads it now" data-taken="2.278.8" data-screen="web/panels/syslog">
+      <a class="mk" data-n="1" href="#c1" style="left:12%;top:49.5%">1</a>
+      <a class="mk" data-n="2" href="#c2" style="left:91%;top:12.6%">2</a>
+      <a class="mk" data-n="3" href="#c3" style="left:98.7%;top:38.8%">3</a>
+      <a class="mk" data-n="4" href="#c4" style="left:90.6%;top:65.5%">4</a>
+      <a class="mk" data-n="5" href="#c5" style="left:96%;top:90%">5</a>
+    </div>
+    <figcaption>SYSLOG with a line about the receiver chosen. <a href="img/syslog-event.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-chosen">
+    <li data-n="1" id="c1"><span class="num">1</span><span>The line chosen, marked. Click it again to go back to the station.</span></li>
+    <li data-n="2" id="c2"><span class="num">2</span><span><b class="ui" data-key="layout.panel.diag">DIAG</b> <b class="ui" data-key="syslog.dx.now">now</b>: the service the line is about, as it is at this moment, not as it was then, with its state and a sentence.</span></li>
+    <li data-n="3" id="c3"><span class="num">3</span><span><b class="ui" data-key="diag.why">Why</b>, <b class="ui" data-key="syslog.dx.first_no">the first no holds it</b>: DIAG's questions, one a line.</span></li>
+    <li data-n="4" id="c4"><span class="num">4</span><span><b class="ui" data-key="diag.chain">Chain</b>: its programs and whether each runs.</span></li>
+    <li data-n="5" id="c5"><span class="num">5</span><span><b class="ui info" data-key="syslog.dx.back">BACK</b> to the station, <b class="ui info" data-key="syslog.dx.open">OPEN IN DIAG</b> for everything about it, and <b class="ui" data-key="syslog.dx.only">ONLY THIS</b> to list only its lines and its device's (<b class="ui" data-key="syslog.dx.all">ALL</b> lists every line again).</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw r"></span><b class="ui bad" data-key="syslog.level.error">error</b></td><td>Something failed: a service went down, a shutdown did not happen, hardware could not be looked for.</td></tr>
+    <tr><td><span class="sw a"></span><b class="ui warn" data-key="syslog.level.warning">warning</b></td><td>Worth knowing: a device pulled out, a safety warning, a program of the station's own disconnected, a wrong PIN.</td></tr>
+    <tr><td><span class="sw g"></span><b class="ui ok" data-key="syslog.level.info">info</b></td><td>Ordinary: started, stopped, plugged in, connected, recovered.</td></tr>
+    <tr><td>A topic's colour</td><td>Blue for hardware, access and features; green for services and the station's own programs; red for safety.</td></tr>
+    <tr><td>A mark on SYSOP's button</td><td>On the rail, amber or red when warnings or errors came that SYSLOG has not shown on this screen yet. Opening SYSLOG clears it.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-away">See what happened while you were away</h3>
+  <ol class="steps">
+    <li>Open SYSLOG. The newest line is at the top.</li>
+    <li>Press <b class="ui warn" data-key="syslog.level.warning">warning</b> and <b class="ui bad" data-key="syslog.level.error">error</b> in <b class="ui" data-key="syslog.cell.level">Level</b> to leave out the ordinary lines.
+      <span class="see">only warnings and errors, and their count in Events.</span></li>
+    <li>Press them again to see everything.</li>
+  </ol>
+  <h3 id="howto-one">Follow one service</h3>
+  <ol class="steps">
+    <li>Click any line about it.
+      <span class="see">at the right, the service as it is now.</span></li>
+    <li>Press <b class="ui" data-key="syslog.dx.only">ONLY THIS</b>.
+      <span class="see">only its lines and its device's, and "only" with its name in Events.</span></li>
+    <li>Press <b class="ui" data-key="syslog.dx.all">ALL</b> to list every line again.</li>
+  </ol>
+  <h3 id="howto-why">Go from a line to the reason</h3>
+  <ol class="steps">
+    <li>Click the line, then <b class="ui info" data-key="syslog.dx.open">OPEN IN DIAG</b>.
+      <span class="see">DIAG, with that service chosen.</span></li>
+  </ol>
+  <h3 id="howto-access">Check who used the station</h3>
+  <ol class="steps">
+    <li>In <b class="ui" data-key="syslog.cell.from">From</b>, press <b class="ui" data-key="syslog.family.access">ACCESS</b>.
+      <span class="see">Setup unlocked and locked, wrong PINs, devices asking and approved, each with the address it came from.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">The list is empty</div>
+    <p>Look at the badge under SYSLOG: if it does not read LIVE, the screen has lost the station and an empty list means nothing. It comes back by itself. If it reads LIVE, the filters may be hiding everything: press the pressed buttons in Level and From again.</p></div>
+  <div class="trouble"><div class="sym">A line says a device is "not enabled yet"</div>
+    <p>The device was found, but the feature that drives it is not installed. Install it in <a href="setup.html">SETUP</a>; some devices need a reboot after that, and SYSLOG says so.</p></div>
+  <div class="trouble"><div class="sym">Two dongles "share serial"</div>
+    <p>Two SDRs left the factory with the same serial number, so the station cannot tell them apart. Give one its own serial with RENAME in <a href="station.html">STATION</a>.</p></div>
+  <div class="trouble"><div class="sym">"Wrong station PIN" lines you did not cause</div>
+    <p>Someone on the station's network is trying the PIN. Each line has the address it came from; after a few tries the station makes them wait longer each time.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>SYSLOG has no section in Setup.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>SYSLOG shows the newest 200 lines. The station keeps more on its disk; a <a href="diag.html#howto-report">DIAG report</a> takes this boot's events with it.</li>
+    <li>The column at the right is always <em>now</em>: a line from yesterday about a service that runs today shows it running.</li>
+    <li>A program's own messages are not here: they are in DIAG's journal, which a reboot clears.</li>
+    <li>Every press of START and STOP is a line, and so is every connect OASIS makes over a radio.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

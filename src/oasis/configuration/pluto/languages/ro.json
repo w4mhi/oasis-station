@@ -1,0 +1,4 @@
+{
+  "pluto.summary": "Comunicare cu un PlutoSDR pe portul Ethernet sau prin USB. Instalează uneltele libiio și rezolvarea numelor prin mDNS și configurează eth0 să ia adresa DHCP a unei rețele locale sau, cu un Pluto pe cablu, o adresă link-local. Un cablu de rețea pe eth0 funcționează ca înainte.",
+  "pluto.title": "PlutoSDR (ADALM-Pluto, Pluto+)"
+}

@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""Copy to a Pi exactly what differs between its oasis tree and git HEAD.
+
+    tools-dev/deploy-to-pi --host 192.0.2.46            # plan, copy, verify
+    tools-dev/deploy-to-pi --host 192.0.2.46 --dry-run  # plan only
+    tools-dev/deploy-to-pi --host 192.0.2.46 --sync     # then the root worker's copy (sudo password)
+
+The comparison is by content, not by version number: every shipped file on the
+Pi (src/, install.sh, backup.sh, pyproject.toml) is hashed there as a git blob and set
+against HEAD. A file that differs is copied, a file HEAD no longer has is
+removed, and directories left empty are removed with it. What ships is HEAD,
+never the working tree, so uncommitted edits stay here (and are named).
+
+A file on the Pi whose content never existed anywhere in HEAD's history was
+edited on the Pi. It is listed and left alone; --force overwrites or removes it.
+
+MANIFEST.json on the Pi is brought in line for the deployed files, so install.sh
+run from that tree still verifies. Nothing is restarted: the operator restarts,
+and the last line names the units the copied and removed files need (RESTARTS).
+
+The root installer worker runs a root-owned copy of the code, never this tree
+(common/codecopy.py): until `bash install.sh --sync` runs on the Pi, Setup reads
+SYNC NEEDED and installs nothing. --sync runs it over `ssh -t`, so sudo asks for
+the Pi's password here.
+"""
+import argparse
+import getpass
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SCOPE = ["src", "install.sh", "backup.sh", "pyproject.toml"]
+SKIP_PARTS = {"__pycache__", ".pytest_cache", ".DS_Store"}
+
+WEB, STATE, DETECT = "oasis-web", "oasis-state", "oasis-detect"
+TRAFFIC, SOURCES = "oasis-traffic", "oasis-traffic-sources"
+SAFETY = "oasis-safety"
+RECEIVER = "oasis-receiver"
+NWR = "oasis-nwr"
+BENCH = "oasis-bench"
+FEED = "oasis-aprs-feed"
+KISS = "oasis-aprs-kiss"
+SATPREDICT, SATS = "oasis-satpredict", "oasis-satellites"
+# Started by oasis-web's own processes or core: restarted first. The plugins' services
+# after Setup reads READY: a new version makes Setup refresh every plugin's units (once
+# the worker's copy is synced), and a unit started before its refresh runs the old file
+# (.46, 2026-10-21: the receiver came up without its RuntimeDirectory).
+CORE = {WEB, STATE, DETECT, SAFETY}
+_traffic_paths = set()            # the plugins' traffic source modules (manifest "traffic"), set by restarts()
+# What a changed file needs, first match wins. () : nothing to restart (read
+# fresh, or run fresh by the installer); a string: a note for the operator.
+# Plugin modules oasis-detect loads (manifest "detect" and "provides") are
+# found from the manifests, so a plugin's own detection code restarts it.
+RESTARTS = [
+    (lambda p, d: "/languages/" in p, ()),                  # texts.py re-reads them
+    (lambda p, d: p.startswith("src/oasis/web/")
+        or (p.startswith(("src/oasis/plugins/", "src/oasis/countries/")) and "/web/" in p), ()),   # from disk
+    (lambda p, d: p.startswith(("src/oasis/plugins/", "src/oasis/countries/")) and p.endswith("/manifest.json"),
+        (WEB, STATE, DETECT)),                              # all three read manifests
+    (lambda p, d: p in d, (DETECT,)),
+    (lambda p, d: p.endswith("/install.py"), ()),          # run fresh by the root worker
+    # nwr's modules: its daemon, its traffic source and its routes share them.
+    (lambda p, d: p.startswith("src/oasis/plugins/nwr/") and p.endswith(".py"), (WEB, SOURCES, NWR)),
+    # bench's daemon and its routes share modules.
+    (lambda p, d: p.startswith("src/oasis/plugins/bench/") and p.endswith(".py"), (WEB, BENCH)),
+    (lambda p, d: p == "src/oasis/plugins/aprs/feed.py", (FEED,)),   # APRS FEED's daemon
+    (lambda p, d: p in ("src/oasis/plugins/aprs/kiss.py", "src/oasis/plugins/aprs/tnc.py"), (KISS,)),   # APRS RADIO's
+    # The radio library: every daemon that opens a radio runs it.
+    (lambda p, d: p.startswith("src/oasis/plugins/radio/") and p.endswith(".py"), (RECEIVER, NWR, FEED, SATS)),
+    # The satellites plugin: its routes, the predictor and the listening daemon share modules.
+    (lambda p, d: p.startswith("src/oasis/plugins/satellites/") and p.endswith(".py"), (WEB, SATPREDICT, SATS)),
+    (lambda p, d: p in _traffic_paths, (SOURCES,)),          # a plugin's traffic source
+    (lambda p, d: p == "src/oasis/plugins/traffic/routes.py", (WEB,)),
+    (lambda p, d: p == "src/oasis/plugins/traffic/sources.py", (SOURCES,)),
+    (lambda p, d: p.startswith("src/oasis/plugins/traffic/"), (WEB, TRAFFIC, SOURCES)),   # the recorder: oasis-web reads it
+    (lambda p, d: p in ("src/oasis/state/server.py", "src/oasis/state/sse.py"), (STATE, TRAFFIC)),   # both buses run it
+    (lambda p, d: p == "src/oasis/state/client.py", (STATE, SAFETY)),   # oasis-safety publishes with it
+    (lambda p, d: p.startswith("src/oasis/state/"), (STATE,)),
+    (lambda p, d: p.startswith("src/oasis/safety/") or p == "src/oasis/configuration/core/safety.json", (SAFETY,)),
+    # The receiver's daemon (system Python) and its routes (oasis-web) share modules.
+    (lambda p, d: p.startswith("src/oasis/plugins/receiver/") and p.endswith(".py")
+        and not p.endswith("/install.py"), (WEB, RECEIVER)),
+    (lambda p, d: p.startswith("src/oasis/hardware/"), (DETECT,)),
+    (lambda p, d: p == "src/oasis/common/safety.py", (SAFETY,)),
+    (lambda p, d: p.startswith("src/oasis/common/")
+        or p == "src/oasis/configuration/core/hardware.json", (WEB, STATE, DETECT, SAFETY)),
+    (lambda p, d: p.startswith("src/oasis/cli/") or p.endswith("/install.py") or p == "backup.sh", ()),
+    (lambda p, d: p == "install.sh", ()),                   # one line, runs install.py
+    (lambda p, d: p == "pyproject.toml", "the venv's packages may have changed: deploy with --sync "
+        "(or run `bash install.sh --sync` on the Pi)"),
+    (lambda p, d: p.startswith("src/"), (WEB,)),
+]
+
+
+def detect_modules(manifests):
+    """Source paths of the plugin modules oasis-detect loads, from manifests."""
+    paths = set()
+    for m in manifests:
+        refs = list(m.get("detect", {}).values())
+        if m.get("provides", {}).get("handler"):
+            refs.append(m["provides"]["handler"])
+        for ref in refs:
+            module = ref.partition(":")[0]
+            paths.add("src/" + module.replace(".", "/") + ".py")
+    return paths
+
+
+def traffic_modules(manifests):
+    """Source paths of the plugins' traffic sources oasis-traffic-sources loads."""
+    return {"src/" + m["traffic"]["source"].partition(":")[0].replace(".", "/") + ".py"
+            for m in manifests if isinstance(m.get("traffic"), dict) and m["traffic"].get("source")}
+
+
+def head_manifests():
+    out = []
+    for line in git("ls-tree", "-r", "--name-only", "HEAD", "--", "src/oasis/plugins").splitlines():
+        if line.endswith("/manifest.json"):
+            out.append(json.loads(git("show", f"HEAD:{line}")))
+    return out
+
+
+def restart_lines(units, new_version):
+    """What to print for the restarts: core first, then the plugins' services once
+    Setup's refreshes of a new version have rewritten their units."""
+    core, later = [u for u in units if u in CORE], [u for u in units if u not in CORE]
+    if core and later and new_version:
+        return ["Restart, in this order:", "  1. sudo systemctl restart " + " ".join(core),
+                "  2. once Setup reads READY (its plugin refreshes done; after the sync): "
+                "sudo systemctl restart " + " ".join(later)]
+    return ["Restart: sudo systemctl restart " + " ".join(units)] if units else []
+
+
+def running_only(units, active):
+    """(units to name, units left alone): core always (Restart=always); a plugin's unit only
+    while it runs on that Pi. restart starts a stopped unit, past the reconciler and an
+    operator's STOP, and fails on one that station never set up (.31 and .28, 2026-10-26)."""
+    keep = [u for u in units if u in CORE or u in active]
+    return keep, [u for u in units if u not in keep]
+
+
+def restarts(paths, detect_paths=(), traffic_paths=()):
+    """(units to restart, notes) for a set of copied or removed paths."""
+    units, notes = set(), set()
+    detect_paths = set(detect_paths)
+    _traffic_paths.clear()
+    _traffic_paths.update(traffic_paths)
+    for path in paths:
+        for test, need in RESTARTS:
+            if test(path, detect_paths):
+                if isinstance(need, str):
+                    notes.add(need)
+                else:
+                    units.update(need)
+                break
+    order = [WEB, STATE, DETECT, SAFETY, TRAFFIC, SOURCES, RECEIVER, NWR, BENCH, FEED, KISS, SATPREDICT, SATS]
+    return sorted(units, key=order.index), sorted(notes)
+
+
+# Runs on the Pi: {"version": ..., "files": {path: blob sha1}} for the scope.
+REMOTE_HASH = r'''
+import hashlib, json, os, sys
+root = os.path.expanduser(sys.argv[1])
+skip = set(sys.argv[2].split(","))
+out = {}
+def add(path):
+    with open(path, "rb") as f:
+        data = f.read()
+    rel = os.path.relpath(path, root)
+    out[rel] = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+for top in sys.argv[3:]:
+    p = os.path.join(root, top)
+    if os.path.isfile(p) and not os.path.islink(p):
+        add(p)
+        continue
+    for d, dirs, files in os.walk(p):
+        dirs[:] = [x for x in dirs if x not in skip and not x.endswith(".egg-info")]
+        for name in files:
+            full = os.path.join(d, name)
+            if name not in skip and not os.path.islink(full):
+                add(full)
+try:
+    with open(os.path.join(root, "src/oasis/version.json")) as f:
+        version = json.load(f).get("version")
+except (OSError, ValueError):
+    version = None
+print(json.dumps({"version": version, "files": out}))
+'''
+
+# Runs on the Pi after the copy: removals, empty directories, MANIFEST.json.
+REMOTE_APPLY = r'''
+import json, os, sys
+root = os.path.expanduser(sys.argv[1])
+plan = json.loads(sys.stdin.read())
+for rel in plan["delete"]:
+    path = os.path.join(root, rel)
+    if os.path.lexists(path):
+        os.remove(path)
+        print("removed " + rel)
+    d = os.path.dirname(path)
+    while d != root and os.path.isdir(d) and not [
+            x for x in os.listdir(d) if x != "__pycache__"]:
+        for x in os.listdir(d):
+            for sub, dirs, files in os.walk(os.path.join(d, x), topdown=False):
+                for f in files:
+                    os.remove(os.path.join(sub, f))
+                os.rmdir(sub)
+        os.rmdir(d)
+        print("removed " + os.path.relpath(d, root) + "/")
+        d = os.path.dirname(d)
+mpath = os.path.join(root, "MANIFEST.json")
+if os.path.isfile(mpath):
+    with open(mpath) as f:
+        doc = json.load(f)
+    doc["files"].update(plan["manifest_set"])
+    # Drop every in-scope entry HEAD does not ship, not only this run's removals:
+    # a file removed by hand earlier is in the manifest but on neither side.
+    head = set(plan["head"])
+    for rel in list(doc["files"]):
+        if rel not in head and any(rel == top or rel.startswith(top + "/")
+                                   for top in plan["scope"]):
+            del doc["files"][rel]
+    doc["version"] = plan["version"]
+    tmp = mpath + ".tmp"
+    with open(tmp, "w") as f:
+        f.write(json.dumps(doc, indent=1, sort_keys=True) + "\n")
+    os.replace(tmp, mpath)
+    print("MANIFEST.json updated")
+'''
+
+
+def git(*args, binary=False):
+    r = subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, check=True)
+    return r.stdout if binary else r.stdout.decode()
+
+
+def head_files():
+    """{path: blob sha1} for the scope at HEAD."""
+    out = {}
+    for line in git("ls-tree", "-r", "HEAD", "--", *SCOPE).splitlines():
+        meta, path = line.split("\t", 1)
+        mode, kind, sha = meta.split()
+        if kind == "blob" and mode != "120000":
+            out[path] = sha
+    return out
+
+
+def known_blobs():
+    """Every blob reachable from HEAD: content this repo has shipped at some point."""
+    return {line.split()[0] for line in git("rev-list", "--objects", "HEAD").splitlines()}
+
+
+def head_sha256(paths):
+    return {p: hashlib.sha256(git("show", f"HEAD:{p}", binary=True)).hexdigest() for p in paths}
+
+
+def head_version():
+    return json.loads(git("show", "HEAD:src/oasis/version.json"))["version"]
+
+
+class Remote:
+    def __init__(self, user, host, key, dest):
+        self.target = f"{user}@{host}"
+        self.base = ["-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
+                     "-o", "ConnectTimeout=10", "-i", os.path.expanduser(key)]
+        self.dest = dest
+
+    def run(self, command, stdin=None):
+        r = subprocess.run(["ssh", *self.base, self.target, command],
+                           input=stdin, capture_output=True)
+        if r.returncode != 0:
+            sys.exit(f"ssh {self.target}: {command.split()[0]} failed:\n"
+                     f"{r.stderr.decode().strip()}")
+        return r.stdout.decode()
+
+    def interactive(self, command):
+        """A command on a terminal of its own: sudo asks for the password here."""
+        return subprocess.run(["ssh", "-t", *self.base, self.target, command]).returncode
+
+    def python(self, script, *args, stdin=b""):
+        # The script travels as an argument and the plan as stdin; both are
+        # quoted for the remote shell.
+        quoted = " ".join("'" + a.replace("'", "'\\''") + "'" for a in (script, *args))
+        return self.run(f"python3 -c {quoted}", stdin=stdin)
+
+    def active(self, units):
+        """The units of these running on the Pi (is-active prints a word per unit, in order)."""
+        if not units:
+            return set()
+        words = self.run("systemctl is-active " + " ".join(units) + " || true").split()
+        return {u for u, w in zip(units, words) if w == "active"}
+
+    def hashes(self):
+        return json.loads(self.python(REMOTE_HASH, self.dest, ",".join(SKIP_PARTS), *SCOPE))
+
+
+def plan(head, pi, known, force):
+    copy, delete, drifted, unknown = [], [], [], []
+    for path, sha in sorted(head.items()):
+        mine = pi.get(path)
+        if mine == sha:
+            continue
+        if mine is not None and mine not in known and not force:
+            drifted.append(path)
+        else:
+            copy.append(path)
+    for path, sha in sorted(pi.items()):
+        if path in head:
+            continue
+        if sha in known or force:
+            delete.append(path)
+        else:
+            unknown.append(path)
+    return copy, delete, drifted, unknown
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--host", required=True, help="the Pi, e.g. 192.0.2.46")
+    ap.add_argument("--user", default=os.environ.get("OASIS_PI_USER") or getpass.getuser(),
+                    help="the operator on the Pi (default: $OASIS_PI_USER, else your own name)")
+    ap.add_argument("--key", default="~/.ssh/oasis_pi")
+    ap.add_argument("--dest", default="~/oasis-station", help="the oasis tree on the Pi")
+    ap.add_argument("--dry-run", action="store_true", help="show the plan, change nothing")
+    ap.add_argument("--force", action="store_true",
+                    help="also overwrite or remove files edited on the Pi")
+    ap.add_argument("--sync", action="store_true",
+                    help="then bring the root installer worker's copy to this version (asks the Pi's sudo password)")
+    args = ap.parse_args()
+
+    dirty = git("status", "--porcelain", "--", *SCOPE).splitlines()
+    if dirty:
+        print(f"Not deployed (uncommitted, HEAD ships): {len(dirty)}")
+        for line in dirty:
+            print(f"  {line}")
+
+    remote = Remote(args.user, args.host, args.key, args.dest)
+    head = head_files()
+    version = head_version()
+    pi = remote.hashes()
+    copy, delete, drifted, unknown = plan(head, pi["files"], known_blobs(), args.force)
+
+    print(f"{args.host}: {pi['version'] or 'no version'} -> {version} "
+          f"(HEAD {git('rev-parse', '--short', 'HEAD').strip()})")
+    for label, items in (("copy", copy), ("remove", delete),
+                         ("edited on the Pi, kept (use --force)", drifted),
+                         ("not from this repo, kept (use --force)", unknown)):
+        if items:
+            print(f"{label}: {len(items)}")
+            for p in items:
+                print(f"  {p}")
+    if args.dry_run:
+        print("Dry run: nothing changed.")
+        return 0
+
+    if copy:
+        tar = git("archive", "--format=tar", "HEAD", "--", *copy, binary=True)
+        remote.run(f"mkdir -p {args.dest} && tar -xf - -C {args.dest}", stdin=tar)
+    steps = {"delete": delete, "version": version,
+             "manifest_set": head_sha256([p for p in head if p not in drifted]),
+             "head": sorted(head), "scope": SCOPE}
+    out = remote.python(REMOTE_APPLY, args.dest, stdin=json.dumps(steps).encode())
+    if out.strip():
+        print(out.rstrip())
+
+    # Verify: hash the Pi again; every file must now match HEAD except the kept ones.
+    after = remote.hashes()["files"]
+    kept = set(drifted) | set(unknown)
+    wrong = sorted(p for p in set(head) | set(after)
+                   if p not in kept and after.get(p) != head.get(p))
+    if wrong:
+        print(f"FAILED: {len(wrong)} file(s) still differ from HEAD:")
+        for p in wrong:
+            print(f"  {p}")
+        return 2
+    print(f"Verified: {len(head) - len(drifted)} files match HEAD {version}. Nothing was restarted.")
+    manifests = head_manifests()
+    units, notes = restarts(copy + delete, detect_modules(manifests), traffic_modules(manifests))
+    units, idle = running_only(units, remote.active([u for u in units if u not in CORE]))
+    for line in restart_lines(units, version != pi["version"]):
+        print(line)
+    if idle:
+        print("Not running there, left alone (the reconciler starts them with the new code): " + " ".join(idle))
+    if not units and (copy or delete):
+        print("No restart needed: reload the page.")
+    for note in notes:
+        print(f"Also: {note}")
+    if args.sync:
+        if remote.interactive(f"cd {args.dest} && bash install.sh --sync") != 0:
+            print("The sync FAILED: Setup reads SYNC NEEDED until bash install.sh --sync runs there.")
+            return 3
+    elif copy or delete:
+        print(f"Setup reads SYNC NEEDED until the worker's copy follows: run on the Pi "
+              f"`bash install.sh --sync`, or deploy with --sync.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,4 @@
+{
+  "pluto.summary": "Talk to a PlutoSDR on the Ethernet port or by USB. Installs the libiio tools and mDNS name resolution, and sets eth0 to take a LAN's DHCP address or, with a Pluto on the cable, a link-local one. A LAN cable on eth0 works as before.",
+  "pluto.title": "PlutoSDR (ADALM-Pluto, Pluto+)"
+}

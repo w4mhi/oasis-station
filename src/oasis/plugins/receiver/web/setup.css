@@ -1,0 +1,12 @@
+/* The receiver's section in Setup (setup.html). */
+@layer plugin {
+  .rx-set-note { margin: .4rem 0; font-size: var(--fs-small); color: var(--text-dim); line-height: 1.45; }
+  .rx-set-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .4rem 0; }
+  .rx-set-row input { width: 6rem; font: inherit; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: .2rem .4rem; }
+  .rx-set-msg { font-size: var(--fs-micro); color: var(--text-dim); }
+  .rx-set-msg.ok { color: var(--green); }
+  .rx-set-msg.err { color: var(--red); }
+  .rx-set-h { margin: 1rem 0 .2rem; font-size: var(--fs-small); }
+  .rx-gloss { width: 100%; max-width: 32rem; box-sizing: border-box; font: inherit; background: var(--bg); color: var(--text);
+              border: 1px solid var(--border); padding: .3rem .4rem; }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="layout.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/cards.css">
+<script type="module" src="/layout/layout.js"></script>
+</head>
+<body>
+<!-- Keep Close separate from Help on the station touchscreen. -->
+<div class="brand-bar">
+  <button type="button" class="brand-name" id="brand-reload" data-aria-label="layout.refresh.title">OASIS</button>
+  <span class="brand-ver" id="brand-ver" data-title="layout.version.title"></span>
+  <span id="brand-new"></span>
+  <span class="brand-portable" data-text="layout.portable"></span>
+  <span class="brand-sub" data-text="layout.brand.expansion"></span>
+  <div id="compact" hidden>
+    <strong id="compact-call">N0CALL</strong>
+    <span><span id="compact-utc"></span> UTC</span>
+    <span class="compact-local"><span id="compact-time"></span> <span data-text="layout.compact.local"></span></span>
+    <span id="compact-link" role="status"></span>
+    <span id="compact-battery"></span>
+    <span id="compact-health"></span>
+    <button type="button" class="sbtn busy" id="compact-alert" aria-controls="masthead" hidden></button>
+  </div>
+  <div class="brand-actions">
+    <button type="button" class="sbtn nav fold-btn" id="header-toggle" aria-controls="masthead" aria-expanded="true"></button>
+    <span class="brand-help"><a class="sbtn nav ph-help" href="/static/handbook/dashboard.html" target="_blank" rel="noopener" data-text="page.help" data-title="page.help_tip"></a></span><span class="ph-rule brand-rule"></span>
+    <button type="button" class="brand-close" id="brand-close" data-title="layout.close.title" data-aria-label="layout.close.title">&#x2715;</button>
+  </div>
+</div>
+<!-- The guardian (js/guardian.js): safety's countdown across the board, only while it has something to say. -->
+<div id="guardian" hidden></div>
+<header class="topbar" id="masthead">
+  <div class="card clk-card loc" id="clk-card" data-title="layout.clock.title">
+    <span class="clk-title" data-text="layout.clock"></span>
+    <div class="clk-utcx" id="clk-utcx" data-title="layout.clock_utc.title">
+      <div class="clk-utcx-t"><span id="clk-utcx-t">--:--</span><span class="clk-utcx-lbl">UTC</span></div>
+      <div class="clk-utcx-d" id="clk-utcx-d">&mdash;</div>
+    </div>
+    <div class="clk-zn"><span class="clk-tz" id="clk-loc-tz"></span></div>
+    <div class="clk-time" id="clk-loc-t">--:--<span class="s">:--</span></div>
+    <!-- The date under the time, as UTC's; then the station (a click edits it). -->
+    <div class="clk-d" id="clk-loc-d">&mdash;</div>
+    <div class="clk-line">
+      <button type="button" class="callsign-pill" id="callsign-pill" data-title="layout.callsign_pill.title">
+        <span class="cs-call" id="my-callsign">N0CALL</span>
+        <span class="sep-dot"></span>
+        <span class="cs-grid" id="my-grid">&mdash;</span>
+      </button>
+    </div>
+    <!-- The speaker ("slot": "clock" items: SOUND) in the clock's bottom-right, a square for the finger. -->
+    <span class="clk-items" id="clk-items"></span>
+  </div>
+  <!-- The tiles: GPS, CORE, DATA and the services, built by /layout/cards.js,
+       painted from oasis-state; CPU and the hardware assignment go to the right column. -->
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<!-- The board: the rail at the left (a button per group of panels and per
+     section of page links: rail.js, groups.js, nav.js), then the chosen panel.
+     A button's list comes out as the drawer, over the panel's left edge. -->
+<div class="board">
+  <nav class="rail" id="rail" data-aria-label="layout.nav.aria">
+    <div class="rail-set" id="rail-groups"></div>
+    <div class="rail-set" id="rail-pages"></div>
+  </nav>
+  <main class="centre">
+    <div class="panel-wrap" id="panel-wrap"></div>
+    <div class="drawer" id="drawer" hidden>
+      <div role="tablist" id="panel-tabs" data-aria-label="layout.panels.aria"></div>
+      <div id="rail-nav"></div>
+    </div>
+  </main>
+</div>
+
+<footer class="page-footer">
+  <span data-html="layout.footer.html"></span>
+</footer>
+</body>
+</html>

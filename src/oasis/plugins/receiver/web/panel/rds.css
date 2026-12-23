@@ -1,0 +1,14 @@
+/* An RDS line's mechanics (rds.js loads it): one line, a long one sliding once to its end
+   and back. Each place (MONITOR, the kiosk's card and view) sets its sizes and colours. */
+@layer plugin {
+  .cs-rds { overflow: hidden; white-space: nowrap; }
+  .cs-rds-run { display: inline-block; }
+  .cs-rds-slide { animation: cs-rds-slide 9s ease-in-out 1; }
+  @keyframes cs-rds-slide { 0%, 20% { transform: translateX(0); } 55%, 75% { transform: translateX(var(--cs-rds-dx)); }
+                            100% { transform: translateX(0); } }
+  .cs-rds-pty { font-weight: 700; }
+  .cs-rds-sep { color: var(--text-dim); }
+  .cs-rds.cs-rds-dim { color: var(--text-dim); letter-spacing: .1em; }
+  .cs-rds.cs-rds-alert { color: var(--amber); font-weight: 700; }
+  .cs-rds-tag { color: var(--text-dim); letter-spacing: .12em; }
+}

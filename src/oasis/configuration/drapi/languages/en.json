@@ -1,0 +1,5 @@
+{
+  "drapi.handbook.drapi": "DRA-Pi HAT",
+  "drapi.summary": "Brings up the DRA-Pi board (MastersComm DRA-Pi-Zero, a WM8731 sound card with PTT for your radio): its overlay in config.txt (a reboot finishes it), the codec's mixer set once to a known-good baseline, and shared capture so several programs can hear the radio. One HAT at a time: not with a DRAWS.",
+  "drapi.title": "DRA-Pi HAT (MastersComm)"
+}

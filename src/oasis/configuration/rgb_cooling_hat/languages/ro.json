@@ -1,0 +1,19 @@
+{
+  "error.rgb_cooling_hat.bad_setting": "Nesalvat: {field_text}",
+  "rgb_cooling_hat.error.fan_off": "temperatura de oprire a ventilatorului trebuie să fie sub cea de pornire, de la 35 °C.",
+  "rgb_cooling_hat.error.fan_on": "temperatura de pornire a ventilatorului este între 35 și 85 °C.",
+  "rgb_cooling_hat.error.leds": "alege din listă ce arată LED-urile.",
+  "rgb_cooling_hat.error.settings": "setările trebuie să fie un set de câmpuri.",
+  "rgb_cooling_hat.handbook.rgb-cooling-hat": "RGB Cooling HAT",
+  "rgb_cooling_hat.setup.fan_off": "Ventilator oprit la (°C)",
+  "rgb_cooling_hat.setup.fan_on": "Ventilator pornit la (°C)",
+  "rgb_cooling_hat.setup.leds": "LED-uri",
+  "rgb_cooling_hat.setup.leds.fan": "Chihlimbar cât timp merge ventilatorul",
+  "rgb_cooling_hat.setup.leds.off": "Oprite",
+  "rgb_cooling_hat.setup.leds.thermal": "După temperatură: albastru, chihlimbar, roșu",
+  "rgb_cooling_hat.setup.note": "Ventilatorul e pornit sau oprit (fără turație): pornește de la prima temperatură și se oprește din nou la a doua, ca să nu țăcăne. Ecranul mic arată procesorul, temperatura și memoria, apoi adresa stației. O schimbare se aplică în câteva secunde.",
+  "rgb_cooling_hat.setup.save": "SALVEAZĂ",
+  "rgb_cooling_hat.setup.saved": "Salvat: placa o urmează în câteva secunde.",
+  "rgb_cooling_hat.summary": "Placa Yahboom RGB Cooling HAT pe magistrala I²C: ventilatorul pornit și oprit după temperatura procesorului, cele trei LED-uri și ecranul mic cu procesorul, temperatura, memoria și adresa stației. Pornește I²C (o repornire dacă era oprit) și înlocuiește daemonul de ventilator al vechiului oasis dacă mai rulează.",
+  "rgb_cooling_hat.title": "RGB Cooling HAT"
+}

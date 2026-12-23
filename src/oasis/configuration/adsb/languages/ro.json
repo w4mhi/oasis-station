@@ -1,0 +1,8 @@
+{
+  "adsb.lead": "{placed} din {seen} aeronave",
+  "adsb.reading": "{msgs} mesaje/min",
+  "adsb.reading.hot": "{msgs} mesaje/min · suprasaturat",
+  "adsb.reading.warn": "{msgs} mesaje/min · zgomotos",
+  "adsb.summary": "Aude avioanele pe 1090 MHz cu un RTL-SDR (dump1090-fa de la FlightAware, instalat de pe internet; deocamdată doar pe Raspberry Pi). Conectează un SDR la ADS-B în STAȚIE ca să ruleze; avioanele apar în TRAFIC.",
+  "adsb.title": "Avioane ADS-B"
+}

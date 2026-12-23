@@ -1,0 +1,150 @@
+    <!-- SIGINT: the SDRs' console (RADIO until 2.232; design frozen 2026-10-16). -->
+    <div class="panel-hdr con-head cs-bar">
+      <div class="con-bar">
+        <div class="con-cell">
+          <div class="con-cell-l" data-text="layout.panel.sigint"></div>
+          <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box cs-state" id="cs-state"></span></div>
+        </div>
+        <div class="con-cell">
+          <div class="con-cell-l" data-text="receiver.cell.device"></div>
+          <div class="con-cell-v con-cell-ctl">
+            <span id="cs-dev"></span><small id="cs-dev-id"></small>
+          </div>
+        </div>
+        <div class="con-cell con-grow">
+          <div class="con-cell-l" data-text="receiver.cell.dial"></div>
+          <div class="con-cell-v con-cell-ctl"><span id="cs-dial">&mdash;</span><small id="cs-dial-band"></small></div>
+        </div>
+        <!-- SCRIBE (scribe.js), the receiver.scribe option: OPEN shows its window (this screen's);
+             START/STOP inside writes (the station's), so a stopped transcript stays to correct and SAVE. -->
+        <div class="con-cell" id="cs-scribe-cell" hidden>
+          <div class="con-cell-l" data-text="receiver.scribe.cell"></div>
+          <div class="con-cell-v con-cell-ctl"><button type="button" class="sbtn nav" id="cs-scribe-view" data-text="receiver.scribe.open"></button></div>
+        </div>
+        <div class="con-cell">
+          <div class="con-cell-l" data-text="receiver.console.service"></div>
+          <div class="con-cell-v con-cell-ctl"><button type="button" class="sbtn cancel" id="cs-power" data-text="receiver.stop"></button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <div class="cs-main">
+        <div class="cs-row cs-top">
+          <section class="con-card cs-tune" data-idle>
+            <div class="con-card-h"><b data-text="receiver.section.tune"></b>
+              <span class="cs-sp"></span><span class="cs-hint cs-tune-hint" data-text="receiver.console.tune_hint"></span><span class="cs-hint cs-idle-word"></span></div>
+            <div class="cs-b">
+              <div class="cs-freq" id="cs-freq"></div>
+              <div class="cs-tape" id="cs-tape" tabindex="0" role="slider" data-aria-label="receiver.aria.dial"><canvas id="cs-tape-cv" aria-hidden="true"></canvas></div>
+              <!-- RDS (rds.js): the station's name and what it plays, on the FM broadcast band only. -->
+              <div class="cs-rds" id="cs-rds" hidden></div>
+              <!-- DMR (dmr.js): the calls on the dial, in DMR mode. -->
+              <div class="cs-dmr-dial" id="cs-dmr-dial" hidden></div>
+            </div>
+          </section>
+          <section class="con-card cs-band">
+            <!-- MONITOR (monitor.js): MAIN the dial's history, MON / SCAN / ALL a column per channel. -->
+            <div class="con-card-h"><b data-text="receiver.monitor.title"></b>
+              <span class="seg con-seg" id="cs-mon-view"><button type="button" data-v="main" data-text="receiver.monitor.main"></button><button type="button" data-v="mon" data-text="receiver.monitor.mon"></button><button type="button" data-v="scan" data-text="receiver.heard.title"></button><button type="button" data-v="all" data-text="receiver.monitor.all"></button></span>
+              <span class="seg con-seg" id="cs-mon-slot" data-title="receiver.monitor.slot_tip"><button type="button" data-v="3" data-text="receiver.monitor.slot3"></button><button type="button" data-v="6" data-text="receiver.monitor.slot6"></button><button type="button" data-v="9" data-text="receiver.monitor.slot9"></button></span>
+              <button type="button" class="sbtn nav keep-case cs-mon-last" id="cs-mon-last" hidden data-title="receiver.monitor.last_tip"></button>
+              <span class="cs-sp"></span>
+              <span class="cs-hint cs-mon-legend" data-title="receiver.monitor.legend_tip"><i class="b"></i><span data-text="receiver.monitor.weak"></span><i class="g"></i><span data-text="receiver.monitor.ok"></span><i class="a"></i><span data-text="receiver.monitor.strong"></span></span></div>
+            <div class="cs-hist"><canvas id="cs-hist" aria-label="" data-aria-label="receiver.monitor.title"></canvas></div>
+            <div class="cs-scale cs-hscale"><span data-text="receiver.console.minus5"></span><span>-4</span><span>-3</span><span>-2</span><span>-1</span><span data-text="receiver.console.now"></span></div>
+          </section>
+        </div>
+
+        <div class="cs-row cs-fill cs-drow">
+        <!-- DMR (dmr.js): the left half of the scope's row while the mode is DMR (D's spot, 2026-10-22). -->
+        <section class="con-card cs-dmr" id="cs-dmr" hidden>
+          <div class="con-card-h"><b data-text="receiver.dmr.card"></b><span class="cs-read cs-dmr-state" id="cs-dmr-state"></span><span class="cs-sp"></span>
+            <span class="cs-hint" id="cs-dmr-names"></span><span class="cs-sp"></span><span class="cs-hint" data-text="receiver.dmr.hear"></span>
+            <span class="seg con-seg" id="cs-dmr-hear"><button type="button" data-v="1" data-text="receiver.dmr.ts1"></button><button type="button" data-v="2" data-text="receiver.dmr.ts2"></button><button type="button" data-v="both" data-text="receiver.dmr.both"></button></span></div>
+          <div class="cs-dmr-slots" id="cs-dmr-slots"></div>
+          <div class="cs-dmr-lh" data-text="receiver.dmr.last_calls"></div>
+          <div class="cs-dmr-list" id="cs-dmr-list"></div>
+        </section>
+        <!-- SCRIBE (scribe.js): the left half of the scope's row while open (D's spot; DMR's in DMR). -->
+        <section class="con-card cs-scribe" id="cs-scribe" hidden>
+          <div class="con-card-h"><b data-text="receiver.scribe.card"></b><span class="cs-read cs-scr-state" id="cs-scribe-state"></span><span class="cs-sp"></span>
+            <span class="cs-hint" data-text="receiver.scribe.hint"></span><span class="cs-sp"></span>
+            <button type="button" class="sbtn ok" id="cs-scribe-power" data-text="receiver.scribe.start"></button>
+            <button type="button" class="sbtn nav" id="cs-scribe-save" data-text="receiver.scribe.save" data-title="receiver.scribe.save_tip"></button>
+            <button type="button" class="sbtn cancel" id="cs-scribe-clear" data-text="receiver.scribe.clear" data-title="receiver.scribe.clear_tip"></button></div>
+          <div class="cs-scribe-list" id="cs-scribe-list"></div>
+        </section>
+        <section class="con-card cs-scope-card">
+          <div class="con-card-h"><b data-text="receiver.section.scope"></b><span class="seg con-seg" id="cs-spans"></span>
+            <span class="cs-hint" data-text="receiver.console.scope_hint"></span><span class="cs-sp"></span>
+            <span class="seg con-seg" id="cs-styles"></span><span class="cs-sp"></span><span class="cs-read cs-dim cs-edges"><input type="text" class="cs-edge" id="cs-edge-lo" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="9" data-title="receiver.window.lo_tip" data-aria-label="receiver.window.lo_aria"><span id="cs-edge-hi"></span></span>
+            <button type="button" class="cs-bulb" id="cs-fall-bulb" aria-pressed="true" data-title="receiver.bulb.fall_tip" data-aria-label="receiver.bulb.fall_tip"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.1V12h4v-1.2c0-.4.2-.8.6-1.1A4.5 4.5 0 0 0 8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 13.5h4M6.8 15h2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button></div>
+          <div class="cs-scope" id="cs-scope">
+            <div class="cs-flags" id="cs-flags"></div>
+            <canvas id="cs-trace"></canvas>
+            <canvas id="cs-fall"></canvas>
+            <canvas id="cs-fall-axis" aria-hidden="true"></canvas>
+            <div class="cs-msg" id="cs-msg" hidden><b id="cs-msg-title"></b><span id="cs-msg-body"></span></div>
+          </div>
+        </section>
+        </div>
+
+        <div class="cs-row cs-bottom">
+          <section class="con-card cs-mode" data-idle>
+            <div class="con-card-h"><b data-text="receiver.section.mode"></b></div>
+            <div class="cs-b"><span class="seg con-seg cs-cols2" id="cs-modes"></span></div>
+          </section>
+          <section class="con-card cs-filters" data-idle>
+            <div class="con-card-h"><b data-text="receiver.section.band"></b></div>
+            <div class="cs-b"><span class="seg con-seg cs-stack" id="cs-aband"></span></div>
+          </section>
+          <section class="con-card cs-filters" data-idle>
+            <div class="con-card-h"><b data-text="receiver.section.sound"></b></div>
+            <div class="cs-b"><span class="seg con-seg cs-stack" id="cs-deemph"></span></div>
+          </section>
+          <div class="cs-col cs-meters">
+            <section class="con-card" data-idle>
+              <div class="con-card-h"><b data-text="receiver.section.signal"></b><span class="cs-read" id="cs-sig"></span><span class="cs-sp"></span><span class="cs-hint" id="cs-open"></span><span class="cs-hint cs-idle-word"></span></div>
+              <div class="cs-b"><div class="cs-grab"><span class="cs-lamps cs-tall" id="cs-sig-lamps"></span>
+                <input type="range" class="cs-grab-in" id="cs-sql-in" min="0" max="60" step="2" value="0" data-aria-label="receiver.aria.squelch"></div>
+                <div class="cs-scale"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span></div></div>
+            </section>
+            <section class="con-card" data-idle>
+              <div class="con-card-h"><b data-text="receiver.console.squelch"></b><span class="cs-sp"></span><span class="cs-hint" data-text="receiver.console.squelch_dsp"></span><span class="cs-hint cs-idle-word"></span></div>
+              <div class="cs-b"><div class="cs-knob">
+                <button type="button" class="nudge cs-nudge" data-k="sql" data-by="-1" data-aria-label="receiver.aria.sql_down">&minus;</button>
+                <span class="cs-lamps" id="cs-sql-lamps"></span>
+                <button type="button" class="nudge cs-nudge" data-k="sql" data-by="1" data-aria-label="receiver.aria.sql_up">+</button>
+                <span class="cs-read" id="cs-sql"></span></div></div>
+            </section>
+            <section class="con-card cs-levels" data-idle>
+              <div class="con-card-h"><b data-text="receiver.console.gain"></b><span class="cs-sp"></span><span class="cs-hint" id="cs-input" data-title="receiver.console.input_tip"></span><span class="cs-hint cs-idle-word"></span></div>
+              <div class="cs-b">
+                <div class="cs-grp">
+                  <div class="cs-knob"><button type="button" class="nudge" data-k="gain" data-by="-1" data-aria-label="receiver.aria.gain">&minus;</button><span class="cs-lamps" id="cs-gain-lamps"></span>
+                    <button type="button" class="nudge" data-k="gain" data-by="1" data-aria-label="receiver.aria.gain">+</button><span class="cs-read" id="cs-gain"></span></div></div>
+              </div>
+            </section>
+            <section class="con-card cs-volume">
+              <div class="con-card-h"><b data-text="receiver.console.volume_here"></b></div>
+              <div class="cs-b">
+                <div class="cs-knob"><button type="button" class="nudge" data-k="vol" data-by="-1" data-aria-label="receiver.aria.vol_down">&minus;</button><span class="cs-lamps" id="cs-vol-lamps"></span>
+                  <button type="button" class="nudge" data-k="vol" data-by="1" data-aria-label="receiver.aria.vol_up">+</button><span class="cs-read" id="cs-vol"></span></div>
+              </div>
+            </section>
+          </div>
+          <div class="cs-half">
+            <section class="con-card">
+              <div class="con-card-h"><b data-text="receiver.section.audio"></b><span class="cs-read cs-dim" id="cs-aud-state"></span><span class="cs-sp"></span>
+                <button type="button" class="sbtn ok" id="cs-listen" aria-pressed="false" data-text="receiver.hear" data-title="receiver.hear_tip"></button>
+                <button type="button" class="cs-bulb" id="cs-eq-bulb" aria-pressed="true" data-title="receiver.bulb.eq_tip" data-aria-label="receiver.bulb.eq_tip"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.1V12h4v-1.2c0-.4.2-.8.6-1.1A4.5 4.5 0 0 0 8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 13.5h4M6.8 15h2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button></div>
+              <div class="cs-b">
+                <div class="cs-eq-lamps" id="cs-eq"></div>
+                <div class="cs-scale cs-eq-scale" id="cs-eq-scale"><span></span><span></span><span></span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,30 @@
+/* ICS-213 General Message (US pack). */
+@layer plugin {
+  .fg-gap { margin-bottom: .6rem; }
+  .g-subj { grid-template-columns: 2fr 1fr 1fr; }
+  @media (max-width: 560px) { .g2, .g3, .g4, .g-subj { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 360px) { .g2, .g3, .g4, .g-subj { grid-template-columns: 1fr; } }
+
+  .fld textarea { min-height: 120px; }
+  .fld textarea.reply-area { min-height: 100px; }
+
+  .fld input[type="date"] { color-scheme: dark; }
+
+  .save-ts { font-size: var(--fs-micro); color: var(--text-dim); opacity: .6; margin-top: .25rem; }
+  .inst-note strong { color: var(--text); }
+
+  /* The fallback print only: Print fills the FEMA PDF, and this styles the page
+     when pdf-lib or the template is missing. */
+  @media print {
+    @page { size: letter portrait; margin: .5in; }
+    body { background: #fff; color: #000; font-size: 9pt; padding: 0; }
+    .wrap { max-width: 100%; }
+    .actions, .inst { display: none !important; }
+    .sec { border: 1px solid #999; border-radius: 0; background: #fff; padding: .3rem .5rem; margin-bottom: .3rem; }
+    .form-title { color: #000; font-size: 11pt; }
+    .sec-lbl { color: #555; }
+    .fld label { color: #555; }
+    .fld input, .fld textarea { background: #fff; color: #000; border: none; border-bottom: 1px solid #aaa; border-radius: 0; padding: 1px 0; }
+    .fld textarea { overflow: hidden; resize: none; min-height: 0; }
+  }
+}

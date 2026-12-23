@@ -1,0 +1,71 @@
+/* OASIS buttons: how every button looks. css/common.css imports this INTO @layer
+   common, so no @layer wrapper here: a nested layer loses to every common.css rule.
+   Pages place a button (margin, width, flex), never colour or size it. */
+  button { font-family: inherit; }
+
+  button[disabled], button:disabled { opacity: .45; cursor: not-allowed; }
+
+  button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  /* BUTTONS (decided 2026-10-01). Two classes by where a button sits: .sbtn in
+     a row (shrinks to fit), .ctl-btn in a card (a fixed 7.5rem, so a card's
+     controls line up). One font and size for both. The colour is the button's
+     ROLE, and every button names one (tests/test_buttons.py). Three colours,
+     never white nor amber (decided 2026-10-07; nav was white):
+
+       .ok      green   commits or starts something: SAVE, SCAN, PAIR, SEND
+       .cancel  red     discards, stops or removes: CANCEL, NO, REMOVE, CLEAR
+       .close   blue    closes a box and changes nothing: CLOSE, DISMISS
+       .nav     blue    goes somewhere, or changes only what you see: BACK,
+                        EDIT, LOAD into the form, PRINT (the colour of links)
+       .busy    amber   moves a team on while it is at work there (SURVEY's DONE and
+                        CLEAR: the maintainer's choice, 2026-11-06, overruling "never
+                        amber" for this one role: a row of amber buttons is who is busy)
+
+     Disabled is grey and dimmed whatever its role, with no hover. A toggle that
+     is on (aria-pressed) is FILLED in its role's colour, dark text on it, as a
+     chosen filter pill is (decided 2026-10-07; it was an amber outline, which
+     read as a warning). A button whose word changes (LISTEN, STOP) is not a
+     toggle: its role is its next action. Hover is derived from the button's
+     own colour, never a literal. */
+  .sbtn, .ctl-btn {
+    font-family: var(--mono);
+    font-size: var(--fs-small);
+    letter-spacing: .04em;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;                              /* HELP and PAGE are links */
+  }
+  .sbtn { padding: 2px 8px; }
+  /* Folds what is under it (js/fold.js): » turned to point up while open, down while folded. */
+  .sbtn.fold-btn::before { content: '\bb'; display: inline-block; transform: rotate(90deg); }
+  .sbtn.fold-btn[aria-expanded="true"]::before { transform: rotate(-90deg); }
+  /* Every button's word in capitals (the maintainer, 2026-10-23): CLEAR wherever it is, from
+     whatever the language file says. A word holding a unit keeps its case (.keep-case: -3 dB). */
+  .sbtn, .ctl-btn { text-transform: uppercase; }
+  :is(.sbtn, .ctl-btn).keep-case { text-transform: none; }
+
+  .ctl-btn {
+    padding: 0; flex: 0 0 auto; width: 7.5rem; height: 1.7rem;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ctl-btn[hidden] { display: none; }
+
+  :is(.sbtn, .ctl-btn).ok { color: var(--green); --btn: var(--green); }
+  :is(.sbtn, .ctl-btn).close { color: var(--blue); --btn: var(--blue); }
+  :is(.sbtn, .ctl-btn).nav { color: var(--blue); --btn: var(--blue); }
+  :is(.sbtn, .ctl-btn).busy { color: var(--amber); --btn: var(--amber); }
+  /* Last, so it wins on equal weight: a button waiting for its second press
+     (js/two-press.js sets data-armed) is red whatever its role. */
+  :is(.sbtn, .ctl-btn):is(.cancel, [data-armed]) { color: var(--red); --btn: var(--red); }
+
+  :is(.sbtn, .ctl-btn):hover:not(:disabled) { background: color-mix(in srgb, currentColor 14%, transparent); }
+  :is(.sbtn, .ctl-btn)[aria-pressed="true"]:not(:disabled) { color: var(--bg); background: var(--btn, var(--text));
+                                                             border-color: var(--btn, var(--text)); }
+  :is(.sbtn, .ctl-btn)[aria-pressed="true"]:hover:not(:disabled) { background: color-mix(in srgb, var(--btn, var(--text)) 82%, var(--bg)); }
+  /* Dimming and the cursor are every button's (button:disabled, above). */
+  :is(.sbtn, .ctl-btn):disabled { color: var(--text-dim); }

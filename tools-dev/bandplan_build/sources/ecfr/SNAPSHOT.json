@@ -1,0 +1,19 @@
+{
+  "_comment": "Snapshot of 47 CFR 97.301 and 97.305 from the eCFR versioner API. The offline fallback for scripts/build-band-plan.py: used when the box has never fetched and has no network. Refresh with build-band-plan.py --update-snapshot. US Government work, public domain.",
+  "title": 47,
+  "as_of": "2026-09-15",
+  "fetched_at": "2026-09-17T01:12:27Z",
+  "endpoint": "https://www.ecfr.gov/api/versioner/v1/full/{as_of}/title-47.xml?part=97&section={section}",
+  "sections": {
+    "97.301": {
+      "file": "97.301.xml",
+      "bytes": 31314,
+      "sha256": "f7bf74e85f0ac9f138f14b7a53eb54dd7661eed9d88a0366d21b4676c34828c9"
+    },
+    "97.305": {
+      "file": "97.305.xml",
+      "bytes": 14200,
+      "sha256": "6a2d020aa64ab238e6eaac44827181d7800f100d85922bedd0c2357032e289e6"
+    }
+  }
+}

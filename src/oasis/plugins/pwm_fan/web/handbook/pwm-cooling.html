@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWM Cooling · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>PWM Cooling</h1>
+  <p class="lede">Any fan the Pi itself can drive by speed: the Pi 5's own fan connector, or a fan on a GPIO pin, on a temperature curve you choose.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>A Pi 5's fan, or a PWM fan wired to the header, can run faster or slower with the CPU's temperature. This
+    feature writes that curve into the Pi's boot configuration. From the next boot the Pi's own system runs the fan,
+    with or without OASIS: a stopped station still cools.</p>
+  <p>There is no program of its own: nothing shows under DIAG's services. You choose where the fan is and a preset;
+    the rest happens at boot. It is offered on a 64-bit Raspberry Pi only.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <p>In <a href="/static/handbook/setup.html">SETUP</a>, under
+    <b class="ui" data-key="setup.group.station">Machine · cooling, clock</b>. Click its name for its settings.</p>
+  <figure class="shot" data-legend="legend-setup">
+    <div class="frame">
+      <img src="img/pwm-setup.jpg" alt="SETUP with PWM Cooling chosen on a Pi 5: the fan on the Pi 5's connector, the Cool preset and its four steps" data-taken="2.303.4" data-screen="plugins/pwm_fan/web">
+      <a class="mk" data-n="1" href="#u1" style="left:43.5%;top:5.5%">1</a>
+      <a class="mk" data-n="2" href="#u2" style="left:83%;top:45%">2</a>
+      <a class="mk" data-n="3" href="#u3" style="left:59.5%;top:61%">3</a>
+      <a class="mk" data-n="4" href="#u4" style="left:59.5%;top:71%">4</a>
+      <a class="mk" data-n="5" href="#u5" style="left:65%;top:81%">5</a>
+      <a class="mk" data-n="6" href="#u6" style="left:11.5%;top:91%">6</a>
+    </div>
+    <figcaption>PWM Cooling on a Pi 5, the Cool preset. <a href="img/pwm-setup.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-setup">
+    <li data-n="1" id="u1"><span class="num">1</span><span><b class="ui ok" data-key="setup.state.installed">Installed</b>; on a Pi with no fan connector, <b class="ui warn" data-key="setup.state.needs_setup">Needs setup</b> until you choose the fan's pin.</span></li>
+    <li data-n="2" id="u2"><span class="num">2</span><span>How it works: four steps, each dropping back 5 °C lower; a change takes a reboot.</span></li>
+    <li data-n="3" id="u3"><span class="num">3</span><span><b class="ui" data-key="pwm_fan.setup.where">The fan is on</b>: <b class="ui" data-key="pwm_fan.setup.where.pi5">The Pi 5's fan connector</b>, or a GPIO pin. A pin another installed feature uses is listed but cannot be chosen.</span></li>
+    <li data-n="4" id="u4"><span class="num">4</span><span><b class="ui" data-key="pwm_fan.setup.preset">Preset</b>: the curve.</span></li>
+    <li data-n="5" id="u5"><span class="num">5</span><span>The preset's four steps: from each temperature, the fan's speed.</span></li>
+    <li data-n="6" id="u6"><span class="num">6</span><span><b class="ui ok" data-key="pwm_fan.setup.save">SAVE</b>.</span></li>
+  </ol>
+  <p>DIAG's <a href="/static/handbook/diag.html#host">HOST</a> view shows what the Pi will load under
+    <b class="ui" data-key="diag.host.sec.boot">BOOT CONFIG</b>: <b class="ui" data-key="diag.host.fan_curve">fan curve</b>
+    for the Pi 5's connector, or the fan's own line for a pin.</p>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="pwm_fan.setup.where.hardware">(hardware PWM)</b></td><td>GPIO 12, 13, 18 or 19: the Pi's own PWM.</td></tr>
+    <tr><td><b class="ui" data-key="pwm_fan.setup.where.gpio">(software PWM)</b></td><td>Any other pin: the system makes the PWM itself. It works the same for a fan.</td></tr>
+    <tr><td><b class="ui" data-key="pwm_fan.setup.where.held">held by</b></td><td>That pin belongs to an installed feature (a board, a HAT).</td></tr>
+    <tr><td><b class="ui" data-key="pwm_fan.preset.quiet">Quiet: the Pi 5 firmware's own curve</b></td><td>50, 60, 67.5 and 75 °C. The default.</td></tr>
+    <tr><td><b class="ui" data-key="pwm_fan.preset.cool">Cool: on from 35 °C</b></td><td>As Quiet, its first step at 35 °C.</td></tr>
+    <tr><td><b class="ui" data-key="pwm_fan.preset.max">Max: earlier and faster</b></td><td>35, 45, 55 and 65 °C, the last at full speed.</td></tr>
+  </table>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-pi5">Cool a Pi 5 with its own fan</h3>
+  <ol class="steps">
+    <li>In <a href="/static/handbook/setup.html#howto-install">SETUP</a>, tick PWM Cooling and press
+      <b class="ui ok" data-key="setup.queue.run">INSTALL</b>.
+      <span class="see">on a Pi 5 the fan connector is chosen for you, with the Quiet preset.</span></li>
+    <li>To change the preset, open its settings, choose, press <b class="ui ok" data-key="pwm_fan.setup.save">SAVE</b>.
+      <span class="see"><b class="ui" data-key="pwm_fan.setup.saved_reboot">Saved: the fan follows it after a reboot (REBOOT below).</b></span></li>
+    <li>Press <b class="ui bad" data-key="setup.reboot">REBOOT</b> when it suits you.</li>
+  </ol>
+  <h3 id="howto-gpio">Run a fan on a GPIO pin</h3>
+  <ol class="steps">
+    <li>Wire the fan's PWM lead to the pin (a 4-wire PWM fan, or a HAT that switches the fan from a pin).</li>
+    <li>Install PWM Cooling; it reads <b class="ui warn" data-key="setup.state.needs_setup">Needs setup</b>.</li>
+    <li>In its settings, choose the pin under <b class="ui" data-key="pwm_fan.setup.where">The fan is on</b>, a preset,
+      then <b class="ui ok" data-key="pwm_fan.setup.save">SAVE</b> and <b class="ui bad" data-key="setup.reboot">REBOOT</b>.</li>
+  </ol>
+  <h3 id="howto-52pi">Run the 52Pi EP-0152's fan</h3>
+  <ol class="steps">
+    <li>The EP-0152's fan is on GPIO 14. Choose <b>GPIO 14 (software PWM)</b> under
+      <b class="ui" data-key="pwm_fan.setup.where">The fan is on</b>, a preset, then SAVE and REBOOT.
+      <span class="see">the fan follows the curve. The HAT's LEDs and screen stay dark: they need the 52Pi Fan HAT
+      (EP-0152) feature, which runs the same fan on its own. Choose one of the two.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"Not saved: GPIO … is held by …"</div>
+    <p>Another installed feature uses that pin. Choose another, or remove that feature first.</p></div>
+  <div class="trouble"><div class="sym">The install stops: "config.txt already runs a fan on GPIO …"</div>
+    <p>Something else in the boot configuration drives a fan on that pin (the 52Pi Fan HAT feature, or a line added by
+      hand). Two drivers must never run one fan: choose another pin, or take the other one away.</p></div>
+  <div class="trouble"><div class="sym">The fan does not follow the new preset</div>
+    <p>The curve loads at boot only. SETUP shows <b class="ui warn" data-key="setup.box.reboot">REBOOT</b>: press it
+      when it suits you.</p></div>
+  <div class="trouble"><div class="sym">After choosing GPIO 14, the L76X or the DRA-Pi will not install</div>
+    <p>GPIO 14 is the serial port's transmit line, which the L76X needs, and both installs stop on a fan there. Run the
+      fan on another pin.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="pwm_fan.setup.where">The fan is on</b></td><td><b class="ui" data-key="pwm_fan.setup.where.none">Not chosen</b>, <b class="ui" data-key="pwm_fan.setup.where.pi5">The Pi 5's fan connector</b> (a Pi 5 only, chosen for you there) or GPIO 2 to 27.</td></tr>
+    <tr><td><b class="ui" data-key="pwm_fan.setup.preset">Preset</b></td><td>Quiet, Cool or Max.</td></tr>
+  </table>
+  <p>A change of either takes a reboot.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>OASIS never reboots on its own: the new curve waits for your REBOOT.</li>
+    <li>Removing the feature takes its lines out; after the next reboot the Pi's own default behaviour returns.</li>
+    <li>The fan cools; the station's safety service still watches the temperature on its own (see
+      <a href="/static/handbook/safety-battery.html#limits">Safety and the battery</a>).</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "id": "nwr",
+  "kind": "radio",
+  "group": "services",
+  "countries": [
+    "US"
+  ],
+  "linux_only": true,
+  "install": "oasis.plugins.nwr.install:install",
+  "remove": "oasis.plugins.nwr.install:remove",
+  "apt": [
+    "multimon-ng"
+  ],
+  "refresh": "oasis.plugins.nwr.install:refresh",
+  "routes": "oasis.plugins.nwr.routes:bp",
+  "access": {
+    "POST /api/nwr/settings": "master",
+    "POST /api/nwr/test": "master",
+    "POST /api/nwr/ack": "open"
+  },
+  "needs": [
+    "radio",
+    "traffic",
+    "country:us"
+  ],
+  "system_python": {
+    "numpy": "python3-numpy"
+  },
+  "panels": [
+    "weather"
+  ],
+  "connect_ports": [
+    8089
+  ],
+  "capabilities": [
+    "nwr"
+  ],
+  "services": {
+    "nwr": {
+      "units": [
+        "oasis-nwr"
+      ],
+      "files": [
+        "/etc/default/oasis-nwr"
+      ],
+      "configure": "nwr-configure",
+      "flow": "nwr.flow",
+      "panel": "weather"
+    }
+  },
+  "helpers": {
+    "nwr-configure": {
+      "source": "nwr-configure",
+      "args": "*",
+      "_why": "Writes /etc/default/oasis-nwr: which radio (an RTL-SDR by serial, or the Pluto) the weather watch listens with."
+    }
+  },
+  "publishes": {
+    "activity": [
+      "nwr.flow"
+    ],
+    "calls": [
+      "nwr.channel",
+      "nwr.test"
+    ],
+    "retained": [
+      "nwr.alerts"
+    ]
+  },
+  "speaks": [
+    {
+      "kind": "nwr",
+      "module": "/plugins/nwr/speak.js",
+      "kiosk_text": true
+    }
+  ],
+  "traffic": {
+    "source": "oasis.plugins.nwr.traffic:Source"
+  },
+  "handbook": [
+    {
+      "page": "weather.html",
+      "group": "messages",
+      "order": 20
+    }
+  ]
+}

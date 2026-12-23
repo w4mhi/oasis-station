@@ -1,0 +1,88 @@
+/* MONITOR in the display area (view.js): the dial, RDS, the scope, SIGNAL, TUNE; LISTEN and the
+   SQL and VOL sliders at the side; a sheet for MEMORY and MODE. Boxes sized by the screen's height (--u), words by the cards' sizes (--k-fs-*). */
+@layer plugin {
+  .k-mv { --u: calc(100vh / 30); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto; column-gap: calc(.6 * var(--u)); row-gap: calc(.35 * var(--u)); }
+  /* The dial. */
+  .k-mv .mv-dial { grid-column: 1; display: flex; align-items: baseline; gap: calc(.5 * var(--u)); min-width: 0; }
+  .k-mv .mv-fq { font-size: calc(2.2 * var(--u)); font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .k-mv .mv-mode { font-size: var(--k-fs-val); font-weight: 700; }
+  .k-mv .mv-keys { margin-left: auto; display: flex; gap: 6px; align-self: center; }
+  .k-mv .mv-key { cursor: pointer; display: flex; flex-direction: column; justify-content: center; min-width: calc(4.6 * var(--u));
+    max-width: calc(7 * var(--u)); height: calc(2 * var(--u)); padding: 0 calc(.4 * var(--u));
+    border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--border)); border-bottom-width: 4px; border-radius: 5px; background: var(--panel-2); }
+  .k-mv .mv-key:active { background: color-mix(in srgb, var(--blue) 18%, var(--panel-2)); }
+  .k-mv .mv-key em { font-style: normal; font-size: var(--k-fs-src); letter-spacing: .08em; color: var(--blue); font-weight: 700; }
+  .k-mv .mv-key b { font-size: var(--k-fs-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* RDS: MONITOR's rds.js writes the line (its mechanics rds.css); the sizes here. */
+  .k-mv .mv-rds { grid-column: 1; min-width: 0; min-height: calc(.9 * var(--u)); }
+  .k-mv .cs-rds { font-size: var(--k-fs-line); color: var(--text); }
+  .k-mv .cs-rds-pty { color: var(--blue); }
+  .k-mv .cs-rds.cs-rds-dim { font-size: var(--k-fs-src); }
+  .k-mv .cs-rds.cs-rds-alert { white-space: normal; }
+  .k-mv .cs-rds-tag { font-size: var(--k-fs-src); }
+  /* The scope: MONITOR's trace; a tap tunes. */
+  .k-mv .mv-scope { grid-column: 1; grid-row: 3; position: relative; min-height: 0; border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+  .k-mv .mv-scope canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  .k-mv .mv-hint { position: absolute; top: 4px; right: 6px; font-size: var(--k-fs-src); color: var(--text-dim); letter-spacing: .06em; pointer-events: none; }
+  .k-mv .mv-edge { position: absolute; bottom: 2px; font-size: var(--k-fs-src); color: var(--text-dim); pointer-events: none; }
+  .k-mv .mv-edge.lo { left: 6px; }
+  .k-mv .mv-edge.hi { right: 6px; }
+  /* SIGNAL · SQUELCH: the card's lamps; a lamp tapped is the squelch. */
+  .k-mv .mv-sig { grid-column: 1; grid-row: 4; display: flex; align-items: center; gap: 8px; font-size: var(--k-fs-line); color: var(--text-dim); }
+  .k-mv .mv-sig-k { white-space: nowrap; letter-spacing: .06em; }
+  .k-mv .mv-sig-l { position: relative; flex: 1; display: flex; gap: 2px; height: calc(.9 * var(--u)); cursor: pointer; }
+  .k-mv .mv-sig-l::before { content: ""; position: absolute; inset: -8px 0; }
+  .k-mv .mv-sig-l i { flex: 1; min-width: 0; background: color-mix(in srgb, var(--border) 60%, transparent); border-radius: 1px; }
+  .k-mv .mv-sig-l i.b { background: var(--blue); }
+  .k-mv .mv-sig-l i.g { background: var(--green); }
+  .k-mv .mv-sig-l i.a { background: var(--amber); }
+  .k-mv .mv-sig-l i.q { opacity: .3; }
+  .k-mv .mv-sqmk { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--blue); pointer-events: none; }
+  .k-mv .mv-sig-v { color: var(--text); white-space: nowrap; }
+  .k-mv .mv-sig.open .mv-sig-v { color: var(--green); }
+  /* TUNE: − / + by the step chosen. */
+  .k-mv .mv-tune { grid-column: 1; grid-row: 5; display: grid; grid-template-columns: calc(3 * var(--u)) repeat(6, minmax(0, 1fr)) calc(3 * var(--u)); gap: 5px; }
+  .k-mv :is(.mv-pm, .mv-step) { cursor: pointer; height: calc(1.9 * var(--u)); display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border); border-radius: 5px; background: var(--panel-2); font-weight: 700; font-size: var(--k-fs-line); }
+  /* − and +: blue keys on a faint blue, as the cards' (the maintainer, 2026-10-25), apart from the steps. */
+  .k-mv .mv-pm { font-size: calc(1.2 * var(--u)); border-bottom-width: 4px; color: var(--blue);
+    border-color: color-mix(in srgb, var(--blue) 55%, var(--border)); background: color-mix(in srgb, var(--blue) 12%, var(--panel-2)); }
+  .k-mv :is(.mv-pm, .mv-step):active { background: color-mix(in srgb, var(--blue) 18%, var(--panel-2)); }
+  .k-mv .mv-step.on { background: var(--green-dim); border-color: var(--accent); }
+  /* The side: LISTEN, then SQL and VOL as tall sliders. */
+  .k-mv .mv-side { grid-column: 2; grid-row: 1 / 6; display: flex; flex-direction: column; gap: calc(.4 * var(--u)); }
+  .k-mv .mv-listen svg { width: 1em; height: 1em; margin-right: .4em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .k-mv .mv-sls { flex: 1; min-height: 0; display: flex; gap: calc(.4 * var(--u)); justify-content: center; }
+  .k-mv .mv-sl { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: var(--k-fs-src); font-weight: 700;
+    letter-spacing: .06em; color: var(--blue); }
+  .k-mv .mv-sl-v { color: var(--text); font-size: var(--k-fs-line); }
+  .k-mv .mv-tr { --kh: calc(.55 * var(--u)); flex: 1; min-height: 0; width: calc(2.3 * var(--u)); position: relative; touch-action: none; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 6px; background: var(--panel-2); overflow: hidden; }
+  .k-mv .mv-f { position: absolute; left: 0; right: 0; bottom: 0; }
+  .k-mv [data-sl="sql"] .mv-f { background: color-mix(in srgb, var(--blue) 60%, var(--panel-2)); }
+  .k-mv [data-sl="vol"] .mv-f { background: color-mix(in srgb, var(--accent) 60%, var(--panel-2)); }
+  .k-mv .mv-k { position: absolute; left: 3px; right: 3px; height: var(--kh); border-radius: 3px; background: var(--text); box-shadow: 0 0 0 2px var(--panel); }
+  /* A sheet over the view: MEMORY's list or MODE's keys. */
+  .k-mv .mv-sheet { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; gap: calc(.3 * var(--u));
+    background: var(--panel); border: 1px solid var(--blue); border-radius: 6px; padding: calc(.4 * var(--u)); }
+  .k-mv .mv-sheet[hidden] { display: none; }
+  .k-mv .mv-sheet-h { display: flex; align-items: center; }
+  .k-mv .mv-sheet-h b { color: var(--blue); letter-spacing: .1em; font-size: var(--k-fs-name); }
+  .k-mv .mv-sheet-h .sbtn { margin-left: auto; }
+  .k-mv .mv-sheet-b { flex: 1; min-height: 0; overflow-y: auto; }
+  .k-mv .mv-group { position: sticky; top: 0; background: var(--panel); color: var(--blue); font-size: var(--k-fs-src); font-weight: 600;
+    letter-spacing: .12em; padding: calc(.25 * var(--u)) 0; border-bottom: 1px solid var(--border); }
+  .k-mv .mv-row { cursor: pointer; }
+  .k-mv .mv-mem-row { display: grid; grid-template-columns: calc(4.5 * var(--u)) minmax(0, 1fr) auto; gap: calc(.4 * var(--u)); align-items: baseline;
+    padding: calc(.35 * var(--u)) calc(.3 * var(--u)); border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); font-size: var(--k-fs-line); }
+  .k-mv .mv-mem-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+  .k-mv .mv-mem-row i { font-style: normal; color: var(--text-dim); font-size: var(--k-fs-src); }
+  .k-mv .mv-row.on { background: var(--green-dim); }
+  .k-mv .mv-row:active { background: color-mix(in srgb, var(--blue) 18%, var(--panel)); }
+  .k-mv .mv-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(.4 * var(--u)); }
+  .k-mv .mv-modebtn { height: calc(2.6 * var(--u)); display: flex; align-items: center; justify-content: center; font-weight: 700;
+    font-size: var(--k-fs-val); border: 1px solid var(--border); border-bottom-width: 4px; border-radius: 6px; background: var(--panel-2); }
+  .k-mv .mv-modebtn.on { border-color: var(--accent); }
+  .k-mv .k-empty { font-size: var(--k-fs-line); color: var(--text-dim); padding: calc(.5 * var(--u)); }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="files.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<style>
+.breadcrumb {
+  font-size: var(--fs-label);
+  color: var(--text-dim);
+  margin-bottom: .9rem;
+  word-break: break-all;
+}
+.breadcrumb a { color: var(--blue); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb span { color: var(--text-dim); margin: 0 .25rem; }
+
+.entry-list { list-style: none; padding: 0; margin: 0; }
+.entry-list li {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .4rem .6rem;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-base);
+}
+.entry-list li:last-child { border-bottom: none; }
+.entry-list li:hover { background: var(--panel); border-radius: 5px; }
+
+.entry-icon { flex-shrink: 0; width: 1.2rem; display: inline-flex;
+              align-items: center; justify-content: center; color: var(--text-dim); }
+.entry-dir .entry-icon { color: var(--blue); }
+.breadcrumb svg { vertical-align: -2px; }
+.entry-name { flex: 1; }
+.entry-name a { color: var(--text); text-decoration: none; }
+.entry-name a:hover { color: var(--accent); }
+.entry-dir a { color: var(--blue); }
+.entry-meta { font-size: var(--fs-small); color: var(--text-dim); white-space: nowrap; }
+
+#status { font-size: var(--fs-base); color: var(--text-dim); padding: .5rem 0; }
+
+.filter-row { display: flex; gap: .5rem; margin-bottom: .75rem; }
+.filter-row input {
+  flex: 1; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 5px; color: var(--text); font-family: var(--mono);
+  font-size: var(--fs-base); padding: .35rem .6rem;
+}
+.filter-row input:focus { outline: none; border-color: var(--green-dim); }
+.filter-clear {
+  background: transparent; border: 1px solid var(--border); color: var(--text-dim);
+  font-family: var(--mono); font-size: var(--fs-control); padding: .35rem .65rem;
+  border-radius: 5px; cursor: pointer; display: none;
+}
+.filter-clear:hover { color: var(--accent); border-color: var(--green-dim); }
+</style>
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" id="page-title" data-text="files.heading"></h1>
+      <span class="ph-sub" id="page-sub"></span>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+<div class="sec">
+  <div class="breadcrumb" id="breadcrumb"></div>
+  <div class="filter-row" id="filterRow" style="display:none">
+    <input type="text" id="filterInput" data-placeholder="files.filter.placeholder" autocomplete="off" spellcheck="false">
+    <button type="button" class="filter-clear" id="filterClear" data-title="files.filter_clear.title">&#x2715;</button>
+  </div>
+  <div id="status" data-text="files.status.loading"></div>
+  <ul class="entry-list" id="entry-list"></ul>
+</div>
+</div>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="/files/files.js"></script>
+</body>
+</html>

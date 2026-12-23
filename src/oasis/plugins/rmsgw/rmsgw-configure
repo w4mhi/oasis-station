@@ -1,0 +1,156 @@
+#!/usr/bin/python3
+"""rmsgw-configure: the RMS gateway's files for the port it is on. Run as root
+by the reconciler before each start, with ax25-configure's arguments; it runs
+ax25-configure first (the port's axports line, with the gateway's callsign):
+
+  /etc/rmsgw/gateway.conf      GWCALL, GRIDSQUARE and the paths (upstream's template names files that do not exist)
+  /etc/rmsgw/channels.xml      the channel on this port (root:rmsgw 0640: rmsgw reads the password)
+  /etc/rmsgw/banner            the welcome a caller reads (upstream's names N0CALL in A-town)
+  /etc/rmsgw/sysop.xml         the sysop record ACI sends (0600)
+  /etc/ax25/oasis-ax25d.conf   ax25d's own file: Debian's ax25d.conf ships examples for ports that do not exist
+
+The gateway's settings are the operator's data/rmsgw/settings.json (its path
+is written in at install), read as JSON only. A root-owned copy: it imports
+nothing from the operator's tree.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from xml.sax.saxutils import escape
+
+SETTINGS = "@SETTINGS@"
+AX25_CONFIGURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ax25-configure")
+CALL = re.compile(r"^[A-Z0-9]{3,6}-([1-9]|1[0-5])$")          # the gateway's: an SSID always
+PORT = re.compile(r"^[a-z0-9]{1,10}$")
+HEAD = "# Written by OASIS (rmsgw-configure) before each start of the gateway; edits are replaced.\n"
+
+
+def gateway_conf(call, grid):
+    return HEAD + "".join(f"{k}={v}\n" for k, v in (
+        ("GWCALL", call), ("GRIDSQUARE", grid), ("CHANNELFILE", "/etc/rmsgw/channels.xml"),
+        ("BANNERFILE", "/etc/rmsgw/banner"), ("LOGFACILITY", "LOCAL0"), ("LOGMASK", "INFO"),
+        ("PYTHON", "/usr/bin/python3")))
+
+
+def _rows(pairs, indent):
+    return "".join(f"{indent}<{k}>{escape(str(v))}</{k}>\n" for k, v in pairs)
+
+
+def channels_xml(port, call, password, grid, freq_hz, s):
+    """One channel, upstream's shape: rmsgw finds it by its name, which is the
+    AX.25 port (so it follows the gateway's); ACI runs its statuschecker."""
+    rows = [("basecall", call.split("-")[0]), ("callsign", call), ("password", password), ("gridsquare", grid),
+            ("frequency", int(freq_hz)), ("mode", 0), ("autoonly", 0), ("baud", 1200), ("power", s["power"]),
+            ("height", s["height"]), ("gain", s["gain"]), ("direction", s["direction"]), ("hours", s["hours"]),
+            ("groupreference", 1), ("servicecode", s["service_code"])]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rmschannels xmlns="http://www.namespace.org" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
+            'xsi:schemaLocation="file:///etc/rmsgw/channels.xsd">\n'
+            f' <channel name="{escape(port)}" type="ax25" active="yes">\n' + _rows(rows, "  ")
+            + '  <statuschecker>/usr/local/bin/rmschanstat $type $name $callsign</statuschecker>\n'
+            ' </channel>\n</rmschannels>\n')
+
+
+def sysop_xml(call, password, grid, s):
+    rows = [("Callsign", call.split("-")[0]), ("Password", password), ("GridSquare", grid),
+            ("SysopName", s["sysop_name"]), ("StreetAddress1", s["street1"]), ("StreetAddress2", s["street2"]),
+            ("City", s["city"]), ("State", s["state"]), ("Country", s["country"]), ("PostalCode", s["postal_code"]),
+            ("Email", s["email"]), ("Phones", s["phones"]), ("Website", s["website"]), ("Comments", s["comments"])]
+    return "<sysops>\n  <sysop>\n" + _rows(rows, "    ") + "  </sysop>\n</sysops>\n"
+
+
+def banner(call, grid):
+    return f"Welcome to the {call} Winlink RMS gateway ({grid}).\n"
+
+
+def ax25d_conf(call, port):
+    """A caller without a callsign is refused (L, the first match wins); rmsgw
+    runs as its own user, never root."""
+    return HEAD + (f"[{call} VIA {port}]\n"
+                   "NOCALL   * * * * * *  L\n"
+                   "default  * * * * * *  - rmsgw /usr/local/bin/rmsgw rmsgw -P %d %U\n")
+
+
+def _write(path, text, mode, owner=None, chown=os.chown):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".oasis.")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.chmod(tmp, mode)
+    if owner:
+        chown(tmp, *owner)
+    os.replace(tmp, path)
+
+
+def _rmsgw_group():
+    import grp
+    try:
+        return grp.getgrnam("rmsgw").gr_gid
+    except KeyError:
+        return None
+
+
+def main(argv=None, root="/", settings_path=SETTINGS, run=None, chown=os.chown):
+    argv = sys.argv[1:] if argv is None else argv
+    run = run or (lambda a: subprocess.run(a).returncode)
+    ap = argparse.ArgumentParser()
+    for name in ("--device", "--identity", "--port", "--params", "--station", "--chain", "--callsign"):
+        ap.add_argument(name, default="")
+    ap.add_argument("--print", dest="dry", action="store_true")     # DIAG: say what it would write, write nothing
+    # Arguments it does not know are ignored: an older copy keeps working when the reconciler adds one.
+    args, _ = ap.parse_known_args(argv)
+    try:
+        with open(settings_path, encoding="utf-8") as f:
+            s = json.load(f)
+    except (OSError, ValueError):
+        print("rmsgw-configure: the gateway is not set up (no settings)", file=sys.stderr)
+        return 2
+    call = str(s.get("callsign") or "").strip().upper()
+    port = str(json.loads(args.chain or "{}").get("ax25_port") or "")
+    grid = str(json.loads(args.station or "{}").get("grid") or "")
+    freq = s.get("frequency_mhz")
+    if not CALL.match(call):
+        print("rmsgw-configure: the gateway has no callsign-SSID of its own", file=sys.stderr)
+        return 2
+    if not PORT.match(port) or not isinstance(freq, (int, float)) or isinstance(freq, bool):
+        print("rmsgw-configure: no radio port, or no frequency set", file=sys.stderr)
+        return 2
+    etc = os.path.join(root, "etc")
+    password = str(s.get("password") or "")
+    if args.dry:
+        files = {}
+        try:                    # axports is ax25-configure's to say; an older copy would write, so it is not asked
+            with open(AX25_CONFIGURE, encoding="utf-8") as f:
+                knows = "--print" in f.read()
+            if knows:
+                r = subprocess.run([AX25_CONFIGURE, *argv], capture_output=True, text=True, timeout=10)
+                files = json.loads(r.stdout).get("files", {}) if r.returncode == 0 else {}
+        except (OSError, ValueError, subprocess.SubprocessError):
+            files = {}
+        print(json.dumps({"files": {**files,
+            os.path.join(etc, "rmsgw", "gateway.conf"): gateway_conf(call, grid),
+            os.path.join(etc, "rmsgw", "channels.xml"): channels_xml(port, call, password, grid, round(freq * 1_000_000), s),
+            os.path.join(etc, "rmsgw", "banner"): banner(call, grid),
+            os.path.join(etc, "rmsgw", "sysop.xml"): sysop_xml(call, password, grid, s),
+            os.path.join(etc, "ax25", "oasis-ax25d.conf"): ax25d_conf(call, port)}}))
+        return 0
+    if run([AX25_CONFIGURE, *argv]) != 0:
+        print("rmsgw-configure: ax25-configure failed", file=sys.stderr)
+        return 2
+    gid = _rmsgw_group() if root == "/" else None
+    _write(os.path.join(etc, "rmsgw", "gateway.conf"), gateway_conf(call, grid), 0o644, chown=chown)
+    _write(os.path.join(etc, "rmsgw", "channels.xml"),
+           channels_xml(port, call, password, grid, round(freq * 1_000_000), s), 0o640,
+           (0, gid) if gid is not None else None, chown)
+    _write(os.path.join(etc, "rmsgw", "banner"), banner(call, grid), 0o644, chown=chown)
+    _write(os.path.join(etc, "rmsgw", "sysop.xml"), sysop_xml(call, password, grid, s), 0o600, chown=chown)
+    _write(os.path.join(etc, "ax25", "oasis-ax25d.conf"), ax25d_conf(call, port), 0o644, chown=chown)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

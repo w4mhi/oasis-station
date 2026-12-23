@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="satellites.map.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="kinds.css">
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="bench.css">
+</head>
+<body>
+<div class="page-head" data-settings="satellites speech:satellites">
+  <div class="page-head-in">
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" data-text="satellites.map.title"></h1><span class="ph-sub" data-text="satellites.map.subtitle"></span>
+    </div>
+    <div class="ph-actions">
+      <!-- This page speaks (page-nav.js pageItems puts the speaker first in the header). -->
+      <span class="ph-items" data-page-items></span>
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+<!-- The status strip (strip.js). -->
+<div class="sm-strip con-bar" id="sm-strip">
+  <!-- The clocks wear the TIME card's colours (js/clock-colour.js): local first, as there. -->
+  <div class="sm-cell con-cell big sm-clock" id="sm-local-cell"><div class="sm-cell-l con-cell-l" data-text="satellites.map.strip.local"></div><div class="sm-cell-v con-cell-v" id="sm-local"></div></div>
+  <div class="sm-cell con-cell sm-clock" id="sm-utc-cell"><div class="sm-cell-l con-cell-l" data-text="satellites.map.strip.utc"></div><div class="sm-cell-v con-cell-v" id="sm-utc"></div></div>
+  <div class="sm-cell con-cell"><div class="sm-cell-l con-cell-l" data-text="satellites.map.strip.station"></div><div class="sm-cell-v con-cell-v" id="sm-station"></div></div>
+  <div class="sm-cell con-cell"><div class="sm-cell-l con-cell-l" data-text="satellites.map.strip.gps" data-title="satellites.map.gps_tip"></div><div class="sm-cell-v con-cell-v" id="sm-gps"></div></div>
+  <div class="sm-cell con-cell"><div class="sm-cell-l con-cell-l" data-text="satellites.map.strip.up"></div><div class="sm-cell-v con-cell-v" id="sm-up"></div></div>
+  <div class="sm-cell con-cell next"><div class="sm-cell-l con-cell-l" data-text="satellites.map.strip.next"></div><div class="sm-cell-v con-cell-v" id="sm-next"></div></div>
+  <!-- MIN EL: set here (station-wide); MASK turns the horizon mask on and off, or opens Setup where it is built. -->
+  <div class="sm-cell con-cell sm-minel-cell"><div class="sm-cell-l con-cell-l" data-text="satellites.map.strip.min_el" data-title="satellites.map.min_elev_tip"></div>
+    <div class="sm-cell-v con-cell-v"><button type="button" class="sb-mini" id="sm-minel-less" data-aria-label="satellites.map.min_elev_less">−</button><b id="sm-minel"></b><button type="button" class="sb-mini" id="sm-minel-more" data-aria-label="satellites.map.min_elev_more">+</button><button type="button" class="sbtn nav" id="sm-mask" hidden></button></div></div>
+  <div class="sm-cell con-cell"><div class="sm-cell-l con-cell-l" data-text="satellites.map.strip.tle" data-title="satellites.map.tle_tip"></div><div class="sm-cell-v con-cell-v" id="sm-tle"></div></div>
+  <div class="sm-cell con-cell"><div class="sm-cell-l con-cell-l" data-text="satellites.map.strip.predictor"></div><div class="sm-cell-v con-cell-v" id="sm-pred"></div></div>
+</div>
+<main class="sm-console">
+  <!-- The roster (roster.js): ALL / MON, search, the passes in time order. -->
+  <section class="sm-pnl con-card sm-roster" id="sm-roster">
+    <div class="sm-pnl-h con-card-h"><b data-text="satellites.map.roster"></b><span class="sm-sp"></span><span id="sm-count"></span></div>
+    <div class="sm-tools">
+      <div class="seg" id="sm-views">
+        <button type="button" data-view="all" data-text="satellites.map.view.all" data-title="satellites.map.view.all_tip"></button>
+        <button type="button" data-view="mon" data-text="satellites.map.view.mon" data-title="satellites.map.view.mon_tip"></button>
+      </div>
+      <input type="search" class="sm-search" id="sm-search" maxlength="40" spellcheck="false" data-placeholder="satellites.map.search">
+    </div>
+    <div class="sm-list" id="sm-rows"></div>
+  </section>
+  <!-- The world (world.js), or the bench (bench.js): MAP | BENCH; the zoom switches the world and the station's surroundings. -->
+  <section class="sm-pnl con-card sm-mapbox">
+    <div class="sm-pnl-h con-card-h"><b id="sm-centre-title" data-text="satellites.map.ground"></b><span id="sm-chosen-name"></span><span class="sm-sp"></span>
+      <button type="button" class="sm-zoom" id="sm-zoom" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l4.5 4.5"/><path class="sm-zoom-v" d="M6.5 4.5v4"/><path d="M4.5 6.5h4"/></svg>
+      </button>
+      <span class="seg con-seg" id="sm-centre">
+        <button type="button" data-centre="map" data-text="satellites.map.view.map"></button>
+        <button type="button" data-centre="bench" data-text="satellites.map.view.bench" data-title="satellites.bench.tip"></button>
+      </span>
+    </div>
+    <!-- The filters (filters.js), a bar under the header; not in BENCH. -->
+    <div class="con-bar sm-fbar" id="sm-fbar">
+      <div class="con-cell"><div class="con-cell-l" data-text="satellites.map.filter.kind"></div><div class="con-cell-v"><span class="src-pills" id="sm-f-kinds"></span></div></div>
+      <div class="con-cell" id="sm-f-band-cell"><div class="con-cell-l" data-text="satellites.map.filter.band"></div><div class="con-cell-v"><span class="seg con-seg" id="sm-f-bands"></span></div></div>
+    </div>
+    <div class="sb-bench" id="sb-bench" hidden></div>
+    <div class="sm-map" id="sm-map">
+      <p class="sm-note" id="sm-note" hidden></p>
+      <svg id="sm-svg" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" role="img" data-aria-label="satellites.map.title">
+        <rect class="sm-sea" x="-360" y="0" width="1080" height="180"></rect>
+        <g id="sm-land"></g>
+        <g id="sm-grid"></g>
+        <g id="sm-wash"></g>
+        <g id="sm-foot"></g>
+        <g id="sm-mtracks"></g>
+        <g id="sm-tracks"></g>
+        <g id="sm-home"></g>
+        <g id="sm-sats"></g>
+      </svg>
+    </div>
+  </section>
+  <!-- The pass timeline (timeline.js). -->
+  <section class="sm-pnl con-card sm-tline">
+    <div class="sm-pnl-h con-card-h"><b data-text="satellites.map.timeline"></b><span data-text="satellites.map.timeline_sub"></span><span class="sm-sp"></span>
+      <span class="sm-dim" data-text="satellites.map.timeline_key"></span></div>
+    <div class="sm-tl" id="sm-tl"></div>
+  </section>
+  <!-- The sky (sky.js), the selected satellite (readouts.js, listen-card.js). -->
+  <section class="sm-pnl con-card sm-right" id="sm-right">
+    <div class="sm-pnl-h con-card-h"><b data-text="satellites.map.sky"></b><span class="sm-sp"></span><span data-text="satellites.map.sky_sub"></span></div>
+    <!-- While an announcement is spoken it covers the sky, never its title (layout/corner.js). -->
+    <div class="sm-skybox" data-voice-place><svg class="sm-sky" id="sm-sky" viewBox="-126 -126 252 252" role="img" data-aria-label="satellites.map.sky"></svg></div>
+    <div class="sm-pnl-h con-card-h sm-rule"><b data-text="satellites.map.chosen"></b></div>
+    <div id="sm-ro"></div>
+  </section>
+</main>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="map.js"></script>
+</body>
+</html>

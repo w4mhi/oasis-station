@@ -1,0 +1,138 @@
+{
+  "id": "aprs",
+  "kind": "radio",
+  "group": "services",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.aprs.install:install",
+  "remove": "oasis.plugins.aprs.install:remove",
+  "downloads": {
+    "graywolf": {
+      "version": "0.14.14",
+      "files": {
+        "arm64": {
+          "url": "https://github.com/chrissnell/graywolf/releases/download/v0.14.14/graywolf_0.14.14_arm64.deb",
+          "sha256": "5cf6b193ac5083fb64e58de1cfc801b28eeaf848dd8a23783c9638b1548fe605"
+        },
+        "amd64": {
+          "url": "https://github.com/chrissnell/graywolf/releases/download/v0.14.14/graywolf_0.14.14_amd64.deb",
+          "sha256": "f074bec1c394f88d5b3132e851a91189bf811c826975f74476c3a6ab193874e9"
+        },
+        "armhf": {
+          "url": "https://github.com/chrissnell/graywolf/releases/download/v0.14.14/graywolf_0.14.14_armhf.deb",
+          "sha256": "8ad0f31e677a4e64c3f47e7a70f24fd2c9cd38f88b1c99337a72012cd72dfd6f"
+        }
+      }
+    }
+  },
+  "arches": [
+    "arm64",
+    "amd64",
+    "armhf"
+  ],
+  "refresh": "oasis.plugins.aprs.install:refresh",
+  "system_python": {
+    "numpy": "python3-numpy"
+  },
+  "needs": [
+    "traffic"
+  ],
+  "routes": "oasis.plugins.aprs.routes:bp",
+  "access": {
+    "PUT /api/aprs/graywolf": "master",
+    "POST /api/aprs/graywolf/test": "master",
+    "PUT /api/aprs/broadcasts/<aid>": "approved",
+    "POST /api/aprs/broadcasts/reconcile": "open"
+  },
+  "setup": true,
+  "core_rows": {
+    "aprs": "oasis.plugins.aprs.history:core_row"
+  },
+  "options": {
+    "feed": {
+      "needs": [
+        "radio"
+      ],
+      "services": [
+        "feed"
+      ],
+      "install": "oasis.plugins.aprs.install:install_feed",
+      "remove": "oasis.plugins.aprs.install:remove_feed",
+      "refresh": "oasis.plugins.aprs.install:refresh_feed"
+    },
+    "kiss": {
+      "needs": [
+        "bluetooth"
+      ],
+      "services": [
+        "aprs-kiss"
+      ],
+      "install": "oasis.plugins.aprs.install:install_kiss",
+      "remove": "oasis.plugins.aprs.install:remove_kiss",
+      "refresh": "oasis.plugins.aprs.install:refresh_kiss"
+    }
+  },
+  "capabilities": [
+    "aprs",
+    "stations_heard"
+  ],
+  "services": {
+    "aprs": {
+      "units": [
+        "graywolf"
+      ],
+      "panel": "traffic"
+    },
+    "feed": {
+      "units": [
+        "oasis-aprs-feed"
+      ],
+      "files": ["/etc/default/oasis-aprs-feed"],
+      "configure": "aprs-feed-configure",
+      "flow": "aprs.flow"
+    },
+    "aprs-kiss": {
+      "units": [
+        "oasis-aprs-kiss"
+      ],
+      "files": ["/etc/default/oasis-aprs-kiss"],
+      "configure": "aprs-kiss-configure"
+    }
+  },
+  "helpers": {
+    "aprs-feed-configure": {
+      "source": "aprs-feed-configure",
+      "args": "*",
+      "_why": "Writes /etc/default/oasis-aprs-feed: the connected dongle and the station's APRS frequency."
+    },
+    "aprs-kiss-configure": {
+      "source": "aprs-kiss-configure",
+      "args": "*",
+      "_why": "Writes /etc/default/oasis-aprs-kiss: the Bluetooth address of the radio connected to APRS RADIO."
+    }
+  },
+  "provides": {
+    "handler": "oasis.plugins.aprs.flow:Flow",
+    "calls": [],
+    "activity": [
+      "aprs.flow"
+    ],
+    "retained": ["aprs.messages"],
+    "logged": [
+      "aprs.kiss",
+      "aprs.object",
+      "aprs.message",
+      "aprs.position_log"
+    ]
+  },
+  "traffic": {
+    "source": "oasis.plugins.aprs.traffic:Source"
+  },
+  "backup": [
+    {
+      "id": "graywolf",
+      "path": "/var/lib/graywolf",
+      "owner": "graywolf"
+    }
+  ]
+}

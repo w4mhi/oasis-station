@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAFFIC MAP · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>TRAFFIC MAP</h1>
+  <p class="lede">The stations TRAFFIC lists, on an offline map: where they are, how they reached you, and the alerts you place.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>The traffic map draws every station <a href="traffic.html">TRAFFIC</a> hears that sent a position: APRS stations
+    and objects, aircraft, public-safety points. It works with no internet: the map itself is a file on the station
+    (a region downloaded in GrayWolf, or an OpenMapTiles file you copy in).</p>
+  <p>It also shows the path a packet took through the digipeaters, and lets you place an alert (a fire, a road closed,
+    a shelter) that every screen of the station shows, and that you may broadcast over APRS.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-map">
+    <div class="frame">
+      <img src="img/map-main.jpg" alt="The traffic map: the header, the TRAFFIC bar, the map with stations, the cards at the right" data-taken="2.278.16" data-screen="plugins/traffic/web/map">
+      <a class="mk" data-n="1" href="#l1" style="left:3.5%;top:2%">1</a>
+      <a class="mk" data-n="2" href="#l2" style="left:66.3%;top:2%">2</a>
+      <a class="mk" data-n="3" href="#l3" style="left:83%;top:4.5%">3</a>
+      <a class="mk" data-n="4" href="#l4" style="left:88%;top:4.5%">4</a>
+      <a class="mk" data-n="5" href="#l5" style="left:63.8%;top:7.7%">5</a>
+      <a class="mk" data-n="6" href="#l6" style="left:54.2%;top:77.3%">6</a>
+      <a class="mk" data-n="7" href="#l7" style="left:3.8%;top:91.5%">7</a>
+      <a class="mk" data-n="8" href="#l8" style="left:82.8%;top:12.7%">8</a>
+      <a class="mk" data-n="9" href="#l9" style="left:82.8%;top:28.6%">9</a>
+      <a class="mk" data-n="10" href="#l10" style="left:82.8%;top:51.4%">10</a>
+      <a class="mk" data-n="11" href="#l11" style="left:82.8%;top:85.5%">11</a>
+      <a class="mk" data-n="12" href="#l12" style="left:82.8%;top:94.7%">12</a>
+    </div>
+    <figcaption>The traffic map. For this picture the place names and the callsign labels are off, and the map is moved away from the station. <a href="img/map-main.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-map">
+    <li data-n="1" id="l1"><span class="num">1</span><span>The speaker, then SETTINGS: APRS and what the voice says about tracked stations, as in TRAFFIC.</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span><b class="ui" data-key="traffic.map.lat">LAT</b> and <b class="ui" data-key="traffic.map.lon">LON</b> under the cursor.</span></li>
+    <li data-n="3" id="l3"><span class="num">3</span><span><b class="ui info" data-key="traffic.map.grid">GRID</b>: the Maidenhead grid over the map, and a ruler: click points to measure.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span><b class="ui info" data-key="traffic.map.auto">AUTO-PATH</b>: draws the RF path of every station heard in the last minute.</span></li>
+    <li data-n="5" id="l5"><span class="num">5</span><span>TRAFFIC's bar: its sources, window, callsign and public-safety filters decide what the map plots.</span></li>
+    <li data-n="6" id="l6"><span class="num">6</span><span>A station, by its APRS symbol (an aircraft by its shape, coloured by altitude). Click it for its details, path and track.</span></li>
+    <li data-n="7" id="l7"><span class="num">7</span><span>Zoom, the scale, and the zoom level.</span></li>
+    <li data-n="8" id="l8"><span class="num">8</span><span><b class="ui" data-key="traffic.map.card.region">Map</b>: the base map drawn, where it comes from and its size. Click it to choose another or to upload one.</span></li>
+    <li data-n="9" id="l9"><span class="num">9</span><span>The cards, each opened by a click: <b class="ui" data-key="traffic.map.card.layers">Map layers</b>, <b class="ui" data-key="traffic.map.overlays">Overlays</b>, <b class="ui" data-key="traffic.map.card.coverage">Digipeaters</b>, <b class="ui" data-key="traffic.map.card.types">On the map</b>, <b class="ui" data-key="traffic.map.card.placed">Insert alerts</b>, <b class="ui" data-key="traffic.map.card.tracked">Tracked</b>.</span></li>
+    <li data-n="10" id="l10"><span class="num">10</span><span><b class="ui" data-key="traffic.map.card.aprs">APRS heard</b> in the window, newest first. A row flies to the station.</span></li>
+    <li data-n="11" id="l11"><span class="num">11</span><span><b class="ui" data-key="traffic.map.card.aprs_alerts">APRS alerts</b>: the hazards heard, by type. Click one to show only it.</span></li>
+    <li data-n="12" id="l12"><span class="num">12</span><span><b class="ui" data-key="traffic.map.card.adsb">ADS-B aircraft</b>, and below it <b class="ui" data-key="traffic.map.card.adsb_alerts">ADS-B alerts</b>: aircraft near the station, red when low or squawking an emergency.</span></li>
+  </ol>
+
+  <h3 id="cards">The cards opened</h3>
+  <figure class="shot narrow" data-legend="legend-cards">
+    <div class="frame">
+      <img src="img/map-cards.jpg" alt="The cards with On the map and Insert alerts open" data-taken="2.278.16" data-screen="plugins/traffic/web/map">
+      <a class="mk" data-n="1" href="#c1" style="left:70.8%;top:30.6%">1</a>
+      <a class="mk" data-n="2" href="#c2" style="left:58.3%;top:34.9%">2</a>
+      <a class="mk" data-n="3" href="#c3" style="left:62.5%;top:38.2%">3</a>
+      <a class="mk" data-n="4" href="#c4" style="left:83.3%;top:81.1%">4</a>
+      <a class="mk" data-n="5" href="#c5" style="left:45.8%;top:89.1%">5</a>
+    </div>
+    <figcaption>On the map and Insert alerts open. <a href="img/map-cards.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-cards">
+    <li data-n="1" id="c1"><span class="num">1</span><span><b class="ui" data-key="traffic.map.card.types">On the map</b>: what kinds of station are plotted, and how many.</span></li>
+    <li data-n="2" id="c2"><span class="num">2</span><span><b class="ui info" data-key="traffic.map.types.all">ALL</b> and <b class="ui info" data-key="traffic.map.types.none">NONE</b>.</span></li>
+    <li data-n="3" id="c3"><span class="num">3</span><span>A kind: tick it on or off; click its name to show it alone.</span></li>
+    <li data-n="4" id="c4"><span class="num">4</span><span><b class="ui" data-key="traffic.map.card.placed">Insert alerts</b>: the alerts you can place.</span></li>
+    <li data-n="5" id="c5"><span class="num">5</span><span>The types: choose one, then click the map where it is.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td>An aircraft's colour</td><td>Its altitude, on the same scale as TRAFFIC's scope: from brown on the ground to red at 43,000 ft.</td></tr>
+    <tr><td><span class="sw r"></span><span class="sw a"></span><span class="sw g"></span>ADS-B alerts</td><td>Aircraft near the station: red when low or squawking an emergency, amber a little higher, green beyond.</td></tr>
+    <tr><td>A line to a digipeater</td><td>How a packet came: from the station through each digipeater that relayed it to yours. A packet through the internet is a line straight to your station.</td></tr>
+    <tr><td><b class="ui" data-key="traffic.map.broadcast.local">LOCAL</b></td><td>A placed alert shown on this station's screens only, nothing transmitted.</td></tr>
+    <tr><td><b class="ui warn" data-key="traffic.map.broadcast.rf">RF</b>, <b class="ui warn" data-key="traffic.map.broadcast.is">IS</b>, <b class="ui warn" data-key="traffic.map.broadcast.both">RF+IS</b></td><td>A placed alert sent as an APRS object by GrayWolf, on the air, to the internet, or both, every 30 minutes until you remove it.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-path">See how a station reached you</h3>
+  <ol class="steps">
+    <li>Click the station on the map.
+      <span class="see">its details in a popup.</span></li>
+    <li>Press <b class="ui info" data-key="traffic.map.path.show">SHOW PATH</b>.
+      <span class="see">a line through each digipeater it went through, and the hops plotted under it.</span></li>
+  </ol>
+  <h3 id="howto-track">See where a station has been</h3>
+  <ol class="steps">
+    <li>Click it, then <b class="ui info" data-key="traffic.map.track.show">SHOW TRACK</b>.
+      <span class="see">its positions in the window, joined.</span></li>
+  </ol>
+  <h3 id="howto-place">Place an alert</h3>
+  <ol class="steps">
+    <li>Open <b class="ui" data-key="traffic.map.card.placed">Insert alerts</b> and choose a type.
+      <span class="see"><b class="ui" data-key="traffic.map.place.armed">Click the map to place it (Esc: cancel).</b></span></li>
+    <li>Click the map where it is. Add a note if you want (50 characters).
+      <span class="see">the alert on every screen of the station, <b class="ui" data-key="traffic.map.broadcast.local">LOCAL</b>: nothing is transmitted.</span></li>
+    <li>To tell others, choose <b class="ui warn" data-key="traffic.map.broadcast.rf">RF</b>, <b class="ui warn" data-key="traffic.map.broadcast.is">IS</b> or <b class="ui warn" data-key="traffic.map.broadcast.both">RF+IS</b> in its popup.
+      <span class="see">"On the air as …": GrayWolf sends it every 30 minutes.</span></li>
+    <li><b class="ui bad" data-key="traffic.map.place.remove">REMOVE</b> takes it off every screen and stops the broadcast.</li>
+  </ol>
+  <h3 id="howto-measure">Measure a distance</h3>
+  <ol class="steps">
+    <li>Press <b class="ui info" data-key="traffic.map.grid">GRID</b>, then click the map at the start and at each next point.
+      <span class="see">the grid square of the start, each leg's bearing, and end to end.</span></li>
+    <li>Double click or Esc to start again; GRID again to stop.</li>
+  </ol>
+  <h3 id="howto-map">Add a map</h3>
+  <ol class="steps">
+    <li>Click the map's name in <b class="ui" data-key="traffic.map.card.region">Map</b>.
+      <span class="see">every map the station can read: GrayWolf's downloads, the station's own, a USB drive's.</span></li>
+    <li>Choose one, or press <b class="ui ok" data-key="traffic.map.upload">UPLOAD A MAP</b> to copy a .pmtiles file from this computer.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"No map to draw on"</div>
+    <p>The station has no map file. Download a region in GrayWolf (its Maps, Offline Maps), or copy an OpenMapTiles .pmtiles file into data/maps/ or onto a USB drive, then choose it.</p></div>
+  <div class="trouble"><div class="sym">A map in the list says "Not an OpenMapTiles map"</div>
+    <p>It would draw blank: OASIS reads OpenMapTiles maps only. Use another file.</p></div>
+  <div class="trouble"><div class="sym">A station in TRAFFIC is not on the map</div>
+    <p>It sent no position, or its kind is off in On the map, or TRAFFIC's bar filters it out.</p></div>
+  <div class="trouble"><div class="sym">A broadcast says GrayWolf refused the login, or does not answer</div>
+    <p>Store GrayWolf's login in SETUP (APRS), and check APRS runs in <a href="/static/handbook/station.html">STATION</a>. Until then the alert stays LOCAL.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>SETTINGS in the map's header: the APRS login GrayWolf uses to broadcast, and what the voice says. The station's default zoom
+    is in <a href="/static/handbook/setup.html">SETUP</a>.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>The map opens over the station, at its default zoom.</li>
+    <li>Overlays: your own GeoJSON files in data/maps/overlays/ show here, and so do layers other features bring (Winlink's gateways and NEARBY).</li>
+    <li>A placed alert broadcast on RF is transmitted by the station every 30 minutes until you remove it: it is one of the few things OASIS sends on its own.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

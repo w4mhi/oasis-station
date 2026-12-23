@@ -1,0 +1,179 @@
+@layer plugin {
+  html, body { height: 100%; }
+  body { padding: 0; overflow: hidden; }
+  .eoc { height: 100%; min-width: 0; display: flex; flex-direction: column; }
+  .eoc-dim { color: var(--text-dim); font-size: var(--fs-small); font-weight: 400; }
+  .eoc-head .con-cell-v { font-size: var(--fs-subtitle); }
+  .eoc-first .con-cell-l { color: var(--text); font-weight: 600; }
+
+
+  /* The watch: what needs someone, oldest first, until it is acknowledged. */
+  .eoc-watch { flex: none; display: flex; align-items: stretch; border-bottom: 1px solid var(--border); background: var(--panel); }
+  .eoc-watch-h { flex: none; width: 8.25rem; padding: .25rem .6rem; border-right: 1px solid var(--border); }
+  .eoc-watch-h .con-badge.down::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .4em;
+                                         border-radius: 50%; background: currentColor; }
+  .eoc-watch-list { flex: 1 1 0; min-width: 0; display: flex; gap: .4rem; padding: .3rem .4rem; overflow-x: auto; }
+  .eoc-alarm { flex: 1 1 0; min-width: 17rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .6rem; align-items: center;
+               padding: .25rem .5rem; background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--lv);
+               font-size: var(--fs-small); line-height: 1.35; }
+  .eoc-alarm { max-height: 6rem; overflow: auto; }
+  .eoc-alarm.warn { --lv: var(--amber); }
+  .eoc-alarm.info { --lv: var(--blue); }
+  .eoc-alarm b { color: var(--lv); font-weight: 600; }
+  .eoc-alarm .age { color: var(--text-dim); font-variant-numeric: tabular-nums; margin-left: .4rem; }
+  .eoc-alarm > div:first-child, .eoc-alarm .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .eoc-alarm .what { grid-column: 1 / -1; color: var(--text-dim); }
+  .eoc-alarm .btns { grid-row: 1; grid-column: 2; display: flex; gap: .3rem; }
+  .eoc-quiet { align-self: center; padding: 0 .4rem; color: var(--text-dim); font-size: var(--fs-small); }
+
+  .eoc-body { flex: 1 1 0; min-height: 0; display: flex; }
+
+  /* The rail: what this screen is (a position), then the modules' own pages. */
+  .eoc-rail { flex: none; width: 8.25rem; display: flex; flex-direction: column; gap: .3rem; padding: .4rem; overflow-y: auto;
+              border-right: 1px solid var(--border); background: var(--panel); }
+  .eoc-rail-l { font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim); text-transform: uppercase; }
+  .eoc-rail-l:not(:first-child) { margin-top: .5rem; }
+  .eoc-posbtn { display: block; width: auto; padding: .25rem .45rem; text-align: left; cursor: pointer; color: var(--text);
+                background: transparent; border: 1px solid var(--border); border-radius: 4px; line-height: 1.3; }
+  .eoc-posbtn:hover { background: var(--panel-2); }
+  .eoc-posbtn[aria-current="page"] { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 16%, transparent);
+                                     box-shadow: inset 3px 0 0 var(--blue); }
+  .eoc-posbtn { text-decoration: none; font-size: var(--fs-small); font-weight: 600; }
+  .eoc-page { width: 100%; text-align: left; }
+  .in-dashboard .eoc-standalone { display: none; }
+  .in-dashboard .eoc-head { flex: none; border-bottom: 1px solid var(--border); }
+  .in-dashboard .con-cell-ctl { flex-wrap: wrap; }
+  /* One map, with a collapsible operator panel. */
+  .eoc-main { flex: 1 1 0; min-width: 0; min-height: 0; display: grid; gap: .4rem; padding: .4rem; background: var(--bg);
+              grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem);
+              grid-template-rows: minmax(0, 1fr) var(--log-height, 11rem);
+              grid-template-areas: "map comms" "log log"; }
+  .eoc-map { grid-area: map; }
+  .eoc-comms { grid-area: comms; min-height: 0; display: flex; flex-direction: column; gap: .4rem; }
+  .eoc-log { grid-area: log; }
+  .eoc-main:has(#log[hidden]) { --log-height: max-content; }
+  .eoc-log:has(#log[hidden]) { min-height: 0; }
+  .eoc-comms > section { flex: 1 1 0; min-height: 0; overflow: auto; }
+  .eoc-main:has(#comms[hidden]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "log"; }
+  body[data-pos="wall"] .eoc-main { grid-template-rows: minmax(0, 1fr); grid-template-areas: "map comms"; }
+  body[data-pos="wall"] .eoc-main:has(#comms[hidden]) { grid-template-areas: "map"; }
+  body:not([data-pos="mon"]) .eoc-chan, body:not([data-pos="msg"]) .eoc-msgs,
+  body:is([data-pos="msg"], [data-pos="mon"]) .eoc-teams, body:not([data-pos="wall"]) .wall-info,
+  body[data-pos="wall"] :is(.eoc-log, .eoc-ctl, .eoc-team-act, .eoc-sel, .eoc-alarm .btns, .eoc-rail) { display: none; }
+  #stations summary { cursor: pointer; padding: .5rem; color: var(--blue); }
+  body[data-pos="wall"] #traffic-head .tr-cell:not(:has(.tr-win, .tr-badge)) { display: none; }
+  #wall-list:not([hidden]) { display: grid; padding: .4rem; gap: .35rem; }
+  #log-name { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .eoc-log:has(#start:not([hidden])) { overflow: auto; }
+  .eoc-main:has(#start:not([hidden])) { --log-height: max-content; }
+  .eoc-log:has(#start:not([hidden])) #log { max-height: 6rem; }
+  #roster button { display: block; width: 100%; text-align: left; }
+  .eoc-map .tr-bar { flex-wrap: wrap; }
+  .eoc-map > .eoc-scroll { min-height: 10rem; }
+  body[data-pos="mon"] .eoc-ch .scribe { white-space: normal; }
+
+  .eoc-card-h { gap: .6rem; min-height: 1.9rem; padding: .2rem .55rem; flex-wrap: wrap; }
+  .eoc-sum { display: inline-flex; gap: .7rem; }
+  .eoc-scroll { flex: 1 1 0; min-height: 0; overflow: auto; }
+  .con-dot.go { color: var(--blue); }
+
+  /* A team: its state down its left edge, the stage as lamps, how it was last heard. */
+  .eoc-team { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .6rem; align-items: baseline; padding: .4rem .6rem .45rem;
+              border-bottom: 1px solid var(--border); box-shadow: inset 3px 0 0 var(--st); cursor: pointer; }
+  .eoc-team[data-state="route"] { --st: var(--blue); }
+  .eoc-team[data-state="site"] { --st: var(--amber); }
+  .eoc-team[data-state="free"] { --st: var(--green); }
+  .eoc-team[data-state="silent"] { --st: var(--red); }
+  .eoc-team > div:not(.eoc-team-act) { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .eoc-team:hover { background: var(--panel-2); }
+  .eoc-team.sel { background: var(--panel-2); outline: 1px solid var(--blue); outline-offset: -1px; }
+  .eoc-team .name { font-size: var(--fs-subtitle); font-weight: 600; }
+  .eoc-team .call { margin-left: .5rem; color: var(--text-dim); font-size: var(--fs-small); }
+  .eoc-team .obj { margin-left: .5rem; font-size: var(--fs-small); font-weight: 600; }
+  .eoc-team .con-dot { font-size: var(--fs-small); font-weight: 600; }
+
+  /* MapLibre owns the canvas. */
+  .eoc-map-box { flex: 1 1 0; min-height: 10rem; background: var(--bg); }
+  .eoc-cursor { margin-left: auto; color: var(--text-dim); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+  .eoc-sel { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; padding: .4rem; background: var(--panel-2); }
+  .eoc-sel b { color: var(--accent); font-weight: 600; }
+  .eoc-map { overflow: auto; }
+  .eoc-map .eoc-card-h { flex-wrap: wrap; }
+  .eoc-marker.sel { outline: 3px solid var(--text); z-index: 1; }
+  #overlay { max-width: 100%; }
+  #selected, .eoc-team .obj { overflow-wrap: anywhere; }
+  .eoc-place { display: flex; flex-wrap: wrap; gap: .3rem; padding: .4rem; }
+  .eoc-place :is(input, select) { flex: 1 1 7rem; min-width: 0; }
+  :is(.eoc-place, .eoc-compose, .eoc-note) :is(input, select) { font-size: var(--fs-small); padding: 2px 6px; }
+
+  /* Radio service states from the control bus. */
+  .eoc-ch { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .6rem; align-items: center; padding: .35rem .6rem .4rem;
+            border-bottom: 1px solid var(--border); font-size: var(--fs-small); }
+  .eoc-ch:last-child { border-bottom: 0; }
+  .eoc-msg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 .6rem; align-items: baseline; padding: .3rem .6rem;
+             border-bottom: 1px solid var(--panel-2); font-size: var(--fs-small); }
+  .eoc-msg.in { box-shadow: inset 3px 0 0 var(--blue); }
+  .eoc-msg.red { box-shadow: inset 3px 0 0 var(--red); }
+  .eoc-msg .t { color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .eoc-msg .who { font-weight: 600; }
+  .eoc-msg .txt { grid-column: 2 / -1; }
+  .eoc-compose { flex: none; display: flex; flex-direction: column; gap: .3rem; padding: .35rem .55rem; border-top: 1px solid var(--border); }
+  .eoc-note { margin-left: auto; display: flex; align-items: center; gap: .3rem; }
+  .eoc-note input { width: 12rem; }
+  .eoc-logrow { display: grid; grid-template-columns: 5rem 7rem 8rem minmax(0, 1fr); gap: 0 .6rem; padding: .12rem .6rem;
+                border-bottom: 1px solid var(--panel-2); font-size: var(--fs-small); }
+  .eoc-logrow .t { color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .eoc-logrow .k { font-size: var(--fs-micro); font-weight: 600; letter-spacing: .1em; align-self: center; color: var(--text-dim); }
+  .eoc-logrow .w { color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #pages { display: flex; flex-direction: column; gap: .3rem; }
+  .eoc [hidden] { display: none; }
+  .eoc input, .eoc select, .eoc textarea, .eoc-main > * { min-width: 0; }
+  .eoc-head { margin: 0; padding: 0; border-radius: 0; background: var(--panel-2); }
+  #error { color: var(--red); padding: .4rem; }
+  #incident { overflow: hidden; text-overflow: ellipsis; max-width: 34vw; }
+  .eoc-team-act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .25rem; }
+  .eoc-team .name, .eoc-logrow, .eoc-msg, .eoc-alarm { overflow-wrap: anywhere; }
+  .eoc-marker { background: var(--panel); color: var(--blue); padding: .15rem .4rem; border: 1px solid currentColor; }
+  .eoc-marker[data-kind="person"] { color: var(--text); border-radius: 1rem; border-style: dashed; }
+  #follow input { flex: 1 1 8rem; }
+  .eoc-marker[data-kind="place"] { color: var(--amber); }
+  #eoc-positions { flex-wrap: wrap; }
+  @media (max-height: 650px) { .eoc-main { overflow: auto; grid-template-rows: minmax(24rem,1fr) var(--log-height, 12rem); } }
+  @media (max-width: 650px) {
+    .eoc-note { flex-wrap: wrap; }
+    .eoc-logrow { grid-template-columns: auto auto 1fr; }
+    .eoc-logrow > :last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 850px) {
+    body { overflow: auto; }
+    .eoc { height: auto; min-height: 100%; }
+    .eoc-body { flex-direction: column; }
+    .eoc-rail { width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; border-right: 0; border-bottom: 1px solid var(--border); }
+    .eoc-posbtn, .eoc-page { width: auto; }
+    .eoc-rail-l:not(:first-child) { margin-top: 0; }
+    .eoc-main, body[data-pos] .eoc-main { display: flex; flex-direction: column; }
+    .eoc-comms > section, .eoc-log { min-height: 18rem; }
+    .eoc-map { min-height: 28rem; }
+    .eoc-place > input { min-width: 0; }
+    .eoc-note input { width: 10rem; }
+  }
+}
+@layer plugin {
+  #binding select, #binding input { flex: 1 1 6rem; }
+  #tracking, #availability { padding-inline: .5rem; }
+  .eoc-team .heard { grid-column: 1 / -1; font-size: var(--fs-small); }
+  .eoc-msgs { overflow: auto; }
+  #messages { min-height: 5rem; }
+  .eoc-msg .txt { white-space: pre-wrap; }
+}
+@layer plugin {
+  #channels { font-size: var(--fs-small); }
+  #channels .eoc-ch > :is(div, small) { grid-column: 1 / -1; }
+  #channels .eoc-ch b { overflow-wrap: anywhere; }
+  #channels .eoc-ch div { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+  #channels input { flex: 1; max-width: 9rem; }
+  #channels small { color: var(--text-dim); }
+  @media (max-width: 850px) {
+    body[data-pos="mon"] .eoc-chan, .eoc-chan { flex: none; max-height: 60vh; }
+  }
+}

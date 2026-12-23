@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCC Lookup</title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/countries/us/lookup/lookup.css">
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title">FCC Lookup</h1>
+      <span class="ph-sub">US amateur licences, offline</span>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <section class="sec lk-sec">
+    <!-- Three ways in: a callsign (a trailing * lists those starting with
+         it), a name, a grid square. One table of results. -->
+    <form class="lk-form" id="lk-call" autocomplete="off">
+      <label for="lk-call-in">Callsign</label>
+      <input id="lk-call-in" autocapitalize="characters" spellcheck="false" placeholder="N0CALL, or N0* for all starting so">
+      <button type="submit" class="sbtn ok">SEARCH</button>
+    </form>
+    <form class="lk-form" id="lk-name" autocomplete="off">
+      <label for="lk-last">Name</label>
+      <input id="lk-last" placeholder="last name" spellcheck="false">
+      <input id="lk-first" placeholder="first name (optional)" spellcheck="false">
+      <button type="submit" class="sbtn ok">SEARCH</button>
+    </form>
+    <form class="lk-form" id="lk-grid" autocomplete="off">
+      <label for="lk-grid-in">Grid</label>
+      <input id="lk-grid-in" spellcheck="false" placeholder="FN31 or FN31pr">
+      <button type="submit" class="sbtn ok">SEARCH</button>
+    </form>
+    <p class="lk-msg" id="lk-msg"></p>
+  </section>
+  <section class="sec lk-sec">
+    <div class="panel-table">
+      <table>
+        <thead><tr><th>Callsign</th><th>Name</th>
+          <th>City</th><th>State</th>
+          <th>Grid</th></tr></thead>
+        <tbody id="lk-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="/countries/us/lookup/lookup.js"></script>
+</body>
+</html>

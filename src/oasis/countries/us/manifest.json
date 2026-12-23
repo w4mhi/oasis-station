@@ -1,0 +1,86 @@
+{
+  "id": "us",
+  "kind": "country",
+  "group": "country",
+  "countries": [
+    "US"
+  ],
+  "linux_only": false,
+  "install": "oasis.countries.us.install:install",
+  "remove": "oasis.countries.us.install:remove",
+  "band_plans": [
+    "us-fcc"
+  ],
+  "defaults": {
+    "units": "imperial",
+    "aprs_frequency": 144.39,
+    "voice": "en_GB-jenny_dioco-medium"
+  },
+  "same": "same.json",
+  "routes": "oasis.countries.us.routes:bp",
+  "access": {
+    "POST /api/us/fcc/refresh": "master",
+    "POST /api/us/repeaterbook": "master",
+    "POST /api/us/chirp": "open"
+  },
+  "setup": true,
+  "capabilities": [
+    "callsign_lookup",
+    "ics309",
+    "ics_forms",
+    "repeaterbook"
+  ],
+  "forms": [
+    "ics-205",
+    "ics-213",
+    "ics-214",
+    "ics-309"
+  ],
+  "roots": [
+    "repeaterbook"
+  ],
+  "data": [
+    {
+      "id": "fcc",
+      "kind": "auto",
+      "max_age_days": 14,
+      "size": "large",
+      "status": "oasis.countries.us.data:fcc_db",
+      "refresh": "job"
+    },
+    {
+      "id": "repeaterbook",
+      "kind": "user",
+      "status": "oasis.countries.us.data:repeaterbook"
+    },
+    {
+      "id": "band_plan",
+      "kind": "shipped",
+      "status": "oasis.countries.us.data:plan"
+    }
+  ],
+  "bundle": [
+    {
+      "file": "countries/us/fcc.sqlite",
+      "build": "oasis.countries.us.install:build_bundle",
+      "max_age_days": 14
+    }
+  ],
+  "handbook": [
+    {
+      "page": "ics-forms.html",
+      "group": "pages",
+      "order": 20
+    },
+    {
+      "page": "fcc-lookup.html",
+      "group": "pages",
+      "order": 30
+    },
+    {
+      "page": "repeaterbook.html",
+      "group": "pages",
+      "order": 40
+    }
+  ]
+}

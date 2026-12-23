@@ -1,0 +1,56 @@
+/* The map engine's controls (js/map/engine.js). MapLibre's own CSS comes in
+   through @layer common, so these rules and a plugin's @layer plugin override it. */
+@import url('/vendor/maplibre-gl.css') layer(common);
+
+@layer common {
+  .map-zoom {
+    display: flex; align-items: center; gap: 6px;
+    padding: 2px 7px; white-space: nowrap; pointer-events: none;
+    font-family: var(--mono); font-size: var(--fs-micro);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    border: 1px solid var(--border); border-radius: 4px;
+    color: var(--text-dim);
+  }
+  .map-zoom-val { color: var(--amber); font-weight: 600; }
+
+  .maplibregl-ctrl-scale {
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    border: 2px solid var(--border);
+    border-top: none;
+    color: var(--amber);
+    font-family: var(--mono);
+    font-size: var(--fs-micro);
+    line-height: 1.4; padding: 0 5px 1px;
+  }
+
+  /* The traffic map page's parts: the cards that float on
+     the map, one collapsible style for all; a card's rows and checks; a note.
+     A card's colour is --card. */
+  .map-cards { position: absolute; top: 10px; right: 16px; z-index: 5; width: min(15rem, calc(100% - 32px));
+               max-height: calc(100% - 20px); overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .map-card { --card: var(--accent); background: var(--panel); border: 1px solid var(--border); border-radius: 7px;
+              font-size: var(--fs-small); box-shadow: 0 2px 8px color-mix(in srgb, var(--bg) 60%, transparent); }
+  .map-card-head { display: flex; align-items: center; gap: .5rem; padding: 6px 10px; cursor: pointer; user-select: none;
+                   list-style: none; color: var(--card); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .map-card-head::-webkit-details-marker { display: none; }
+  .map-card-head::before { content: '\25BE'; font-size: var(--fs-micro); color: var(--text-dim); transition: transform .2s; }
+  .map-card:not([open]) .map-card-head::before { transform: rotate(-90deg); }
+  .map-card-head:hover { background: var(--panel-2); border-radius: 7px; }
+  .map-card-title { flex: 1; white-space: nowrap; }
+  .map-n { color: var(--text-dim); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .map-card-body { border-top: 1px solid var(--border); padding: 7px 10px; display: flex; flex-direction: column; gap: 5px;
+                   max-height: 40vh; overflow-y: auto; }
+  .map-rows { padding: 4px 0; gap: 0; max-height: 260px; }
+  .map-empty { margin: 0; color: var(--text-dim); }
+  .map-check { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+  .map-check input { accent-color: var(--accent); cursor: pointer; margin: 0; }
+  .map-row { display: flex; align-items: baseline; gap: .4rem; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .map-card-body:not(.map-rows) .map-row { padding: 3px 0; }
+  .map-row:hover { background: var(--panel-2); }
+  .map-row-call { color: var(--src, var(--text)); font-weight: 700; }
+  .map-row-end { margin-left: auto; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; }
+  .map-note { background: var(--panel); border: 1px solid var(--amber-dim); border-radius: 7px; padding: .5rem .7rem;
+              color: var(--amber); font-size: var(--fs-small); }
+  .map-note[hidden] { display: none; }
+}
+}

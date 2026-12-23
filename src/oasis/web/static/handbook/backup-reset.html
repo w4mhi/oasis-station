@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup, restore, factory reset · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Backup, restore, factory reset</h1>
+  <p class="lede">Keep a copy of the station on a USB stick, bring it back on a new card or a new box, and start over cleanly.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>Everything that makes your station yours is in its data folder: the callsign and settings, the features chosen,
+    the connections in STATION, the net log, saved forms and plans, Winlink's mailbox, GrayWolf's history and maps,
+    your manuals. A backup copies all of it, checked file by file. A restore puts it back and installs every feature
+    again. A factory reset removes OASIS from the box, with a backup first if you want one.</p>
+  <p>Backup and restore run at the station itself, from its terminal. They stop the station's services for the copy and
+    start them again after.</p>
+
+  <h2 id="words"><span class="n">2</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><code>bash backup.sh</code></td><td>Makes a backup. It shows what it will stop and copy, then asks before anything happens.</td></tr>
+    <tr><td><code>bash install.sh --restore</code></td><td>Installs OASIS from a backup: the newest one on the stick, or the one you name with <code>--from</code>.</td></tr>
+    <tr><td><code>bash install.sh --clean</code></td><td>Installs OASIS fresh. Existing station data is moved aside, after asking (the default is No).</td></tr>
+    <tr><td><b class="ui bad" data-key="setup.reset.title">FACTORY RESET</b></td><td>In SETUP: removes every feature, the services, the web server and the station's data, then reboots. The code stays.</td></tr>
+    <tr><td><b class="ui" data-key="diag.storage.row.backup">Backups on the station</b></td><td>In DIAG's storage: how much the backups kept on the station's own disk take.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">3</span>How to</h2>
+  <h3 id="howto-backup">Make a backup</h3>
+  <ol class="steps">
+    <li>Plug a USB stick into the station (the offline stick is a good place: it keeps its backups beside the install).</li>
+    <li>In a terminal on the station, in <code>~/oasis-station</code>, type <code>bash backup.sh</code>.
+      <span class="see">what it will stop, how many files and megabytes it will copy, and "Stop the station and back it up now? [y/N]".</span></li>
+    <li>Answer <code>y</code>, then your password when sudo asks.</li>
+    <li>Choose the stick by its number at "Where?". <code>0</code> keeps it on the station's own disk, which is lost with that disk.
+      <span class="see">the copy's progress, every file checked against its fingerprint, and a summary with OK for each step. The services start again by themselves.</span></li>
+  </ol>
+  <p>The backup is a folder on the stick: <code>oasis-station/backup/</code> and the date and time.</p>
+
+  <h3 id="howto-restore">Restore on a new card or a new box</h3>
+  <ol class="steps">
+    <li>Install the operating system, plug in the stick, and in a terminal type <code>bash /media/&lt;you&gt;/&lt;stick&gt;/oasis-station/install.sh --restore</code>.
+      <span class="see">"Restore the newest backup on this drive …? [y/N]". Answer <code>y</code>.</span></li>
+    <li>If this box has station data already, it asks before moving it aside.</li>
+    <li>Type a station PIN when asked (a backup never holds it).
+      <span class="see">each feature installed again, one by one, with OK or FAIL. One that fails does not stop the others.</span></li>
+    <li>If it says to reboot (a board's overlay), reboot. Then open OASIS and finish in <a href="setup.html">SETUP</a>.</li>
+  </ol>
+
+  <h3 id="howto-reset">Reset the station to nothing</h3>
+  <ol class="steps">
+    <li>In SETUP (unlocked with the PIN), open <b class="ui bad" data-key="setup.reset.title">FACTORY RESET</b>.
+      <span class="see"><b class="ui" data-key="setup.reset.ask">Before anything is removed: keep a copy of the station's data?</b></span></li>
+    <li>Leave <b class="ui" data-key="setup.reset.keep">Keep a backup on this station (~/oasis-station/backup/): install.sh --restore brings it back</b> chosen, unless you mean to lose it all.</li>
+    <li>Type the station's callsign (or RESET, when it has none) and press <b class="ui bad" data-key="setup.reset.go">RESET</b>.
+      <span class="see"><b class="ui" data-key="setup.reset.started">Factory reset started: the station reboots when it is done.</b> The page then loses the station.</span></li>
+    <li>After the reboot, OASIS is gone: in <code>~/oasis-station</code>, run <code>bash install.sh --clean</code> to start over, or <code>--restore</code> to bring the backup back.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">4</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">The backup refuses the stick</div>
+    <p>It checks first: not enough room, or a file over 4 GB or a name a FAT stick cannot hold. Use a bigger stick, or one formatted exFAT.</p></div>
+  <div class="trouble"><div class="sym">"Nothing stopped, nothing copied"</div>
+    <p>You answered No (or just pressed Enter). Run it again and answer <code>y</code>.</p></div>
+  <div class="trouble"><div class="sym">A restore says files are damaged</div>
+    <p>A file no longer matches its fingerprint: the stick has failed or the copy was cut. Nothing was changed. Use another backup.</p></div>
+  <div class="trouble"><div class="sym">A feature failed during the restore</div>
+    <p>The others are installed. Open SETUP: its log says why, and INSTALL tries it again.</p></div>
+  <div class="trouble"><div class="sym">The factory reset stopped</div>
+    <p>If the backup could not be made, nothing was removed and the station keeps running. Free some room and try again.</p></div>
+
+  <h2 id="settings"><span class="n">5</span>Settings</h2>
+  <p>None. The factory reset needs the station PIN.</p>
+
+  <h2 id="know"><span class="n">6</span>Good to know</h2>
+  <ul>
+    <li>A backup holds the station's secrets too: the Winlink password, GrayWolf's login, the Wi-Fi passwords. Keep the stick safe.</li>
+    <li>Not in a backup: the station PIN, and the approved devices: on a new box each phone asks again.</li>
+    <li>Only one backup runs at a time. Whatever was stopped for it starts again, even if the copy failed.</li>
+    <li>Installing or rebuilding the offline stick never touches its <code>backup/</code> folder or your <code>user/</code> files.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

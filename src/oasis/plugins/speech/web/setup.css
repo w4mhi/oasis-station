@@ -1,0 +1,31 @@
+/* Speech's section of the Setup page. */
+@layer plugin {
+  .sp-set-note, .sp-set-credit { margin: 0 0 .5rem; color: var(--text-dim); font-size: var(--fs-small); }
+  .sp-set-state, .sp-set-actions, .sp-set-quiet { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .4rem 0; }
+  /* Core's select is full width: here each sits beside its word, on SAVE's line. */
+  :is(.sp-set-quiet, .sp-set-state) label { display: inline-flex; align-items: center; gap: .4rem; }
+  :is(.sp-set-quiet, .sp-set-state) select { width: auto; }
+  .sp-set-state select[hidden] { display: none; }
+  /* In a page's SETTINGS drawer: only the announcements (setup.js options.owner). */
+  .sp-set-only > :not(.sp-ann), .sp-set-only .sp-ann-owner { display: none; }
+  .sp-set-msg { font-size: var(--fs-small); }
+  .sp-set-msg.ok { color: var(--accent); }
+  .sp-set-msg.err { color: var(--red); }
+}
+@layer plugin {
+  /* ANNOUNCEMENTS (announce-setup.js): one block each, under its owner's name. */
+  .sp-ann-h { margin: 1rem 0 .3rem; font-size: var(--fs-small); letter-spacing: .08em; color: var(--accent); }
+  .sp-ann-owner { margin: .8rem 0 .3rem; font-size: var(--fs-small); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+  .sp-ann-row { display: grid; gap: .35rem; padding: .5rem .6rem; margin-bottom: .4rem; border: 1px solid var(--border); border-radius: 6px; }
+  .sp-ann-top, .sp-ann-times, .sp-ann-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .sp-ann-id, .sp-ann-fields, .sp-ann-time span, .sp-ann-text span { color: var(--text-dim); font-size: var(--fs-small); }
+  .sp-ann-ch { padding: 0 .3rem; border: 1px solid var(--amber); border-radius: 3px; color: var(--amber); font-size: var(--fs-small); }
+  .sp-ann-ch[hidden] { display: none; }
+  .sp-ann-time { display: inline-flex; align-items: center; gap: .4rem; }
+  .sp-ann-time input { width: 5.5rem; }
+  .sp-ann-text { display: flex; align-items: center; gap: .6rem; }
+  .sp-ann-text input { flex: 1 1 auto; min-width: 0; }
+  .sp-ann-time input, .sp-ann-text input { font: inherit; font-size: var(--fs-small); color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; }
+  .sp-ann-fields { margin-right: auto; }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winlink over a radio · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Winlink over a radio</h1>
+  <p class="lede">Email with no internet: the radio connected to Winlink, its levels set, a gateway chosen, and the first message sent over the air.</p>
+  <div class="guide-meta"><span>TIME <b>about 30 minutes the first time</b></span><span>YOU NEED <b>a radio on a radio interface (DRAWS, DigiRig, DigiRig Lite…), your Winlink password, a VHF/UHF gateway in range</b></span><span>SCREENS <b>SETUP, STATION, WINLINK, the traffic map</b></span></div>
+  <div class="note">Transmitting needs a licence. OASIS keys the radio only when you connect; nothing goes on the air by itself.</div>
+
+  <h2 id="install">1 · Install and sign in</h2>
+  <ol class="steps">
+    <li>In <a href="setup.html">SETUP</a> (the station PIN), tick Winlink and the radio interface you have, and press INSTALL.</li>
+    <li>Open Winlink's SETTINGS and type your Winlink password, then SAVE.
+      <span class="see">"Saved: Pat restarts with it."</span></li>
+  </ol>
+
+  <h2 id="connect">2 · Connect the radio</h2>
+  <ol class="steps">
+    <li>Open <a href="station.html">STATION</a>, click the radio interface's port (a DRAWS channel, a DigiRig's or a DigiRig Lite's audio), then Winlink at the end of the dotted wire, and press CONNECT.
+      <span class="see">a solid wire to Winlink, and TX on it: this route transmits.</span></li>
+    <li>If the radio has CAT (any radio Hamlib knows: an IC-705, a FT-857D…), set it up in <a href="/plugins/cat/handbook/radio.html#howto-setup">RADIO SETUP</a> too: Pat then tunes the radio for you. Without CAT, you set the frequency on the radio. A DigiRig Lite has no CAT at all: it is audio and PTT only.</li>
+    <li>Open <a href="/plugins/winlink/handbook/winlink.html">WINLINK</a>.
+      <span class="see">Path reads the radio and its AX.25 port.</span></li>
+  </ol>
+
+  <h2 id="levels">3 · Set the audio levels</h2>
+  <ol class="steps">
+    <li>Tune the radio to a busy packet frequency and watch RX level in the Audio card: aim for about 50.</li>
+    <li>Use −3 dB and +3 dB in Capture until it sits near the mark. See <a href="/plugins/winlink/handbook/winlink.html#howto-audio">Set the audio levels</a>.</li>
+    <li>Into a dummy load or on a clear frequency, press TEST, then SEND: about 3 seconds of packets, under your call. Listen on another radio: clean tones, not distorted.</li>
+  </ol>
+
+  <h2 id="gateway">4 · Choose a gateway</h2>
+  <ol class="steps">
+    <li>Open the <a href="/plugins/traffic/handbook/traffic-map.html">traffic map</a>, OVERLAYS, and turn on the Winlink gateways.
+      <span class="see">the RMS gateways from Pat's list, with their distance from the station. Filter VHF.</span></li>
+    <li>Note the nearest one's call (for example N0CALL-10) and frequency.</li>
+    <li>No gateways shown: the list is fetched once with internet, by <b class="ui ok" data-key="layout.data.update">UPDATE</b> on its line in the dashboard's <b class="ui" data-key="layout.data">DATA</b> card (the station PIN). Do it before you go to the field.</li>
+  </ol>
+
+  <h2 id="send">5 · Send the first message</h2>
+  <ol class="steps">
+    <li>In WINLINK, in Pat's screen, write a message to yourself and post it.
+      <span class="see">it waiting in the Outbox.</span></li>
+    <li>In Pat, Action, Connect: choose the AX.25 transport, type the gateway's call and, with CAT, its frequency. Connect.
+      <span class="see">the radio keying, the connection log filling line by line, and at the end "Disconnected".</span></li>
+    <li>Your message moves to Sent. SYSLOG has the call: "Winlink: calling …, started from" your device, and how the session went.</li>
+  </ol>
+
+  <h2 id="know">Good to know</h2>
+  <ul>
+    <li>Connecting needs an approved device or the station's own screen: approve the tablets that will send.</li>
+    <li>With an RMS gateway on the same radio, Pat cannot retune while someone is connected to the gateway.</li>
+    <li>Information by mail (orbits, the solar report, who is near) uses the same connection: see INFO BY MAIL in <a href="/plugins/winlink/handbook/winlink.html#howto-info">WINLINK</a>.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

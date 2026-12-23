@@ -1,0 +1,62 @@
+/* The RepeaterBook page (US pack). @layer plugin, so it overrides @layer
+   common regardless of specificity. The table is the shared .panel-table, the
+   filters the shared .src-pills; buttons take their colour from their role. */
+@layer plugin {
+  .rb-sec { margin-bottom: .75rem; }
+  .rb-sec[hidden] { display: none; }
+  .rb-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .rb-row + .rb-row { margin-top: .6rem; }
+  #rb-search { flex: 1 1 18rem; width: auto; min-width: 12rem; }
+  .rb-count { font-size: var(--fs-small); color: var(--text-dim); white-space: nowrap; }
+  .rb-actions { display: inline-flex; flex-wrap: wrap; gap: .5rem; margin-left: auto; }
+  .rb-group { display: inline-flex; align-items: center; gap: .3rem; }
+  .rb-group .src-pills { margin-left: 0; }
+  .rb-label { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); }
+  .rb-msg { font-size: var(--fs-small); color: var(--text-dim); margin-top: .5rem; }
+  .rb-msg:empty { display: none; }
+  .rb-msg.ok { color: var(--green); }
+  .rb-msg.err { color: var(--amber); }
+
+  /* Pill colours: neutral for bands and modes, the status colour otherwise. */
+  .src-pill.rb-pill { --src: var(--text); }
+  .src-pill.rb-open { --src: var(--green); }
+  .src-pill.rb-closed { --src: var(--red); }
+  .src-pill.rb-private { --src: var(--amber); }
+  .src-pill.rb-emcomm { --src: var(--blue); }
+
+  #rb-table th[data-col] { cursor: pointer; user-select: none; }
+  #rb-table th[data-col]:hover, #rb-table th.rb-sorted { color: var(--text); }
+  #rb-table th[data-col]::after { content: attr(data-dir); margin-left: .25em; }
+  .rb-name { font-weight: 700; }
+  .rb-call { color: var(--green); font-family: var(--mono); }
+  .rb-freq { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+  .rb-tone { color: var(--amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rb-dim { color: var(--text-dim); }
+  .rb-comment { white-space: normal; min-width: 18rem; }
+  .rb-place { display: block; }
+  .rb-notes { display: block; color: var(--text-dim); }
+  .rb-none { color: var(--text-dim); text-align: center; padding: 1.2rem 0; }
+
+  .rb-badge {
+    display: inline-block; padding: 0 .35rem; border: 1px solid currentColor; border-radius: 3px;
+    font-size: var(--fs-label); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .rb-badge.rb-open { color: var(--green); }
+  .rb-badge.rb-closed { color: var(--red); }
+  .rb-badge.rb-private { color: var(--amber); }
+  .rb-badge.rb-emcomm { color: var(--blue); margin-left: .3rem; }
+
+  .rb-state-title { font-weight: 700; color: var(--text); margin-bottom: .4rem; }
+  .rb-state-title.rb-err { color: var(--red); }
+  .rb-state-msg { font-size: var(--fs-small); color: var(--text-dim); }
+  .rb-state-msg a { color: var(--blue); }
+  .rb-code { font-family: var(--mono); color: var(--text); }
+  #rb-state:empty { display: none; }
+
+  .rb-foot { text-align: center; color: var(--text-dim); font-size: var(--fs-small); margin-top: 1.2rem; }
+
+  @media print {
+    #rb-controls .rb-actions, #rb-controls .rb-filters, #rb-search { display: none; }
+    .panel-table { overflow: visible; }
+  }
+}

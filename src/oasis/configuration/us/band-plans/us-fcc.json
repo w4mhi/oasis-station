@@ -1,0 +1,3503 @@
+{
+ "schema": 1,
+ "id": "us-fcc",
+ "name": "United States (FCC)",
+ "itu_region": 2,
+ "generated_by": "build-band-plan",
+ "built_at": "2026-10-24T18:13:17Z",
+ "sources": [
+  {
+   "id": "cfr-97.301",
+   "title": "47 CFR 97.301",
+   "as_of": "2026-09-15",
+   "fetched_at": "2026-09-17T01:12:27Z",
+   "origin": "snapshot",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "cfr-97.305",
+   "title": "47 CFR 97.305",
+   "as_of": "2026-09-15",
+   "fetched_at": "2026-09-17T01:12:27Z",
+   "origin": "snapshot",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "arrl-plan",
+   "title": "ARRL band plan (voluntary)",
+   "license": "Facts after the ARRL band plan; provenance UNVERIFIED, see THIRD-PARTY-NOTICES.md"
+  },
+  {
+   "id": "47cfr2",
+   "title": "47 CFR 2.106 Table of Frequency Allocations (footnote text)",
+   "as_of": "2026-09-15",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "47cfr18",
+   "title": "47 CFR Part 18 Industrial, scientific and medical equipment",
+   "as_of": "2026-09-15",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "47cfr25",
+   "title": "47 CFR Part 25 Satellite communications",
+   "as_of": "2026-09-15",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "47cfr73",
+   "title": "47 CFR Part 73 Radio broadcast services",
+   "as_of": "2026-09-15",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "47cfr76",
+   "title": "47 CFR Part 76 Multichannel video and cable television service",
+   "as_of": "2026-09-15",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "47cfr80",
+   "title": "47 CFR Part 80 Stations in the maritime services",
+   "as_of": "2026-09-15",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "47cfr87",
+   "title": "47 CFR Part 87 Aviation services",
+   "as_of": "2026-09-15",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "47cfr95",
+   "title": "47 CFR Part 95 Personal radio services",
+   "as_of": "2026-09-15",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "14cfr91",
+   "title": "14 CFR 91.227 ADS-B Out equipment performance requirements (FAA)",
+   "as_of": "2026-09-15",
+   "license": "public domain (US Government work)"
+  },
+  {
+   "id": "nws-nwr",
+   "title": "NOAA National Weather Service, NOAA Weather Radio",
+   "license": "public domain (US Government work)"
+  }
+ ],
+ "license_classes": [
+  {
+   "id": "technician",
+   "label": "Technician",
+   "short": "Tech"
+  },
+  {
+   "id": "general",
+   "label": "General",
+   "short": "General"
+  },
+  {
+   "id": "advanced",
+   "label": "Advanced",
+   "short": "Advanced"
+  },
+  {
+   "id": "extra",
+   "label": "Amateur Extra",
+   "short": "Extra"
+  }
+ ],
+ "entries": [
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "2200m",
+   "label": "2200 m",
+   "lo": 135700,
+   "hi": 137800,
+   "source": "cfr-97.301",
+   "title": "2200 Meters",
+   "status": "secondary",
+   "summary": "LF \u00b7 CW \u00b7 Digital",
+   "notes": [
+    "Secondary allocation",
+    "Power and siting limits, and notice to the Utilities Technology Council before operating: 47 CFR 97.303(g)"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "630m",
+   "label": "630 m",
+   "lo": 472000,
+   "hi": 479000,
+   "source": "cfr-97.301",
+   "title": "630 Meters",
+   "status": "secondary",
+   "summary": "MF \u00b7 CW \u00b7 Digital",
+   "notes": [
+    "Secondary allocation",
+    "Power and siting limits, and notice to the Utilities Technology Council before operating: 47 CFR 97.303(g)"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "160m",
+   "label": "160 m",
+   "lo": 1800000,
+   "hi": 2000000,
+   "source": "cfr-97.301",
+   "title": "160 Meters",
+   "status": "secondary",
+   "summary": "Topband \u00b7 CW \u00b7 SSB",
+   "notes": [
+    "Secondary allocation \u2014 shared with fixed services",
+    "1.810 MHz: CW QRP calling",
+    "1.910 MHz: SSB QRP calling"
+   ],
+   "extra_ticks": [
+    1910000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "80m",
+   "label": "80 m",
+   "lo": 3500000,
+   "hi": 4000000,
+   "source": "cfr-97.301",
+   "title": "80/75 Meters",
+   "status": "primary",
+   "summary": "Local/regional \u00b7 SSB \u00b7 CW",
+   "notes": [
+    "3.885 MHz: AM calling frequency"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "60m",
+   "label": "60 m",
+   "lo": 5351500,
+   "hi": 5366500,
+   "source": "cfr-97.301",
+   "title": "60 Meters",
+   "status": "secondary",
+   "summary": "EmComm interoperability \u00b7 USB \u00b7 CW \u00b7 Digital",
+   "notes": [
+    "Secondary allocation \u2014 must not interfere with the primary government users",
+    "Also four single channels outside this segment, centred on 5.332, 5.348, 5.373 and 5.405 MHz (USB dial 1.5 kHz lower)",
+    "Power and emission limits: 47 CFR 97.303(h)"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "40m",
+   "label": "40 m",
+   "lo": 7000000,
+   "hi": 7300000,
+   "source": "cfr-97.301",
+   "title": "40 Meters",
+   "status": "primary",
+   "summary": "EmComm workhorse \u00b7 SSB \u00b7 CW",
+   "notes": []
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "30m",
+   "label": "30 m",
+   "lo": 10100000,
+   "hi": 10150000,
+   "source": "cfr-97.301",
+   "title": "30 Meters",
+   "status": "secondary",
+   "summary": "CW \u00b7 Digital only",
+   "notes": [
+    "CW and data only \u2014 no phone or image",
+    "Maximum 200W PEP output",
+    "Secondary allocation \u2014 must not interfere with fixed services"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "20m",
+   "label": "20 m",
+   "lo": 14000000,
+   "hi": 14350000,
+   "source": "cfr-97.301",
+   "title": "20 Meters",
+   "status": "primary",
+   "summary": "DX workhorse \u00b7 SSB \u00b7 CW",
+   "notes": [
+    "Most popular DX band"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "17m",
+   "label": "17 m",
+   "lo": 18068000,
+   "hi": 18168000,
+   "source": "cfr-97.301",
+   "title": "17 Meters",
+   "status": "primary",
+   "summary": "SSB \u00b7 CW \u00b7 Digital",
+   "notes": [
+    "No channelized repeaters; contest-free by gentlemen's agreement"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "15m",
+   "label": "15 m",
+   "lo": 21000000,
+   "hi": 21450000,
+   "source": "cfr-97.301",
+   "title": "15 Meters",
+   "status": "primary",
+   "summary": "SSB \u00b7 CW \u00b7 Digital",
+   "notes": []
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "12m",
+   "label": "12 m",
+   "lo": 24890000,
+   "hi": 24990000,
+   "source": "cfr-97.301",
+   "title": "12 Meters",
+   "status": "primary",
+   "summary": "SSB \u00b7 CW",
+   "notes": []
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "10m",
+   "label": "10 m",
+   "lo": 28000000,
+   "hi": 29700000,
+   "source": "cfr-97.301",
+   "title": "10 Meters",
+   "status": "primary",
+   "summary": "SSB \u00b7 CW \u00b7 FM",
+   "notes": [
+    "29.6 MHz: FM simplex calling"
+   ],
+   "row_breaks": [
+    29300000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "6m",
+   "label": "6 m",
+   "lo": 50000000,
+   "hi": 54000000,
+   "source": "cfr-97.301",
+   "title": "6 Meters",
+   "status": "primary",
+   "summary": "Magic Band \u00b7 CW/SSB \u00b7 FM",
+   "notes": [
+    "50.125 MHz: national SSB calling frequency",
+    "52.525 MHz: primary FM simplex calling frequency"
+   ],
+   "row_breaks": [
+    52000000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "2m",
+   "label": "2 m",
+   "lo": 144000000,
+   "hi": 148000000,
+   "source": "cfr-97.301",
+   "title": "2 Meters",
+   "status": "primary",
+   "summary": "FM \u00b7 Repeaters \u00b7 SSB \u00b7 APRS 144.390",
+   "notes": [
+    "144.200 MHz: national SSB/CW calling frequency",
+    "146.52 MHz: national FM simplex calling frequency"
+   ],
+   "row_breaks": [
+    146000000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "1.25m",
+   "label": "1.25 m",
+   "lo": 219000000,
+   "hi": 225000000,
+   "source": "cfr-97.301",
+   "title": "1.25 Meters",
+   "status": "primary",
+   "summary": "FM \u00b7 CW/SSB \u00b7 Secondary",
+   "notes": [
+    "222.1 MHz: SSB/CW national calling frequency",
+    "223.5 MHz: FM national simplex calling frequency"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "70cm",
+   "label": "70 cm",
+   "lo": 420000000,
+   "hi": 450000000,
+   "source": "cfr-97.301",
+   "title": "70 Centimeters",
+   "status": "secondary",
+   "summary": "FM \u00b7 Repeaters \u00b7 Satellites \u00b7 ATV",
+   "notes": [
+    "432.1 MHz: national weak-signal calling frequency",
+    "446.0 MHz: national FM simplex calling frequency",
+    "Secondary to Federal radiolocation"
+   ],
+   "row_breaks": [
+    440000000
+   ],
+   "extra_ticks": [
+    426000000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "33cm",
+   "label": "33 cm",
+   "lo": 902000000,
+   "hi": 928000000,
+   "source": "cfr-97.301",
+   "title": "33 Centimeters",
+   "status": "secondary",
+   "summary": "All-mode \u00b7 Secondary allocation",
+   "notes": [
+    "Secondary allocation \u2014 shared with ISM / Part 15 devices",
+    "Locally coordinated plans take precedence over national plan"
+   ],
+   "row_breaks": [
+    903400000,
+    921000000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "23cm",
+   "label": "23 cm",
+   "lo": 1240000000,
+   "hi": 1300000000,
+   "source": "cfr-97.301",
+   "title": "23 Centimeters",
+   "status": "secondary",
+   "summary": "All-mode \u00b7 ATV \u00b7 EME",
+   "notes": [
+    "1296.1 MHz: national CW/SSB calling frequency",
+    "1294.5 MHz: national FM simplex calling frequency",
+    "May be limited near FAA radar sites"
+   ],
+   "row_breaks": [
+    1270000000
+   ],
+   "extra_ticks": [
+    1246000000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "13cm",
+   "label": "13 cm",
+   "lo": 2300000000,
+   "hi": 2450000000,
+   "source": "cfr-97.301",
+   "title": "13 Centimeters",
+   "summary": "All-mode \u00b7 Weak signal \u00b7 Satellite",
+   "notes": [
+    "2304.1 MHz: national weak-signal calling frequency",
+    "Shared with other services: check 47 CFR 97.303 before operating"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "5cm",
+   "label": "5 cm",
+   "lo": 5650000000,
+   "hi": 5925000000,
+   "source": "cfr-97.301",
+   "title": "5 Centimeters",
+   "summary": "All-mode \u00b7 Weak signal \u00b7 Satellite",
+   "notes": [
+    "5760.1 MHz: national weak-signal calling frequency",
+    "Shared with other services: check 47 CFR 97.303 before operating"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "3cm",
+   "label": "3 cm",
+   "lo": 10000000000,
+   "hi": 10500000000,
+   "source": "cfr-97.301",
+   "title": "3 Centimeters",
+   "summary": "All-mode \u00b7 Weak signal \u00b7 EME",
+   "notes": [
+    "10368.1 MHz: national weak-signal calling frequency",
+    "Shared with other services: check 47 CFR 97.303 before operating"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "1.2cm",
+   "label": "1.2 cm",
+   "lo": 24000000000,
+   "hi": 24250000000,
+   "source": "cfr-97.301",
+   "title": "1.2 Centimeters",
+   "summary": "All-mode \u00b7 Weak signal",
+   "notes": [
+    "24192.1 MHz: national weak-signal calling frequency",
+    "Shared with other services: check 47 CFR 97.303 before operating"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "6mm",
+   "label": "6 mm",
+   "lo": 47000000000,
+   "hi": 47200000000,
+   "source": "cfr-97.301",
+   "title": "6 Millimeters",
+   "summary": "Experimental \u00b7 Weak signal",
+   "notes": [
+    "Shared with other services: check 47 CFR 97.303 before operating"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "4mm",
+   "label": "4 mm",
+   "lo": 76000000000,
+   "hi": 81000000000,
+   "source": "cfr-97.301",
+   "title": "4 Millimeters",
+   "summary": "Experimental \u00b7 Weak signal",
+   "notes": [
+    "Shared with other services: check 47 CFR 97.303 before operating"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "2.5mm",
+   "label": "2.5 mm",
+   "lo": 122250000000,
+   "hi": 123000000000,
+   "source": "cfr-97.301",
+   "title": "2.5 Millimeters",
+   "summary": "Experimental \u00b7 Weak signal",
+   "notes": [
+    "Shared with other services: check 47 CFR 97.303 before operating"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "2mm",
+   "label": "2 mm",
+   "lo": 134000000000,
+   "hi": 141000000000,
+   "source": "cfr-97.301",
+   "title": "2 Millimeters",
+   "summary": "Experimental \u00b7 Weak signal",
+   "notes": [
+    "Shared with other services: check 47 CFR 97.303 before operating"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "1mm",
+   "label": "1 mm",
+   "lo": 241000000000,
+   "hi": 250000000000,
+   "source": "cfr-97.301",
+   "title": "1 Millimeter",
+   "summary": "Experimental \u00b7 Weak signal",
+   "notes": [
+    "Shared with other services: check 47 CFR 97.303 before operating"
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "personal",
+   "id": "cb",
+   "label": "CB",
+   "lo": 26965000,
+   "hi": 27405000,
+   "source": "47cfr95",
+   "title": "Citizens Band Radio Service",
+   "detail": "40 channels, designated by centre frequency, from 26.965 to 27.405 MHz and not evenly spaced. Channel 23 is 27.255 MHz, above channels 24 (27.235) and 25 (27.245).",
+   "cite": "47 CFR 95.963"
+  },
+  {
+   "layer": "band",
+   "kind": "ism",
+   "id": "ism-27",
+   "label": "ISM 27.12",
+   "lo": 26957000,
+   "hi": 27283000,
+   "source": "47cfr18",
+   "title": "ISM equipment, 27.12 MHz",
+   "detail": "27.12 MHz \u00b1 163 kHz, designated for industrial, scientific and medical equipment.",
+   "cite": "47 CFR 18.301"
+  },
+  {
+   "layer": "band",
+   "kind": "ism",
+   "id": "ism-40",
+   "label": "ISM 40.68",
+   "lo": 40660000,
+   "hi": 40700000,
+   "source": "47cfr18",
+   "title": "ISM equipment, 40.68 MHz",
+   "detail": "40.68 MHz \u00b1 20 kHz, designated for industrial, scientific and medical equipment.",
+   "cite": "47 CFR 18.301"
+  },
+  {
+   "layer": "band",
+   "kind": "broadcast",
+   "id": "tv-2-4",
+   "label": "TV 2\u20134",
+   "lo": 54000000,
+   "hi": 72000000,
+   "source": "47cfr73",
+   "title": "Television channels 2\u20134",
+   "detail": "Channel 2 54\u201360, channel 3 60\u201366, channel 4 66\u201372 MHz.",
+   "cite": "47 CFR 73.603"
+  },
+  {
+   "layer": "band",
+   "kind": "broadcast",
+   "id": "tv-5-6",
+   "label": "TV 5\u20136",
+   "lo": 76000000,
+   "hi": 88000000,
+   "source": "47cfr73",
+   "title": "Television channels 5\u20136",
+   "detail": "Channel 5 76\u201382, channel 6 82\u201388 MHz.",
+   "cite": "47 CFR 73.603"
+  },
+  {
+   "layer": "band",
+   "kind": "broadcast",
+   "id": "fm-broadcast",
+   "label": "FM broadcast",
+   "lo": 88000000,
+   "hi": 108000000,
+   "source": "47cfr73",
+   "title": "FM broadcast band",
+   "detail": "Channels 200 kHz wide, designated by centre frequency, from 88.1 through 107.9 MHz in 200 kHz steps.",
+   "cite": "47 CFR 73.310(a)(11)"
+  },
+  {
+   "layer": "band",
+   "kind": "navigation",
+   "id": "air-nav",
+   "label": "Air navigation",
+   "lo": 108000000,
+   "hi": 117975000,
+   "source": "47cfr87",
+   "title": "Aeronautical radionavigation, 108\u2013117.975 MHz",
+   "detail": "VHF omni-range 108.000\u2013117.950 MHz, ILS localizer 108.100\u2013111.950 MHz, differential GPS 108.000\u2013117.975 MHz.",
+   "cite": "47 CFR 87.173(b)"
+  },
+  {
+   "layer": "band",
+   "kind": "aviation",
+   "id": "air-voice",
+   "label": "Air band",
+   "lo": 118000000,
+   "hi": 136975000,
+   "source": "47cfr87",
+   "title": "Aeronautical mobile, 118\u2013136.975 MHz",
+   "detail": "Assignable carrier frequencies from 118.000 to 136.975 MHz.",
+   "cite": "47 CFR 87.173(b)"
+  },
+  {
+   "layer": "band",
+   "kind": "satellite-service",
+   "id": "wx-sat",
+   "label": "Weather satellites",
+   "lo": 137000000,
+   "hi": 138000000,
+   "source": "47cfr25",
+   "title": "Meteorological satellites, 137\u2013138 MHz",
+   "detail": "NOAA meteorological satellite downlinks, time-shared with non-voice, non-geostationary mobile-satellite systems.",
+   "cite": "47 CFR 25.259"
+  },
+  {
+   "layer": "band",
+   "kind": "marine",
+   "id": "marine-vhf",
+   "label": "Marine VHF",
+   "lo": 156000000,
+   "hi": 162025000,
+   "source": "47cfr80",
+   "title": "Maritime VHF, the 156\u2013162 MHz band",
+   "detail": "Ship and coast station channels in the 156\u2013162 MHz band, up to channel 88B at 162.025 MHz.",
+   "cite": "47 CFR 80.373(f), 80.371(c)"
+  },
+  {
+   "layer": "band",
+   "kind": "weather",
+   "id": "noaa-wx",
+   "label": "NOAA WX",
+   "lo": 162400000,
+   "hi": 162550000,
+   "source": "nws-nwr",
+   "title": "NOAA Weather Radio",
+   "detail": "Seven channels, 25 kHz apart. A NOAA service, not an FCC allocation.",
+   "cite": "NOAA National Weather Service"
+  },
+  {
+   "layer": "band",
+   "kind": "broadcast",
+   "id": "tv-7-13",
+   "label": "TV 7\u201313",
+   "lo": 174000000,
+   "hi": 216000000,
+   "source": "47cfr73",
+   "title": "Television channels 7\u201313",
+   "detail": "Seven 6 MHz channels, 174\u2013216 MHz.",
+   "cite": "47 CFR 73.603"
+  },
+  {
+   "layer": "band",
+   "kind": "aviation",
+   "id": "military-225",
+   "label": "Military UHF",
+   "lo": 225000000,
+   "hi": 328600000,
+   "source": "47cfr2",
+   "title": "Military aeronautical and mobile, 225\u2013328.6 MHz",
+   "detail": "Fixed and mobile services limited to the military services (G27); an aeronautical radiocommunication band (76.612).",
+   "cite": "47 CFR 2.106 footnote G27; 76.612"
+  },
+  {
+   "layer": "band",
+   "kind": "aviation",
+   "id": "military-335",
+   "label": "Military UHF",
+   "lo": 335400000,
+   "hi": 399900000,
+   "source": "47cfr2",
+   "title": "Military aeronautical and mobile, 335.4\u2013399.9 MHz",
+   "detail": "Fixed and mobile services limited to the military services (G27); an aeronautical radiocommunication band (76.612).",
+   "cite": "47 CFR 2.106 footnote G27; 76.612"
+  },
+  {
+   "layer": "band",
+   "kind": "personal",
+   "id": "frs-gmrs-462",
+   "label": "FRS/GMRS",
+   "lo": 462550000,
+   "hi": 462725000,
+   "source": "47cfr95",
+   "title": "FRS and GMRS, 462 MHz",
+   "detail": "Channel centres 462.5500\u2013462.7250 MHz: GMRS main and interstitial channels, shared with FRS channels 1\u20137 and 15\u201322.",
+   "cite": "47 CFR 95.563, 95.1763"
+  },
+  {
+   "layer": "band",
+   "kind": "personal",
+   "id": "frs-gmrs-467",
+   "label": "FRS/GMRS",
+   "lo": 467550000,
+   "hi": 467725000,
+   "source": "47cfr95",
+   "title": "FRS and GMRS, 467 MHz",
+   "detail": "Channel centres 467.5500\u2013467.7250 MHz: GMRS main channels (through a repeater) and interstitial channels, shared with FRS channels 8\u201314.",
+   "cite": "47 CFR 95.563, 95.1763"
+  },
+  {
+   "layer": "band",
+   "kind": "broadcast",
+   "id": "tv-14-36",
+   "label": "TV 14\u201336",
+   "lo": 470000000,
+   "hi": 608000000,
+   "source": "47cfr73",
+   "title": "Television channels 14\u201336",
+   "detail": "6 MHz channels, 470\u2013608 MHz. Channel 37 (608\u2013614 MHz) is reserved for radio astronomy and is not a television channel.",
+   "cite": "47 CFR 73.603"
+  },
+  {
+   "layer": "band",
+   "kind": "ism",
+   "id": "ism-915",
+   "label": "ISM 915",
+   "lo": 902000000,
+   "hi": 928000000,
+   "source": "47cfr18",
+   "title": "ISM equipment, 915 MHz",
+   "detail": "915 MHz \u00b1 13 MHz, designated for industrial, scientific and medical equipment. Shared with the 33 cm amateur band.",
+   "cite": "47 CFR 18.301"
+  },
+  {
+   "layer": "band",
+   "kind": "navigation",
+   "id": "air-navaids",
+   "label": "Air navaids",
+   "lo": 960000000,
+   "hi": 1215000000,
+   "source": "47cfr87",
+   "title": "Electronic aids to air navigation, 960\u20131215 MHz",
+   "detail": "Electronic aids to air navigation.",
+   "cite": "47 CFR 87.173(b)"
+  },
+  {
+   "layer": "use",
+   "band": "2200m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW and narrow digital (WSPR, FST4W) 135.7\u2013137.8 kHz.",
+   "lo": 135700,
+   "hi": 137800,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "630m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW and narrow digital (WSPR, FST4W, FT8) 472\u2013479 kHz.",
+   "lo": 472000,
+   "hi": 479000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "160m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 1.800\u20132.000 MHz (full band). Digital modes 1.800\u20131.810. CW QRP 1.810 MHz.",
+   "lo": 1800000,
+   "hi": 1843000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "160m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "SSB, SSTV and other wideband modes 1.843\u20132.000 MHz. SSB QRP 1.910. Experimental 1.995\u20132.000. Beacons 1.999\u20132.000.",
+   "lo": 1843000,
+   "hi": 2000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "160m",
+   "kind": "calling",
+   "label": "1.910",
+   "detail": "SSB QRP",
+   "lo": 1910000,
+   "hi": 1910000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "80m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 3.500\u20133.525 MHz.",
+   "lo": 3500000,
+   "hi": 3525000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "80m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 3.525\u20133.600. RTTY/Data 3.570\u20133.600. RTTY DX 3.590 MHz.",
+   "lo": 3525000,
+   "hi": 3600000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "80m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 3.600\u20133.700 MHz. DX window 3.790\u20133.800.",
+   "lo": 3600000,
+   "hi": 3700000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "80m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 3.700\u20133.800 MHz. DX window 3.790\u20133.800.",
+   "lo": 3700000,
+   "hi": 3800000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "80m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 3.800\u20134.000 MHz. SSTV 3.845. AM calling 3.885.",
+   "lo": 3800000,
+   "hi": 4000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "80m",
+   "kind": "calling",
+   "label": "3.885",
+   "detail": "AM Calling",
+   "lo": 3885000,
+   "hi": 3885000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "60m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "USB phone, CW and data 5.3515\u20135.3665 MHz: the whole signal must stay inside the segment.",
+   "lo": 5351500,
+   "hi": 5366500,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "40m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 7.000\u20137.025 MHz.",
+   "lo": 7000000,
+   "hi": 7025000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "40m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 7.025\u20137.080 MHz.",
+   "lo": 7025000,
+   "hi": 7080000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "40m",
+   "kind": "digital",
+   "label": "Digital / Data",
+   "detail": "RTTY/Data DX 7.040. RTTY/Data 7.080\u20137.125 MHz.",
+   "lo": 7080000,
+   "hi": 7125000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "40m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 7.125\u20137.175 MHz.",
+   "lo": 7125000,
+   "hi": 7175000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "40m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 7.175\u20137.300 MHz. SSTV 7.171. AM calling 7.290.",
+   "lo": 7175000,
+   "hi": 7300000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "40m",
+   "kind": "calling",
+   "label": "7.290",
+   "detail": "AM Calling",
+   "lo": 7290000,
+   "hi": 7290000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "30m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 10.100\u201310.130 MHz.",
+   "lo": 10100000,
+   "hi": 10130000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "30m",
+   "kind": "digital",
+   "label": "Digital / Data",
+   "detail": "RTTY 10.130\u201310.140. Packet 10.140\u201310.150 MHz.",
+   "lo": 10130000,
+   "hi": 10150000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "20m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 14.000\u201314.025 MHz.",
+   "lo": 14000000,
+   "hi": 14025000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "20m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 14.025\u201314.070. RTTY 14.070\u201314.095. Packet 14.095\u201314.0995. NCDXF beacons 14.100. Packet 14.1005\u201314.112 MHz.",
+   "lo": 14025000,
+   "hi": 14112000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "20m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 14.112\u201314.225 MHz.",
+   "lo": 14112000,
+   "hi": 14225000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "20m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 14.225\u201314.350 MHz. SSTV 14.230. AM calling 14.286.",
+   "lo": 14225000,
+   "hi": 14350000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "20m",
+   "kind": "beacon",
+   "label": "14.100",
+   "detail": "NCDXF Beacons",
+   "lo": 14100000,
+   "hi": 14100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "20m",
+   "kind": "calling",
+   "label": "14.225",
+   "detail": "General SSB",
+   "lo": 14225000,
+   "hi": 14225000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "17m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 18.068\u201318.100 MHz.",
+   "lo": 18068000,
+   "hi": 18100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "17m",
+   "kind": "digital",
+   "label": "Digital / Data",
+   "detail": "RTTY 18.100\u201318.105. Packet 18.105\u201318.110 MHz.",
+   "lo": 18100000,
+   "hi": 18110000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "17m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 18.110\u201318.168 MHz.",
+   "lo": 18110000,
+   "hi": 18168000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "15m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 21.000\u201321.025 MHz.",
+   "lo": 21000000,
+   "hi": 21025000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "15m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 21.025\u201321.150 MHz. RTTY/Data 21.070\u201321.110.",
+   "lo": 21025000,
+   "hi": 21150000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "15m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 21.150\u201321.450 MHz.",
+   "lo": 21150000,
+   "hi": 21275000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "15m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 21.275\u201321.450 MHz. SSTV 21.340 MHz.",
+   "lo": 21275000,
+   "hi": 21450000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "15m",
+   "kind": "calling",
+   "label": "21.340",
+   "detail": "SSTV",
+   "lo": 21340000,
+   "hi": 21340000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "12m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 24.890\u201324.920 MHz.",
+   "lo": 24890000,
+   "hi": 24920000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "12m",
+   "kind": "digital",
+   "label": "Digital / Data",
+   "detail": "RTTY 24.920\u201324.925. Packet 24.925\u201324.930 MHz.",
+   "lo": 24920000,
+   "hi": 24930000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "12m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone/SSB 24.930\u201324.990 MHz.",
+   "lo": 24930000,
+   "hi": 24990000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "10m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW 28.000\u201328.070 MHz.",
+   "lo": 28000000,
+   "hi": 28070000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "10m",
+   "kind": "digital",
+   "label": "Digital / Data",
+   "detail": "RTTY 28.070\u201328.150. CW 28.150\u201328.190 MHz.",
+   "lo": 28070000,
+   "hi": 28200000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "10m",
+   "kind": "beacon",
+   "label": "Beacons",
+   "detail": "Propagation beacons 28.200\u201328.300 MHz.",
+   "lo": 28200000,
+   "hi": 28300000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "10m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Phone 28.300\u201329.300 MHz. SSTV 28.680.",
+   "lo": 28300000,
+   "hi": 29000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "10m",
+   "kind": "am",
+   "label": "AM / Phone",
+   "detail": "AM operations 29.000\u201329.200 MHz.",
+   "lo": 29000000,
+   "hi": 29300000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "10m",
+   "kind": "satellite",
+   "label": "Satellite",
+   "detail": "Satellite uplinks or downlinks 29.300\u201329.510 MHz.",
+   "lo": 29300000,
+   "hi": 29520000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "10m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater inputs 29.520\u201329.590 MHz.",
+   "lo": 29520000,
+   "hi": 29600000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "10m",
+   "kind": "fm-simplex",
+   "label": "FM Simplex",
+   "detail": "FM simplex 29.600 MHz.",
+   "lo": 29600000,
+   "hi": 29610000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "10m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater outputs 29.610\u201329.700 MHz.",
+   "lo": 29610000,
+   "hi": 29700000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "10m",
+   "kind": "calling",
+   "label": "29.6",
+   "detail": "FM Simplex",
+   "lo": 29600000,
+   "hi": 29600000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW and beacons 50.0\u201350.1 MHz. Beacon subband 50.060\u201350.080 MHz.",
+   "lo": 50000000,
+   "hi": 50100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "SSB and CW 50.1\u201350.3. DX window 50.10\u201350.125. SSB calling 50.125. All modes 50.3\u201350.6.",
+   "lo": 50100000,
+   "hi": 50600000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6m",
+   "kind": "digital",
+   "label": "Digital / Data",
+   "detail": "Non-voice communications 50.6\u201350.8. Digital/packet calling 50.62. Radio remote control 50.8\u201351.0 (20 kHz channels).",
+   "lo": 50600000,
+   "hi": 51000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Pacific DX window 51.0\u201351.1 (SSB). Repeater inputs 51.12\u201351.48 (19 channels). Digital repeater inputs 51.12\u201351.18. FM simplex 51.5\u201351.6 (6 channels).",
+   "lo": 51000000,
+   "hi": 51620000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater outputs 51.62\u201351.98 MHz (19 channels). Digital repeater outputs 51.62\u201351.68.",
+   "lo": 51620000,
+   "hi": 52000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater inputs 52.0\u201352.48 MHz (23 channels). FM simplex 52.02, 52.04. Test pair input 52.2.",
+   "lo": 52000000,
+   "hi": 52500000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater outputs 52.5\u201352.98 MHz (23 channels). Primary FM simplex 52.525. Secondary FM simplex 52.54. Test pair output 52.7.",
+   "lo": 52500000,
+   "hi": 53000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater inputs 53.0\u201353.48 MHz (19 channels). Remote base FM simplex 53.0. Simplex 53.02. Radio remote control 53.1, 53.2, 53.3, 53.4.",
+   "lo": 53000000,
+   "hi": 53500000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater outputs 53.5\u201353.98 MHz (19 channels). Radio remote control 53.5, 53.6, 53.7, 53.8. Simplex 53.52, 53.9.",
+   "lo": 53500000,
+   "hi": 54000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "6m",
+   "kind": "calling",
+   "label": "50.125",
+   "detail": "SSB Calling",
+   "lo": 50125000,
+   "hi": 50125000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "6m",
+   "kind": "calling",
+   "label": "52.525",
+   "detail": "FM Calling",
+   "lo": 52525000,
+   "hi": 52525000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "EME 144.00\u2013144.05. General CW/weak signal 144.05\u2013144.10. EME and weak-signal SSB 144.10\u2013144.20. SSB calling 144.200. General SSB 144.200\u2013144.275. Propagation beacons 144.275\u2013144.300 MHz.",
+   "lo": 144000000,
+   "hi": 144300000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "satellite",
+   "label": "Satellite",
+   "detail": "New OSCAR subband 144.30\u2013144.50 MHz.",
+   "lo": 144300000,
+   "hi": 144500000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Linear translator inputs 144.50\u2013144.60 MHz.",
+   "lo": 144500000,
+   "hi": 144600000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "FM repeater inputs 144.60\u2013144.90 MHz.",
+   "lo": 144600000,
+   "hi": 144900000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "fm-simplex",
+   "label": "FM Simplex",
+   "detail": "Weak signal and FM simplex 144.90\u2013145.10. 145.01, 03, 05, 07, 09 widely used for packet.",
+   "lo": 144900000,
+   "hi": 145100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "ssb",
+   "label": "SSB / Phone",
+   "detail": "Linear translator outputs 145.10\u2013145.20 MHz.",
+   "lo": 145100000,
+   "hi": 145200000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "FM repeater outputs 145.20\u2013145.50 MHz.",
+   "lo": 145200000,
+   "hi": 145500000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "mixed",
+   "label": "Mixed / Control",
+   "detail": "Miscellaneous and experimental modes 145.50\u2013145.80. OSCAR satellite subband 145.80\u2013146.00 MHz.",
+   "lo": 145500000,
+   "hi": 146000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater inputs 146.01\u2013146.37 MHz.",
+   "lo": 146000000,
+   "hi": 146400000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "fm-simplex",
+   "label": "FM Simplex",
+   "detail": "FM simplex 146.40\u2013146.58 MHz. 146.52: national simplex calling frequency.",
+   "lo": 146400000,
+   "hi": 146600000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater outputs 146.61\u2013146.97 and 147.00\u2013147.39 MHz.",
+   "lo": 146600000,
+   "hi": 147400000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "fm-simplex",
+   "label": "FM Simplex",
+   "detail": "FM simplex 147.42\u2013147.57 MHz.",
+   "lo": 147400000,
+   "hi": 147600000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater inputs 147.60\u2013147.99 MHz.",
+   "lo": 147600000,
+   "hi": 148000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "2m",
+   "kind": "calling",
+   "label": "144.200",
+   "detail": "SSB/CW Calling",
+   "lo": 144200000,
+   "hi": 144200000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "2m",
+   "kind": "calling",
+   "label": "146.52",
+   "detail": "FM Calling",
+   "lo": 146520000,
+   "hi": 146520000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "1.25m",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "Weak-signal modes: EME (222.0\u2013222.025), propagation beacons (222.05\u2013222.06), SSB/CW calling 222.1 MHz, weak-signal CW/SSB to 222.15. Local coordinator option 222.15\u2013222.25 (weak signal, ACSB, repeater inputs, control).",
+   "lo": 222000000,
+   "hi": 222250000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "1.25m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "FM repeater inputs only, 222.25\u2013223.38 MHz.",
+   "lo": 222250000,
+   "hi": 223380000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "1.25m",
+   "kind": "fm-simplex",
+   "label": "FM Simplex",
+   "detail": "FM simplex channels, 223.38\u2013223.52 MHz. National FM simplex calling: 223.5 MHz.",
+   "lo": 223380000,
+   "hi": 223520000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "1.25m",
+   "kind": "digital",
+   "label": "Digital / Data",
+   "detail": "Digital and packet operations, 223.52\u2013223.64 MHz.",
+   "lo": 223520000,
+   "hi": 223640000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "1.25m",
+   "kind": "mixed",
+   "label": "Links / Control / Local",
+   "detail": "223.64\u2013223.70: links and control. 223.71\u2013223.85: local coordinator's option (FM simplex, packet, repeater outputs).",
+   "lo": 223640000,
+   "hi": 223850000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "1.25m",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "FM repeater outputs only, 223.85\u2013224.98 MHz.",
+   "lo": 223850000,
+   "hi": 225000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "1.25m",
+   "kind": "calling",
+   "label": "222.1",
+   "detail": "SSB/CW Calling",
+   "lo": 222100000,
+   "hi": 222100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "1.25m",
+   "kind": "calling",
+   "label": "223.5",
+   "detail": "FM Calling",
+   "lo": 223500000,
+   "hi": 223500000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "atv",
+   "label": "ATV / Broadband",
+   "detail": "ATV repeater or simplex 420\u2013426 MHz (421.25 MHz video carrier, control links, experimental). ATV simplex 426\u2013432 MHz (427.250 MHz video carrier).",
+   "lo": 420000000,
+   "hi": 432000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "EME 432.00\u2013432.07 MHz. Weak-signal CW 432.07\u2013432.10. 432.1: national 70cm calling frequency.",
+   "lo": 432000000,
+   "hi": 432100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "Mixed-mode and weak-signal work 432.10\u2013433.00 MHz. Propagation beacons 432.30\u2013432.40.",
+   "lo": 432100000,
+   "hi": 433000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "mixed",
+   "label": "Mixed / Control",
+   "detail": "Auxiliary/repeater links 433.00\u2013435.00 MHz.",
+   "lo": 433000000,
+   "hi": 435000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "satellite",
+   "label": "Satellite",
+   "detail": "Satellite only (internationally) 435.00\u2013438.00 MHz.",
+   "lo": 435000000,
+   "hi": 438000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "atv",
+   "label": "ATV / Broadband",
+   "detail": "ATV repeater inputs 438\u2013444 MHz (439.250 MHz video carrier) and repeater links.",
+   "lo": 438000000,
+   "hi": 440000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "atv",
+   "label": "ATV / Broadband",
+   "detail": "ATV repeater inputs 438\u2013444 MHz (439.250 MHz video carrier).",
+   "lo": 440000000,
+   "hi": 442000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater inputs and outputs (local option) 442.00\u2013445.00 MHz.",
+   "lo": 442000000,
+   "hi": 445000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "mixed",
+   "label": "Mixed / Control",
+   "detail": "Shared by auxiliary/control links, repeaters, and simplex (local option) 445\u2013447 MHz. 446.0: national FM simplex calling.",
+   "lo": 445000000,
+   "hi": 447000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "70cm",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater inputs and outputs (local option) 447.00\u2013450.00 MHz.",
+   "lo": 447000000,
+   "hi": 450000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "70cm",
+   "kind": "calling",
+   "label": "432.1",
+   "detail": "CW/SSB Calling",
+   "lo": 432100000,
+   "hi": 432100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "70cm",
+   "kind": "calling",
+   "label": "446.0",
+   "detail": "FM Calling",
+   "lo": 446000000,
+   "hi": 446000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Dual use: FM repeater inputs (25 MHz split, paired with 927.000\u2013927.075) or CW/SSB weak signal. 12.5 kHz channel spacing.",
+   "lo": 902000000,
+   "hi": 902075000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "CW and SSB weak-signal operations.",
+   "lo": 902075000,
+   "hi": 902125000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "FM repeater inputs, 25 MHz split paired with outputs at 927.125\u2013928.0 MHz. 12.5 kHz channel spacing.",
+   "lo": 902125000,
+   "hi": 903000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "Beacons and weak-signal CW/SSB. 903.1 MHz is the regional SSB/CW calling frequency.",
+   "lo": 903000000,
+   "hi": 903400000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "mixed",
+   "label": "Mixed / Control",
+   "detail": "Mixed-mode operations including control links. Regional coordination applies.",
+   "lo": 903400000,
+   "hi": 909000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "atv",
+   "label": "Broadband / ATV / SS",
+   "detail": "Broadband multimedia: ATV, DATV, spread spectrum. 915 MHz is an ISM band \u2014 expect Part 15 device interference.",
+   "lo": 909000000,
+   "hi": 915000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "atv",
+   "label": "Broadband / ATV / SS",
+   "detail": "Broadband multimedia: ATV, DATV, spread spectrum. Regional frequency coordination applies.",
+   "lo": 915000000,
+   "hi": 921000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "atv",
+   "label": "Broadband / ATV / SS",
+   "detail": "Broadband multimedia: ATV, DATV, spread spectrum. Regional FM repeater pairings may apply.",
+   "lo": 921000000,
+   "hi": 927000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "FM repeater outputs, 25 MHz split paired with inputs at 902.000\u2013902.075 MHz. 12.5 kHz channel spacing.",
+   "lo": 927000000,
+   "hi": 927075000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "fm-simplex",
+   "label": "FM Simplex",
+   "detail": "FM simplex. 927.5 MHz is the national FM simplex calling frequency (or regionally selected alternative).",
+   "lo": 927075000,
+   "hi": 927125000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "33cm",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "FM repeater outputs, 25 MHz split paired with inputs at 902.125\u2013903.0 MHz. 12.5 kHz channel spacing. Additional FM simplex may be designated regionally.",
+   "lo": 927125000,
+   "hi": 928000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "33cm",
+   "kind": "calling",
+   "label": "902.1",
+   "detail": "CW/SSB Calling (regional)",
+   "lo": 902100000,
+   "hi": 902100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "33cm",
+   "kind": "calling",
+   "label": "903.1",
+   "detail": "CW/SSB Calling (regional)",
+   "lo": 903100000,
+   "hi": 903100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "33cm",
+   "kind": "calling",
+   "label": "927.5",
+   "detail": "FM Calling (regional)",
+   "lo": 927500000,
+   "hi": 927500000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "atv",
+   "label": "ATV / Broadband",
+   "detail": "ATV Channel #1 1240\u20131246 MHz. FM/digital point-to-point links 1246\u20131248 (paired with 1258\u20131260). Digital 1248\u20131252 MHz.",
+   "lo": 1240000000,
+   "hi": 1252000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "atv",
+   "label": "ATV / Broadband",
+   "detail": "ATV Channel #2 1252\u20131258 MHz. FM/digital links 1258\u20131260 (paired with 1246\u20131248). Regional option: 1240\u20131260 FM ATV.",
+   "lo": 1252000000,
+   "hi": 1260000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "satellite",
+   "label": "Satellite",
+   "detail": "Satellite uplinks, experimental, simplex ATV 1260\u20131270 MHz.",
+   "lo": 1260000000,
+   "hi": 1270000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater inputs 1270\u20131276 MHz (25 kHz spacing, paired with 1282\u20131288). Regional option 1270\u20131274 paired with 1290\u20131294.",
+   "lo": 1270000000,
+   "hi": 1276000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "atv",
+   "label": "ATV / Broadband",
+   "detail": "ATV Channel #3 1276\u20131282 MHz.",
+   "lo": 1276000000,
+   "hi": 1282000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "fm-repeater",
+   "label": "FM Repeater",
+   "detail": "Repeater outputs 1282\u20131288 MHz (25 kHz spacing, paired with 1270\u20131276).",
+   "lo": 1282000000,
+   "hi": 1288000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "atv",
+   "label": "ATV / Broadband",
+   "detail": "Broadband experimental, simplex ATV 1288\u20131294 MHz. Regional option repeater outputs 1290\u20131294 (paired with 1270\u20131274).",
+   "lo": 1288000000,
+   "hi": 1294000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "fm-simplex",
+   "label": "FM Simplex",
+   "detail": "FM simplex 1294\u20131295 MHz. National calling frequency 1294.500 MHz.",
+   "lo": 1294000000,
+   "hi": 1295000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "cw",
+   "label": "CW / Weak Signal",
+   "detail": "Narrow band segment. Experimental 1295\u20131295.8. EME 1295.8\u20131296.08. CW/SSB calling 1296.1. Weak signal 1296.08\u20131296.2. Beacons 1296.2\u20131296.4. General narrow band 1296.4\u20131297.",
+   "lo": 1295000000,
+   "hi": 1297000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "23cm",
+   "kind": "digital",
+   "label": "Digital / Data",
+   "detail": "Digital modes 1297\u20131300 MHz.",
+   "lo": 1297000000,
+   "hi": 1300000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "23cm",
+   "kind": "calling",
+   "label": "1294.5",
+   "detail": "FM Calling",
+   "lo": 1294500000,
+   "hi": 1294500000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "band": "23cm",
+   "kind": "calling",
+   "label": "1296.1",
+   "detail": "CW/SSB Calling",
+   "lo": 1296100000,
+   "hi": 1296100000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "13cm",
+   "kind": "mixed",
+   "label": "Mixed / Weak Signal",
+   "detail": "Weak signal (2304.1 calling), EME and links 2300\u20132310 MHz.",
+   "lo": 2300000000,
+   "hi": 2310000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "13cm",
+   "kind": "mixed",
+   "label": "Mixed / Wideband",
+   "detail": "Satellite (2400\u20132450), ATV, mesh networking and links 2390\u20132450 MHz.",
+   "lo": 2390000000,
+   "hi": 2450000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "5cm",
+   "kind": "mixed",
+   "label": "Mixed / Wideband",
+   "detail": "Satellite uplinks 5650\u20135670, weak signal (5760.1 calling), ATV and mesh networking.",
+   "lo": 5650000000,
+   "hi": 5925000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "3cm",
+   "kind": "mixed",
+   "label": "Mixed / Wideband",
+   "detail": "Weak signal (10368.1 calling), EME, satellite downlinks 10450\u201310500 MHz.",
+   "lo": 10000000000,
+   "hi": 10500000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "1.2cm",
+   "kind": "mixed",
+   "label": "Mixed / Wideband",
+   "detail": "Weak signal (24192.1 calling), EME and satellite.",
+   "lo": 24000000000,
+   "hi": 24250000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "6mm",
+   "kind": "mixed",
+   "label": "Mixed / Wideband",
+   "detail": "Experimental, weak signal and links.",
+   "lo": 47000000000,
+   "hi": 47200000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "4mm",
+   "kind": "mixed",
+   "label": "Mixed / Wideband",
+   "detail": "Experimental, weak signal and links.",
+   "lo": 76000000000,
+   "hi": 81000000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2.5mm",
+   "kind": "mixed",
+   "label": "Mixed / Wideband",
+   "detail": "Experimental, weak signal and links.",
+   "lo": 122250000000,
+   "hi": 123000000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "2mm",
+   "kind": "mixed",
+   "label": "Mixed / Wideband",
+   "detail": "Experimental, weak signal and links.",
+   "lo": 134000000000,
+   "hi": 141000000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "use",
+   "band": "1mm",
+   "kind": "mixed",
+   "label": "Mixed / Wideband",
+   "detail": "Experimental, weak signal and links.",
+   "lo": 241000000000,
+   "hi": 250000000000,
+   "source": "arrl-plan"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "121.500",
+   "detail": "Emergency and distress",
+   "lo": 121500000,
+   "hi": 121500000,
+   "source": "47cfr87",
+   "band": "air-voice",
+   "cite": "47 CFR 87.173(b)"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "Ch 70",
+   "detail": "Digital Selective Calling",
+   "lo": 156525000,
+   "hi": 156525000,
+   "source": "47cfr80",
+   "band": "marine-vhf",
+   "cite": "47 CFR 80.373(f)"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "AIS 3",
+   "detail": "Automatic Identification System",
+   "lo": 156775000,
+   "hi": 156775000,
+   "source": "47cfr80",
+   "band": "marine-vhf",
+   "cite": "47 CFR 80.393"
+  },
+  {
+   "layer": "spot",
+   "kind": "calling",
+   "label": "Ch 16",
+   "detail": "Distress, safety and calling watch",
+   "lo": 156800000,
+   "hi": 156800000,
+   "source": "47cfr80",
+   "band": "marine-vhf",
+   "cite": "47 CFR 80.303, 80.148"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "AIS 4",
+   "detail": "Automatic Identification System",
+   "lo": 156825000,
+   "hi": 156825000,
+   "source": "47cfr80",
+   "band": "marine-vhf",
+   "cite": "47 CFR 80.393"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "AIS 1",
+   "detail": "Automatic Identification System",
+   "lo": 161975000,
+   "hi": 161975000,
+   "source": "47cfr80",
+   "band": "marine-vhf",
+   "cite": "47 CFR 80.393"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "AIS 2",
+   "detail": "Automatic Identification System",
+   "lo": 162025000,
+   "hi": 162025000,
+   "source": "47cfr80",
+   "band": "marine-vhf",
+   "cite": "47 CFR 80.393"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "WX2",
+   "detail": "NOAA Weather Radio",
+   "lo": 162400000,
+   "hi": 162400000,
+   "source": "nws-nwr",
+   "band": "noaa-wx",
+   "cite": "NOAA National Weather Service"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "WX4",
+   "detail": "NOAA Weather Radio",
+   "lo": 162425000,
+   "hi": 162425000,
+   "source": "nws-nwr",
+   "band": "noaa-wx",
+   "cite": "NOAA National Weather Service"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "WX5",
+   "detail": "NOAA Weather Radio",
+   "lo": 162450000,
+   "hi": 162450000,
+   "source": "nws-nwr",
+   "band": "noaa-wx",
+   "cite": "NOAA National Weather Service"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "WX3",
+   "detail": "NOAA Weather Radio",
+   "lo": 162475000,
+   "hi": 162475000,
+   "source": "nws-nwr",
+   "band": "noaa-wx",
+   "cite": "NOAA National Weather Service"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "WX6",
+   "detail": "NOAA Weather Radio",
+   "lo": 162500000,
+   "hi": 162500000,
+   "source": "nws-nwr",
+   "band": "noaa-wx",
+   "cite": "NOAA National Weather Service"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "WX7",
+   "detail": "NOAA Weather Radio",
+   "lo": 162525000,
+   "hi": 162525000,
+   "source": "nws-nwr",
+   "band": "noaa-wx",
+   "cite": "NOAA National Weather Service"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "WX1",
+   "detail": "NOAA Weather Radio",
+   "lo": 162550000,
+   "hi": 162550000,
+   "source": "nws-nwr",
+   "band": "noaa-wx",
+   "cite": "NOAA National Weather Service"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "UAT 978",
+   "detail": "ADS-B, Universal Access Transceiver",
+   "lo": 978000000,
+   "hi": 978000000,
+   "source": "47cfr87",
+   "band": "air-navaids",
+   "cite": "47 CFR 87.173(b); 14 CFR 91.227"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "ADS-B 1090",
+   "detail": "ADS-B, 1090 MHz extended squitter",
+   "lo": 1090000000,
+   "hi": 1090000000,
+   "source": "47cfr87",
+   "band": "air-navaids",
+   "cite": "14 CFR 91.227; 47 CFR 87.173(b)"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "MURS",
+   "detail": "Multi-Use Radio Service channel",
+   "lo": 151820000,
+   "hi": 151820000,
+   "source": "47cfr95",
+   "cite": "47 CFR 95.2763"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "MURS",
+   "detail": "Multi-Use Radio Service channel",
+   "lo": 151880000,
+   "hi": 151880000,
+   "source": "47cfr95",
+   "cite": "47 CFR 95.2763"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "MURS",
+   "detail": "Multi-Use Radio Service channel",
+   "lo": 151940000,
+   "hi": 151940000,
+   "source": "47cfr95",
+   "cite": "47 CFR 95.2763"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "MURS",
+   "detail": "Multi-Use Radio Service channel",
+   "lo": 154570000,
+   "hi": 154570000,
+   "source": "47cfr95",
+   "cite": "47 CFR 95.2763"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "MURS",
+   "detail": "Multi-Use Radio Service channel",
+   "lo": 154600000,
+   "hi": 154600000,
+   "source": "47cfr95",
+   "cite": "47 CFR 95.2763"
+  },
+  {
+   "layer": "privilege",
+   "band": "2200m",
+   "lo": 135700,
+   "hi": 137800,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "630m",
+   "lo": 472000,
+   "hi": 479000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "160m",
+   "lo": 1800000,
+   "hi": 2000000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "80m",
+   "lo": 3500000,
+   "hi": 3525000,
+   "classes": [
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b)"
+  },
+  {
+   "layer": "privilege",
+   "band": "80m",
+   "lo": 3525000,
+   "hi": 3600000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d), (e)"
+  },
+  {
+   "layer": "privilege",
+   "band": "80m",
+   "lo": 3600000,
+   "hi": 3700000,
+   "classes": [
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b)"
+  },
+  {
+   "layer": "privilege",
+   "band": "80m",
+   "lo": 3700000,
+   "hi": 3800000,
+   "classes": [
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c)"
+  },
+  {
+   "layer": "privilege",
+   "band": "80m",
+   "lo": 3800000,
+   "hi": 4000000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "60m",
+   "lo": 5351500,
+   "hi": 5366500,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "40m",
+   "lo": 7000000,
+   "hi": 7025000,
+   "classes": [
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b)"
+  },
+  {
+   "layer": "privilege",
+   "band": "40m",
+   "lo": 7025000,
+   "hi": 7125000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d), (e)"
+  },
+  {
+   "layer": "privilege",
+   "band": "40m",
+   "lo": 7125000,
+   "hi": 7175000,
+   "classes": [
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c)"
+  },
+  {
+   "layer": "privilege",
+   "band": "40m",
+   "lo": 7175000,
+   "hi": 7300000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "30m",
+   "lo": 10100000,
+   "hi": 10150000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "20m",
+   "lo": 14000000,
+   "hi": 14025000,
+   "classes": [
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b)"
+  },
+  {
+   "layer": "privilege",
+   "band": "20m",
+   "lo": 14025000,
+   "hi": 14150000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "20m",
+   "lo": 14150000,
+   "hi": 14175000,
+   "classes": [
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b)"
+  },
+  {
+   "layer": "privilege",
+   "band": "20m",
+   "lo": 14175000,
+   "hi": 14225000,
+   "classes": [
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c)"
+  },
+  {
+   "layer": "privilege",
+   "band": "20m",
+   "lo": 14225000,
+   "hi": 14350000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "17m",
+   "lo": 18068000,
+   "hi": 18168000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "15m",
+   "lo": 21000000,
+   "hi": 21025000,
+   "classes": [
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b)"
+  },
+  {
+   "layer": "privilege",
+   "band": "15m",
+   "lo": 21025000,
+   "hi": 21200000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d), (e)"
+  },
+  {
+   "layer": "privilege",
+   "band": "15m",
+   "lo": 21200000,
+   "hi": 21225000,
+   "classes": [
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b)"
+  },
+  {
+   "layer": "privilege",
+   "band": "15m",
+   "lo": 21225000,
+   "hi": 21275000,
+   "classes": [
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c)"
+  },
+  {
+   "layer": "privilege",
+   "band": "15m",
+   "lo": 21275000,
+   "hi": 21450000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "12m",
+   "lo": 24890000,
+   "hi": 24990000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "10m",
+   "lo": 28000000,
+   "hi": 28500000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d), (e)"
+  },
+  {
+   "layer": "privilege",
+   "band": "10m",
+   "lo": 28500000,
+   "hi": 29700000,
+   "classes": [
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(b), (c), (d)"
+  },
+  {
+   "layer": "privilege",
+   "band": "6m",
+   "lo": 50000000,
+   "hi": 54000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "2m",
+   "lo": 144000000,
+   "hi": 148000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "1.25m",
+   "lo": 219000000,
+   "hi": 220000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "1.25m",
+   "lo": 222000000,
+   "hi": 225000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a), (e)"
+  },
+  {
+   "layer": "privilege",
+   "band": "70cm",
+   "lo": 420000000,
+   "hi": 450000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "33cm",
+   "lo": 902000000,
+   "hi": 928000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "23cm",
+   "lo": 1240000000,
+   "hi": 1300000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a), (e)"
+  },
+  {
+   "layer": "privilege",
+   "band": "13cm",
+   "lo": 2300000000,
+   "hi": 2310000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "13cm",
+   "lo": 2390000000,
+   "hi": 2450000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "5cm",
+   "lo": 5650000000,
+   "hi": 5925000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "3cm",
+   "lo": 10000000000,
+   "hi": 10500000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "1.2cm",
+   "lo": 24000000000,
+   "hi": 24250000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "6mm",
+   "lo": 47000000000,
+   "hi": 47200000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "4mm",
+   "lo": 76000000000,
+   "hi": 81000000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "2.5mm",
+   "lo": 122250000000,
+   "hi": 123000000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "2mm",
+   "lo": 134000000000,
+   "hi": 141000000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "privilege",
+   "band": "1mm",
+   "lo": 241000000000,
+   "hi": 250000000000,
+   "classes": [
+    "technician",
+    "general",
+    "advanced",
+    "extra"
+   ],
+   "source": "cfr-97.301",
+   "cite": "97.301(a)"
+  },
+  {
+   "layer": "emission",
+   "band": "2200m",
+   "lo": 135700,
+   "hi": 137800,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(1)(i)"
+  },
+  {
+   "layer": "emission",
+   "band": "2200m",
+   "lo": 135700,
+   "hi": 137800,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(1)(ii)"
+  },
+  {
+   "layer": "emission",
+   "band": "630m",
+   "lo": 472000,
+   "hi": 479000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(2)(i)"
+  },
+  {
+   "layer": "emission",
+   "band": "630m",
+   "lo": 472000,
+   "hi": 479000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(2)(ii)"
+  },
+  {
+   "layer": "emission",
+   "band": "160m",
+   "lo": 1800000,
+   "hi": 2000000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(2)(iii)"
+  },
+  {
+   "layer": "emission",
+   "band": "160m",
+   "lo": 1800000,
+   "hi": 2000000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(2)(iv)"
+  },
+  {
+   "layer": "emission",
+   "band": "80m",
+   "lo": 3500000,
+   "hi": 3600000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(i)"
+  },
+  {
+   "layer": "emission",
+   "band": "80m",
+   "lo": 3600000,
+   "hi": 4000000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(ii)"
+  },
+  {
+   "layer": "emission",
+   "band": "60m",
+   "lo": 5351500,
+   "hi": 5366500,
+   "modes": [
+    "phone",
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(iii)"
+  },
+  {
+   "layer": "emission",
+   "band": "40m",
+   "lo": 7000000,
+   "hi": 7100000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(iv)"
+  },
+  {
+   "layer": "emission",
+   "band": "40m",
+   "lo": 7075000,
+   "hi": 7100000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(v)"
+  },
+  {
+   "layer": "emission",
+   "band": "40m",
+   "lo": 7100000,
+   "hi": 7125000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(vi)"
+  },
+  {
+   "layer": "emission",
+   "band": "40m",
+   "lo": 7125000,
+   "hi": 7300000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(vii)"
+  },
+  {
+   "layer": "emission",
+   "band": "30m",
+   "lo": 10100000,
+   "hi": 10150000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(viii)"
+  },
+  {
+   "layer": "emission",
+   "band": "20m",
+   "lo": 14000000,
+   "hi": 14150000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(ix)"
+  },
+  {
+   "layer": "emission",
+   "band": "20m",
+   "lo": 14150000,
+   "hi": 14350000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(x)"
+  },
+  {
+   "layer": "emission",
+   "band": "17m",
+   "lo": 18068000,
+   "hi": 18110000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xi)"
+  },
+  {
+   "layer": "emission",
+   "band": "17m",
+   "lo": 18110000,
+   "hi": 18168000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xii)"
+  },
+  {
+   "layer": "emission",
+   "band": "15m",
+   "lo": 21000000,
+   "hi": 21200000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xiii)"
+  },
+  {
+   "layer": "emission",
+   "band": "15m",
+   "lo": 21200000,
+   "hi": 21450000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xiv)"
+  },
+  {
+   "layer": "emission",
+   "band": "12m",
+   "lo": 24890000,
+   "hi": 24930000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xv)"
+  },
+  {
+   "layer": "emission",
+   "band": "12m",
+   "lo": 24930000,
+   "hi": 24990000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xvi)"
+  },
+  {
+   "layer": "emission",
+   "band": "10m",
+   "lo": 28000000,
+   "hi": 28300000,
+   "modes": [
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xvii)"
+  },
+  {
+   "layer": "emission",
+   "band": "10m",
+   "lo": 28300000,
+   "hi": 28500000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xviii)"
+  },
+  {
+   "layer": "emission",
+   "band": "10m",
+   "lo": 28500000,
+   "hi": 29000000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xix)"
+  },
+  {
+   "layer": "emission",
+   "band": "10m",
+   "lo": 29000000,
+   "hi": 29700000,
+   "modes": [
+    "phone",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(3)(xx)"
+  },
+  {
+   "layer": "emission",
+   "band": "6m",
+   "lo": 50100000,
+   "hi": 51000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(4)(i)"
+  },
+  {
+   "layer": "emission",
+   "band": "6m",
+   "lo": 51000000,
+   "hi": 54000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "test"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(4)(ii)"
+  },
+  {
+   "layer": "emission",
+   "band": "2m",
+   "lo": 144100000,
+   "hi": 148000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "test"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(4)(iii)"
+  },
+  {
+   "layer": "emission",
+   "band": "1.25m",
+   "lo": 219000000,
+   "hi": 220000000,
+   "modes": [
+    "data"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(4)(iv)"
+  },
+  {
+   "layer": "emission",
+   "band": "1.25m",
+   "lo": 222000000,
+   "hi": 225000000,
+   "modes": [
+    "RTTY",
+    "data",
+    "test",
+    "MCW",
+    "phone",
+    "SS",
+    "image"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(4)(v)"
+  },
+  {
+   "layer": "emission",
+   "band": "70cm",
+   "lo": 420000000,
+   "hi": 450000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(5)(i)"
+  },
+  {
+   "layer": "emission",
+   "band": "33cm",
+   "lo": 902000000,
+   "hi": 928000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(5)(ii)"
+  },
+  {
+   "layer": "emission",
+   "band": "23cm",
+   "lo": 1240000000,
+   "hi": 1300000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(5)(iii)"
+  },
+  {
+   "layer": "emission",
+   "band": "13cm",
+   "lo": 2300000000,
+   "hi": 2310000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(5)(iv)"
+  },
+  {
+   "layer": "emission",
+   "band": "13cm",
+   "lo": 2390000000,
+   "hi": 2450000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(5)(iv)"
+  },
+  {
+   "layer": "emission",
+   "band": "5cm",
+   "lo": 5650000000,
+   "hi": 5925000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(6)(i)"
+  },
+  {
+   "layer": "emission",
+   "band": "3cm",
+   "lo": 10000000000,
+   "hi": 10500000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(6)(ii)"
+  },
+  {
+   "layer": "emission",
+   "band": "1.2cm",
+   "lo": 24000000000,
+   "hi": 24250000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(6)(iii)"
+  },
+  {
+   "layer": "emission",
+   "band": "6mm",
+   "lo": 47000000000,
+   "hi": 47200000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(7)(i)"
+  },
+  {
+   "layer": "emission",
+   "band": "4mm",
+   "lo": 76000000000,
+   "hi": 81000000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(7)(ii)"
+  },
+  {
+   "layer": "emission",
+   "band": "2.5mm",
+   "lo": 122250000000,
+   "hi": 123000000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(7)(iii)"
+  },
+  {
+   "layer": "emission",
+   "band": "2mm",
+   "lo": 134000000000,
+   "hi": 141000000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(7)(iv)"
+  },
+  {
+   "layer": "emission",
+   "band": "1mm",
+   "lo": 241000000000,
+   "hi": 250000000000,
+   "modes": [
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "source": "cfr-97.305",
+   "cite": "97.305(c)(7)(v)"
+  }
+ ]
+}

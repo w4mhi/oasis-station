@@ -1,0 +1,33 @@
+Waiting to connect to bluetoothd...[0;94m[bluetoothctl]> [0m                                                                                       Agent registered
+[0;94m[bluetoothctl]> [0mdefault-agent
+[0;94m[bluetoothctl]> [0m                                                                               Default agent request successful
+[0;94m[bluetoothctl]> [0mscan on
+[0;94m[bluetoothctl]> [0m                                                                               SetDiscoveryFilter success
+[0;94m[bluetoothctl]> [0m                                                                               Discovery started
+[0;94m[bluetoothctl]> [0m                                                                               [[0;93mCHG[0m] Controller 88:A2:9E:28:86:9D Discovering: yes
+[0;94m[bluetoothctl]> [0m                                                                               [[0;92mNEW[0m] Device 65:35:55:70:E8:5B 65-35-55-70-E8-5B
+[0;94m[bluetoothctl]> [0m                                                                               [[0;92mNEW[0m] Device 51:5B:FA:60:D7:E2 51-5B-FA-60-D7-E2
+[0;94m[bluetoothctl]> [0m                                                                               [[0;92mNEW[0m] Device DF:13:8F:28:79:CE SmartBatterySense HQ2527PMT2Q
+[0;94m[bluetoothctl]> [0m                                                                               [[0;92mNEW[0m] Device 66:33:21:17:94:51 66-33-21-17-94-51
+[0;94m[bluetoothctl]> [0m                                                                               [[0;92mNEW[0m] Device 25:E9:A5:1F:61:43 25-E9-A5-1F-61-43
+[0;94m[bluetoothctl]> [0mscan off
+[0;94m[bluetoothctl]> [0minfo 90:CE:B8:D7:A4:EB
+Device 90:CE:B8:D7:A4:EB (public)
+	Name: TH-D75
+	Alias: TH-D75
+	Class: 0x00620204 (6423044)
+	Icon: phone
+	Paired: yes
+	Bonded: yes
+	Trusted: yes
+	Blocked: no
+	Connected: no
+	LegacyPairing: no
+	UUID: Serial Port               (00001101-0000-1000-8000-00805f9b34fb)
+	UUID: Headset AG                (00001112-0000-1000-8000-00805f9b34fb)
+	UUID: Generic Audio             (00001203-0000-1000-8000-00805f9b34fb)
+[0;94m[bluetoothctl]> [0minfo 00:11:22:33:44:55
+Device 00:11:22:33:44:55 not available
+DeviceSet 00:11:22:33:44:55 not available
+[0;94m[bluetoothctl]> [0mquit
+[0;94m[bluetoothctl]> [0m                           

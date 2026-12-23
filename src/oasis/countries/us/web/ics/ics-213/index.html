@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICS-213</title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="./ics-213.css">
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js. It resolves the section from location.pathname, so
+         this page declares nothing and cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title">ICS-213</h1>
+      <span class="ph-sub">General Message</span>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span>HOME</span></a>
+    </div>
+  </div>
+  <!-- /js/form-toolbar.js renders into .actions. It is found by
+       querySelector('.actions') and its buttons by id, so both follow the
+       element here with no JavaScript change. -->
+  <div class="actions"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="save-ts" id="save-ts"></div>
+
+  <div class="lib-status" id="lib-status"></div>
+
+  <!-- Blocks 1-6: Header. The labels, the FEMA wording and everything that
+       goes into the PDF and the CSV stay English by design: it is the form. -->
+  <div class="sec">
+    <div class="form-title">ICS 213 — General Message</div>
+
+    <div class="fg fg-gap">
+      <div class="fld"><label for="f-inc">1. Incident Name</label>
+        <input type="text" id="f-inc" placeholder="Enter incident name" title="Enter incident name">
+      </div>
+    </div>
+
+    <div class="fg g2 fg-gap">
+      <div class="fld"><label for="f-to">2. To (Name and Position)</label>
+        <input type="text" id="f-to" placeholder="First Last, ICS Position">
+      </div>
+      <div class="fld"><label for="f-from">3. From (Name and Position)</label>
+        <input type="text" id="f-from" placeholder="First Last, ICS Position">
+      </div>
+    </div>
+
+    <div class="fg g-subj">
+      <div class="fld"><label for="f-subj">4. Subject</label>
+        <input type="text" id="f-subj" placeholder="Enter subject">
+      </div>
+      <div class="fld"><label for="f-date">5. Date</label>
+        <input type="date" id="f-date" title="Date the message was written">
+      </div>
+      <div class="fld"><label for="f-time">6. Time</label>
+        <input type="text" id="f-time" placeholder="HHmmL" title="Time the message was written, 24-hour local (HHmmL)">
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 7: Message -->
+  <div class="sec">
+    <span class="sec-lbl">7. Message</span>
+    <div class="fld">
+      <textarea id="f-msg" placeholder="Enter message content. Be as concise as possible."></textarea>
+    </div>
+  </div>
+
+  <!-- Block 8: Approved By -->
+  <div class="sec">
+    <span class="sec-lbl">8. Approved By</span>
+    <div class="fg g3">
+      <div class="fld"><label for="f-appr-name">Name</label>
+        <input type="text" id="f-appr-name" placeholder="First Last">
+      </div>
+      <div class="fld"><label for="f-appr-sig">Signature</label>
+        <input type="text" id="f-appr-sig" placeholder="&#8212;">
+      </div>
+      <div class="fld"><label for="f-appr-pos">Position / Title</label>
+        <input type="text" id="f-appr-pos" placeholder="ICS Position">
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 9: Reply -->
+  <div class="sec">
+    <span class="sec-lbl">9. Reply</span>
+    <div class="fld">
+      <textarea id="f-reply" class="reply-area" placeholder="Recipient enters reply here."></textarea>
+    </div>
+  </div>
+
+  <!-- Block 10: Replied By -->
+  <div class="sec">
+    <span class="sec-lbl">10. Replied By</span>
+    <div class="fg g4">
+      <div class="fld"><label for="f-rep-name">Name</label>
+        <input type="text" id="f-rep-name" placeholder="First Last">
+      </div>
+      <div class="fld"><label for="f-rep-pos">Position / Title</label>
+        <input type="text" id="f-rep-pos" placeholder="ICS Position">
+      </div>
+      <div class="fld"><label for="f-rep-sig">Signature</label>
+        <input type="text" id="f-rep-sig" placeholder="&#8212;">
+      </div>
+      <div class="fld"><label for="f-rep-dt">Date / Time</label>
+        <input type="text" id="f-rep-dt" placeholder="YYYYMMDD HHmmL">
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="fg g2">
+      <div class="fld"><label for="f-form-dt">ICS 213 Form Date / Time</label>
+        <input type="text" id="f-form-dt" placeholder="YYYYMMDD HHmmL">
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions (FEMA's own wording) -->
+  <div class="inst">
+    <button type="button" class="inst-tog" id="i-tog" aria-expanded="false">
+      <span>ICS 213 Field Instructions</span><span id="i-arrow">&#9660;</span>
+    </button>
+    <div class="inst-body" id="i-body">
+      <table class="inst-tbl">
+        <thead><tr><th>Block</th><th>Title</th><th>Instructions</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Incident Name</td><td>Optional. Enter the name assigned to the incident.</td></tr>
+          <tr><td>2</td><td>To</td><td>Enter the name and position the message is intended for. Use at least first initial and last name. For Unified Command, include agency names.</td></tr>
+          <tr><td>3</td><td>From</td><td>Enter the name and position of the individual sending the message. Use at least first initial and last name. For Unified Command, include agency names.</td></tr>
+          <tr><td>4</td><td>Subject</td><td>Enter the subject of the message.</td></tr>
+          <tr><td>5</td><td>Date</td><td>Enter the date (month/day/year) of the message.</td></tr>
+          <tr><td>6</td><td>Time</td><td>Enter the time (24-hour clock) of the message.</td></tr>
+          <tr><td>7</td><td>Message</td><td>Enter the content of the message. Be as concise as possible.</td></tr>
+          <tr><td>8</td><td>Approved By</td><td>Enter the name, signature, and ICS position/title of the person approving the message.</td></tr>
+          <tr><td>9</td><td>Reply</td><td>The intended recipient enters a reply to the message and returns it to the originator.</td></tr>
+          <tr><td>10</td><td>Replied By</td><td>Enter the name, ICS position/title, and signature of the person replying. Enter date (month/day/year) and time prepared (24-hour clock).</td></tr>
+        </tbody>
+      </table>
+      <p class="inst-note">
+        <strong>Purpose:</strong> Used to record incoming messages that cannot be orally transmitted, and to transmit messages (resource orders, incident name changes, ICS coordination) via radio or telephone. Used for any message requiring hard-copy delivery.<br><br>
+        <strong>Notes:</strong> Traditionally a three-part carbon form — sender completes the message and sends parts 2 and 3 to the recipient; recipient completes the reply and returns part 3 to the sender. A copy must be sent to the Documentation Unit.
+      </p>
+    </div>
+  </div>
+
+</div>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="./ics-213.js"></script>
+</body>
+</html>

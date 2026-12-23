@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OASIS - Procedure Words</title>
+<link rel="stylesheet" href="/css/common.css">
+<style>
+.key { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.key-secondary { color: var(--amber); font-size: var(--fs-base); }
+.def  { color: var(--text); font-size: var(--fs-base); }
+.note { color: var(--text-dim); font-size: var(--fs-small); margin-top: 2px; line-height: 1.4; }
+.tag { display: inline-block; font-size: var(--fs-small); padding: 1px 6px; border-radius: 3px;
+  margin-left: 4px; vertical-align: middle; border: 1px solid; }
+.tag-emcomm  { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 27%, transparent); background: color-mix(in srgb, var(--amber) 8%, transparent); }
+.tag-caution { color: var(--red); border-color: color-mix(in srgb, var(--red) 27%, transparent); background: color-mix(in srgb, var(--red) 8%, transparent); }
+.info-block {
+  padding: .75rem 1rem;
+  font-size: var(--fs-label);
+  color: var(--text-dim);
+  line-height: 1.7;
+  border-bottom: 1px solid var(--panel-2);
+}
+.info-block strong { color: var(--text); }
+.info-foot {
+  padding: .6rem 1rem .75rem;
+  font-size: var(--fs-small);
+  color: var(--text-dim);
+  line-height: 1.6;
+  border-top: 1px solid var(--panel-2);
+}
+.info-foot strong { color: var(--text); }
+</style>
+</head>
+<!-- page-bar, not page-frame: the suite's header bar over the 1280px layout. -->
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js (loaded at the bottom of this file). It resolves the
+         section from location.pathname, so this page declares nothing and
+         cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title">Procedure Words &amp; ICS Plain Language</h1>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span>HOME</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+
+<div class="sec">
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Pro-word</th><th>Meaning</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="key">AFFIRMATIVE</td><td class="def">Yes / that is correct</td><td class="note"><span class="tag tag-caution">not "Roger"</span> Use when confirming a fact, not just acknowledging receipt</td></tr>
+        <tr><td class="key">ALL AFTER</td><td class="def">The portion of the message after the word I have specified</td><td class="note">Used when asking for a repeat of part of a message</td></tr>
+        <tr><td class="key">ALL BEFORE</td><td class="def">The portion of the message before the word I have specified</td><td class="note">Used when asking for a repeat of part of a message</td></tr>
+        <tr><td class="key">BREAK</td><td class="def">I am separating the text from other portions of the message</td><td class="note"><span class="tag tag-emcomm">EmComm</span> Pause between header and body of a formal message</td></tr>
+        <tr><td class="key" style="color:var(--amber)">BREAK BREAK BREAK</td><td class="def"><span class="tag tag-emcomm">Emergency</span> — all stations standby</td><td class="note">Three breaks = emergency interruption; stand by immediately</td></tr>
+        <tr><td class="key">CORRECT</td><td class="def">You are correct / what you have transmitted is correct</td><td class="note">Confirms accuracy of information, not just receipt</td></tr>
+        <tr><td class="key">DISREGARD</td><td class="def">Ignore my last transmission</td><td class="note">Not "Cancel" — used when an error was made</td></tr>
+        <tr><td class="key">GO AHEAD</td><td class="def">Proceed with your transmission</td><td class="note">Permission to transmit; response to a station calling you</td></tr>
+        <tr><td class="key">I SAY AGAIN</td><td class="def">I am repeating my last transmission</td><td class="note">Preferred over "I repeat" — "repeat" is an artillery term</td></tr>
+        <tr><td class="key">NEGATIVE</td><td class="def">No / that is not correct / I cannot / I do not</td><td class="note">Use instead of "no" for clarity over noisy channels</td></tr>
+        <tr><td class="key">OUT</td><td class="def">This exchange is ended; no reply expected</td><td class="note"><span class="tag tag-caution">never "Over and Out"</span> Over = reply expected; Out = conversation ended</td></tr>
+        <tr><td class="key">OVER</td><td class="def">My transmission is ended; your reply is expected</td><td class="note">Pass the channel to the other station</td></tr>
+        <tr><td class="key">READ BACK</td><td class="def">Repeat this entire transmission back to me exactly as received</td><td class="note"><span class="tag tag-emcomm">EmComm</span> Used to verify critical information</td></tr>
+        <tr><td class="key">ROGER</td><td class="def">I have received and understood your last transmission</td><td class="note"><span class="tag tag-caution">not "yes"</span> Does not mean agreement — only receipt and understanding</td></tr>
+        <tr><td class="key">SAY AGAIN</td><td class="def">Repeat your last transmission</td><td class="note">Preferred over "repeat" for the reason above</td></tr>
+        <tr><td class="key">STANDBY</td><td class="def">I must pause for a few seconds; do not call me</td><td class="note">If longer than a few seconds, give an estimated return time</td></tr>
+        <tr><td class="key">WILCO</td><td class="def">I have received your message, understand it, and will comply</td><td class="note">Implies both Roger and intent to act — do not say "Roger Wilco"</td></tr>      
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Both cards belong in the one .wrap: a nested wrap doubles the 1280px cap
+     and the padding, and moves this card's left edge off the page frame's. -->
+<div class="sec">
+  <span class="sec-lbl">ICS Plain Language (FEMA / NIMS)</span>
+  <div class="info-block">
+    FEMA and NIMS require <strong>plain language</strong> during activations — avoid agency-specific codes that other
+    responders may not know. Q-codes are acceptable within amateur radio nets. The goal is interoperability:
+    anyone listening should understand what is being said.
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Instead of</th><th>Say</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="key-secondary">10-4</td><td class="def">Acknowledged / Copy</td><td class="note">10-codes vary by jurisdiction — not universally understood</td></tr>
+        <tr><td class="key-secondary">Signal 100 / Code 3</td><td class="def">Emergency traffic / Priority message</td><td class="note">Codes differ between agencies and regions</td></tr>
+        <tr><td class="key-secondary">Go to channel 3</td><td class="def">Go to [frequency in MHz]</td><td class="note">Channel numbers differ by radio model — use frequency</td></tr>
+        <tr><td class="key-secondary">ETA 1500</td><td class="def">Arrival at 1500 local / 2000 Zulu</td><td class="note">Always clarify local vs UTC during multi-agency ops</td></tr>
+        <tr><td class="key-secondary">Standby</td><td class="def">Standby — wait one / wait [time]</td><td class="note">Give an expected wait time when possible</td></tr>
+        <tr><td class="key-secondary">Negative contact</td><td class="def">Unable to reach [station] on [frequency]</td><td class="note">Be specific — say what was tried</td></tr>
+        <tr><td class="key-secondary">Out of service</td><td class="def">[Station] is off the air / not monitoring</td><td class="note">Plain language avoids confusion with equipment failure</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-foot">
+    <strong>Always identify:</strong> Give your callsign at the beginning and end of each transmission, and at least every 10 minutes during a net — FCC requirement.<br>
+    <strong>Message priority order:</strong> Emergency &rarr; Priority &rarr; Welfare &rarr; Routine
+  </div>
+</div>
+</div>
+
+<script type="module" src="/js/page-nav.js"></script>
+</body>
+</html>

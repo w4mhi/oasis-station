@@ -1,0 +1,15 @@
+/* The Winlink send dialog, over any page that queues a message (net log, ICS forms). */
+@layer plugin {
+.wl-send { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+           background: color-mix(in srgb, var(--bg) 75%, transparent); }
+.wl-send-box { width: min(34rem, 92%); padding: 1.1rem 1.25rem; border: 1px solid var(--border); border-radius: 10px;
+               background: var(--panel); color: var(--text); font-size: var(--fs-base); }
+.wl-send-h { margin: 0 0 .6rem; font-size: var(--fs-small); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.wl-send-note, .wl-send-line { margin: .3rem 0; color: var(--text-dim); }
+.wl-send-field { display: flex; flex-direction: column; gap: .2rem; margin-bottom: .5rem; }
+.wl-send-field input { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--border);
+                       border-radius: 4px; padding: .3rem .45rem; }
+.wl-send-msg { min-height: 1.2rem; margin: .4rem 0; }
+.wl-send-msg.err { color: var(--red); }
+.wl-send-acts { display: flex; gap: .5rem; justify-content: flex-end; }
+}

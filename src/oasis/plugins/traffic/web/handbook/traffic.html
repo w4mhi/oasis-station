@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAFFIC · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>TRAFFIC</h1>
+  <p class="lede">Everything the station hears on the air, in one list: APRS stations and objects, aircraft, public-safety alerts.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>Each radio source the station runs (APRS on a radio or an SDR, the APRS internet feed, ADS-B for aircraft) adds what
+    it hears to one list, newest first. TRAFFIC is where you see who is around, follow a station you care about, and
+    notice a fire, a flood or an aircraft squawking an emergency.</p>
+  <p>The station keeps every station's records for 72 hours, so a click on a line shows where it has been. The
+    <a href="traffic-map.html">traffic map</a> shows the same stations on a map.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-traffic">
+    <div class="frame">
+      <img src="img/traffic-main.jpg" alt="TRAFFIC: the bar, an alert line, the list, heard from here and tracked" data-taken="2.278.15" data-screen="plugins/traffic/web/panel">
+      <a class="mk" data-n="1" href="#l1" style="left:5%;top:2.1%">1</a>
+      <a class="mk" data-n="2" href="#l2" style="left:9.7%;top:5.7%">2</a>
+      <a class="mk" data-n="3" href="#l3" style="left:17.6%;top:2.1%">3</a>
+      <a class="mk" data-n="4" href="#l4" style="left:27.6%;top:2.1%">4</a>
+      <a class="mk" data-n="5" href="#l5" style="left:47.3%;top:1.4%">5</a>
+      <a class="mk" data-n="6" href="#l6" style="left:58.6%;top:2.1%">6</a>
+      <a class="mk" data-n="7" href="#l7" style="left:70.6%;top:1.6%">7</a>
+      <a class="mk" data-n="8" href="#l8" style="left:38.6%;top:14.7%">8</a>
+      <a class="mk" data-n="9" href="#l9" style="left:18.3%;top:19.4%">9</a>
+      <a class="mk" data-n="10" href="#l10" style="left:12.4%;top:23.4%">10</a>
+      <a class="mk" data-n="11" href="#l11" style="left:2.7%;top:31.6%">11</a>
+      <a class="mk" data-n="12" href="#l12" style="left:98.4%;top:8%">12</a>
+      <a class="mk" data-n="13" href="#l13" style="left:89.8%;top:50.1%">13</a>
+    </div>
+    <figcaption>TRAFFIC, the last 24 hours. Every other station's call is swapped for a generic one. <a href="img/traffic-main.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-traffic">
+    <li data-n="1" id="l1"><span class="num">1</span><span><b class="ui" data-key="layout.panel.traffic">TRAFFIC</b> over its link to the station: <b class="ui ok" data-key="stream.live">LIVE</b> while new stations arrive.</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span><b class="ui" data-key="traffic.bar.now">HEARD NOW</b>: stations heard in the last 5 minutes.</span></li>
+    <li data-n="3" id="l3"><span class="num">3</span><span><b class="ui" data-key="traffic.bar.show">SHOW</b>: <b class="ui info" data-key="traffic.show.all">ALL</b> in the window, or only those you <b class="ui info" data-key="traffic.show.tracked">TRACKED</b>.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span><b class="ui" data-key="traffic.bar.sources">SOURCES</b>, each with its count: <b class="ui" data-key="traffic.via.adsb">ADS-B</b> (aircraft), <b class="ui" data-key="traffic.via.is">IS</b> (the APRS internet feed), <b class="ui" data-key="traffic.via.rf">RF</b> (heard by the station's own radios). Press one to list it alone.</span></li>
+    <li data-n="5" id="l5"><span class="num">5</span><span><b class="ui" data-key="traffic.bar.window">HEARD IN</b>: how far back the list goes, <b class="ui info" data-key="traffic.win.15">15 MIN</b> to <b class="ui info" data-key="traffic.win.4320">3 D</b>.</span></li>
+    <li data-n="6" id="l6"><span class="num">6</span><span><b class="ui" data-key="traffic.bar.call">CALLSIGN</b>: a prefix (K7 lists every K7…) or a wildcard (K7*9).</span></li>
+    <li data-n="7" id="l7"><span class="num">7</span><span><b class="ui" data-key="traffic.bar.safety">PUBLIC SAFETY</b>: how many emergency points (fire, shelter, EOC…) were heard in 48 hours. Press it to list only them.</span></li>
+    <li data-n="8" id="l8"><span class="num">8</span><span><b class="ui" data-key="traffic.sec.alerts">ALERTS</b>: a line per hazard, with how many, the nearest and the newest. <b class="ui info" data-key="traffic.alert.list">LIST</b> shows only that hazard.</span></li>
+    <li data-n="9" id="l9"><span class="num">9</span><span>The columns. TYPE and GRID have a filter (the arrow).</span></li>
+    <li data-n="10" id="l10"><span class="num">10</span><span>The list in sections by age: <b class="ui" data-key="traffic.sec.now">HEARD NOW · 5 MIN</b>, <b class="ui" data-key="traffic.sec.hour">LAST HOUR</b>, <b class="ui" data-key="traffic.sec.old">EARLIER</b>; <b class="ui" data-key="traffic.sec.tracked">TRACKED · ANY AGE</b> on top when you track any.</span></li>
+    <li data-n="11" id="l11"><span class="num">11</span><span>A line: its box to track it, its symbol, its call in its source's colour, and what was last heard of it. Click it for its records.</span></li>
+    <li data-n="12" id="l12"><span class="num">12</span><span><b class="ui" data-key="traffic.around.title">Heard from here</b>: the stations the station's own radios heard, by bearing and distance, you in the middle. Click a dot to open it. Hidden while the map is open, to give Tracked the room.</span></li>
+    <li data-n="13" id="l13"><span class="num">13</span><span><b class="ui" data-key="traffic.track.title">Tracked</b>: a call to track, even before it is heard (N0CALL-9, or N0CALL-* for every SSID), <b class="ui ok" data-key="traffic.track.add">TRACK</b>, and <b class="ui ok" data-key="traffic.track.announce">ANNOUNCE</b> to hear their news aloud.</span></li>
+  </ol>
+
+  <h3 id="records">A station opened</h3>
+  <figure class="shot" data-legend="legend-records">
+    <div class="frame">
+      <img src="img/traffic-aircraft.jpg" alt="An aircraft opened: its track on the scope, the readout, the altitude profile and its records" data-taken="2.278.15" data-screen="plugins/traffic/web/panel">
+      <a class="mk" data-n="1" href="#r1" style="left:33.6%;top:4.8%">1</a>
+      <a class="mk" data-n="2" href="#r2" style="left:53.5%;top:4.8%">2</a>
+      <a class="mk" data-n="3" href="#r3" style="left:88.8%;top:8.2%">3</a>
+      <a class="mk" data-n="4" href="#r4" style="left:21.6%;top:53%">4</a>
+      <a class="mk" data-n="5" href="#r5" style="left:18.6%;top:78.3%">5</a>
+      <a class="mk" data-n="6" href="#r6" style="left:2.1%;top:89.7%">6</a>
+      <a class="mk" data-n="7" href="#r7" style="left:98.8%;top:17.8%">7</a>
+      <a class="mk" data-n="8" href="#r8" style="left:98.8%;top:40%">8</a>
+      <a class="mk" data-n="9" href="#r9" style="left:98.8%;top:52.3%">9</a>
+    </div>
+    <figcaption>An aircraft opened. LAT and LON are blanked in this picture. <a href="img/traffic-aircraft.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-records">
+    <li data-n="1" id="r1"><span class="num">1</span><span>Its call, and how many records the station kept, from when to when.</span></li>
+    <li data-n="2" id="r2"><span class="num">2</span><span>An aircraft heard on several flights: one flight at a time.</span></li>
+    <li data-n="3" id="r3"><span class="num">3</span><span><b class="ui info" data-key="traffic.scope.labels">LABELS</b> and <b class="ui info" data-key="traffic.scope.vector">VECTOR</b> on the scope, <b class="ui ok" data-key="traffic.scope.replay">REPLAY</b> to fly the track again, <b class="ui info" data-key="traffic.close">CLOSE</b>.</span></li>
+    <li data-n="4" id="r4"><span class="num">4</span><span>The scope: the track around the station (<b class="ui ok" data-key="traffic.scope.station">STN</b>), coloured by altitude, from <b class="ui" data-key="traffic.scope.first">FIRST</b> heard…</span></li>
+    <li data-n="5" id="r5"><span class="num">5</span><span>…to <b class="ui" data-key="traffic.scope.last">LAST CONTACT</b>. A gap where nothing was heard is marked NO SIGNAL.</span></li>
+    <li data-n="6" id="r6"><span class="num">6</span><span>The altitude colours, from the ground to 43,000 ft and over.</span></li>
+    <li data-n="7" id="r7"><span class="num">7</span><span>The readout of the last record: altitude, vertical speed, <b class="ui" data-key="traffic.rec.phase">PHASE</b> (climb, level, descent), speed, course, grid.</span></li>
+    <li data-n="8" id="r8"><span class="num">8</span><span>The altitude over time, with the phases under it.</span></li>
+    <li data-n="9" id="r9"><span class="num">9</span><span>Every record, newest first.</span></li>
+  </ol>
+  <p>A station that is not an aircraft opens on its records alone, with who the call belongs to when the station's country
+    pack can look it up.</p>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td>A call's colour</td><td>Its source: purple ADS-B, blue the internet feed (IS), green your own radios (RF).</td></tr>
+    <tr><td>A dim line</td><td>Not heard for a while: an aircraft after a minute, an APRS station after an hour.</td></tr>
+    <tr><td>A faded line</td><td>No position heard, so no distance or grid.</td></tr>
+    <tr><td><span class="sw r"></span>A red line</td><td>An aircraft in an emergency: squawking 7500, 7600 or 7700, or declaring one.</td></tr>
+    <tr><td><b class="ui" data-key="traffic.obj">obj</b></td><td>An APRS object: something a station placed on the map (an event, a shelter), not the station itself.</td></tr>
+    <tr><td><b class="ui" data-key="traffic.ac.military">military</b>, <b class="ui" data-key="traffic.ac.suspected">susp. mil</b></td><td>An aircraft known as military, or thought to be.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-track">Track a station</h3>
+  <ol class="steps">
+    <li>Tick the box at the start of its line, or type its call in <b class="ui" data-key="traffic.track.title">Tracked</b> and press <b class="ui ok" data-key="traffic.track.add">TRACK</b>.
+      <span class="see">it on top under TRACKED · ANY AGE, whatever the window, on every screen.</span></li>
+    <li>To hear when it comes and goes, press <b class="ui ok" data-key="traffic.track.announce">ANNOUNCE</b>.</li>
+    <li>Untick the box to stop.</li>
+  </ol>
+  <h3 id="howto-find">Find one station</h3>
+  <ol class="steps">
+    <li>Type its call, or the start of it, in <b class="ui" data-key="traffic.bar.call">CALLSIGN</b>.</li>
+    <li>If it is old, widen <b class="ui" data-key="traffic.bar.window">HEARD IN</b> to <b class="ui info" data-key="traffic.win.4320">3 D</b>.</li>
+  </ol>
+  <h3 id="howto-rf">See only what your own radios hear</h3>
+  <ol class="steps">
+    <li>In <b class="ui" data-key="traffic.bar.sources">SOURCES</b>, press <b class="ui" data-key="traffic.via.rf">RF</b>.
+      <span class="see">no internet stations; what is left is what reached your antenna.</span></li>
+  </ol>
+  <h3 id="howto-safety">See the public-safety points</h3>
+  <ol class="steps">
+    <li>Press <b class="ui warn">EMERGENCY POI</b> in PUBLIC SAFETY, or LIST on a hazard's line.</li>
+    <li>Press it again, or <b class="ui info" data-key="traffic.alert.back">BACK</b>, to see everything.</li>
+  </ol>
+  <h3 id="howto-flight">Follow an aircraft's flight</h3>
+  <ol class="steps">
+    <li>Click the aircraft's line.
+      <span class="see">its track on the scope and its records.</span></li>
+    <li>Press <b class="ui ok" data-key="traffic.scope.replay">REPLAY</b> to watch it again; choose another flight in the list beside the title.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"Nothing heard yet"</div>
+    <p>No source is running. Each one shows up once it is installed and connected in <a href="/static/handbook/station.html">STATION</a>: APRS needs a radio or an SDR on APRS, ADS-B an SDR on ADS-B.</p></div>
+  <div class="trouble"><div class="sym">RF is 0 while IS counts many</div>
+    <p>Your radios hear nothing: the APRS service, its antenna or its frequency. The internet feed still fills the list, so look at RF alone.</p></div>
+  <div class="trouble"><div class="sym">Heard from here is empty</div>
+    <p>The station's position is not set: set it in SETUP.</p></div>
+  <div class="trouble"><div class="sym">A tracked station never shows</div>
+    <p>Check the SSID: N0CALL-9 is not N0CALL-7. Track N0CALL-* to follow all of them.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>SETTINGS in TRAFFIC's bar: APRS (GrayWolf's login, which OASIS uses to broadcast an alert placed on the traffic map) and what the voice says about tracked stations.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>The station keeps 72 hours; a station older than that leaves the list and its records.</li>
+    <li>Tracking is station-wide: a station tracked on one screen is tracked on all.</li>
+    <li>The list and the traffic map's drawer are the same list.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

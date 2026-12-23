@@ -1,0 +1,4 @@
+{
+  "ax25.summary": "The radio chain for Winlink over a radio port: direwolf as the sound-card modem (both DRAWS ports), its KISS port bridged to the kernel's AX.25 stack (kissattach), the port named in /etc/ax25/axports with the station's callsign. Started with the service connected to the port; nothing transmits unless an operator connects.",
+  "ax25.title": "AX.25 over a radio"
+}

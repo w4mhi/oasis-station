@@ -1,0 +1,14 @@
+{
+  "error.l76x.pps_not_bool": "„pps” trebuie să fie true sau false.",
+  "l76x.handbook.l76x": "L76X GPS HAT",
+  "l76x.setup.no_port": "încă nu există (UART-ul apare după repornire)",
+  "l76x.setup.note": "GPS-ul plăcii ajunge la gpsd prin UART-ul conectorului; ceasul îl urmează.",
+  "l76x.setup.port": "Port",
+  "l76x.setup.pps": "1PPS-ul lui e legat la GPIO 4",
+  "l76x.setup.pps_note": "Unele revizii au nevoie de pinul 4 al lui Q1 lipit la GPIO 4 (FAQ-ul Waveshare). Cu el, ceasul ia începutul fiecărei secunde; fără el doar NMEA, la aproximativ o jumătate de secundă. Las-o oprită dacă firul nu există.",
+  "l76x.setup.save": "SALVEAZĂ",
+  "l76x.setup.saved_reboot": "Salvat: schimbarea se aplică acum și intră în vigoare după o repornire.",
+  "l76x.setup.unchanged": "Nimic schimbat.",
+  "l76x.summary": "Placa GPS Waveshare L76X (Quectel L76) pe conectorul de 40 de pini: pornește UART-ul conectorului, scoate consola serială de pe el și dă GPS-ul lui gpsd, ca stația să-și țină ora și poziția după el. 1PPS pe GPIO 4 când e legat. O repornire termină instalarea. Nu cu un DRAWS.",
+  "l76x.title": "Waveshare L76X GPS HAT"
+}

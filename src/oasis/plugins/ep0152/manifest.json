@@ -1,0 +1,55 @@
+{
+  "id": "ep0152",
+  "kind": "platform",
+  "group": "station",
+  "countries": "*",
+  "linux_only": true,
+  "arches": [
+    "arm64"
+  ],
+  "install": "oasis.plugins.ep0152.install:install",
+  "remove": "oasis.plugins.ep0152.install:remove",
+  "refresh": "oasis.plugins.ep0152.install:refresh",
+  "routes": "oasis.plugins.ep0152.routes:bp",
+  "access": {
+    "PUT /api/ep0152/settings": "master"
+  },
+  "apt": [
+    "python3-smbus",
+    "python3-pil",
+    "python3-libgpiod",
+    "i2c-tools"
+  ],
+  "system_python": {
+    "smbus": "python3-smbus",
+    "PIL": "python3-pil",
+    "gpiod": "python3-libgpiod"
+  },
+  "keep_running": [
+    "oasis-ep0152"
+  ],
+  "setup": true,
+  "conflicts": [
+    "rgb_cooling_hat",
+    "l76x",
+    "drapi",
+    "draws"
+  ],
+  "reboot": true,
+  "gpio": [
+    2,
+    3,
+    5,
+    6,
+    13,
+    14,
+    19
+  ],
+  "handbook": [
+    {
+      "page": "ep0152.html",
+      "group": "sysop",
+      "order": 130
+    }
+  ]
+}

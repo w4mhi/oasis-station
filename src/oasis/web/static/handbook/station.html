@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STATION · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>STATION</h1>
+  <p class="lede">The station's wiring: every device, the port that feeds each service, and what each service runs.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>STATION is where you decide which device does what. An SDR dongle can feed ADS-B, the weather radio, APRS or the
+    receiver; a radio interface can feed Winlink or APRS. One port feeds one service at a time, and STATION draws
+    them all as wires from the devices at the left to the services in the middle and what they run at the right.</p>
+  <p>It is also where you start and stop a service by hand, and where a device the station recognises but cannot
+    drive yet offers the feature it needs.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-station">
+    <div class="frame">
+      <img src="img/station-all.jpg" alt="STATION: devices at the left, services in the middle, what runs at the right" data-taken="2.278.9" data-screen="web/panels/station">
+      <a class="mk" data-n="1" href="#l1" style="left:10%;top:5.6%">1</a>
+      <a class="mk" data-n="2" href="#l2" style="left:56.6%;top:2.6%">2</a>
+      <a class="mk" data-n="3" href="#l3" style="left:85.1%;top:3.5%">3</a>
+      <a class="mk" data-n="4" href="#l4" style="left:36%;top:7%">4</a>
+      <a class="mk" data-n="5" href="#l5" style="left:30.7%;top:34.8%">5</a>
+      <a class="mk" data-n="6" href="#l6" style="left:20.7%;top:46.6%">6</a>
+      <a class="mk" data-n="7" href="#l7" style="left:14.5%;top:43.1%">7</a>
+      <a class="mk" data-n="8" href="#l8" style="left:35.9%;top:88.4%">8</a>
+      <a class="mk" data-n="9" href="#l9" style="left:67.1%;top:14.6%">9</a>
+      <a class="mk" data-n="10" href="#l10" style="left:87.4%;top:18.3%">10</a>
+      <a class="mk" data-n="11" href="#l11" style="left:67.1%;top:33.1%">11</a>
+    </div>
+    <figcaption>STATION with nothing chosen. <a href="img/station-all.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-station">
+    <li data-n="1" id="l1"><span class="num">1</span><span><b class="ui" data-key="station.cell.running">Running</b>: how many services are <b class="ui ok" data-key="station.view.state.active">ACTIVE</b>.</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span>The strip: what a click does, and once you click, the question with its buttons first.</span></li>
+    <li data-n="3" id="l3"><span class="num">3</span><span><b class="ui" data-key="station.cell.hardware">Hardware</b>: <b class="ui" data-key="station.hardware.detected">DETECTED</b>, the default, draws only what is plugged in now; <b class="ui info" data-key="station.hardware.all">ALL</b> adds what is absent and the kinds never seen here, dim. This picture is ALL.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span><b class="ui" data-key="station.view.devices">DEVICES</b>, in lanes: <b class="ui" data-key="station.view.lane.sdr">SDR RECEIVERS</b>, <b class="ui" data-key="station.view.lane.tnc">RADIO INTERFACES</b>, <b class="ui" data-key="station.view.lane.gps">GPS</b>. A green dot is a device present, with its serial; at the right, the service its port feeds.</span></li>
+    <li data-n="5" id="l5"><span class="num">5</span><span>A device with several ports (a HAT, a radio's cable) lists each under it: each port feeds its own service, or is <b class="ui" data-key="station.view.port.free">free</b>.</span></li>
+    <li data-n="6" id="l6"><span class="num">6</span><span><b class="ui warn" data-key="station.view.dev.gone">absent</b>: seen before, not plugged in now. Its connections are kept; plug it back and its services start again. Only with <b class="ui info" data-key="station.hardware.all">ALL</b>.</span></li>
+    <li data-n="7" id="l7"><span class="num">7</span><span><b class="ui" data-key="station.view.dev.not_detected">not detected</b>, dim: a kind the station supports, never seen here. Only with <b class="ui info" data-key="station.hardware.all">ALL</b>.</span></li>
+    <li data-n="8" id="l8"><span class="num">8</span><span>The wires: solid, a port feeding its service; amber dotted, a GPS that is not plugged in, kept for when it is.</span></li>
+    <li data-n="9" id="l9"><span class="num">9</span><span><b class="ui" data-key="station.view.services">SERVICES</b>: each with its state and a reading (signal, messages, sample rate). A service fed through another says so: APRS goes <em>through</em> the APRS feed.</span></li>
+    <li data-n="10" id="l10"><span class="num">10</span><span><b class="ui" data-key="station.view.runs">WHAT RUNS</b>: the programs behind the service, then the screen that shows it.</span></li>
+    <li data-n="11" id="l11"><span class="num">11</span><span>A service with <b class="ui" data-key="station.view.state.no_device">NO DEVICE</b>: installed, nothing connected to it yet.</span></li>
+  </ol>
+
+  <h3 id="chosen">A port chosen</h3>
+  <figure class="shot" data-legend="legend-port">
+    <div class="frame">
+      <img src="img/station-port.jpg" alt="STATION with an RTL-SDR's port chosen: the services it can feed, dotted" data-taken="2.278.11" data-screen="web/panels/station">
+      <a class="mk" data-n="1" href="#p1" style="left:14.8%;top:16.2%">1</a>
+      <a class="mk" data-n="2" href="#p2" style="left:12.5%;top:6.8%">2</a>
+      <a class="mk" data-n="3" href="#p3" style="left:76.5%;top:1.9%">3</a>
+      <a class="mk" data-n="4" href="#p4" style="left:67.3%;top:11%">4</a>
+      <a class="mk" data-n="5" href="#p5" style="left:42.1%;top:57.5%">5</a>
+    </div>
+    <figcaption>The weather radio's dongle chosen. <a href="img/station-port.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-port">
+    <li data-n="1" id="p1"><span class="num">1</span><span>The port chosen, outlined in amber.</span></li>
+    <li data-n="2" id="p2"><span class="num">2</span><span>What you can do with it: <b class="ui bad" data-key="station.view.btn.drop">DROP CONNECTION</b>, <b class="ui info" data-key="station.view.btn.rename">RENAME</b> (an RTL-SDR's serial) and <b class="ui info" data-key="station.view.btn.close">CLOSE</b>.</span></li>
+    <li data-n="3" id="p3"><span class="num">3</span><span>What it feeds now, and its settings: an RTL-SDR's are set in BENCH and only read here; another device's can be changed here, saved at once.</span></li>
+    <li data-n="4" id="p4"><span class="num">4</span><span>Amber dashed: the services this port could feed instead. Click one to connect it.</span></li>
+    <li data-n="5" id="p5"><span class="num">5</span><span>Faded: services this port cannot feed.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw g"></span><b class="ui ok" data-key="station.view.state.active">ACTIVE</b></td><td>Running, and its device gives samples or audio.</td></tr>
+    <tr><td><span class="sw a"></span><b class="ui warn" data-key="station.view.state.silent">SILENT</b></td><td>Running, but its device gives nothing: an antenna, a cable, a dongle stuck on the bus.</td></tr>
+    <tr><td><span class="sw a"></span><b class="ui warn" data-key="station.view.state.paused">PAUSED</b></td><td>It transmits, so after a reboot it waits for an operator. START runs it.</td></tr>
+    <tr><td><span class="sw a"></span><b class="ui warn">WAITING FOR …</b></td><td>It goes through another service on the same radio, which is not running yet.</td></tr>
+    <tr><td><span class="sw r"></span><b class="ui bad" data-key="station.view.state.retrying">RETRYING</b></td><td>It stopped on its own; the station starts it again at 0, 2, 6 and 14 minutes, then every 30.</td></tr>
+    <tr><td><span class="sw r"></span><b class="ui bad" data-key="station.view.state.stopped">STOPPED</b></td><td>Red when it stopped against your wish; dim, with a dashed wire, when you stopped it.</td></tr>
+    <tr><td><b class="ui" data-key="station.view.state.no_device">NO DEVICE</b></td><td>Nothing feeds it, or the device that does is absent (ALL shows it).</td></tr>
+    <tr><td><b class="ui" data-key="station.view.state.not_installed">NOT INSTALLED</b></td><td>Dotted: a service its feature would bring, with what it would run.</td></tr>
+    <tr><td><b class="ui" data-key="station.view.state.starting">STARTING</b>, <b class="ui" data-key="station.view.state.unknown">CHECKING</b></td><td>The station is still looking; it settles in a few seconds.</td></tr>
+    <tr><td><b class="ui" data-key="station.view.state.updating">UPDATING</b></td><td>Its feature is being updated from Setup; it starts again by itself.</td></tr>
+    <tr><td><span class="sw b"></span>A blue wire</td><td>You finish the connection inside the service's own settings (GrayWolf picks its radio itself).</td></tr>
+    <tr><td><b class="ui warn" data-key="station.view.tx">TX</b> on a wire</td><td>That route transmits.</td></tr>
+    <tr><td><b class="ui" data-key="station.view.in_use">in use</b>, <b class="ui" data-key="station.view.clock_only">clock only</b></td><td>With several GPS plugged in, one gives the position (in use); the others still set the clock, drawn thin and dotted.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-connect">Connect a device to a service</h3>
+  <ol class="steps">
+    <li>Click the device's port.
+      <span class="see">amber dashed wires to the services it can feed.</span></li>
+    <li>Click the service at the end of one.
+      <span class="see">"Connect … to …?", and what the change moves: the service that loses the port, a transmitting route, a feature not installed.</span></li>
+    <li>Press <b class="ui ok" data-key="station.view.btn.connect">CONNECT</b>, or <b class="ui bad" data-key="station.view.btn.cancel">CANCEL</b>.
+      <span class="see">the wire drawn solid; the service starts when the device is present.</span></li>
+  </ol>
+  <h3 id="howto-drop">Drop a connection</h3>
+  <ol class="steps">
+    <li>Click the port, then <b class="ui bad" data-key="station.view.btn.drop">DROP CONNECTION</b>.</li>
+    <li>Press <b class="ui bad" data-key="station.view.btn.drop_yes">DROP</b>, or <b class="ui info" data-key="station.view.btn.keep">KEEP</b>.
+      <span class="see">the service stops and reads NO DEVICE; the port reads free.</span></li>
+  </ol>
+  <h3 id="howto-stop">Start or stop a service</h3>
+  <ol class="steps">
+    <li>Click the service.
+      <span class="see">its path in the strip, from the port to the screen, and its wires drawn thicker.</span></li>
+    <li>Press <b class="ui ok" data-key="station.view.btn.start">START</b>, or <b class="ui bad" data-key="station.view.btn.stop">STOP</b> and then <b class="ui bad" data-key="station.view.btn.stop">STOP</b> again to confirm (<b class="ui info" data-key="station.view.btn.keep_running">KEEP RUNNING</b> leaves it).
+      <span class="see">a stopped service stays stopped until START, across a reboot too.</span></li>
+  </ol>
+  <h3 id="howto-rename">Tell two RTL-SDRs apart</h3>
+  <ol class="steps">
+    <li>Click the dongle's port, then <b class="ui info" data-key="station.view.btn.rename">RENAME</b>.</li>
+    <li>Type a new serial: letters and digits, up to 16. The services it feeds stop for a few seconds while it is written.</li>
+    <li>Unplug the dongle and plug it in again.
+      <span class="see">the new serial on its line, its connections and settings with it.</span></li>
+  </ol>
+  <h3 id="howto-install">Use a device whose feature is not installed</h3>
+  <ol class="steps">
+    <li>Click its port, or the dotted service.
+      <span class="see">"… needs …, which is not installed", and <b class="ui ok" data-key="station.view.btn.install">INSTALL</b>.</span></li>
+    <li>Press <b class="ui ok" data-key="station.view.btn.install">INSTALL</b>.
+      <span class="see">STATION updates when it is done. Some devices need a reboot; <a href="setup.html">SETUP</a> says so.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">A device I plugged in is not there</div>
+    <p>Press <b class="ui info" data-key="station.hardware.all">ALL</b>: if it shows dim as <b class="ui" data-key="station.view.dev.not_detected">not detected</b>, the station knows the kind but has not seen this one; try another USB socket or cable. If it is not drawn at all, its feature is not installed or OASIS does not support it.</p></div>
+  <div class="trouble"><div class="sym">Several RTL-SDRs "answer as" the same serial</div>
+    <p>Dongles often leave the factory with the same serial, and then none of them can be used. The strip offers RENAME for each USB socket: give each its own serial.</p></div>
+  <div class="trouble"><div class="sym">A service reads NO DEVICE with a device plugged in</div>
+    <p>Its wire is missing: nothing connects that port to it. Click the port and connect it.</p></div>
+  <div class="trouble"><div class="sym">A service reads SILENT</div>
+    <p>It runs, but the device gives zero: look at the antenna and the cable, then <a href="diag.html">DIAG</a> for what the station sees.</p></div>
+  <div class="trouble"><div class="sym">A service is red, RETRYING</div>
+    <p>It keeps stopping. <a href="syslog.html">SYSLOG</a> has a line for each try, and DIAG says why.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>A device's own settings are in the strip when its port is chosen. An RTL-SDR's (gain, ppm, FIR, volume) are set in BENCH.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>Nothing in STATION is polled: the drawing changes the moment the station sees a device come or go.</li>
+    <li>Connections belong to the device, not the socket: move a dongle to another USB socket and it keeps feeding the same service.</li>
+    <li>Every GPS plugged in feeds the GPS service on its own; there is nothing to connect.</li>
+    <li>Every connect, drop, start and stop is a line in <a href="syslog.html">SYSLOG</a>.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

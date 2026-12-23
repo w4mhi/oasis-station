@@ -1,0 +1,25 @@
+{
+  "_comment": "SCRIBE's words for callsigns (receiver plugin, scribe_words.py): read at every SCRIBE START, so an edit here takes effect at the next START. letters and digits: what is said for each (the ITU phonetics and how Whistle wrote them on the air); a digit word counts only after a letter, as 'for' is a 4 only inside a call. heard_as: what a heard word most likely was, offered first when a word is corrected. letters_only_inside: letters that are also words, so never a call's first; letters_only_unfinished: names too, so a letter only while the call is not yet whole ('N0CALL, Kenneth' stays a name). speaker: the words before the station talking ('for': net control, 'come on for N0CALL'). Each START keeps a copy of what it loaded in data/receiver/scribe-words/ (the last 10): an edit made on the station survives an upgrade there.",
+  "letters": {
+    "alpha": "A", "alfa": "A", "bravo": "B", "charlie": "C", "delta": "D", "echo": "E",
+    "foxtrot": "F", "fox": "F", "golf": "G", "gulf": "G", "hotel": "H", "each": "H", "aitch": "H", "age": "H", "india": "I",
+    "juliet": "J", "juliett": "J", "juliette": "J", "kilo": "K", "kio": "K", "kil": "K", "lima": "L", "mike": "M", "my": "M", "mic": "M",
+    "november": "N", "oscar": "O", "papa": "P", "quebec": "Q", "quapek": "Q", "kenneth": "Q", "romeo": "R", "romio": "R",
+    "sierra": "S", "tango": "T", "tangle": "T", "uniform": "U", "victor": "V", "whiskey": "W", "whisky": "W",
+    "wisky": "W", "whiskies": "W", "xray": "X", "x-ray": "X", "extra": "X", "yankee": "Y", "zulu": "Z"
+  },
+  "letters_only_inside": ["my", "each", "age", "tangle", "mic"],
+  "letters_only_unfinished": ["kenneth"],
+  "digits": {
+    "zero": "0", "one": "1", "two": "2", "to": "2", "three": "3", "tree": "3", "four": "4",
+    "for": "4", "form": "4", "five": "5", "fife": "5", "six": "6", "seven": "7", "eight": "8",
+    "nine": "9", "niner": "9"
+  },
+  "heard_as": {
+    "pupple": "Papa", "popper": "Papa", "actre": "X-ray", "extra": "X-ray", "raised": "X-ray",
+    "rectangle": "Tango", "tangle": "Tango", "fox": "Foxtrot", "my": "Mike", "for": "Four", "form": "Four",
+    "to": "Two", "tree": "Three", "wisky": "Whiskey", "romio": "Romeo", "julia": "Juliett",
+    "we": "Whiskey", "skip": "Whiskey", "kio": "Kilo", "kil": "Kilo", "mic": "Mike", "each": "Hotel", "aitch": "Hotel", "age": "Hotel", "quapek": "Quebec", "kenneth": "Quebec"
+  },
+  "speaker": ["this is", "here is", "de", "from", "for"]
+}

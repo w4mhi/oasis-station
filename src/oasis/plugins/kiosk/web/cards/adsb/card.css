@@ -1,0 +1,5 @@
+/* Card 6's own parts: the arrivals' altitude starts at one place, left-aligned
+   (the maintainer, 2026-10-24); the distance stays at the right. */
+@layer plugin {
+  .k-adsb .ac .a { text-align: left; }
+}

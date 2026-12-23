@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="frame-doc-title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<style>
+/* Full-bleed: the suite's header bar on top, the terminal fills the rest.
+   The bar is the way home: ttyd's own page has none, and a kiosk browser
+   (headless Chromium) has no back button or tabs to escape it with. */
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+.page-head { flex-shrink: 0; }
+.term-frame { flex: 1 1 auto; width: 100%; border: 0; background: #000; }
+</style>
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" id="frame-title"></h1>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+<iframe class="term-frame" id="term"></iframe>
+<script type="module" src="frame.js"></script>
+</body>
+</html>

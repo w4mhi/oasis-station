@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="tools.antenna.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<style>
+.freq-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;}
+.freq-row .field{margin-bottom:0;}
+.field input[type=number],.field input[type=text],.field select{
+  font-size:var(--fs-subtitle);padding:6px 10px;border-radius:5px;
+  box-sizing:border-box;height:38px;
+}
+.field input[type=number],.field input[type=text]{width:160px;}
+.field select{min-width:100px;}
+
+.band-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem;}
+.band-btn{
+  background:transparent;border:1px solid var(--border);color:var(--text-dim);
+  font-family:var(--mono);font-size:var(--fs-control);padding:4px 10px;border-radius:4px;cursor:pointer;
+  transition:all .12s;
+}
+.band-btn:hover{border-color:var(--green-dim);color:var(--text);}
+.band-btn.active{background:var(--green-dim);border-color:var(--accent);color:var(--accent);}
+
+.options-row{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:.8rem;align-items:flex-end;}
+.toggle-group{display:flex;gap:0;}
+.toggle-group button{
+  background:transparent;border:1px solid var(--border);color:var(--text-dim);
+  font-family:var(--mono);font-size:var(--fs-control);padding:5px 13px;cursor:pointer;
+}
+.toggle-group button:first-child{border-radius:5px 0 0 5px;}
+.toggle-group button:last-child{border-radius:0 5px 5px 0;border-left:none;}
+.toggle-group button.active{background:var(--green-dim);border-color:var(--accent);color:var(--accent);}
+.toggle-group button:not(.active):hover{color:var(--text);}
+
+.vf-field{display:flex;flex-direction:column;gap:3px;}
+.vf-field label{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);}
+.vf-row{display:flex;gap:.3rem;align-items:center;}
+.vf-row input[type=range]{accent-color:var(--accent);width:110px;}
+.vf-val{font-size:var(--fs-base);color:var(--accent);width:36px;}
+
+/* Results grid */
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.7rem;margin-bottom:.9rem;}
+.card{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:1rem 1.1rem;}
+.card-title{font-size:var(--fs-small);text-transform:uppercase;letter-spacing:.1em;color:var(--amber);margin-bottom:.6rem;}
+.card-freq{font-size:var(--fs-small);color:var(--text-dim);margin-bottom:.7rem;}
+.dim-row{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--panel-2);}
+.dim-row:last-child{border-bottom:none;}
+.dim-label{font-size:var(--fs-label);color:var(--text-dim);flex:1;}
+.dim-val{font-size:var(--fs-subtitle);color:var(--text);font-weight:600;text-align:right;}
+.dim-val2{font-size:var(--fs-small);color:var(--text-dim);text-align:right;margin-left:.5rem;min-width:70px;}
+.note{font-size:var(--fs-small);color:var(--text-dim);margin-top:.55rem;line-height:1.4;border-top:1px solid var(--panel-2);padding-top:.5rem;}
+.note .hl{color:var(--accent);}
+
+footer span{color:var(--text-dim);}
+
+@media print{
+  body{background:#fff;color:#000;}
+  /* `header` and `header p` were here. The page has no <header> element any
+     more - it carries the suite's .page-head bar, which css/common.css hides in
+     print - so both selectors matched nothing. footer and the rest still do. */
+  footer{border-color:#ccc;background:#fff;}
+  .sec-label,.card-title,.card-freq,.dim-label,.dim-val2,.note{color:#555;}
+  .dim-val{color:#000;}
+  .card{border-color:#ccc;background:#fff;}
+  .actions,.input-panel,.band-row,.options-row{display:none!important;}
+}
+</style>
+</head>
+<!-- page-bar, not page-frame: the suite's header bar over the 1280px layout. -->
+<body class="page-bar">
+<div id="toast" class="toast"></div>
+
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js (loaded at the bottom of this file). It resolves the
+         section from location.pathname, so this page declares nothing and
+         cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" data-text="tools.antenna.heading"></h1>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+  <!-- This page's own action row, in the bar rather than in the document, so
+       the frequency box stays the first thing inside .wrap. -->
+  <div class="actions">
+    <button class="sbtn nav" id="printBtn" data-title="tools.print.title" data-text="tools.print"></button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="input-panel">
+  <div class="sec-label" data-text="tools.antenna.frequency"></div>
+  <div class="freq-row">
+    <div class="field">
+      <label for="freq" data-text="tools.antenna.frequency"></label>
+      <input type="number" id="freq" min="0.1" max="1300" step="any" data-placeholder="tools.antenna.freq.placeholder">
+    </div>
+    <div class="field">
+      <label for="funit" data-text="tools.antenna.unit"></label>
+      <select id="funit">
+        <option value="MHz" selected>MHz</option>
+        <option value="kHz">kHz</option>
+        <option value="GHz">GHz</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="band-row" id="bandBtns"></div>
+
+  <div class="options-row">
+    <div class="field">
+      <label data-text="tools.antenna.output_units"></label>
+      <div class="toggle-group">
+        <button id="uFt" class="active" data-text="tools.antenna.feet"></button>
+        <button id="uM" data-text="tools.antenna.meters"></button>
+        <button id="uBoth" data-text="tools.antenna.both"></button>
+      </div>
+    </div>
+    <div class="vf-field">
+      <label><span data-text="tools.antenna.vf_wire"></span> <span id="vfPct" style="color:var(--accent)">95%</span></label>
+      <div class="vf-row">
+        <input type="range" id="vf" min="0.60" max="1.00" step="0.01" value="0.95">
+        <span style="font-size:var(--fs-small);color:var(--text-dim)" data-text="tools.antenna.vf_wire.hint"></span>
+      </div>
+    </div>
+    <div class="vf-field">
+      <label><span data-text="tools.antenna.vf_coax"></span> <span id="vfcPct" style="color:var(--accent)">66%</span></label>
+      <div class="vf-row">
+        <input type="range" id="vfc" min="0.50" max="0.90" step="0.01" value="0.66">
+        <span style="font-size:var(--fs-small);color:var(--text-dim)">(RG-8X≈0.82, RG-58≈0.66)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="results"></div>
+
+<footer data-html="tools.antenna.footer.html"></footer>
+
+</div>
+<script type="module" src="antenna-calc.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+</body>
+</html>

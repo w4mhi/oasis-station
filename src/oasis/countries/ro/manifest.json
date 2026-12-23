@@ -1,0 +1,26 @@
+{
+  "id": "ro",
+  "kind": "country",
+  "group": "country",
+  "countries": [
+    "RO"
+  ],
+  "linux_only": false,
+  "install": "oasis.countries.ro.install:install",
+  "remove": "oasis.countries.ro.install:remove",
+  "band_plans": [
+    "ro-ancom"
+  ],
+  "defaults": {
+    "units": "metric",
+    "aprs_frequency": 144.8,
+    "voice": "ro_RO-mihai-medium"
+  },
+  "data": [
+    {
+      "id": "band_plan",
+      "kind": "shipped",
+      "status": "oasis.countries.ro.data:plan"
+    }
+  ]
+}

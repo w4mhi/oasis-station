@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get ready for a drill · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Get ready for a drill</h1>
+  <p class="lede">The checks to make the week before, the morning of, and after an exercise or a real deployment.</p>
+  <div class="guide-meta"><span>TIME <b>an hour the week before; 15 minutes on the day</b></span><span>YOU NEED <b>internet once, the week before; the station PIN</b></span><span>SCREENS <b>the dashboard, STATION, DIAG, SETUP, WINLINK, WEATHER, NET LOGGER</b></span></div>
+  <div class="note">In the field there may be no internet at all: everything the station needs from it is fetched the week before.</div>
+
+  <h2 id="week">1 · The week before (with internet)</h2>
+  <ol class="steps">
+    <li>On the dashboard, in the <b class="ui" data-key="layout.data">DATA</b> card, press <b class="ui ok" data-key="layout.data.update">UPDATE</b> on each old line: the FCC database, Winlink's gateways, the satellites' orbits.
+      <span class="see">every line fresh.</span></li>
+    <li>Check you have a map of the area: the <a href="/plugins/traffic/handbook/traffic-map.html">traffic map</a> draws it with no internet.</li>
+    <li>Prepare the radio plan: an ICS-205 from your CHIRP file (<a href="/countries/us/handbook/ics-forms.html#howto-205">ICS forms</a>), saved with SAVE FORM.</li>
+    <li>Make a backup: <a href="guide-backup-restore.html">Backup and restore</a>.</li>
+  </ol>
+
+  <h2 id="morning">2 · The morning of</h2>
+  <ol class="steps">
+    <li>Power: the battery charged; the System Health tile <b class="ui ok" data-key="safety.ok">Fully operational</b>, the battery's volts shown. See <a href="safety-battery.html">Safety and the battery</a>.</li>
+    <li>Time and place: the TIME card shows your grid, and the GPS a fix. A station with the wrong time logs the net wrong.</li>
+    <li>Services: in <a href="station.html">STATION</a> every service you need green. Anything red: <a href="diag.html">DIAG</a> says why.</li>
+    <li>Winlink: send yourself a message over the radio, as in <a href="guide-winlink-radio.html">Winlink over a radio</a>.</li>
+    <li>Weather: in <a href="/plugins/nwr/handbook/weather.html">WEATHER</a> press TEST.
+      <span class="see">a Required Weekly Test at the top of the list.</span></li>
+    <li>The net log: an empty log with the net's name, frequency and net control. See <a href="guide-run-a-net.html">Run a net</a>.</li>
+  </ol>
+
+  <h2 id="people">3 · People and screens</h2>
+  <ol class="steps">
+    <li>Volunteers join the station's Wi-Fi (<a href="wifi-offline.html">Wi-Fi and offline access</a>) and open OASIS: listening, the maps and the net log need nothing more.</li>
+    <li>Those who will transmit or send forms: their device asks for access, and you approve it in <a href="setup.html">SETUP</a>, DEVICES.</li>
+    <li>Keep the station PIN with the station's operator only.</li>
+  </ol>
+
+  <h2 id="after">4 · After the drill</h2>
+  <ol class="steps">
+    <li>Close the net and send its ICS-309.</li>
+    <li>In SETUP, DEVICES, press <b class="ui bad" data-key="access.devices.delete_all">DELETE ALL</b>: <b class="ui" data-key="access.devices.delete_all_note">After a drill: every device asks again.</b></li>
+    <li>Read <a href="syslog.html">SYSLOG</a> for what went wrong while you were busy: warnings and errors first.</li>
+    <li>Make a backup.</li>
+  </ol>
+
+  <h2 id="know">Good to know</h2>
+  <ul>
+    <li>Apart from APRS (GrayWolf's beacon and digipeating, as you set them, and an alert you broadcast), OASIS never transmits on its own: what goes out is what someone pressed, and SYSLOG names the device.</li>
+    <li>CANCEL in a safety countdown needs no PIN: anyone at the station can press it.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

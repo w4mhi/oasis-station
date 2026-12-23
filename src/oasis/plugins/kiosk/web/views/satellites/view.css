@@ -1,0 +1,94 @@
+/* SATELLITES in the display area (view.js): the old kiosk's pass cards; boxes sized by the
+   screen's height (--u), words by the cards' sizes (--k-fs-*); a card's left edge in its
+   kind's colour (the satellites page's kinds.css). */
+@layer plugin {
+  .k-sv { --u: calc(100vh / 30); gap: calc(.375 * var(--u)); }
+  .k-area-own .panel-meta { font-size: calc(.5625 * var(--u)); font-weight: 600; letter-spacing: .12em; }
+  .k-sv .k-head { display: flex; align-items: center; padding-bottom: calc(.3125 * var(--u));
+    border-bottom: 1px solid color-mix(in srgb, var(--text-dim) 55%, var(--border)); }
+  .k-sv .con-seg button { min-height: calc(1.25 * var(--u)); padding: 0 calc(.625 * var(--u)); }
+  /* ALL: the cards in two columns. MON: the cards in one scrolling column, the chosen pass beside. */
+  .k-sv .ks-main { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr); gap: calc(.5 * var(--u)); }
+  .k-sv.mon .ks-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .k-sv .k-passes { min-height: 0; overflow-y: auto; display: grid; align-content: start;
+    grid-template-columns: repeat(auto-fill, minmax(calc(14 * var(--u)), 1fr)); gap: calc(.3125 * var(--u)); }
+  .k-sv.mon .k-passes { grid-template-columns: minmax(0, 1fr); }
+  .k-sv:not(.mon) .ks-focus { display: none; }
+  .k-sv .k-pass.chosen { outline: 1px solid var(--blue); }
+  .k-sv .k-pass { cursor: pointer; border: 1px solid var(--border); border-left: 3px solid var(--k, var(--border));
+    border-radius: calc(.3125 * var(--u)); padding: calc(.25 * var(--u)) calc(.4375 * var(--u));
+    display: flex; flex-direction: column; gap: calc(.125 * var(--u)); min-width: 0; }
+  .k-sv .k-pass:active { background: color-mix(in srgb, var(--k, var(--blue)) 18%, var(--panel)); }
+  .k-sv .k-pass.soon { border-color: color-mix(in srgb, var(--amber) 70%, var(--border)); border-left-color: var(--k, var(--amber));
+    background: color-mix(in srgb, var(--amber) 7%, var(--panel)); }
+  .k-sv .k-pass.now { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  /* ALL: a satellite not monitored is dimmed; a tap monitors it. */
+  .k-sv .k-pass.off { opacity: .45; }
+  .k-sv .k-pass-top { display: flex; align-items: center; gap: calc(.375 * var(--u)); font-size: var(--k-fs-val); }
+  .k-sv .k-pass-name { font-weight: 700; color: var(--k, var(--text)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .k-sv .k-pass-at { margin-left: auto; color: var(--text-dim); }
+  .k-sv .k-pass-in { margin-left: auto; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .k-sv .k-pass-sub { display: flex; align-items: center; gap: calc(.3125 * var(--u)); font-size: var(--k-fs-line);
+    color: var(--text-dim); white-space: nowrap; overflow: hidden; }
+  .k-sv .k-pass.soon .k-pass-sub, .k-sv .k-pass.soon .k-cd { color: var(--amber); }
+  .k-sv .k-cd { color: var(--accent); }
+  .k-sv .k-pulse { width: calc(.375 * var(--u)); height: calc(.375 * var(--u)); border-radius: 50%; background: var(--amber); flex: 0 0 auto; }
+  .k-sv .k-pass.now .k-pulse { background: var(--accent); }
+  .k-sv .k-lbl { border: 1px solid var(--border); border-radius: calc(.1875 * var(--u)); padding: 0 calc(.25 * var(--u));
+    font-size: var(--k-fs-src); color: var(--text-dim); }
+  .k-sv .k-empty { font-size: var(--k-fs-line); color: var(--text-dim); }
+
+  /* The pass beside the list: the satellites page's tile, then the sky or the timeline. */
+  .k-sv .ks-focus { min-height: 0; display: flex; flex-direction: column; gap: calc(.375 * var(--u)); }
+  .k-sv .ks-tile { flex: 0 0 auto; border: 1px solid var(--border); border-left: 3px solid var(--k);
+    border-radius: calc(.3125 * var(--u)); background: var(--panel); }
+  .k-sv .ks-focus.soon .ks-tile { border-color: color-mix(in srgb, var(--amber) 70%, var(--border)); border-left-color: var(--k);
+    background: color-mix(in srgb, var(--amber) 7%, var(--panel)); }
+  .k-sv .ks-focus.up .ks-tile { border-color: var(--accent); border-left-color: var(--k); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  .k-sv .ks-tile-h { display: flex; align-items: baseline; gap: 6px; padding: calc(.2 * var(--u)) calc(.4 * var(--u)) 0; font-size: var(--k-fs-val); }
+  .k-sv .ks-tile-h b { color: var(--k); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .k-sv .ks-st { margin-left: auto; font-size: var(--k-fs-src); letter-spacing: .12em; color: var(--text-dim); white-space: nowrap; }
+  .k-sv .ks-tile-m { display: flex; align-items: baseline; gap: 8px; padding: 0 calc(.4 * var(--u)); }
+  .k-sv .ks-cd { font-size: calc(1.4 * var(--u)); font-weight: 600; white-space: nowrap; color: var(--text); }
+  .k-sv .ks-focus.soon :is(.ks-cd, .ks-st) { color: var(--amber); }
+  .k-sv .ks-focus.up :is(.ks-cd, .ks-st) { color: var(--accent); }
+  .k-sv .ks-geo { margin-left: auto; font-size: var(--k-fs-line); color: var(--text-dim); white-space: nowrap; }
+  .k-sv .ks-prof { display: block; width: 100%; height: calc(1.8 * var(--u)); }
+  .k-sv .ks-prof-fill { fill: color-mix(in srgb, var(--k) 18%, transparent); stroke: var(--k); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .k-sv .ks-prof-min { stroke: var(--amber); stroke-dasharray: 2 3; opacity: .5; vector-effect: non-scaling-stroke; }
+  .k-sv .ks-prof-now { stroke: var(--accent); vector-effect: non-scaling-stroke; }
+  .k-sv .ks-tile-f { display: flex; justify-content: space-between; padding: 1px calc(.4 * var(--u)) 2px; border-top: 1px solid var(--border);
+    font-size: var(--k-fs-line); color: var(--text-dim); }
+  .k-sv .ks-focus.up .ks-len { color: var(--accent); }
+  .k-sv .ks-below { flex: 1 1 0; min-height: 0; border: 1px solid var(--border); border-radius: calc(.3125 * var(--u)); }
+  /* The sky: the horizon the rim, north up; the track dashed until AOS. */
+  .k-sv .ks-sky { display: flex; align-items: center; justify-content: center; }
+  .k-sv .ks-sky svg { height: 100%; max-width: 100%; }
+  .k-sv .ks-ring { fill: none; stroke: var(--border); }
+  .k-sv .ks-floor { fill: none; stroke: var(--amber); stroke-dasharray: 3 4; opacity: .5; }
+  .k-sv .ks-terrain { fill: color-mix(in srgb, var(--text-dim) 22%, transparent); stroke: var(--text-dim); stroke-width: .5; }
+  .k-sv .ks-track { fill: none; stroke: var(--k); stroke-width: 3; stroke-dasharray: 6 4; stroke-linecap: round; }
+  .k-sv .ks-focus.up .ks-track { stroke-dasharray: none; }
+  .k-sv .ks-aos { fill: var(--amber); }
+  .k-sv .ks-los { fill: var(--text-dim); }
+  .k-sv .ks-bird { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+  .k-sv .ks-sky text { fill: var(--text-dim); font: 600 11px var(--mono); text-anchor: middle; dominant-baseline: middle; }
+  .k-sv .ks-sky .ks-aos-t { fill: var(--amber); }
+  /* The timeline: the next 6 hours, a row per monitored satellite, a bar per pass and its highest. */
+  .k-sv .ks-time { display: flex; flex-direction: column; padding: calc(.3 * var(--u)) calc(.4 * var(--u)); overflow: hidden; }
+  .k-sv .ks-time-h { font-size: var(--k-fs-name); letter-spacing: .12em; color: var(--blue); font-weight: 600; margin-bottom: calc(.2 * var(--u)); }
+  .k-sv .ks-time-rows { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }   /* a fixed window: no scrolling */
+  .k-sv .ks-time-row { display: grid; grid-template-columns: 34% minmax(0, 1fr); align-items: center; gap: calc(.3 * var(--u));
+    min-height: calc(1.5 * var(--u)); border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+    font-size: var(--k-fs-line); }
+  .k-sv .ks-time-name { color: var(--k); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k-sv .ks-time-bar { position: relative; align-self: stretch; overflow: hidden; }   /* a label past the end is cut, never scrolled */
+  .k-sv .ks-time-now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); }
+  .k-sv .ks-time-bar b { position: absolute; top: 25%; bottom: 25%; background: var(--k); border-radius: 2px; }
+  .k-sv .ks-time-bar em { position: absolute; top: 50%; transform: translateY(-50%); margin-left: 3px; font-style: normal;
+    font-size: var(--k-fs-src); color: var(--text-dim); white-space: nowrap; }
+  .k-sv .ks-time-ticks { border-bottom-color: var(--border); }
+  .k-sv .ks-time-ticks i { position: absolute; top: 50%; transform: translate(-50%, -50%); font-style: normal;
+    font-size: var(--k-fs-src); color: var(--text-dim); }
+}

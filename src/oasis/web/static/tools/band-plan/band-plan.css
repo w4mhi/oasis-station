@@ -1,0 +1,160 @@
+/* The band-plan pages' one stylesheet (index.html, band.html). Old oasis kept
+   two drifting copies of the band rows' rules, one per page. */
+
+/* ── the index's cards ───────────────────────────────────── */
+.group-label { font-size: var(--fs-small); text-transform: uppercase; letter-spacing: .12em;
+               color: var(--amber); margin: 1.3rem .2rem .6rem; }
+.grid { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+@media (min-width: 480px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+a.card { display: block; text-decoration: none; color: var(--text);
+         border: 1px solid color-mix(in srgb, var(--cardaccent, var(--accent)) 35%, transparent);
+         border-radius: 6px; background: var(--panel); padding: .75rem 1rem; }
+a.card:hover { background: var(--panel-2); border-color: var(--cardaccent, var(--accent)); }
+.card-band { font-size: var(--fs-title); font-weight: 700; color: var(--cardaccent, var(--accent)); letter-spacing: .04em; }
+.card-range { font-size: var(--fs-label); color: var(--text-dim); margin-top: .25rem; }
+.card-note { font-size: var(--fs-small); color: var(--text-dim); margin-top: .2rem; opacity: .75; }
+.page-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.page-links a { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--fs-small); color: var(--accent);
+                text-decoration: none; border: 1px solid var(--green-dim); border-radius: 6px; padding: .3rem .75rem; }
+.page-links a:hover { background: var(--panel-2); }
+.bp-error { color: var(--red); font-size: var(--fs-base); }
+.bp-loading { color: var(--text-dim); font-size: var(--fs-base); }
+.bp-foot { text-align: center; color: var(--text-dim); font-size: var(--fs-small); margin-top: 1.8rem; padding-bottom: 1rem; }
+
+
+
+/* ── search row ─────────────────────────────────────────── */
+.search-row { display:flex; gap:.5rem; margin-top:.4rem; align-items:center; flex-wrap:wrap; }
+.search-row input[type=number] { width:130px; }
+.search-row select { width:80px; }
+
+.sr-box {
+  display:none; padding:.15rem .6rem;
+  font-size:var(--fs-label); line-height:1.5; white-space:nowrap;
+}
+.sr-box.on { display:inline-flex; align-items:center; gap:.35rem; }
+.sr-hit { color:var(--accent); }
+.sr-miss { color:var(--amber); }
+.sr-swatch { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:middle; margin:0 3px; }
+
+/* ── legend ─────────────────────────────────────────────── */
+.legend { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px,1fr)); gap:.4rem .75rem; margin-top:.4rem; align-items:center; }
+.legend-item { display:flex; align-items:center; gap:.5rem; font-size:var(--fs-label); color:var(--text-dim); }
+.legend-swatch { width:14px; height:14px; border-radius:2px; flex-shrink:0; }
+
+/* ── band rows ───────────────────────────────────────────── */
+.bands { display:flex; flex-direction:column; gap:0; }
+
+.band-row {
+  display:flex; align-items:stretch; gap:0;
+  padding:.4rem 0;
+  border-bottom:1px solid var(--border);
+  transition: background .15s;
+}
+.band-row:last-child { border-bottom:none; }
+.band-row.highlighted { background:color-mix(in srgb, var(--green) 5%, transparent); border-radius:4px; }
+
+/* left label */
+.band-lbl {
+  flex-shrink:0; width:110px;
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-end;
+  padding-right:.65rem;
+  border-right:2px solid var(--border);
+  margin-right:.65rem;
+}
+.band-num  { font-size:var(--fs-title); line-height:1; color:var(--amber); font-weight:700; }
+.band-unit { font-size:var(--fs-title); color:var(--text-dim); letter-spacing:.08em; text-transform:uppercase; }
+.band-mhz  { font-size:var(--fs-label); color:var(--text-dim); margin-top:3px; white-space:nowrap; }
+
+/* body */
+.band-body { flex:1; min-width:0; display:flex; flex-direction:column; }
+
+/* callout rows */
+.callouts-above { position:relative; height:34px; }
+.callouts-below { position:relative; height:58px; }
+
+.callout-marker {
+  position:absolute; transform:translateX(-50%);
+  display:flex; align-items:center; pointer-events:none;
+}
+.callouts-above .callout-marker { bottom:0; flex-direction:column-reverse; }
+.callouts-below .callout-marker { top:22px;  flex-direction:column; }
+
+.callout-line  { width:1px; height:8px; background:var(--text-dim); opacity:.5; flex-shrink:0; }
+.callout-label { text-align:center; line-height:1.25; }
+.callout-freq  { display:block; font-size:var(--fs-label); font-weight:700; white-space:nowrap; color:var(--text); }
+.callout-sub   { display:block; font-size:var(--fs-label); color:var(--text-dim); white-space:nowrap; }
+.callout-marker.type-calling .callout-freq { color:var(--accent); }
+.callout-marker.type-beacon  .callout-freq { color:var(--text-dim); }
+
+/* bar */
+.bar {
+  display:flex; height:44px; border-radius:3px; overflow:hidden;
+  cursor:default; width:100%;
+}
+.bp-seg {
+  height:100%; display:flex; align-items:center; justify-content:center;
+  overflow:hidden; cursor:pointer; transition:filter .12s;
+}
+.bp-seg:hover { filter:brightness(1.15); }
+.bp-seg-label {
+  font-size:var(--fs-title); font-weight:700; color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  padding:0 5px; pointer-events:none;
+  letter-spacing:.08em; text-transform:uppercase;
+}
+
+/* tick markers — live inside callouts-above / callouts-below */
+.tick-marker {
+  position:absolute; transform:translateX(-50%);
+  display:flex; align-items:center; pointer-events:none;
+}
+.tick-freq { font-size:var(--fs-label); color:var(--text-dim); white-space:nowrap; user-select:none; line-height:1; }
+/* above bar: number at top, short line below pointing down to bar */
+.callouts-above .tick-marker { bottom:0; flex-direction:column; }
+.callouts-above .tick-marker::after {
+  content:''; width:1px; height:5px; background:var(--text-dim); opacity:.4; margin-top:3px;
+}
+/* below bar: short line on top pointing up to bar, number below */
+.callouts-below .tick-marker { top:0; flex-direction:column; }
+.callouts-below .tick-marker::before {
+  content:''; width:1px; height:5px; background:var(--text-dim); opacity:.4; margin-bottom:3px;
+}
+
+/* right notes */
+.band-notes {
+  flex-shrink:0; width:100px;
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  padding-left:.6rem; margin-left:.6rem;
+  border-left:1px solid var(--border);
+  font-size:var(--fs-label); color:var(--text-dim); line-height:1.55; gap:.2rem;
+}
+.lic-badge {
+  font-size:var(--fs-label); padding:1px 5px; border-radius:3px;
+  background:var(--panel-2); border:1px solid var(--border);
+  color:var(--text-dim); white-space:nowrap;
+}
+.alloc-2nd { font-size:var(--fs-label); color:var(--amber); letter-spacing:.04em; text-transform:uppercase; }
+
+/* ── tooltip ─────────────────────────────────────────────── */
+.bp-seg-tip {
+  position:fixed; z-index:200; display:none;
+  background:var(--panel); border:1px solid var(--border); border-radius:6px;
+  padding:.55rem .85rem; max-width:270px; pointer-events:none;
+  box-shadow:0 6px 20px rgba(0,0,0,.55);
+}
+.bp-seg-tip.on { display:block; }
+.tip-mode   { font-size:var(--fs-label); text-transform:uppercase; letter-spacing:.1em; margin-bottom:.15rem; }
+.tip-lbl    { font-size:var(--fs-title); font-weight:700; color:var(--text); margin-bottom:.2rem; }
+.tip-range  { font-size:var(--fs-label); color:var(--amber); margin-bottom:.3rem; }
+.tip-detail { font-size:var(--fs-label); color:var(--text-dim); line-height:1.5; }
+/* Who may transmit, from the plan's privilege layer (47 CFR 97.301 for us-fcc). */
+.tip-priv   { font-size:var(--fs-label); color:var(--text); line-height:1.5; margin-top:.35rem; }
+
+/* .home-link left this rule with the old header card - the bar is hidden in
+   print by css/common.css now. .bp-seg-tip is still this page's own. */
+@media print {
+  .bp-seg-tip { display:none !important; }
+}

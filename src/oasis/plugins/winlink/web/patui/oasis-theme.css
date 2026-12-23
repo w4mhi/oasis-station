@@ -1,0 +1,261 @@
+/* OASIS's palette on Pat's own web UI (Bootstrap 3, no variables): targeted
+   overrides, dark only. html:root, not bare html: (0,1,1) beats Pat's rules.
+   The values are css/common.css's; this page is served at Pat's origin and
+   cannot read them. Appearance only: the function is oasis.js's. */
+
+html:root {
+  --o-bg: #0d1117;
+  --o-panel: #161b22;
+  --o-raise: #1c2330;
+  --o-sunken: #0b0f14;
+  --o-border: #2a3441;
+  --o-fg: #d7e0ea;
+  --o-dim: #8b97a6;
+  --o-accent: #00d98b;
+  --o-amber: #ffb454;
+  --o-red: #ff6b6b;
+  --o-blue: #58a6ff;
+  --o-on: #06120c;
+  --o-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+/* ── page ──────────────────────────────────────────────────────────────── */
+html:root body {
+  background: var(--o-bg);
+  color: var(--o-fg);
+  border-top-color: var(--o-border);
+}
+html:root a { color: var(--o-accent); }
+html:root a:hover,
+html:root a:focus { color: color-mix(in srgb, var(--o-accent) 80%, var(--o-fg)); }
+html:root .text-muted { color: var(--o-dim); }
+html:root hr { border-top-color: var(--o-border); }
+
+/* ── navbar ────────────────────────────────────────────────────────────── */
+html:root .navbar-default {
+  background: var(--o-panel);
+  border-color: var(--o-border);
+}
+html:root .navbar-default .navbar-brand,
+html:root .navbar-default .navbar-nav > li > a,
+html:root .navbar-default .navbar-text,
+html:root .navbar-default .navbar-link { color: var(--o-fg); }
+html:root .navbar-default .navbar-nav > li > a:hover,
+html:root .navbar-default .navbar-nav > .active > a,
+html:root .navbar-default .navbar-nav > .active > a:hover,
+html:root .navbar-default .navbar-nav > .open > a {
+  background: var(--o-raise);
+  color: var(--o-accent);
+}
+html:root .navbar-default .navbar-toggle { border-color: var(--o-border); }
+html:root .navbar-default .navbar-toggle .icon-bar { background: var(--o-fg); }
+html:root .navbar-default .navbar-collapse { border-color: var(--o-border); }
+
+/* ── message table ─────────────────────────────────────────────────────── */
+html:root .table { color: var(--o-fg); }
+html:root .table > thead > tr > th {
+  color: var(--o-dim);
+  border-bottom-color: var(--o-border);
+}
+html:root .table > tbody > tr > td,
+html:root .table > tbody > tr > th { border-top-color: var(--o-border); }
+html:root .table-striped > tbody > tr:nth-of-type(odd) > td,
+html:root .table-striped > tbody > tr:nth-of-type(odd) > th {
+  background: color-mix(in srgb, var(--o-panel) 60%, var(--o-bg));
+}
+/* Pat marks EVERY row .active, and Bootstrap paints that near-white. */
+html:root .table > tbody > tr.active > td,
+html:root .table > tbody > tr.active > th { background: transparent; }
+html:root .table-hover > tbody > tr:hover > td,
+html:root .table-hover > tbody > tr:hover > th { background: var(--o-raise); }
+/* Unread. Pat only bolds it; bold alone is weak on a dark ground. */
+html:root tr.strong > td { color: var(--o-fg); }
+
+/* ── panels ────────────────────────────────────────────────────────────── */
+html:root .panel {
+  background: var(--o-panel);
+  border-color: var(--o-border);
+  box-shadow: none;
+}
+html:root .panel-default > .panel-heading,
+html:root .panel-info > .panel-heading {
+  background: var(--o-raise);
+  color: var(--o-fg);
+  border-color: var(--o-border);
+}
+html:root .panel-info { border-color: var(--o-border); }
+html:root .well {
+  background: var(--o-sunken);
+  border-color: var(--o-border);
+  box-shadow: none;
+}
+
+/* ── modals (compose, connect, viewer, forms, prompts) ─────────────────── */
+html:root .modal-content {
+  background: var(--o-panel);
+  color: var(--o-fg);
+  border-color: var(--o-border);
+}
+html:root .modal-header,
+html:root .modal-footer { border-color: var(--o-border); }
+html:root .modal-header.primary,
+html:root .modal-footer.primary { background: var(--o-raise); }
+html:root .modal-backdrop.in { opacity: .7; }
+html:root .close {
+  color: var(--o-fg);
+  opacity: .65;
+  text-shadow: none;
+}
+html:root .close:hover { color: var(--o-fg); opacity: 1; }
+
+/* ── dropdowns ─────────────────────────────────────────────────────────── */
+html:root .dropdown-menu {
+  background: var(--o-panel);
+  border-color: var(--o-border);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+}
+html:root .dropdown-menu > li > a { color: var(--o-fg); }
+html:root .dropdown-menu > li > a:hover,
+html:root .dropdown-menu > li > a:focus {
+  background: var(--o-raise);
+  color: var(--o-accent);
+}
+html:root .dropdown-menu .divider { background: var(--o-border); }
+html:root .dropdown-header { color: var(--o-dim); }
+
+/* ── forms ─────────────────────────────────────────────────────────────── */
+html:root .form-control,
+html:root textarea.form-control,
+html:root select.form-control {
+  background: var(--o-sunken);
+  color: var(--o-fg);
+  border-color: var(--o-border);
+  box-shadow: none;
+}
+html:root .form-control:focus {
+  border-color: var(--o-accent);
+  box-shadow: none;
+}
+html:root .form-control::placeholder { color: var(--o-dim); }
+html:root .form-control[disabled],
+html:root .form-control[readonly] { background: var(--o-sunken); color: var(--o-dim); }
+html:root .input-group-addon {
+  background: var(--o-raise);
+  color: var(--o-dim);
+  border-color: var(--o-border);
+}
+html:root .control-label { color: var(--o-dim); }
+
+/* ── buttons ───────────────────────────────────────────────────────────── */
+html:root .btn-default {
+  background: var(--o-raise);
+  color: var(--o-fg);
+  border-color: var(--o-border);
+}
+html:root .btn-default:hover,
+html:root .btn-default:focus,
+html:root .btn-default.active,
+html:root .open > .dropdown-toggle.btn-default {
+  background: color-mix(in srgb, var(--o-raise) 75%, var(--o-fg) 8%);
+  color: var(--o-fg);
+  border-color: var(--o-border);
+}
+html:root .btn-primary {
+  background: var(--o-accent);
+  border-color: var(--o-accent);
+  color: var(--o-on);
+  font-weight: 600;
+}
+html:root .btn-primary:hover,
+html:root .btn-primary:focus {
+  background: color-mix(in srgb, var(--o-accent) 80%, var(--o-fg));
+  border-color: color-mix(in srgb, var(--o-accent) 80%, var(--o-fg));
+  color: var(--o-on);
+}
+html:root .btn-link { color: var(--o-accent); }
+html:root .btn[disabled] { opacity: .45; }
+
+/* ── status colours: keep Bootstrap's meaning, lose its glare ──────────── */
+html:root .btn-danger,
+html:root .label-danger { background: var(--o-red); border-color: var(--o-red); }
+html:root .btn-success,
+html:root .label-success { background: var(--o-accent); border-color: var(--o-accent); color: var(--o-on); }
+html:root .btn-warning,
+html:root .label-warning { background: var(--o-amber); border-color: var(--o-amber); color: var(--o-on); }
+html:root .progress { background: var(--o-raise); box-shadow: none; }
+html:root .progress-bar { background: var(--o-accent); }
+html:root .alert-info {
+  background: color-mix(in srgb, var(--o-blue) 12%, var(--o-bg)); color: var(--o-fg); border-color: color-mix(in srgb, var(--o-blue) 35%, var(--o-bg));
+}
+html:root .alert-danger {
+  background: color-mix(in srgb, var(--o-red) 12%, var(--o-bg)); color: var(--o-fg); border-color: color-mix(in srgb, var(--o-red) 35%, var(--o-bg));
+}
+
+/* Pat's session console is already dark; align it rather than leave it apart. */
+html:root #console {
+  background: var(--o-sunken);
+  color: var(--o-fg);
+  border: 1px solid var(--o-border);
+}
+
+
+/* Pat's connect URL is a bare input, outside .form-control. */
+html:root #connectURLInput {
+  background: var(--o-sunken);
+  color: var(--o-dim);
+  border: 1px solid var(--o-border);
+  border-radius: 4px;
+  padding: .2rem .4rem;
+}
+
+/* Pat paints the RMS list's sticky header itself. */
+html:root .rms-table-container thead th {
+  background: var(--o-raise);
+  color: var(--o-fg);
+}
+
+/* Bootstrap paints a disabled field #eee with !important-grade specificity. */
+html:root .form-control[disabled],
+html:root .form-control[readonly],
+html:root fieldset[disabled] .form-control {
+  background: var(--o-sunken);
+  color: var(--o-dim);
+}
+
+/* Recipients (To, Cc) are tokenfield chips, painted #ededed: light text on
+   them read as a white blot. */
+html:root .tokenfield .token {
+  background: var(--o-raise);
+  border-color: var(--o-border);
+  color: var(--o-fg);
+}
+html:root .tokenfield .token:hover { border-color: var(--o-dim); }
+html:root .tokenfield .token.active { border-color: var(--o-accent); }
+html:root .tokenfield .token.invalid { background: transparent; border-bottom-color: var(--o-red); }
+html:root .tokenfield .token.invalid.active {
+  background: var(--o-raise);
+  border-color: var(--o-red);
+}
+html:root .tokenfield .token-input { color: var(--o-fg); }
+html:root .tokenfield.focus { border-color: var(--o-accent); box-shadow: none; }
+
+/* The template picker: Bootstrap 4 classes (btn-secondary, btn-light) Pat's
+   Bootstrap 3 does not style, so the browser's own white buttons. */
+html:root #selectForm .folder-toggle,
+html:root #selectForm .form-item .btn {
+  background: var(--o-raise);
+  color: var(--o-fg);
+  border: 1px solid var(--o-border);
+}
+html:root #selectForm .folder-toggle:hover,
+html:root #selectForm .form-item .btn:hover { color: var(--o-accent); border-color: var(--o-accent); }
+html:root #selectForm .nested-folder { border-left-color: var(--o-border); }
+html:root #selectForm .search-clear { color: var(--o-dim); }
+
+/* An attachment in the composer: Pat paints it white. */
+html:root .attachment-preview {
+  background: var(--o-raise);
+  border-color: var(--o-border);
+  color: var(--o-fg);
+}
+html:root .attachment-preview .filesize { color: var(--o-dim); }

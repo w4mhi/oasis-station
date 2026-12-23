@@ -1,0 +1,21 @@
+{
+  "id": "pluto",
+  "kind": "radio",
+  "group": "boards",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.pluto.install:install",
+  "remove": "oasis.plugins.pluto.install:remove",
+  "apt": [
+    "libiio-utils",
+    "avahi-daemon",
+    "libnss-mdns"
+  ],
+  "capabilities": [
+    "pluto",
+    "sdr"
+  ],
+  "detect": {
+    "network": "oasis.plugins.pluto.detect:Watcher"
+  }
+}

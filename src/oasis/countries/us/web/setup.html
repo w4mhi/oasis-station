@@ -1,0 +1,18 @@
+<!-- The US pack in Setup: the FCC licence database behind callsign lookup.
+     The section heading is the pack's title, drawn by Setup. -->
+<p class="us-note">Callsign lookup reads the FCC's amateur licence database, kept on this station so it works offline. The grid is the centre of the licensee's ZIP code.</p>
+<div class="us-row">
+  <span class="us-label">FCC database</span>
+  <span class="us-val" id="us-fcc-state">—</span>
+  <button type="button" class="sbtn ok" id="us-fcc-refresh">REFRESH</button>
+</div>
+<p class="us-msg" id="us-fcc-msg"></p>
+<!-- RepeaterBook: the operator's own CHIRP export (its terms forbid shipping
+     it). The RepeaterBook page reads it; its frequency plans feed ICS-205. -->
+<div class="us-row">
+  <span class="us-label">RepeaterBook</span>
+  <span class="us-val" id="us-rb-state">—</span>
+  <button type="button" class="sbtn ok" id="us-rb-upload">UPLOAD</button>
+  <input type="file" id="us-rb-file" accept=".csv,text/csv" hidden>
+</div>
+<p class="us-msg" id="us-rb-msg"></p>

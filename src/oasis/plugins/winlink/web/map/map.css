@@ -1,0 +1,12 @@
+@layer plugin {
+  /* RMS GATEWAYS (gateway-list.js): a column of its own, left of the map's cards. */
+  .map-cards.wl-gw-col { right: calc(16px + min(15rem, calc(100% - 32px)) + 10px); width: 17rem; }
+  .map-cards.wl-gw-col[hidden] { display: none; }
+  .wl-gw-tools { flex-direction: row; align-items: center; gap: 6px; }
+  .wl-gw-find { flex: 1; min-width: 0; font: inherit; font-size: var(--fs-small); background: var(--bg); color: var(--text);
+                border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; }
+  .wl-gw-rows { max-height: calc(100vh - 220px); }
+  .map-row.wl-gw-row { display: block; white-space: normal; }
+  .wl-gw-top { display: flex; gap: .4rem; align-items: baseline; }
+  .wl-gw-ch { color: var(--text-dim); font-size: var(--fs-micro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}

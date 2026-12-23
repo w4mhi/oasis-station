@@ -1,0 +1,165 @@
+{
+  "id": "winlink",
+  "kind": "radio",
+  "group": "services",
+  "countries": "*",
+  "linux_only": true,
+  "needs": [
+    "ax25"
+  ],
+  "install": "oasis.plugins.winlink.install:install",
+  "remove": "oasis.plugins.winlink.install:remove",
+  "refresh": "oasis.plugins.winlink.install:refresh",
+  "routes": "oasis.plugins.winlink.routes:bp",
+  "access": {
+    "POST /api/winlink/requests/<rid>/get": "approved",
+    "POST /api/winlink/requests/<rid>/cancel": "approved",
+    "POST /api/winlink/requests/<rid>/apply": "open",
+    "POST /api/winlink/catalog/request": "approved",
+    "POST /api/winlink/call": "approved",
+    "POST /api/winlink/messages/<box>/<mid>/read": "approved",
+    "POST /api/winlink/outbox": "open",
+    "PUT /api/winlink/settings": "master",
+    "POST /api/winlink/audio/trim": "open",
+    "POST /api/winlink/audio/keepalive": "open",
+    "POST /api/winlink/audio/test-transmit": "approved"
+  },
+  "setup": true,
+  "downloads": {
+    "pat": {
+      "version": "1.0.0",
+      "files": {
+        "arm64": {
+          "url": "https://github.com/la5nta/pat/releases/download/v1.0.0/pat_1.0.0_linux_arm64.deb",
+          "sha256": "15f19a5e264b038c540f7b3cd7f8535ac250ca711672fc69230ef0248ca53730"
+        },
+        "amd64": {
+          "url": "https://github.com/la5nta/pat/releases/download/v1.0.0/pat_1.0.0_linux_amd64.deb",
+          "sha256": "3dec3c2f0802707e7789c6752e955f141365e14923cc5c6331ddb8af48663d32"
+        }
+      }
+    },
+    "pat-web": {
+      "version": "1.0.0",
+      "files": {
+        "arm64": {
+          "url": "https://github.com/la5nta/pat/archive/refs/tags/v1.0.0.tar.gz",
+          "sha256": "2b46189991f81a64d033c200f6877b92748def374e20fa6f65b70574857ef845"
+        },
+        "amd64": {
+          "url": "https://github.com/la5nta/pat/archive/refs/tags/v1.0.0.tar.gz",
+          "sha256": "2b46189991f81a64d033c200f6877b92748def374e20fa6f65b70574857ef845"
+        }
+      }
+    },
+    "pat-forms": {
+      "version": "1.1.22.0",
+      "files": {
+        "arm64": {
+          "url": "https://api.getpat.io/v1/forms/standard-templates/Standard_Forms_1.1.22.0.zip",
+          "sha256": "fcb916b697eca356d00c25758b6b1ac7fc099b239adca3d1cbc9f33ca23034ed"
+        },
+        "amd64": {
+          "url": "https://api.getpat.io/v1/forms/standard-templates/Standard_Forms_1.1.22.0.zip",
+          "sha256": "fcb916b697eca356d00c25758b6b1ac7fc099b239adca3d1cbc9f33ca23034ed"
+        }
+      }
+    }
+  },
+  "arches": [
+    "arm64",
+    "amd64"
+  ],
+  "panels": [
+    "winlink"
+  ],
+  "frame_ports": [
+    8082
+  ],
+  "capabilities": [
+    "winlink",
+    "winlink_send"
+  ],
+  "services": {
+    "winlink": {
+      "units": [
+        "pat"
+      ],
+      "files": [
+        "~/.config/pat/config.json"
+      ],
+      "print": "oasis.plugins.winlink.config",
+      "chain": true,
+      "configure": "ax25-configure",
+      "panel": "winlink",
+      "settings": {
+        "file": "winlink/settings.json",
+        "station": [
+          "callsign",
+          "grid"
+        ]
+      }
+    }
+  },
+  "helpers": {
+    "winlink-audio-store": {
+      "source": "winlink-audio-store",
+      "args": "\"\"",
+      "_why": "Stores the sound cards' levels after a trim from the WINLINK card (alsactl store), so it survives a power cut."
+    }
+  },
+  "provides": {
+    "handler": "oasis.plugins.winlink.link:Link",
+    "calls": [
+      "winlink.meter",
+      "winlink.test_transmit"
+    ],
+    "activity": [
+      "winlink.link",
+      "winlink.rx",
+      "winlink.audio"
+    ],
+    "retained": [],
+    "logged": [
+      "winlink.connect",
+      "winlink.queued",
+      "winlink.session",
+      "winlink.test_transmit"
+    ]
+  },
+  "map_layers": [
+    {
+      "id": "gateways",
+      "module": "/plugins/winlink/map/gateways.js"
+    },
+    {
+      "id": "nearby",
+      "module": "/plugins/winlink/map/nearby.js"
+    }
+  ],
+  "data": [
+    {
+      "id": "rmslist",
+      "kind": "auto",
+      "max_age_days": 30,
+      "size": "small",
+      "status": "oasis.plugins.winlink.data:rmslist",
+      "refresh": "oasis.plugins.winlink.data:refresh_rmslist"
+    }
+  ],
+  "backup": [
+    {
+      "id": "mailbox",
+      "path": "~/.local/share/pat",
+      "owner": "operator"
+    }
+  ],
+  "ready": "oasis.plugins.winlink.settings:missing",
+  "handbook": [
+    {
+      "page": "winlink.html",
+      "group": "messages",
+      "order": 10
+    }
+  ]
+}

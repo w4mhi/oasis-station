@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICS-205</title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="./ics-205.css">
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js. It resolves the section from location.pathname, so
+         this page declares nothing and cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title">ICS-205</h1>
+      <span class="ph-sub">Incident Radio Communications Plan</span>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span>HOME</span></a>
+    </div>
+  </div>
+  <!-- /js/form-toolbar.js renders into .actions. It is found by
+       querySelector('.actions') and its buttons by id, so both follow the
+       element here with no JavaScript change. -->
+  <div class="actions"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="save-ts" id="save-ts"></div>
+
+  <div class="lib-status" id="lib-status"></div>
+
+  <!-- Blocks 1-3. The labels, the FEMA wording and everything that goes into
+       the PDF and the CSV stay English by design: it is the form. -->
+  <div class="sec">
+    <div class="form-title">ICS 205 — Incident Radio Communications Plan</div>
+    <div class="fg g2 fg-gap">
+      <div class="fld"><label for="f-inc">1. Incident Name</label><input type="text" id="f-inc" placeholder="Enter incident name" title="Enter incident name"></div>
+      <div class="fg g2">
+        <div class="fld"><label for="f-dp">2. Date Prepared</label><input type="date" id="f-dp" title="Date prepared"></div>
+        <div class="fld"><label for="f-tp">2. Time Prepared</label><input type="text" id="f-tp" placeholder="HHmmL" title="Time prepared, 24-hour local (HHmmL)"></div>
+      </div>
+    </div>
+    <span class="sec-lbl">3. Operational Period</span>
+    <div class="fg g4">
+      <div class="fld"><label for="f-df">Date From</label><input type="date" id="f-df" title="Operational period start date"></div>
+      <div class="fld"><label for="f-dt">Date To</label><input type="date" id="f-dt" title="Operational period end date"></div>
+      <div class="fld"><label for="f-tf">Time From</label><input type="text" id="f-tf" placeholder="HHmmL" title="Operational period start time, 24-hour local (HHmmL)"></div>
+      <div class="fld"><label for="f-tt">Time To</label><input type="text" id="f-tt" placeholder="HHmmL" title="Operational period end time, 24-hour local (HHmmL). Click to stamp the time now."></div>
+    </div>
+  </div>
+
+  <!-- Block 4: Radio Channel Table -->
+  <div class="sec">
+    <span class="sec-lbl">4. Basic Radio Channel Use</span>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="cn"></th>
+            <th class="c-zone">Zone/Grp</th>
+            <th class="c-ch">Ch #</th>
+            <th class="c-func">Function</th>
+            <th class="c-name">Channel Name/Talkgroup</th>
+            <th class="c-assign">Assignment</th>
+            <th class="c-freq" id="th-rxfreq">RX Freq (N/W)</th>
+            <th class="c-tone" id="th-rxtone">RX Tone/NAC</th>
+            <th class="c-freq" id="th-txfreq">TX Freq (N/W)</th>
+            <th class="c-tone" id="th-txtone">TX Tone/NAC</th>
+            <th class="c-mode">Mode</th>
+            <th class="c-rem">Remarks</th>
+            <th class="cd"></th>
+          </tr>
+        </thead>
+        <tbody id="ch-body"></tbody>
+      </table>
+    </div>
+    <button type="button" class="sbtn nav add-row" id="add-ch">+ Add Channel</button>
+    <div class="overflow-note" id="overflow-note">⚠ This plan has more than 8 channels. One ICS-205 page holds 8: move the extras into a new plan and number the pages with the IAP Page field.</div>
+  </div>
+
+  <!-- Block 5: Special Instructions -->
+  <div class="sec">
+    <span class="sec-lbl">5. Special Instructions</span>
+    <div class="fld">
+      <textarea id="f-special" rows="3" placeholder="Enter special instructions (e.g. cross-band repeaters, PL tones, secure voice, emergency comms needs)…"></textarea>
+    </div>
+  </div>
+
+  <!-- Block 6: Prepared By -->
+  <div class="sec">
+    <span class="sec-lbl">6. Prepared By (Communications Unit Leader)</span>
+    <div class="fg g4">
+      <div class="fld"><label for="f-pn">Name</label><input type="text" id="f-pn" placeholder="First Last"></div>
+      <div class="fld"><label for="f-ps">Signature</label><input type="text" id="f-ps" placeholder="— (digital signature not supported)"></div>
+      <div class="fld"><label for="f-pg">IAP Page #</label><input type="text" id="f-pg" placeholder="&#8212;"></div>
+      <div class="fld"><label for="f-pd">Date / Time</label><input type="text" id="f-pd" placeholder="YYYYMMDD HHmmL"></div>
+    </div>
+  </div>
+
+  <!-- Instructions (FEMA's own wording) -->
+  <div class="inst">
+    <button type="button" class="inst-tog" id="i-tog" aria-expanded="false">
+      <span>ICS 205 Field Instructions</span><span id="i-arrow">&#9660;</span>
+    </button>
+    <div class="inst-body" id="i-body">
+      <table class="inst-tbl">
+        <thead><tr><th>Block</th><th>Field</th><th>Instructions</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Incident Name</td><td>Enter the name assigned to the incident.</td></tr>
+          <tr><td>2</td><td>Date/Time Prepared</td><td>Enter date prepared (month/day/year) and time prepared (24-hour clock).</td></tr>
+          <tr><td>3</td><td>Operational Period</td><td>Enter the start date (month/day/year) and time (24-hour clock) and end date and time for the operational period to which the form applies.</td></tr>
+          <tr><td>4</td><td>Zone / Grp</td><td>Enter zone/group designator at the Communications Unit Leader's discretion.</td></tr>
+          <tr><td>4</td><td>Ch #</td><td>Channel number for incident radios programmed or cloned for this plan, or a reference line number.</td></tr>
+          <tr><td>4</td><td>Function</td><td>Enter the net function: Command, Tactical, Ground-to-Air, Air-to-Air, Support, or Dispatch.</td></tr>
+          <tr><td>4</td><td>Channel Name / Talkgroup</td><td>Nomenclature or commonly used name for the channel or talkgroup (e.g. National Interoperability Channels per DHS FOG).</td></tr>
+          <tr><td>4</td><td>Assignment</td><td>The ICS Branch/Division/Group/Section to which this channel/talkgroup is assigned.</td></tr>
+          <tr><td>4</td><td>RX Freq (N/W)</td><td>Receive frequency: xxx.xxxx followed by N (narrowband) or W (wideband). For trunked systems, enter the system name across all frequency/tone fields.</td></tr>
+          <tr><td>4</td><td>RX Tone/NAC</td><td>Receive CTCSS subaudible tone or Network Access Code (NAC) for the receive frequency.</td></tr>
+          <tr><td>4</td><td>TX Freq (N/W)</td><td>Transmit frequency: xxx.xxxx followed by N (narrowband) or W (wideband).</td></tr>
+          <tr><td>4</td><td>TX Tone/NAC</td><td>Transmit CTCSS subaudible tone or Network Access Code (NAC) for the transmit frequency.</td></tr>
+          <tr><td>4</td><td>Mode</td><td>A = Analog, D = Digital, M = Mixed mode.</td></tr>
+          <tr><td>4</td><td>Remarks</td><td>Repeater locations, patched channels/talkgroups using links or gateways, etc.</td></tr>
+          <tr><td>5</td><td>Special Instructions</td><td>Cross-band repeaters, securevoice, encoders, PL tones, or other emergency comms needs. Include any special instructions for an incident within an incident.</td></tr>
+          <tr><td>6</td><td>Prepared By</td><td>Name and signature of the Communications Unit Leader. IAP page number and date/time prepared (24-hour clock).</td></tr>
+        </tbody>
+      </table>
+      <p class="inst-note">
+        <strong>Purpose:</strong> Provides all radio frequency or trunked radio talkgroup assignments for each operational period. Normally placed on the Assignment List (ICS 204).<br><br>
+        <strong>Distribution:</strong> Attached to ICS 202 (Incident Objectives) and given to all IAP recipients. All completed originals go to the Documentation Unit.<br><br>
+        <strong>PDF limit:</strong> The official FEMA ICS 205 form has 8 channel rows per page. A longer plan continues on further form pages, each marked (p.N/M) after the IAP Page number.
+      </p>
+    </div>
+  </div>
+
+</div>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="./ics-205.js"></script>
+</body>
+</html>

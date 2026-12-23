@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="eoc.brand"></title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/map.css">
+<link rel="stylesheet" href="/plugins/eoc/eoc.css">
+<script type="module" src="/plugins/eoc/eoc.js"></script>
+</head>
+<body data-pos="net">
+<div class="eoc">
+  <header class="con-head eoc-head">
+    <div class="con-bar">
+      <div class="con-cell eoc-first"><div class="con-cell-l" data-text="eoc.brand"></div>
+        <div class="con-cell-v"><span id="feed" class="con-dot" data-text="stream.reconnecting"></span></div></div>
+      <div class="con-cell con-grow wall-info"><div class="con-cell-l" data-text="eoc.incident"></div>
+        <div class="con-cell-v" id="incident"></div></div>
+      <div class="con-cell wall-info"><div class="con-cell-l" data-text="eoc.elapsed"></div><div class="con-cell-v" id="elapsed"></div></div>
+      <div class="con-cell eoc-standalone"><div class="con-cell-l" data-text="eoc.clock"></div><div class="con-cell-v" id="clock"></div></div>
+      <div class="con-cell eoc-standalone"><div class="con-cell-l" data-text="eoc.screen"></div><div class="con-cell-v" id="screen"></div></div>
+      <div class="con-cell eoc-standalone"><div class="con-cell-l" data-text="eoc.station"></div><div class="con-cell-v" id="station"></div></div>
+      <div class="con-cell con-cell-ctl">
+        <div id="eoc-positions" class="seg eoc-ctl">
+          <a class="eoc-posbtn" href="#net"><span data-text="eoc.tracked"></span> <span id="n-tracked"></span></a>
+          <a class="eoc-posbtn" href="#mon"><span data-text="eoc.channels"></span> <span id="n-channels"></span></a>
+          <a class="eoc-posbtn" href="#msg"><span data-text="eoc.msg"></span> <span id="n-msg"></span></a>
+          <a class="eoc-posbtn" href="#wall" data-text="eoc.wall" hidden></a>
+        </div>
+          <button type="button" class="sbtn nav" id="comms-toggle" aria-controls="comms" aria-expanded="true"
+                  data-text="eoc.comms.hide"></button>
+        <a class="sbtn nav eoc-ctl" href="/?display=traffic&amp;listen" target="_blank" rel="noopener" data-text="eoc.wall"></a>
+        <button class="sbtn nav" id="refresh" data-text="eoc.refresh"></button>
+        <a class="sbtn nav" href="/plugins/eoc/handbook/eoc.html" target="_blank" rel="noopener" data-text="page.help"></a>
+        <a class="sbtn nav eoc-standalone" href="/" data-text="eoc.home"></a>
+      </div>
+    </div>
+  </header>
+  <div id="error" role="alert" hidden></div>
+  <section class="eoc-watch">
+    <div class="eoc-watch-h"><div class="con-cell-l" data-text="eoc.watch"></div><div id="count" class="con-badge"></div></div>
+    <div class="eoc-watch-list" id="watch"></div>
+  </section>
+  <div class="eoc-body">
+    <nav class="eoc-rail eoc-standalone">
+      <div class="eoc-rail-l" data-text="eoc.pages"></div>
+      <div id="pages"></div>
+    </nav>
+    <main class="eoc-main">
+      <section class="con-card eoc-map">
+        <div id="traffic-head" hidden></div>
+        <div class="tr-field" id="field" hidden></div>
+        <div class="eoc-sel eoc-ctl" id="picked" hidden>
+          <span id="picked-call"></span><button class="sbtn ok" id="join" data-text="eoc.join"></button>
+        </div>
+        <div id="roster" class="eoc-scroll" hidden></div>
+        <div class="panel-table eoc-scroll" id="tr-list" hidden></div>
+        <div class="con-card-h eoc-card-h incident-map"><b data-text="eoc.map"></b>
+          <span class="seg" id="layers">
+            <button aria-pressed="true" data-layer="team" data-text="eoc.teams"></button>
+            <button aria-pressed="true" data-layer="person" data-text="eoc.people" hidden></button>
+            <button aria-pressed="true" data-layer="tracks" data-text="eoc.tracks" hidden></button>
+            <button aria-pressed="true" data-layer="zones" data-text="eoc.zones"></button>
+            <button aria-pressed="true" data-layer="place" data-text="eoc.objects"></button>
+          </span>
+          <select id="period" data-aria-label="eoc.tracks" hidden>
+            <option value="0" data-text="eoc.period"></option>
+          </select>
+          <span id="cursor" class="eoc-cursor"></span>
+        </div>
+        <div class="eoc-sel eoc-ctl incident-map">
+          <select id="overlay" disabled data-aria-label="eoc.overlay"></select>
+          <span id="zone-status"></span>
+        </div>
+        <div class="eoc-map-box" id="map"></div>
+        <div class="eoc-sel incident-map"><span id="region"></span><span id="selected"></span><span id="actions" class="eoc-team-act"></span></div>
+        <form class="eoc-place eoc-ctl incident-map" id="place">
+          <select id="type" data-aria-label="eoc.objects">
+            <option value="team" data-text="eoc.voiceteam"></option>
+            <option value="icp" data-text="eoc.icp"></option>
+            <option value="staging" data-text="eoc.staging"></option>
+            <option value="shelter" data-text="eoc.shelter"></option>
+            <option value="aid" data-text="eoc.aid"></option>
+            <option value="roadblock" data-text="eoc.roadblock"></option>
+            <option value="flood" data-text="eoc.flood"></option>
+            <option value="fire" data-text="eoc.fire"></option>
+          </select>
+          <input id="name" required maxlength="40" data-placeholder="eoc.name" data-aria-label="eoc.name">
+          <input id="coords" required data-placeholder="eoc.coords" data-aria-label="eoc.coords">
+          <select id="expiry" hidden data-aria-label="eoc.until">
+            <option value="" data-text="eoc.forever"></option>
+            <option value="3600" data-text="eoc.hour"></option>
+            <option value="14400" data-text="eoc.hours"></option>
+            <option value="utc" data-text="eoc.until"></option>
+          </select>
+          <input id="deadline" type="datetime-local" hidden data-aria-label="eoc.until">
+          <button class="sbtn ok" data-text="eoc.place"></button>
+        </form>
+      </section>
+      <div class="eoc-comms" id="comms">
+        <section class="con-card eoc-teams">
+          <div class="con-card-h eoc-card-h"><b id="team-title" data-text="eoc.teams"></b><span id="total"></span></div>
+          <div class="eoc-scroll">
+            <div id="teams"></div>
+            <section id="individuals" hidden>
+              <div class="con-card-h eoc-card-h"><b data-text="eoc.people"></b><span id="people-count"></span></div>
+              <div id="people"></div>
+              <form class="eoc-sel eoc-ctl" id="follow" hidden>
+                <input required maxlength="9" data-placeholder="eoc.person_call" data-aria-label="eoc.person_call">
+                <button class="sbtn ok" data-text="eoc.follow"></button>
+              </form>
+            </section>
+            <details id="stations" hidden>
+              <summary data-text="eoc.station_list"></summary>
+              <div id="station-side"></div>
+            </details>
+            <div id="wall-list" hidden></div>
+          </div>
+          <span class="eoc-dim" id="tracking"></span>
+          <form class="eoc-sel eoc-ctl" id="binding" hidden>
+            <select id="target" data-aria-label="eoc.team"></select>
+            <input id="call" required maxlength="9" data-placeholder="eoc.call" data-aria-label="eoc.call">
+            <button class="sbtn ok" data-text="eoc.link"></button>
+          </form>
+          <form class="eoc-sel eoc-ctl" id="team">
+            <input required maxlength="40" data-placeholder="eoc.team" data-aria-label="eoc.team">
+            <button class="sbtn ok" data-text="eoc.add"></button>
+          </form>
+        </section>
+
+        <section class="con-card eoc-chan">
+          <div class="con-card-h eoc-card-h"><b data-text="eoc.channels"></b><span data-text="eoc.service"></span></div>
+          <div class="eoc-scroll"><div id="channels"></div><div id="services"></div></div>
+        </section>
+        <section class="con-card eoc-msgs">
+          <div class="con-card-h eoc-card-h"><b data-text="eoc.msg"></b><span class="seg eoc-ctl">
+            <button id="lan" aria-pressed="true" data-text="eoc.lan"></button>
+            <button id="radio" aria-pressed="false" data-text="eoc.direct" hidden></button>
+          </span></div>
+          <div class="eoc-scroll" id="messages"></div>
+          <span id="availability" class="eoc-dim"></span>
+          <form class="eoc-compose eoc-ctl" id="direct" hidden>
+            <select id="destination" required data-aria-label="eoc.destination"></select>
+            <div class="eoc-team-act">
+              <button type="button" class="sbtn nav" data-text="eoc.report"></button>
+              <button type="button" class="sbtn nav" data-text="eoc.hold"></button>
+              <button type="button" class="sbtn nav" data-text="eoc.return"></button>
+            </div>
+            <input id="body" required maxlength="67" data-placeholder="eoc.limit" data-aria-label="eoc.limit">
+            <button id="send" class="sbtn ok" data-text="eoc.send"></button>
+          </form>
+          <form class="eoc-compose" id="message">
+            <textarea required maxlength="500" rows="2" data-placeholder="eoc.local" data-aria-label="eoc.local"></textarea>
+            <button class="sbtn ok" data-text="eoc.post"></button>
+          </form>
+        </section>
+      </div>
+      <section class="con-card eoc-log">
+        <div class="con-card-h eoc-card-h">
+          <button type="button" class="sbtn nav fold-btn" id="log-toggle" aria-controls="log" aria-expanded="true"></button>
+          <b data-text="eoc.log"></b>
+          <span id="log-name"></span><span id="log-time"></span>
+        <button class="sbtn nav eoc-ctl" id="new" aria-controls="start" aria-expanded="false" data-text="eoc.new"></button>
+          <form class="eoc-note" id="note">
+            <select id="category" data-aria-label="eoc.category">
+              <option value="note" data-text="eoc.note"></option><option value="watch" data-text="eoc.watch"></option>
+            </select>
+            <input required maxlength="500" data-placeholder="eoc.note" data-aria-label="eoc.note">
+            <button class="sbtn ok" data-text="eoc.record"></button>
+          </form>
+          <button class="sbtn nav" id="export" data-text="eoc.export"></button>
+        </div>
+        <form id="start" class="eoc-sel eoc-ctl" hidden>
+          <input required maxlength="80" data-placeholder="eoc.incident" data-aria-label="eoc.incident">
+          <button class="sbtn ok" data-text="eoc.start"></button><span data-text="eoc.archive"></span>
+        </form>
+        <div class="eoc-scroll" id="log"></div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

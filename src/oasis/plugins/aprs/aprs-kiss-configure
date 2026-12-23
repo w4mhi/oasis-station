@@ -1,0 +1,53 @@
+#!/usr/bin/python3
+"""aprs-kiss-configure: the Bluetooth KISS radio oasis-aprs-kiss dials, from
+the radio connected to APRS RADIO in STATION. Run as root by the reconciler
+(through sudo, granted from the aprs plugin's manifest) before each start:
+
+    aprs-kiss-configure --device ID --identity MAC --port kiss --params JSON --station JSON
+
+Writes /etc/default/oasis-aprs-kiss (MAC, PORT) and nothing else. A root-owned
+copy: it imports nothing from the operator's tree.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+
+ENV = "/etc/default/oasis-aprs-kiss"
+MAC = re.compile(r"([0-9A-F]{2}:){5}[0-9A-F]{2}")
+PORT = 8031                                 # the link's KISS, loopback only: GrayWolf dials it
+
+
+def text(mac):
+    return ("# Written by aprs-kiss-configure (the aprs plugin) before each start of oasis-aprs-kiss.\n"
+            f"MAC={mac}\nPORT={PORT}\n")
+
+
+def main(argv=None, env=ENV):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", required=True)
+    ap.add_argument("--identity", default="")
+    ap.add_argument("--print", dest="dry", action="store_true")     # DIAG: say what it would write, write nothing
+    # Arguments it does not know are ignored: an older copy keeps working when the reconciler adds one.
+    a, _unknown = ap.parse_known_args(argv)
+    mac = a.identity.upper()
+    if not MAC.fullmatch(mac):
+        print(f"{a.device}: refusing the address {a.identity!r}", file=sys.stderr)
+        return 2
+    body = text(mac)
+    if a.dry:
+        print(json.dumps({"files": {env: body}}))
+        return 0
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(env), prefix=".oasis-aprs-kiss.")
+    with os.fdopen(fd, "w") as f:
+        f.write(body)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, env)
+    print(f"oasis-aprs-kiss: {mac} on 127.0.0.1:{PORT}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

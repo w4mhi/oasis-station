@@ -1,0 +1,97 @@
+/* WINLINK panel (the winlink plugin): the connection log on a 26rem rail, Pat's
+   UI beside it. Its cards are the layout's sub-card (css/layout.css). */
+@layer plugin {
+  .wl-wrap { display: grid; grid-template-columns: 26rem 1fr; gap: .6rem; flex: 1 1 auto; min-height: 0;
+             padding: .6rem; }
+  .wl-wrap > * { min-width: 0; min-height: 0; }
+  .wl-rail { display: flex; flex-direction: column; gap: .6rem; overflow-y: auto; }
+  .wl-rail > * { flex: 0 0 auto; }                   /* only the log gives way to a long log */
+  .wl-log { flex: 1 1 auto; min-height: 10rem; }
+  .wl-status-state { margin-left: auto; color: var(--text); font-size: var(--fs-small); white-space: nowrap;
+                     overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .wl-status-body { display: flex; flex-direction: column; gap: .15rem; padding: .35rem .45rem;
+                    font-family: var(--mono); font-size: var(--fs-small); color: var(--text-dim); }
+  .wl-flash { display: flex; gap: .5rem; min-width: 0; }
+  .wl-flash.new { color: var(--text); }
+  .wl-flash-at { flex: 0 0 auto; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .wl-audio-port { margin-left: auto; color: var(--text-dim); font-size: var(--fs-micro); }
+  .wl-audio-note { margin: .4rem .45rem; color: var(--text-dim); font-size: var(--fs-small); }
+  .wl-audio-body { display: flex; flex-direction: column; gap: .3rem; padding: .4rem .45rem;
+                   font-family: var(--mono); font-size: var(--fs-small); }
+  .wl-audio-row { display: grid; grid-template-columns: 6rem 1fr 6.5rem; gap: .5rem; align-items: center; }
+  .wl-audio-row:has(.sbtn) { grid-template-columns: 6rem auto auto auto 1fr; }
+  .wl-audio-row[hidden] { display: none; }          /* the grid above would otherwise win over hidden */
+  .wl-audio-row.mine .wl-audio-lbl { color: var(--accent); }
+  .wl-audio-lbl { color: var(--text-dim); text-transform: uppercase; letter-spacing: .06em; font-size: var(--fs-micro); }
+  .wl-audio-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+  .wl-audio-sub, .wl-audio-msg, .wl-audio-meter:empty { color: var(--text-dim); font-size: var(--fs-micro); }
+  .wl-audio-meter { display: flex; flex-direction: column; gap: .3rem; color: var(--text-dim); font-size: var(--fs-micro); }
+  .wl-bar { position: relative; height: .6rem; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); }
+  .wl-bar-fill { height: 100%; width: 0; background: var(--text-dim); }
+  .wl-bar-fill.low, .wl-bar-fill.high { background: var(--amber); }
+  .wl-bar-fill.good { background: var(--accent); }
+  .wl-bar-fill.over { background: var(--red); }
+  .wl-bar-fill.db { background: var(--blue); }
+  .wl-bar-fill.db.over { background: var(--red); }
+  .wl-bar-mark { position: absolute; top: -2px; bottom: -2px; left: 50%; width: 1px; background: var(--text); }
+  .wl-audio-meter .wl-bar-mark { display: none; }
+  .wl-log-n { margin-left: auto; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .wl-log-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: .4rem .45rem;
+                 font-family: var(--mono); font-size: var(--fs-micro); color: var(--text-dim); }
+  .wl-log-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wl-log-empty { color: var(--text-dim); }
+  .wl-mail { position: relative; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 4px;
+             overflow: hidden; }
+  .wl-frame { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; background: var(--bg); }
+  .wl-note { margin: 1rem; color: var(--text-dim); font-size: var(--fs-base); }
+  .wl-head #wl-meta, .wl-path { font-size: var(--fs-small); font-weight: 400; }
+  .wl-path { color: var(--text-dim); }
+  .wl-unread { color: var(--amber); }
+  .wl-none-unread { color: var(--text-dim); }
+  .wl-path.warn { color: var(--amber); }
+
+  /* INFO BY MAIL (requests.js): the bar's cells, the drawer over Pat's page, CHOOSE's sheet. */
+  .wl-head .wl-path-cell { margin-left: auto; }   /* the spare width before PATH, not split with SETTINGS' */
+  .wl-head .settings-cell { margin-left: 0; }
+  .wl-rq-counts { display: inline-flex; gap: .6rem; }
+  .wl-rq-connect { color: var(--amber); font-size: var(--fs-micro); font-weight: 600; letter-spacing: .1em; }
+  .wl-rq-drawer { width: 26rem; }
+  .wl-rq-help { padding: 0 .7rem .4rem; color: var(--text-dim); font-size: var(--fs-micro); border-bottom: 1px solid var(--border); }
+  .wl-rq-row { display: grid; grid-template-columns: 5.6rem 1fr 6rem; gap: .5rem; align-items: center;
+               padding: .3rem .7rem; border-bottom: 1px solid var(--border); font-size: var(--fs-small); }
+  .wl-rq-left, .wl-rq-mid { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+  .wl-rq-name { color: var(--text); font-weight: 700; letter-spacing: .06em; }
+  .wl-rq-what, .wl-rq-size { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wl-rq-what { color: var(--text); }
+  .wl-rq-size, .wl-rq-age { color: var(--text-dim); font-size: var(--fs-micro); }
+  .wl-rq-btn { justify-self: end; width: 6rem; }
+  .wl-rq-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .4rem .7rem;
+                color: var(--text-dim); font-size: var(--fs-micro); letter-spacing: .06em; }
+  .wl-rq-msg, .wl-rq-none { margin: 0; padding: 0 .7rem .4rem; color: var(--text-dim); font-size: var(--fs-small); }
+  .wl-rq-msg.err { color: var(--red); }
+  .wl-cs { position: absolute; z-index: 6; inset: .6rem; box-shadow: 0 8px 28px rgba(0, 0, 0, .55); }
+  .wl-cs[hidden] { display: none; }
+  .wl-cs-head { gap: .8rem; padding: .35rem .6rem; }
+  .wl-cs-find { margin-left: auto; width: 22rem; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+                border-radius: 3px; padding: .15rem .45rem; font: inherit; letter-spacing: .04em; text-transform: none; }
+  .wl-cs-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 17rem 1fr; }
+  .wl-cs-cats, .wl-cs-items { overflow-y: auto; }
+  .wl-cs-cats { border-right: 1px solid var(--border); }
+  .wl-cs-cat { display: flex; justify-content: space-between; width: 100%; padding: .2rem .6rem; background: none; border: 0;
+               color: var(--text); font: inherit; font-size: var(--fs-small); text-align: left; cursor: pointer; }
+  .wl-cs-cat:hover { background: var(--panel-2); }
+  .wl-cs-cat.on { color: var(--bg); background: var(--blue); }
+  .wl-cs-n { opacity: .7; font-variant-numeric: tabular-nums; }
+  .wl-cs-sec { top: 0; padding: .2rem .6rem; }
+  .wl-cs-item { display: grid; grid-template-columns: 1.4rem 10rem 1fr 5rem; gap: .5rem; align-items: center;
+                padding: .2rem .6rem; border-bottom: 1px solid var(--border); font-size: var(--fs-small); cursor: pointer; }
+  .wl-cs-item:hover { background: var(--panel-2); }
+  .wl-cs-item.on { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+  .wl-cs-id { font-family: var(--mono); color: var(--accent); }
+  .wl-cs-s { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wl-cs-kb { text-align: right; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .wl-cs-none { padding: .6rem; color: var(--text-dim); font-size: var(--fs-small); }
+  .wl-cs-foot { display: flex; align-items: center; gap: .5rem; padding: .35rem .6rem; border-top: 1px solid var(--border); }
+  .wl-cs-total { color: var(--text); font-size: var(--fs-small); letter-spacing: .08em; }
+  .wl-cs-msg { margin-right: auto; color: var(--red); font-size: var(--fs-small); }
+}

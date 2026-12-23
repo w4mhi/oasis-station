@@ -1,0 +1,13 @@
+/* The FCC lookup page (US pack). */
+@layer plugin {
+  .lk-sec { margin-bottom: 1rem; }
+  .lk-form { display: grid; grid-template-columns: 8rem 14rem 14rem auto; gap: .6rem; align-items: center; margin-bottom: .5rem; }
+  .lk-form label { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .08em; color: var(--blue); }
+  .lk-form input { background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    font-family: var(--mono); font-size: var(--fs-small); padding: 4px 8px; border-radius: 4px; }
+  .lk-form input:focus { outline: none; border-color: var(--accent); }
+  #lk-call .sbtn, #lk-grid .sbtn { grid-column: 4; }
+  .lk-msg { font-size: var(--fs-small); color: var(--text-dim); margin-top: .4rem; }
+  .lk-msg.err { color: var(--red); }
+  .lk-call { font-weight: 700; color: var(--accent); }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Survey</h1>
+  <p class="lede">Teams sent out by radio, to the zones of a rapid impact survey or through the stations of a drill: where each one is, how long it has taken, what it reported, and who did what.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>Net control sends teams out and hears them report back. SURVEY keeps the board: every team's stage against one
+    plan, every report in its colour, and a log of every move with its time. The EOC's coordinator opens the same panel
+    on another screen and sees it change as you press.</p>
+  <p>Every press is kept on the station at once, with the station's time. Nothing is lost by closing a browser.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <ul>
+    <li><b>The bar:</b> SURVEY over its state (READY, UNDER WAY, OVERDUE, ENDEX), the survey's name, the teams by state (each
+      state in its colour while a team is in it: FREE green, TRAVEL blue, BUSY amber, WAIT white, LATE red; dim at
+      zero), and EXERCISE: EST and ELAPSED (amber past EST) beside its name, then START (green), ETA (amber, START plus
+      the estimate) and FINAL. FINAL is the expected end, dim, until ENDEX fixes it and boxes it: red when its minute is
+      after the ETA's, green on time.</li>
+    <li><b>OBJECTIVES:</b> a tile per zone or station. While a team is there, its stage: ASSIGNED, EN ROUTE, ON SITE (the
+      tile takes its own colour, or blue) or DONE; otherwise OPEN or SURVEYED. OVERVIEW swaps the tiles for a grid of
+      teams by objectives: the time each team spent where, then each team's CASUALTIES and TOTAL TIME (every assignment,
+      LEFT to CLEAR, and the one it is on); the TOTAL row adds them up. Casualties are counted there only.</li>
+    <li><b>TEAMS:</b> a row per team: what it has done, its state (FREE green, ASSIGNED grey, TRAVEL blue outline, BUSY
+      solid blue, WAIT green dashed), its objective, its stage as 20 lamps (5 % each, a gap every quarter), DUE (time
+      left, or +over in amber), ETA (the clock time DUE reaches zero) and TOTAL (all its assignments, LEFT to CLEAR).</li>
+    <li><b>REPORT:</b> the team, its objective, the colour (RED life-threatening, YELLOW casualties or property damage,
+      GREEN minor things, BLUE neutral: requests, information) and the words.</li>
+    <li><b>LOG:</b> every move and report, newest first, filtered by a team or an objective if you choose.</li>
+  </ul>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-prepare">Prepare the survey</h3>
+  <ol class="steps">
+    <li>Type the survey's name in the bar.</li>
+    <li>Type each zone or station in OBJECTIVES and press Enter, then each team's tactical name in TEAMS.</li>
+    <li>Choose ROTATION (every team goes through every objective, a drill's stations) or SURVEY (each zone is surveyed
+      once) in the OBJECTIVES header.</li>
+    <li>Press PLAN for the default: TRAVEL, SURVEY (empty for an open survey), REPORT EVERY (needed for an open one) and
+      WAIT (empty for none), or a preset. SAVE.</li>
+    <li>An objective with its own times (Medical 90 min, Fire 30): click the plan line at the bottom of its tile and SAVE.
+      <span class="see">the line turns blue. A team sent there takes that objective's times.</span></li>
+    <li>ASSIGN on a team, then click its objective. <span class="see">the team reads ASSIGNED and WAITING FOR STARTEX.</span></li>
+  </ol>
+  <h3 id="howto-run">Run it</h3>
+  <ol class="steps">
+    <li>Press STARTEX. <span class="see">the plan locks; LEFT comes on.</span></li>
+    <li>As a team leaves, LEFT; as it arrives, ARRIVED; when its survey is over, DONE (only with a WAIT in the plan);
+      when it is free again, CLEAR. DONE and CLEAR cannot be undone: press twice (the button reads CONFIRM for 4 s).
+      <span class="see">DONE and CLEAR are amber: the team is at work there.</span></li>
+    <li>When a team calls, press REPORT on its row, type what it says and press Enter. Choose a colour first, or it goes
+      in BLUE. <span class="see">CALLED and the report in the LOG; an open survey's report timer starts again.</span></li>
+    <li>A team reports casualties ("three red, two yellow, five green, one deceased"): type the numbers in TALLY's red,
+      yellow, green and striped (deceased) fields; the words are optional. <span class="see">OVERVIEW counts them.</span> A newer tally from the same team at the same objective replaces its last;
+      a plain RED, YELLOW or GREEN message counts as one; BLUE counts nothing; every team's finds at an objective add up.</li>
+    <li>A colour given wrong: click its word in the LOG and choose another; numbers given wrong: click them and SAVE the
+      right ones. The first stays as "(was …)".</li>
+    <li>At the end, ENDEX, then CONFIRM. <span class="see">every clock stops.</span></li>
+  </ol>
+  <h3 id="howto-rotation">A drill with stations</h3>
+  <ol class="steps">
+    <li>Put the stations in OBJECTIVES and choose ROTATION. A team is never offered a station it has completed. In
+      SURVEY, a zone cleared by any team is offered to nobody again.</li>
+    <li>OVERVIEW shows who has done what; the DONE column, how far each team is.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">LEFT does not press</div>
+    <p>The exercise has not started: press STARTEX.</p></div>
+  <div class="trouble"><div class="sym">A name cannot be removed</div>
+    <p>It is in the log already. Use ✎ to correct it: the log follows the new name.</p></div>
+  <div class="trouble"><div class="sym">The other screen does not change</div>
+    <p>Both screens follow the station's own stream. Reload the page; if a press was refused, a message says why.</p></div>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>Said aloud once each, on the screens whose SOUND speaks Survey: a stage over its time, a report missed (only with REPORT EVERY in the plan), a wait over (only with WAIT in the plan).</li>
+    <li>NEW SURVEY (press twice) starts an empty one; the old one stays on the station.</li>
+    <li>EXPORT CSV saves the log, oldest first, to this computer.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

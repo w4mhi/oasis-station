@@ -1,0 +1,164 @@
+#!/usr/bin/python3
+"""oasis-pin: the station's master PIN (station access, 2026-10-22). Core: a
+root-owned copy, installed by install; standard library only, it imports
+nothing from the operator's tree.
+
+    sudo oasis-pin --set        set it: asked twice, never echoed
+    sudo oasis-pin --reset      the same, said as a reset (a forgotten PIN)
+    oasis-pin --set --stdin     the PIN on standard input (install, scripts)
+    oasis-pin --check           the PIN on standard input: ok, wrong, wait <s>, unset
+    oasis-pin --status          set or unset
+
+The operator's sudo rule grants --check alone: setting or resetting it needs
+the operator's own sudo, i.e. a login at the station. The PIN is never an
+argument: shell history, `ps` and sudo's log (the journal) would keep it.
+
+Only its scrypt hash is kept, in /etc/oasis/pin (root, 0600): a 6-digit PIN falls
+in seconds to anyone holding its hash. Wrong tries are counted in
+/var/lib/oasis/pin-tries: after FREE_TRIES, a wait of WAIT_S doubling to MAX_WAIT_S,
+never a lock-out (a guest guessing must not lock the operator out of an emergency).
+
+Exit: 0 ok or done; 1 wrong; 2 refused (usage, not root, a bad PIN); 3 wait; 4 unset.
+"""
+import argparse
+import getpass
+import hashlib
+import hmac
+import json
+import os
+import secrets
+import sys
+import tempfile
+import time
+
+PIN_FILE = "/etc/oasis/pin"
+TRIES_FILE = "/var/lib/oasis/pin-tries"
+MIN_LEN, MAX_LEN = 6, 12
+FREE_TRIES = 5
+WAIT_S, MAX_WAIT_S = 60, 3600
+SCRYPT = {"n": 2 ** 14, "r": 8, "p": 1}          # 16 MB, about 0.1 s on a Pi 4
+NOT_HERE = "the PIN is never typed on a command line: oasis-pin asks for it (or reads it with --stdin)"
+
+
+def valid(pin):
+    return pin.isdigit() and pin.isascii() and MIN_LEN <= len(pin) <= MAX_LEN
+
+
+def digest(pin, salt, n, r, p):
+    return hashlib.scrypt(pin.encode(), salt=salt, n=n, r=r, p=p, dklen=32)
+
+
+def record(pin):
+    """What is kept: the hash, its salt and parameters; never the PIN."""
+    salt = secrets.token_bytes(16)
+    return {"scheme": "scrypt", **SCRYPT, "salt": salt.hex(), "hash": digest(pin, salt, **SCRYPT).hex(),
+            "set_at": int(time.time())}
+
+
+def matches(pin, rec):
+    try:
+        got = digest(pin, bytes.fromhex(rec["salt"]), rec["n"], rec["r"], rec["p"])
+        return hmac.compare_digest(got, bytes.fromhex(rec["hash"]))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def _read(path):
+    try:
+        with open(path) as f:
+            doc = json.load(f)
+        return doc if isinstance(doc, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def _write(path, doc, dir_mode=0o755):
+    """Atomic, 0600, its folder created as dir_mode."""
+    folder = os.path.dirname(path)
+    os.makedirs(folder, mode=dir_mode, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=folder, prefix=".pin.")
+    with os.fdopen(fd, "w") as f:
+        json.dump(doc, f)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, path)
+
+
+def wait_after(fails):
+    """Seconds to wait after this many wrong tries in a row."""
+    if fails < FREE_TRIES:
+        return 0
+    return min(MAX_WAIT_S, WAIT_S * 2 ** (fails - FREE_TRIES))
+
+
+def check(pin, pin_file=PIN_FILE, tries_file=TRIES_FILE, now=None):
+    """("ok"|"wrong"|"wait"|"unset", seconds to wait)."""
+    now = time.time() if now is None else now
+    rec = _read(pin_file)
+    if rec is None:
+        return "unset", 0
+    tries = _read(tries_file) or {}
+    until = tries.get("until", 0)
+    if now < until:
+        return "wait", int(until - now) + 1
+    if matches(pin, rec):
+        if tries:
+            _write(tries_file, {}, 0o700)
+        return "ok", 0
+    fails = int(tries.get("fails", 0)) + 1
+    wait = wait_after(fails)
+    _write(tries_file, {"fails": fails, "until": now + wait}, 0o700)
+    return "wrong", wait
+
+
+def put(pin, pin_file=PIN_FILE, tries_file=TRIES_FILE):
+    _write(pin_file, record(pin))
+    _write(tries_file, {}, 0o700)
+
+
+def _ask(say):
+    first = getpass.getpass(f"{say} ({MIN_LEN} to {MAX_LEN} digits): ")
+    if getpass.getpass("Again: ") != first:
+        raise ValueError("the two did not match")
+    return first
+
+
+def main(argv=None, pin_file=PIN_FILE, tries_file=TRIES_FILE, stdin=None, root=None):
+    argv = sys.argv[1:] if argv is None else argv
+    stdin = sys.stdin if stdin is None else stdin
+    if any(a.isdigit() or a.startswith("--pin") or "=" in a for a in argv):
+        print(NOT_HERE, file=sys.stderr)
+        return 2
+    ap = argparse.ArgumentParser(prog="oasis-pin")
+    what = ap.add_mutually_exclusive_group(required=True)
+    for flag in ("--set", "--reset", "--check", "--status"):
+        what.add_argument(flag, action="store_true")
+    ap.add_argument("--stdin", action="store_true", help="--set/--reset: read the PIN from standard input")
+    args, unknown = ap.parse_known_args(argv)
+    if unknown:
+        print(f"oasis-pin: unknown {' '.join(unknown)}", file=sys.stderr)
+        return 2
+    if args.status:
+        print("set" if os.path.exists(pin_file) else "unset")
+        return 0
+    if not (os.geteuid() == 0 if root is None else root):
+        print("oasis-pin: run it with sudo", file=sys.stderr)
+        return 2
+    if args.check:
+        state, wait = check(stdin.readline().strip(), pin_file, tries_file)
+        print(f"{state} {wait}" if wait else state)
+        return {"ok": 0, "wrong": 1, "wait": 3, "unset": 4}[state]
+    try:
+        pin = stdin.readline().strip() if args.stdin else _ask("New station PIN" if args.reset else "Station PIN")
+    except (ValueError, EOFError, KeyboardInterrupt) as exc:
+        print(f"oasis-pin: {exc or 'cancelled'}; nothing changed", file=sys.stderr)
+        return 2
+    if not valid(pin):
+        print(f"oasis-pin: {MIN_LEN} to {MAX_LEN} digits; nothing changed", file=sys.stderr)
+        return 2
+    put(pin, pin_file, tries_file)
+    print("station PIN reset: the old one no longer opens Setup" if args.reset else "station PIN set")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

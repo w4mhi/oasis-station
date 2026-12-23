@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety and the battery · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Safety and the battery</h1>
+  <p class="lede">What the station does by itself when it runs too hot, too full or too low on power, and how you stop it.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>A station in a shed or a go-box can cook its card, fill its disk or flatten its battery with nobody watching.
+    OASIS has a safety service of its own, a separate program that depends on nothing else in OASIS and reads the
+    hardware every few seconds. When something goes over its limit, it counts down on every screen, then stops every
+    service, so the radios and the SDRs stop working the computer. On a battery it goes further: it shuts the station
+    down cleanly before the battery is damaged.</p>
+  <p>You can always cancel a countdown, except the battery's last floor. After a safety stop, only a person starts the
+    services again.</p>
+
+  <h2 id="words"><span class="n">2</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="layout.health">System Health</b></td><td>The tile on the dashboard: <b class="ui ok" data-key="safety.ok">Fully operational</b> in green; amber for a warning or a countdown; red after a stop.</td></tr>
+    <tr><td><b class="ui warn">every service stops in … s</b></td><td>A countdown, in the amber strip across every page, with <b class="ui bad" data-key="safety.cancel">CANCEL</b>.</td></tr>
+    <tr><td><b class="ui warn">cancelled, warns again in 10 s</b></td><td>You cancelled. If it is still over the limit, the countdown starts again.</td></tr>
+    <tr><td><b class="ui bad">every service stopped. START them when it is safe</b></td><td>The countdown ran out. Services stay stopped until someone presses START.</td></tr>
+    <tr><td><b class="ui warn">a warning, nothing is stopped</b></td><td>Undervoltage, or the disk past 90 %: worth fixing, nothing stops.</td></tr>
+    <tr><td><b class="ui warn" data-key="layout.battery.low">BATTERY LOW</b></td><td>Under the battery's LOW: charge it soon.</td></tr>
+    <tr><td><b class="ui bad" data-key="layout.battery.critical">BATTERY CRITICAL</b></td><td>Under CRITICAL: after a minute, a 60 s countdown to a clean shutdown.</td></tr>
+    <tr><td><b class="ui" data-key="layout.battery.no_signal">BATTERY NO SIGNAL</b></td><td>No reading from the battery's sensor for a minute. Nothing is done on a missing reading: OASIS never shuts down on a guess.</td></tr>
+  </table>
+  <h3 id="limits">The limits</h3>
+  <table class="words">
+    <tr><td>Temperature 80 °C, CPU 95 %, memory 92 %, disk 97 %</td><td>Held for about 9 s: a 30 s countdown, then every service stops. CANCEL works.</td></tr>
+    <tr><td>Temperature 85 °C</td><td>Every service stops at once. No countdown.</td></tr>
+    <tr><td>Disk 90 %, undervoltage</td><td>A warning only.</td></tr>
+    <tr><td>Battery under CRITICAL for a minute</td><td>A 60 s countdown, then the station shuts down. CANCEL works.</td></tr>
+    <tr><td>Battery under its floor for a minute</td><td>The station shuts down. Nobody can cancel it: below the floor the battery is damaged.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">3</span>How to</h2>
+  <h3 id="howto-cancel">Stop a countdown</h3>
+  <ol class="steps">
+    <li>Press <b class="ui bad" data-key="safety.cancel">CANCEL</b> in the amber strip, on any screen. No PIN is needed: in an emergency anyone must be able to.
+      <span class="see">"cancelled, warns again in 10 s".</span></li>
+    <li>Use the time: open a window, close what you do not need, free some room. If it is still over the limit in 10 s, the countdown starts again.</li>
+  </ol>
+  <h3 id="howto-after">Start again after a safety stop</h3>
+  <ol class="steps">
+    <li>Fix the cause: let it cool, free the disk, charge the battery.</li>
+    <li>In <a href="station.html#howto-stop">STATION</a>, press START on each service you need.
+      <span class="see">the services green again, and SYSLOG's line for each start.</span></li>
+  </ol>
+  <h3 id="howto-battery">Watch the battery</h3>
+  <ol class="steps">
+    <li>Install the Victron battery feature in <a href="setup.html">SETUP</a> (a Victron Smart Battery Sense, read over Bluetooth), and fill in its key.</li>
+    <li>In its settings, choose the chemistry. The defaults for LiFePO4 are LOW 12.8 V, CRITICAL 12.4 V, floor 12.0 V; for AGM 12.2, 11.9 and 11.5 V.
+      <span class="see">the battery's volts and how long it has been on, in the System Health tile (for example
+        BATTERY 13.32 V · 3 h 20 min), beside three lamps: red, amber, green, dim, the battery's word lighting one
+        (CRITICAL red, LOW amber, GOOD or CHARGING green).</span></li>
+  </ol>
+  <h3 id="howto-clock">The battery clock</h3>
+  <ol class="steps">
+    <li>The time after the volts is how long this battery has been on. It starts by itself when a battery is
+      replaced: the sensor goes silent for 2 minutes or more, then reads again. A reboot or a short Bluetooth gap
+      keeps it. Open System Health to read it, with when it started.</li>
+    <li>To set it, open <a href="setup.html">SETUP</a> (the station PIN), the Victron battery's settings: under
+      the thresholds, choose the date and time the battery went on and press SET, or NOW for a battery put on just
+      now. A time ahead of now, or more than 60 days ago, is refused.
+      <span class="see">"Battery clock set.", the time in System Health, and a SYSLOG line saying who set it.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">4</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">Everything stopped by itself</div>
+    <p><a href="syslog.html">SYSLOG</a> (SAFETY) says what went over and when. <a href="diag.html">DIAG</a> says "Safety stopped it" on each service.</p></div>
+  <div class="trouble"><div class="sym">Undervoltage, again and again</div>
+    <p>The Pi's power supply sags under load: a weak supply or a thin cable. It can corrupt the card: use the supply and cable made for the board.</p></div>
+  <div class="trouble"><div class="sym"><b class="ui" data-key="layout.battery.wrong_key">BATTERY KEY WRONG</b></div>
+    <p>The key typed in the Victron settings does not match the battery sensor's: copy it again from the VictronConnect app.</p></div>
+  <div class="trouble"><div class="sym"><b class="ui" data-key="layout.battery.no_signal">BATTERY NO SIGNAL</b></div>
+    <p>The sensor is out of Bluetooth range, or the station's Bluetooth is busy. The station keeps running and does nothing on a missing reading.</p></div>
+
+  <h2 id="settings"><span class="n">5</span>Settings</h2>
+  <p>The battery's LOW, CRITICAL and floor are in the Victron feature's settings in <a href="setup.html">SETUP</a> (the station PIN). The other limits have no screen yet.</p>
+
+  <h2 id="know"><span class="n">6</span>Good to know</h2>
+  <ul>
+    <li>The safety service runs even when the rest of OASIS does not, and restarts itself if it ever stops.</li>
+    <li>Every countdown, cancel, stop and shutdown is a SYSLOG line, written to disk at once so it survives the shutdown.</li>
+    <li>A safety stop leaves the always-on parts running (the GPS, the web terminal, the network watcher), so you can still reach the station.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

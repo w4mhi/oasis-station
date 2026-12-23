@@ -1,0 +1,68 @@
+/* ICS-205 Incident Radio Communications Plan (US pack). */
+@layer plugin {
+  body { font-size: var(--fs-subtitle); }
+  .fg-gap { margin-bottom: .65rem; }
+  .add-row { margin-top: .5rem; }
+  @media (max-width: 700px) { .g2, .g3, .g4, .g5 { grid-template-columns: 1fr 1fr; } }
+
+  .fld input[type="date"] { color-scheme: dark; }
+
+  /* Channel table */
+  td input {
+    background: transparent; border: 1px solid transparent; color: var(--text);
+    font-family: var(--mono); font-size: var(--fs-base); padding: 2px 4px; border-radius: 3px; width: 100%;
+  }
+  /* common.css's input and select padding would clip the narrow columns (Ch #, Function, Mode). */
+  td input[type="text"], td select { padding: 2px 4px; }
+  td input:hover { border-color: var(--border); }
+  td select:hover { border-color: var(--border); }
+  td select:focus { background: var(--bg); border-color: var(--green-dim); }
+  td select option { background: var(--panel); }
+  .fn-custom { margin-top: 2px; }
+  .plan-loaded { color: var(--amber) !important; }
+  tr.row-overflow { background: color-mix(in srgb, var(--red) 5%, transparent); }
+  tr.row-overflow td input { color: var(--text-dim); }
+
+  /* Column widths */
+  .cn { width: 24px; text-align: center; color: var(--text-dim); font-size: var(--fs-small); white-space: nowrap; user-select: none; }
+  .c-zone { width: 52px; }
+  .c-ch { width: 56px; }
+  /* Screen only: a header's text sets its column's minimum width (th is nowrap). */
+  .c-func { width: 156px; }
+  .c-name { width: 160px; }
+  .c-assign { width: 110px; }
+  .c-freq { width: 88px; }
+  .c-tone { width: 72px; }
+  .c-mode { width: 96px; }
+  .c-rem { min-width: 90px; }
+  .cd { width: 24px; text-align: center; }
+
+  .overflow-note { display: none; font-size: var(--fs-small); color: var(--accent); margin-top: .4rem; padding: .3rem .6rem;
+    border: 1px solid var(--red); border-radius: 4px; background: color-mix(in srgb, var(--red) 7%, transparent); }
+  .overflow-note.visible { display: block; }
+  .save-ts { font-size: var(--fs-micro); color: var(--text-dim); opacity: .6; margin-top: .25rem; }
+  .inst-note strong { color: var(--text); }
+
+  /* The fallback print only: Print fills the FEMA PDF, and this styles the page
+     when pdf-lib or the template is missing. */
+  @media print {
+    @page { size: letter landscape; margin: .45in; }
+    body { background: #fff; color: #000; font-size: 7.5pt; padding: 0; }
+    .wrap { max-width: 100%; }
+    .actions, .add-row, .del-btn, .inst, .lib-status, .overflow-note, .toast { display: none !important; }
+    .sec { border: 1px solid #999; border-radius: 0; background: #fff; padding: .2rem .4rem; margin-bottom: .2rem; page-break-inside: avoid; }
+    .form-title { color: #000; font-size: 9pt; }
+    .sec-lbl { color: #444; font-size: 6pt; margin-bottom: .2rem; }
+    .fld label { color: #444; font-size: 6pt; }
+    .fld input, .fld textarea { background: #fff; color: #000; border: none; border-bottom: 1px solid #aaa; border-radius: 0; padding: 1px 0; font-size: 7.5pt; }
+    table { font-size: 6.5pt; table-layout: fixed; }
+    th { color: #444; font-size: 5.5pt; padding: 2px 3px; border-bottom: 1px solid #999; }
+    td { padding: 1px 2px; border-bottom: 1px solid #ddd; }
+    td input { font-size: 6.5pt; border: none; border-bottom: 1px solid #ddd; border-radius: 0; padding: 1px 2px; background: #fff; color: #000; }
+    .cn { width: .18in; } .c-zone { width: .4in; } .c-ch { width: .28in; } .c-func { width: .68in; }
+    .c-name { width: 1.3in; } .c-assign { width: .85in; } .c-freq { width: .78in; }
+    .c-tone { width: .55in; } .c-mode { width: .7in; } .c-rem { width: .9in; } .cd { display: none; }
+    tr.row-overflow { display: none; }
+    .fld textarea { overflow: hidden; resize: none; min-height: 0; max-height: .6in; }
+  }
+}

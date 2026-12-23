@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="bandplan.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="band-plan.css">
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" data-text="bandplan.heading"></h1>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <p class="page-lede" id="lede"></p>
+  <div class="page-links">
+    <a href="band.html" data-text="bandplan.all_bands"></a>
+  </div>
+  <!-- One card per amateur band of the selected plan, grouped by frequency, highest first. -->
+  <div id="groups"><p class="bp-loading" data-text="bandplan.loading"></p></div>
+  <footer class="bp-foot" data-text="bandplan.offline"></footer>
+</div>
+<script type="module" src="/js/band-plan.js"></script>
+<script type="module" src="view.js"></script>
+<script type="module" src="index.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+  "id": "cat",
+  "kind": "radio",
+  "group": "boards",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.cat.install:install",
+  "remove": "oasis.plugins.cat.install:remove",
+  "refresh": "oasis.plugins.cat.install:refresh",
+  "apt": [
+    "libhamlib-utils",
+    "libhamlib4t64",
+    "direwolf"
+  ],
+  "apt_sources": [
+    {
+      "base": "http://deb.debian.org/debian",
+      "suite": "trixie-backports",
+      "for": "trixie",
+      "components": [
+        "main"
+      ],
+      "packages": [
+        "libhamlib4t64",
+        "libhamlib-utils"
+      ],
+      "arches": [
+        "arm64",
+        "amd64"
+      ]
+    }
+  ],
+  "capabilities": [
+    "cat",
+    "sat_rx"
+  ],
+  "panels": [
+    "radio"
+  ],
+  "roots": [
+    "radios"
+  ],
+  "chain_units": [
+    "oasis-tnc-cat@{slot}",
+    "oasis-cat-kiss@{slot}",
+    "oasis-cat-attach@{slot}"
+  ],
+  "retired": [
+    "oasis-cat",
+    "oasis-rigctld",
+    "oasis-tnc-cat",
+    "oasis-cat-kiss",
+    "oasis-cat-attach"
+  ],
+  "services": {
+    "cat": {
+      "units": [
+        "oasis-cat@{slot}",
+        "oasis-rigctld@{slot}"
+      ],
+      "files": [
+        "/etc/default/oasis-cat-{slot}"
+      ],
+      "configure": "cat-configure",
+      "args": "oasis.plugins.cat.models:args",
+      "flow": "cat.flow"
+    }
+  },
+  "helpers": {
+    "cat-configure": {
+      "source": "cat-configure",
+      "args": "*",
+      "_why": "Writes /etc/default/oasis-cat: which radio (its Hamlib model, CAT port and baud) rigctld talks to."
+    }
+  },
+  "provides": {
+    "handler": "oasis.plugins.cat.flow:Flow",
+    "calls": [],
+    "activity": [
+      "cat.flow"
+    ],
+    "retained": [],
+    "logged": []
+  },
+  "connect_ports": [
+    8094,
+    8095,
+    8096,
+    8097,
+    8098,
+    8099,
+    8100,
+    8101
+  ],
+  "routes": "oasis.plugins.cat.routes:bp",
+  "access": {
+    "POST /api/cat/control": "open",
+    "PUT /api/cat/memories": "open",
+    "POST /api/cat/memory-file": "open",
+    "POST /api/cat/test": "master",
+    "POST /api/cat/myradios": "master",
+    "POST /api/cat/gain": "master",
+    "DELETE /api/cat/myradios/<int:rig_n>": "master"
+  },
+  "handbook": [
+    {
+      "page": "radio.html",
+      "group": "on_air",
+      "order": 30
+    }
+  ]
+}

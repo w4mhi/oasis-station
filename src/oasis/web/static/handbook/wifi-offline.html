@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi and offline access · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Wi-Fi and offline access</h1>
+  <p class="lede">How phones and tablets reach the station with no internet: its own Wi-Fi when no known network is around, and everything it keeps on board.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>OASIS is a web page served by the station: any browser on the same network opens it at
+    <code>http://&lt;the station's address&gt;:8083</code>. At home that network is your Wi-Fi. In the field there may
+    be none, so the station raises its own: a Wi-Fi network called <b>OASIS</b> that phones and tablets join, and from
+    which OASIS opens at <code>http://10.42.0.1:8083</code>.</p>
+  <p>Nothing OASIS does needs the internet once it is installed: the maps are files on the station, the FCC database
+    is on board, the handbook, forms and tools are local. Winlink goes over the radio when there is no internet.</p>
+
+  <h2 id="words"><span class="n">2</span>Colours and words</h2>
+  <table class="words">
+    <tr><td>The Wi-Fi pill, top of the dashboard</td><td>The network's name, green, amber or red by signal; <b>OASIS</b> in blue while the station hosts its own Wi-Fi; "Wi-Fi", dim, when not connected. A click opens the Wi-Fi picker.</td></tr>
+    <tr><td><b class="ui" data-key="setup.wifi.cell.ap">OASIS hotspot</b></td><td>In SETUP's Wi-Fi cell: the station is hosting its own Wi-Fi.</td></tr>
+    <tr><td><b class="ui" data-key="setup.cell.offline">Offline access</b></td><td><b class="ui ok" data-key="setup.offline.ready">READY</b>: the station will raise its Wi-Fi when it needs to. <b class="ui" data-key="setup.offline.off_cell">OFF</b>: the feature is not installed.</td></tr>
+    <tr><td><b class="ui" data-key="setup.offline.on_air">On air</b>, <b class="ui" data-key="setup.offline.standing_by">Standing by</b></td><td>The station's Wi-Fi is up now, or waiting for a known network to go away.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">3</span>How to</h2>
+  <h3 id="howto-field">Reach the station in the field</h3>
+  <ol class="steps">
+    <li>Power the station up. If no Wi-Fi it knows is in range within about 25 seconds, it raises its own.</li>
+    <li>On your phone, join the Wi-Fi network <b>OASIS</b>, password <code>oasis-emcomm</code>.</li>
+    <li>Open <code>http://10.42.0.1:8083</code> in the browser.
+      <span class="see">OASIS, as at home. Bookmark it.</span></li>
+  </ol>
+  <h3 id="howto-join">Put the station on a Wi-Fi network</h3>
+  <ol class="steps">
+    <li>Open SETUP (the station PIN), Wi-Fi, and press <b class="ui ok" data-key="setup.wifi.scan">SCAN</b>.
+      <span class="see"><b class="ui" data-key="setup.wifi.range">Networks in range</b>, each secured, open or connected.</span></li>
+    <li>Press <b class="ui ok" data-key="setup.wifi.join">JOIN</b> on yours, type its password and press <b class="ui ok" data-key="setup.wifi.connect">CONNECT</b>.</li>
+    <li>The station has one Wi-Fi radio: joining a network takes its own Wi-Fi down. Phones on it must move to the same network, and open the station at its new address.</li>
+  </ol>
+  <h3 id="howto-forget">Make the station forget a network</h3>
+  <ol class="steps">
+    <li>In SETUP's Wi-Fi card press <b class="ui bad" data-key="setup.wifi.forget">FORGET</b>, or in the Wi-Fi pill's picker press Forget network twice.
+      <span class="see">the station leaves it, and raises its own Wi-Fi if no other known network is near.</span></li>
+  </ol>
+  <h3 id="howto-offline">Turn offline access on</h3>
+  <ol class="steps">
+    <li>In SETUP, OFFLINE ACCESS, tick the hotspot and press INSTALL.
+      <span class="see"><b class="ui" data-key="setup.offline.hotspot">Hotspot</b> with its name and password, and the addresses to open.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">4</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">The page stopped answering after joining a network</div>
+    <p>Expected: the station moved to that network. Join the same network on your phone and open the station's new address, or <code>http://&lt;station name&gt;.local:8083</code>.</p></div>
+  <div class="trouble"><div class="sym">No OASIS network in the field</div>
+    <p>Offline access may be OFF (SETUP), or the station still sees a network it knows, and stays on it. It raises its own 25 s after boot, or 45 s after a network is lost.</p></div>
+  <div class="trouble"><div class="sym">"Open networks are not supported"</div>
+    <p>The station joins only secured networks: choose one with a password.</p></div>
+  <div class="trouble"><div class="sym">"Wi-Fi control is not authorised on this station"</div>
+    <p>The install did not finish setting Wi-Fi up: run the install again at the station.</p></div>
+
+  <h2 id="settings"><span class="n">5</span>Settings</h2>
+  <p>In <a href="setup.html">SETUP</a>: the Wi-Fi card (the network the station uses) and OFFLINE ACCESS (its own Wi-Fi). Both need the station PIN.</p>
+
+  <h2 id="know"><span class="n">6</span>Good to know</h2>
+  <ul>
+    <li>The OASIS Wi-Fi's name and password are the same on every station, on purpose: anyone at the scene can join. What they may do there is the station's access rules: listening is open, Setup needs the PIN, transmitting an approved device.</li>
+    <li>The station goes back to a network it knows by itself after a reboot.</li>
+    <li>The station's own Wi-Fi is 2.4 GHz: every phone can join it.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

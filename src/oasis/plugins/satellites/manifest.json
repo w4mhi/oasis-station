@@ -1,0 +1,148 @@
+{
+  "id": "satellites",
+  "kind": "radio",
+  "group": "services",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.satellites.install:install",
+  "remove": "oasis.plugins.satellites.install:remove",
+  "refresh": "oasis.plugins.satellites.install:refresh",
+  "routes": "oasis.plugins.satellites.routes:bp",
+  "access": {
+    "PUT /api/satellites/settings": "master",
+    "POST /api/satellites/refresh": "master",
+    "POST /api/satellites/horizon": "master",
+    "POST /api/satellites/listen": "open",
+    "POST /api/satellites/listen/stop": "open",
+    "POST /api/satellites/listen/trim": "open",
+    "POST /api/satellites/listen/record": "open",
+    "POST /api/satellites/listen/live": "open",
+    "POST /api/satellites/recordings/<name>/decode": "open",
+    "DELETE /api/satellites/recordings/<name>": "open"
+  },
+  "apt": [
+    "python3-sgp4"
+  ],
+  "system_python": {
+    "sgp4": "python3-sgp4",
+    "numpy": "python3-numpy"
+  },
+  "keep_running": [
+    "oasis-satpredict"
+  ],
+  "connect_ports": [
+    8091,
+    8092
+  ],
+  "setup": true,
+  "roots": [
+    "satellites"
+  ],
+  "speaks": [
+    {
+      "kind": "passes",
+      "module": "/plugins/satellites/speak.js",
+      "kiosk_text": true
+    }
+  ],
+  "data": [
+    {
+      "id": "roster",
+      "kind": "auto",
+      "max_age_days": 3,
+      "size": "small",
+      "status": "oasis.plugins.satellites.data:roster",
+      "refresh": "job"
+    }
+  ],
+  "bundle": [
+    {
+      "file": "plugins/satellites/roster.json",
+      "build": "oasis.plugins.satellites.install:build_bundle",
+      "max_age_days": 3
+    }
+  ],
+  "options": {
+    "listen": {
+      "needs": [
+        "sat_rx"
+      ],
+      "apt": [
+        "direwolf",
+        "python3-numpy"
+      ],
+      "services": [
+        "satellites"
+      ],
+      "install": "oasis.plugins.satellites.install:install_listen",
+      "remove": "oasis.plugins.satellites.install:remove_listen",
+      "refresh": "oasis.plugins.satellites.install:refresh_listen"
+    },
+    "lrpt": {
+      "needs": [
+        "satellites.listen"
+      ],
+      "apt": [
+        "satdump"
+      ],
+      "suites": [
+        "trixie"
+      ],
+      "capabilities": [
+        "lrpt"
+      ],
+      "install": "oasis.plugins.satellites.install:install_lrpt",
+      "remove": "oasis.plugins.satellites.install:remove_lrpt"
+    }
+  },
+  "services": {
+    "satellites": {
+      "units": [
+        "oasis-satellites"
+      ],
+      "files": [
+        "/etc/default/oasis-satellites"
+      ],
+      "configure": "satellites-configure",
+      "flow": "satellites.flow"
+    }
+  },
+  "publishes": {
+    "retained": [
+      "satellites.settings"
+    ]
+  },
+  "provides": {
+    "handler": "oasis.plugins.satellites.flow:Flow",
+    "calls": [],
+    "activity": [
+      "satellites.flow"
+    ],
+    "retained": [],
+    "logged": []
+  },
+  "helpers": {
+    "satellites-configure": {
+      "source": "satellites-configure",
+      "args": "*",
+      "_why": "Writes /etc/default/oasis-satellites: which radio (an RTL-SDR by serial, or the Pluto) the listener tunes."
+    }
+  },
+  "storage": [
+    {
+      "id": "recordings",
+      "path": "satellites/recordings",
+      "budget_bytes": 2147483648
+    }
+  ],
+  "winlink_inquiry": {
+    "keps": "oasis.plugins.satellites.keps:apply"
+  },
+  "handbook": [
+    {
+      "page": "satellites.html",
+      "group": "maps",
+      "order": 20
+    }
+  ]
+}

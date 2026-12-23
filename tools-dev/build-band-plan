@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Build the US band plan the US pack ships (development time).
+
+    tools-dev/build-band-plan                       from the committed eCFR snapshot
+    tools-dev/build-band-plan --fetch               the rules fetched now (else: fails)
+    tools-dev/build-band-plan --fetch --update-snapshot
+                                                    rewrite the snapshot; no plan written
+
+Writes src/oasis/configuration/us/band-plans/us-fcc.json: 47 CFR 97.301 and 97.305
+(band edges, licence privileges, emissions) with the curated sub-band uses and
+spots (bandplan_build/sources/us-amateur.json) and the other services RADIO
+shows (us-services.json), validated by oasis.common.band_plan. Nothing is
+written unless the plan is valid. The station never builds a plan (old oasis
+fetched and rebuilt on the box every 90 days; the plan changes only when Part
+97 is amended, and a release carries the new one).
+
+The eCFR API needs a concrete date (`current` and `latest` are 404, so the date
+comes from titles.json) and refuses uncompressed requests (406).
+"""
+import argparse
+import gzip
+import json
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+sys.path[:0] = [str(HERE), str(REPO / "src")]
+
+from bandplan_build import assemble as B  # noqa: E402
+
+SOURCES = HERE / "bandplan_build" / "sources"
+OUT = REPO / "src" / "oasis" / "configuration" / "us" / "band-plans" / "us-fcc.json"
+TITLES_URL = "https://www.ecfr.gov/api/versioner/v1/titles.json"
+SECTION_URL = "https://www.ecfr.gov/api/versioner/v1/full/{date}/title-47.xml?part=97&section={section}"
+MAX_RESPONSE = 4 * 1024 * 1024
+USER_AGENT = "OASIS-band-plan/2 (offline amateur radio station; build time)"
+
+
+def _now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _get(url, timeout):
+    req = urllib.request.Request(url, headers={"Accept-Encoding": "gzip", "User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = resp.read(MAX_RESPONSE + 1)
+        encoding = resp.headers.get("Content-Encoding", "")
+    if len(data) > MAX_RESPONSE:
+        raise ValueError(f"{url} returned more than {MAX_RESPONSE} bytes")
+    return gzip.decompress(data) if "gzip" in encoding else data
+
+
+def fetch_ecfr(timeout):
+    """Both sections as of the eCFR's current date for title 47."""
+    titles = json.loads(_get(TITLES_URL, timeout))
+    as_of = next(t["up_to_date_as_of"] for t in titles["titles"] if t.get("number") == 47)
+    texts = [_get(SECTION_URL.format(date=as_of, section=s), timeout).decode("utf-8") for s in B.SECTIONS]
+    return B.Rules(texts[0], texts[1], as_of, _now(), "fetched")
+
+
+def main(argv=None, fetch=fetch_ecfr):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--fetch", action="store_true", help="build from the rules fetched now")
+    ap.add_argument("--update-snapshot", action="store_true", help="with --fetch: rewrite the snapshot only")
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--sources", default=str(SOURCES))
+    ap.add_argument("--timeout", type=float, default=30.0)
+    args = ap.parse_args(argv)
+    sources = Path(args.sources)
+    try:
+        curated = B.load_curated((sources / "us-amateur.json").read_text(encoding="utf-8"))
+        services = B.load_services((sources / "us-services.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"build-band-plan: the curated files: {exc}; nothing written", file=sys.stderr)
+        return 2
+    if args.update_snapshot and not args.fetch:
+        print("build-band-plan: --update-snapshot needs --fetch", file=sys.stderr)
+        return 2
+    try:
+        rules = fetch(args.timeout) if args.fetch else B.read_snapshot(str(sources / "ecfr"))
+    except Exception as exc:  # noqa: BLE001 -- a network or snapshot failure stops the build
+        print(f"build-band-plan: no rules ({type(exc).__name__}: {exc}); nothing written", file=sys.stderr)
+        return 2
+    plan, errors, skipped = B.build_plan(rules, curated, _now(), services=services)
+    if errors:
+        print("build-band-plan: the plan does not build; nothing written:\n  " + "\n  ".join(errors),
+              file=sys.stderr)
+        return 2
+    for line in skipped:
+        print(f"build-band-plan: {line}")
+    if args.update_snapshot:
+        B.write_snapshot(str(sources / "ecfr"), rules)
+        print(f"build-band-plan: snapshot updated to 47 CFR as of {rules.as_of}")
+        return 0
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(plan, indent=1) + "\n", encoding="utf-8")
+    print(f"build-band-plan: {out.relative_to(REPO) if out.is_relative_to(REPO) else out}: "
+          f"{len(plan['entries'])} entries, 47 CFR as of {rules.as_of} ({rules.origin})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

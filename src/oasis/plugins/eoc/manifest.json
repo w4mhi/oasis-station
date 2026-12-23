@@ -1,0 +1,20 @@
+{
+  "id": "eoc",
+  "kind": "platform",
+  "group": "services",
+  "countries": "*",
+  "install": "oasis.plugins.eoc.install:install",
+  "remove": "oasis.plugins.eoc.install:remove",
+  "routes": "oasis.plugins.eoc.routes:bp",
+  "options": {
+    "aprs": {
+      "needs": ["aprs"],
+      "install": "oasis.plugins.eoc.install:install_aprs",
+      "remove": "oasis.plugins.eoc.install:remove_aprs"
+    }
+  },
+  "capabilities": ["incident_log"],
+  "access": {"POST /api/eoc/event": "approved"},
+  "handbook": [{"page": "eoc.html", "group": "on_air", "order": 46, "portable": false}],
+  "publishes": {"retained": ["eoc.changed"]}
+}

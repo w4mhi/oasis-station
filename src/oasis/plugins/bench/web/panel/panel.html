@@ -1,0 +1,258 @@
+<div class="bench">
+  <div class="panel-hdr con-head bench-head">
+    <div class="con-bar">
+      <div class="con-cell">
+        <div class="con-cell-l" data-text="bench.title"></div>
+        <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box" id="bench-state"></span></div>
+      </div>
+      <div class="con-cell">
+        <div class="con-cell-l" data-text="bench.param.tool"></div>
+        <div class="con-cell-v con-cell-ctl">
+          <span class="seg con-seg" id="bench-tool" role="group" data-aria-label="bench.param.tool">
+            <button type="button" data-tool="tune" aria-pressed="true" data-text="bench.tool.tune"></button>
+            <button type="button" data-tool="sweep" aria-pressed="false" data-text="bench.tool.sweep"></button>
+            <button type="button" data-tool="cal" aria-pressed="false" data-text="bench.tool.cal"></button>
+          </span>
+        </div>
+      </div>
+      <div class="con-cell con-grow">
+        <div class="con-cell-l" data-text="bench.cell.what"></div>
+        <div class="con-cell-v con-cell-ctl bench-what" id="bench-meta"></div>
+      </div>
+    </div>
+  </div>
+  <div class="bench-msg" id="bench-msg" hidden></div>
+
+  <div class="bench-body">
+    <!-- The set-up column. START and STOP sit at its foot; the overlay only reports. -->
+    <aside class="bench-rail">
+      <div class="bench-grp">
+        <p class="bench-lbl" data-text="bench.setup.dongle"></p>
+        <div class="bench-rows" id="bench-dongles"></div>
+        <p class="bench-hint" id="bench-no-free"></p>
+      </div>
+      <!-- The chosen SDR as it is: what it was read as and its stored settings, read-only
+           (the maintainer, 2026-10-26). LOAD copies them into LIVE SETTINGS. -->
+      <div class="bench-grp" id="bench-sdr" hidden>
+        <p class="bench-lbl" data-text="bench.sdr.title"></p>
+        <p class="bench-hint" id="bench-sdr-id" hidden></p>
+        <div id="bench-sdr-values"></div>
+        <button type="button" class="sbtn nav bench-wide" id="bench-sdr-load" data-text="bench.records.load"></button>
+      </div>
+
+      <div class="bench-grp" data-for="sweep" hidden>
+        <p class="bench-lbl" data-text="bench.param.preset"></p>
+        <span class="seg bench-wrap" id="bench-bands"></span>
+        <span class="bench-range" id="bench-range"></span>
+        <div class="bench-custom" id="bench-custom" hidden>
+          <label><span data-text="bench.setup.lo"></span><input type="number" id="bench-lo" step="0.001" min="1"></label>
+          <label><span data-text="bench.setup.hi"></span><input type="number" id="bench-hi" step="0.001" min="1"></label>
+        </div>
+        <label class="bench-bin"><span data-text="bench.setup.step"></span><input type="number" id="bench-step" step="1" min="100"></label>
+        <p class="bench-hint bench-small" id="bench-sweep-plan"></p>
+      </div>
+      <div class="bench-grp" data-for="sweep" hidden>
+        <p class="bench-lbl" data-text="bench.setup.gain"></p>
+        <span class="seg" id="bench-gains-1"></span>
+        <span class="seg" id="bench-gains-2"></span>
+      </div>
+      <div class="bench-grp" data-for="sweep" hidden>
+        <p class="bench-lbl" data-text="bench.setup.dwell"></p>
+        <span class="seg" id="bench-dwells"></span>
+      </div>
+      <div class="bench-grp" data-for="sweep" hidden>
+        <p class="bench-lbl" data-text="bench.field.label"></p>
+        <input type="text" class="bench-input" id="bench-label" maxlength="60" data-placeholder="bench.setup.label_hint">
+      </div>
+      <div class="bench-run" data-for="sweep" hidden>
+        <button type="button" class="sbtn ok bench-wide" id="bench-sweep-start" data-text="bench.sweep.start"></button>
+        <button type="button" class="sbtn cancel bench-wide" id="bench-sweep-stop" data-text="bench.run.stop" hidden></button>
+      </div>
+
+      <div class="bench-grp" data-for="tune">
+        <p class="bench-lbl" data-text="bench.setup.channel"></p>
+        <select id="bench-channels" data-aria-label="bench.setup.channel"></select>
+        <input type="text" class="bench-input bench-freq" id="bench-freq" inputmode="decimal" maxlength="12"
+               data-placeholder="bench.setup.freq_hint" data-aria-label="bench.setup.freq_hint">
+      </div>
+      <div class="bench-grp" data-for="tune">
+        <p class="bench-lbl" data-text="bench.setup.live"></p>
+        <div id="bench-steppers"></div>
+        <!-- The one APPLY: what was tested, stored on the SDR; only a free SDR with no run live. -->
+        <button type="button" class="sbtn ok bench-wide" id="bench-tune-apply"></button>
+      </div>
+      <div class="bench-grp" data-for="tune">
+        <p class="bench-lbl" data-text="bench.setup.step_len"></p>
+        <span class="seg" id="bench-step-lens"></span>
+      </div>
+      <div class="bench-run" data-for="tune">
+        <p class="bench-hint" id="bench-tune-hint"></p>
+        <button type="button" class="sbtn ok bench-wide" id="bench-listen" data-text="bench.tune.listen"></button>
+        <button type="button" class="sbtn ok bench-wide" id="bench-tune-sweep"></button>
+        <button type="button" class="sbtn cancel bench-wide" id="bench-tune-stop" data-text="bench.run.stop" hidden></button>
+      </div>
+
+      <!-- CALIBRATE: a steady signal whose frequency is known, a preset or typed. -->
+      <div class="bench-grp" data-for="cal" hidden>
+        <p class="bench-lbl" data-text="bench.cal.reference"></p>
+        <select id="bench-cal-ref" data-aria-label="bench.cal.reference"></select>
+        <div class="bench-custom" id="bench-cal-custom" hidden>
+          <label><span data-text="bench.cal.mhz"></span><input type="number" id="bench-cal-mhz" step="0.0001" min="24"></label>
+          <label><span data-text="bench.cal.khz"></span><input type="number" id="bench-cal-khz" step="0.1" min="0.3" max="25"></label>
+        </div>
+      </div>
+      <div class="bench-grp" data-for="cal" hidden>
+        <p class="bench-lbl" data-text="bench.param.seconds"></p>
+        <span class="seg" id="bench-cal-secs"></span>
+        <p class="bench-hint bench-small" id="bench-cal-gain"></p>
+      </div>
+      <div class="bench-run" data-for="cal" hidden>
+        <p class="bench-hint" data-text="bench.cal.hint"></p>
+        <button type="button" class="sbtn ok bench-wide" id="bench-cal-start" data-text="bench.cal.start"></button>
+        <button type="button" class="sbtn cancel bench-wide" id="bench-cal-stop" data-text="bench.run.stop" hidden></button>
+      </div>
+    </aside>
+
+    <!-- SWEEP's reading: A teal, B violet, their difference, and what it says. -->
+    <div class="bench-main" data-for="sweep" hidden>
+      <div class="bench-legend">
+        <span><i class="bench-key a"></i><span class="bench-ab a">A</span> <span id="bench-la"></span></span>
+        <span><i class="bench-key b"></i><span class="bench-ab b">B</span> <span id="bench-lb"></span></span>
+        <span class="bench-readout" id="bench-cross" data-text="bench.chart.hover"></span>
+      </div>
+      <svg class="bench-chart" id="bench-spec"></svg>
+      <p class="bench-lbl" data-text="bench.chart.delta"></p>
+      <svg class="bench-chart bench-delta" id="bench-delta"></svg>
+      <p class="bench-warn" id="bench-warn" hidden></p>
+      <table class="bench-table">
+        <thead><tr><th data-text="bench.col.reading"></th><th class="bench-th-a">A</th><th class="bench-th-b">B</th><th>Δ</th><th data-text="bench.col.over_noise"></th><th data-text="bench.col.says"></th></tr></thead>
+        <tbody id="bench-rows"></tbody>
+      </table>
+    </div>
+
+    <!-- CALIBRATE's reading: how far off the SDR heard the reference, its spectrum, APPLY. -->
+    <div class="bench-main" data-for="cal" hidden>
+      <div class="bench-card bench-cal">
+        <p class="bench-lbl" id="bench-cal-what"></p>
+        <div class="bench-stats bench-cal-rows" id="bench-cal-rows"></div>
+        <div id="bench-cal-spec-wrap"><svg class="bench-chart bench-cal-spec" id="bench-cal-spec"></svg></div>
+        <button type="button" class="sbtn ok" id="bench-cal-apply" hidden></button>
+        <p class="bench-hint" id="bench-cal-note"></p>
+      </div>
+    </div>
+
+    <!-- TUNE's reading: one bar (the signal, the counts, this screen's audio), each why as a
+         filter, then the packets direwolf started on (a sweep: its step grid), then direwolf's lines. -->
+    <div class="bench-main bench-tn" data-for="tune">
+      <div class="bench-tn-bar con-bar">
+        <div class="con-cell"><div class="con-cell-l" data-text="bench.cell.snr" data-title="bench.cell.snr_tip"></div>
+          <div class="con-cell-v con-cell-ctl"><span id="bench-snr-lamps"></span><b id="bench-snr"></b></div></div>
+        <div class="con-cell"><div class="con-cell-l" data-text="bench.cell.level"></div>
+          <div class="con-cell-v con-cell-ctl" id="bench-level-cell"><span id="bench-level-lamps"></span><b id="bench-level"></b>
+            <span class="bench-dim" id="bench-band"></span></div></div>
+        <div class="con-cell"><div class="con-cell-l" data-text="bench.cell.dw_level" data-title="bench.cell.dw_level_tip"></div>
+          <div class="con-cell-v con-cell-ctl"><b id="bench-dw-level"></b><span class="bench-dim" id="bench-dw-tones"></span></div></div>
+        <div class="con-cell"><div class="con-cell-l" data-text="bench.cell.decoded"></div><div class="con-cell-v"><b class="bench-ok" id="bench-decoded"></b></div></div>
+        <div class="con-cell"><div class="con-cell-l" data-text="bench.cell.failed"></div><div class="con-cell-v"><b class="bench-fail" id="bench-failed"></b></div></div>
+        <div class="con-cell" id="bench-cell-rate"><div class="con-cell-l" data-text="bench.cell.per_min"></div><div class="con-cell-v"><b id="bench-per-min"></b></div></div>
+        <div class="con-cell" id="bench-cell-step" hidden><div class="con-cell-l" data-text="bench.cell.step"></div><div class="con-cell-v"><b id="bench-step-n"></b></div></div>
+        <div class="con-cell" id="bench-cell-left" hidden><div class="con-cell-l" data-text="bench.cell.left"></div><div class="con-cell-v"><b id="bench-left"></b></div></div>
+        <div class="con-cell bench-sp"></div>
+        <div class="con-cell"><div class="con-cell-l" data-text="bench.cell.audio"></div><div class="con-cell-v con-cell-ctl">
+          <button type="button" class="sbtn ok" id="bench-hear" aria-pressed="false" data-text="bench.hear"></button>
+          <button type="button" class="nudge bench-stepbtn" id="bench-vol-down" data-aria-label="bench.vol_down">&minus;</button>
+          <span id="bench-vol"></span>
+          <button type="button" class="nudge bench-stepbtn" id="bench-vol-up" data-aria-label="bench.vol_up">+</button></div></div>
+      </div>
+      <div class="bench-tn-why">
+        <span class="seg con-seg" id="bench-why"></span><span class="bench-sp"></span>
+        <span class="bench-dim" id="bench-since"></span>
+        <button type="button" class="sbtn cancel" id="bench-reset" data-text="bench.reset"></button>
+      </div>
+      <div class="bench-tn-cols">
+      <div class="bench-card con-card" id="bench-grid">
+        <div class="bench-stage">
+          <div class="bench-lvl"><p class="bench-lbl" data-text="bench.stage.gain"></p><span class="bench-n bench-n-sm" id="bench-gain-best"></span>
+            <span class="bench-stage-sub" id="bench-gain-title"></span><span class="bench-pick-acts" data-stage="gain">
+            <button type="button" class="sbtn nav" data-act="all" data-text="bench.pick.all"></button>
+            <button type="button" class="sbtn nav" data-act="none" data-text="bench.pick.none"></button></span>
+            <button type="button" class="sbtn nav bench-pick-edit" id="bench-pick-edit" hidden></button></div>
+          <div class="bench-steps" id="bench-gain-steps"></div>
+          <div class="bench-scale" id="bench-gain-axis"></div>
+        </div>
+        <div class="bench-stage">
+          <div class="bench-lvl"><p class="bench-lbl" data-text="bench.stage.ppm"></p><span class="bench-n bench-n-sm" id="bench-ppm-best"></span>
+            <span class="bench-stage-sub" id="bench-ppm-title"></span><span class="bench-pick-acts" data-stage="ppm">
+            <button type="button" class="sbtn nav" data-act="all" data-text="bench.pick.all"></button>
+            <button type="button" class="sbtn nav" data-act="none" data-text="bench.pick.none"></button></span></div>
+          <div class="bench-steps bench-ppm" id="bench-ppm-steps"></div>
+          <div class="bench-scale" id="bench-ppm-axis"></div>
+        </div>
+        <div class="bench-stage">
+          <div class="bench-lvl"><p class="bench-lbl" data-text="bench.stage.fir"></p><span class="bench-n bench-n-sm" id="bench-fir-best"></span>
+            <span class="bench-stage-sub" id="bench-fir-title"></span><span class="bench-pick-acts" data-stage="fir">
+            <button type="button" class="sbtn nav" data-act="all" data-text="bench.pick.all"></button>
+            <button type="button" class="sbtn nav" data-act="none" data-text="bench.pick.none"></button></span></div>
+          <div class="bench-steps" id="bench-fir-steps"></div>
+          <div class="bench-scale bench-cols" id="bench-fir-axis"></div>
+        </div>
+        <div class="bench-stage">
+          <div class="bench-lvl"><p class="bench-lbl" data-text="bench.stage.vol"></p><span class="bench-n bench-n-sm" id="bench-vol-best"></span>
+            <span class="bench-stage-sub" id="bench-vol-title"></span><span class="bench-pick-acts" data-stage="vol">
+            <button type="button" class="sbtn nav" data-act="all" data-text="bench.pick.all"></button>
+            <button type="button" class="sbtn nav" data-act="none" data-text="bench.pick.none"></button></span></div>
+          <div class="bench-steps" id="bench-vol-steps"></div>
+          <div class="bench-scale bench-cols" id="bench-vol-axis"></div>
+        </div>
+      </div>
+        <section class="con-card bench-pk" id="bench-packets">
+          <div class="con-card-h"><b data-text="bench.pk.title"></b><span class="bench-dim bench-pk-sub" data-text="bench.pk.sub"></span></div>
+          <div class="bench-scroll"><table class="bench-pk-table">
+            <thead><tr><th data-text="bench.pk.col.time"></th><th data-text="bench.pk.col.result"></th><th data-text="bench.pk.col.why"></th>
+              <th data-text="bench.pk.col.from"></th><th data-text="bench.pk.col.snr"></th><th data-text="bench.pk.col.decoders"></th></tr></thead>
+            <tbody id="bench-pk-rows"></tbody>
+          </table></div>
+          <p class="bench-note" data-text="bench.pk.note"></p>
+        </section>
+        <section class="con-card bench-lg">
+          <div class="con-card-h"><b data-text="bench.dw.title"></b></div>
+          <div class="bench-scroll" id="bench-log-scroll"><pre class="bench-log" id="bench-log"></pre></div>
+          <p class="bench-note" data-text="bench.dw.note"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- The overlay over the page links: overlay(el) clones this. -->
+  <template id="bench-ov-tpl">
+    <div class="bench bench-ov">
+      <div class="bench-sec">
+        <p class="bench-lbl" data-text="bench.ov.now"></p>
+        <span class="bench-now" id="bench-now"></span>
+        <div class="bench-prog"><i id="bench-prog"></i></div>
+        <span class="bench-hint" id="bench-now-sub"></span>
+      </div>
+      <div class="bench-sec" data-for="tune">
+        <p class="bench-lbl" id="bench-best-title" data-text="bench.ov.best"></p>
+        <div class="bench-best" id="bench-best"></div>
+        <p class="bench-hint" id="bench-best-none"></p>
+      </div>
+      <div class="bench-sec" data-for="sweep" hidden>
+        <p class="bench-lbl" data-text="bench.saved.sweeps"></p>
+        <div id="bench-sweeps"></div>
+      </div>
+      <div class="bench-sec" data-for="tune">
+        <p class="bench-lbl" data-text="bench.saved.records"></p>
+        <div id="bench-records"></div>
+        <input type="text" class="bench-input" id="bench-rec-label" maxlength="60" data-placeholder="bench.field.label">
+        <input type="text" class="bench-input" id="bench-rec-env" maxlength="120" data-placeholder="bench.field.environment">
+        <div class="bench-acts">
+          <button type="button" class="sbtn ok" id="bench-rec-save" data-text="bench.record.save"></button>
+          <a class="sbtn nav" href="/api/bench/records/export" download data-text="bench.records.export"></a>
+          <button type="button" class="sbtn nav" id="bench-import" data-text="bench.records.import"></button>
+          <input type="file" id="bench-import-file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </div>
+  </template>
+</div>

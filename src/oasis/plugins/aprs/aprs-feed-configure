@@ -1,0 +1,78 @@
+#!/usr/bin/python3
+"""aprs-feed-configure: what oasis-aprs-feed tunes, from the radio (an RTL-SDR
+by serial, or the Pluto) connected to APRS FEED and the station's settings. Run as root by the reconciler
+(through sudo, granted from the aprs plugin's manifest) before each start:
+
+    aprs-feed-configure --device ID --identity SERIAL --port rx --params JSON --station JSON
+
+Writes /etc/default/oasis-aprs-feed (SOURCE, SERIAL, FREQ_MHZ, GAIN, PPM, FIR, VOL, PORT, RX) and
+nothing else. A root-owned copy: it imports nothing from the operator's tree.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+
+ENV = "/etc/default/oasis-aprs-feed"
+SERIAL = re.compile(r"[A-Za-z0-9]{1,32}")
+GAIN = re.compile(r"auto|[0-9]{1,2}(\.[0-9])?")
+FIRS = {"off", *map(str, range(10))}         # rtl_fm -F: none, or 0-9 (the SDR's fir)
+PORT = 7355
+
+
+PLUTO_URI = "ip:pluto.local"
+
+
+def text(source, serial, freq_mhz, gain, ppm, fir="off", vol=1.0, rx=1):
+    return ("# Written by aprs-feed-configure (the aprs plugin) before each start of oasis-aprs-feed.\n"
+            f"SOURCE={source}\nSERIAL={serial}\nFREQ_MHZ={freq_mhz:.4f}\nGAIN={gain}\nPPM={ppm}\n"
+            f"FIR={fir}\nVOL={vol}\nPORT={PORT}\nRX={rx}\n")
+
+
+def main(argv=None, env=ENV):
+    ap = argparse.ArgumentParser()
+    for name in ("--device", "--identity", "--port"):
+        ap.add_argument(name, required=name == "--device", default="" if name == "--identity" else "rx")
+    ap.add_argument("--params", default="{}")
+    ap.add_argument("--station", default="{}")
+    ap.add_argument("--print", dest="dry", action="store_true")     # DIAG: say what it would write, write nothing
+    # Arguments it does not know are ignored: an older copy keeps working when the reconciler adds one.
+    a, _unknown = ap.parse_known_args(argv)
+    try:
+        params, station = json.loads(a.params), json.loads(a.station)
+        freq = float(station.get("aprs_frequency", 144.39))
+        ppm = int(params.get("ppm", 0))
+        fir = str(params.get("fir", "off"))
+        vol = params.get("vol", 1.0)
+        rx = str(params.get("rx", "1"))
+        if rx not in ("1", "2"):
+            raise ValueError(f"RX{rx}")
+        if isinstance(vol, bool) or not isinstance(vol, (int, float)) or not 0.05 <= vol <= 8.0 or fir not in FIRS:
+            raise ValueError(f"fir {fir!r}, vol {vol!r}")
+    except (ValueError, TypeError) as exc:
+        print(f"bad settings: {exc}", file=sys.stderr)
+        return 2
+    gain = str(params.get("gain", "auto"))
+    # The Pluto is addressed by its own mDNS name, not a serial.
+    source, serial = (f"pluto:{PLUTO_URI}", "") if a.device == "pluto" else ("rtl", a.identity)
+    if (source == "rtl" and not SERIAL.fullmatch(serial)) or not GAIN.fullmatch(gain) \
+            or not 144.0 <= freq <= 148.0 or abs(ppm) > 200:
+        print(f"{a.device}: refusing serial {serial!r}, gain {gain!r}, {freq} MHz, {ppm} ppm", file=sys.stderr)
+        return 2
+    body = text(source, serial, freq, gain, ppm, fir, float(vol), int(rx) if source != "rtl" else 1)
+    if a.dry:
+        print(json.dumps({"files": {env: body}}))
+        return 0
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(env), prefix=".oasis-aprs-feed.")
+    with os.fdopen(fd, "w") as f:
+        f.write(body)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, env)
+    print(f"oasis-aprs-feed: {serial or source} on {freq:.4f} MHz")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

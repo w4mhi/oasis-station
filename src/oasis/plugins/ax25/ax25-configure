@@ -1,0 +1,121 @@
+#!/usr/bin/python3
+"""ax25-configure: the kernel AX.25 port a radio service runs on, in OASIS's
+block of /etc/ax25/axports (its own markers; every other line is kept). Run
+as root by the reconciler (through sudo, granted from the ax25 plugin's
+manifest) before each start of a service that talks AX.25 over a radio:
+
+    ax25-configure --device ID --port PORT --station JSON --chain JSON [--callsign CALL] [--ports P,P] [...]
+
+--chain is the port's chain (hardware.chain): {"ax25_port": "drw0", ...};
+without one there is nothing to write. One line per port, this port's
+replaced, the others kept. The line: the port, its callsign, 1200 baud,
+paclen 255, window 2. The callsign is --callsign when a service on the port
+declares one (the RMS gateway), else the station's. --ports: the AX.25
+ports running services use now; OASIS's lines for any other port go, since
+libax25 skips a port whose callsign another port already carries ("duplicate
+callsign"). Without it every line is kept. A root-owned copy: it imports
+nothing from the operator's tree.
+
+It also records the device that feeds the port, /run/oasis-ax25/<port>.device
+(its identity: a Bluetooth TNC's MAC, which oasis-btkiss dials).
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+
+AXPORTS = "/etc/ax25/axports"
+RUN_DIR = "/run/oasis-ax25"
+BEGIN = "# BEGIN OASIS ax25: written by ax25-configure, do not edit inside this block"
+END = "# END OASIS ax25"
+CALL = re.compile(r"^[A-Z0-9]{3,7}(-([0-9]|1[0-5]))?$")
+PORT = re.compile(r"^[a-z0-9]{1,10}$")
+
+
+def line(port, callsign):
+    return f"{port}\t{callsign}\t1200\t255\t2\tOASIS radio port {port}"
+
+
+def merged(existing, port, callsign, keep=None):
+    """existing with this port's line in OASIS's block (added at the end when
+    there is none). The block keeps a line per port in use (keep; None: every
+    one): the other port's chain restarts with the TNC and needs its own."""
+    out, block, inside = [], [], False
+    for ln in existing.splitlines():
+        if ln.strip() == BEGIN:
+            inside = True
+            continue
+        if ln.strip() == END:
+            inside = False
+            continue
+        (block if inside else out).append(ln)
+    others = [ln for ln in block if ln.split("\t", 1)[0] != port
+              and (keep is None or ln.split("\t", 1)[0] in keep)]
+    block = sorted(others + [line(port, callsign)])
+    while out and not out[-1].strip():
+        out.pop()
+    return "\n".join(out + ([""] if out else []) + [BEGIN, *block, END]) + "\n"
+
+
+def record_device(port, device, identity, run_dir=RUN_DIR):
+    os.makedirs(run_dir, mode=0o755, exist_ok=True)
+    target = os.path.join(run_dir, f"{port}.device")
+    fd, tmp = tempfile.mkstemp(dir=run_dir, prefix=f".{port}.")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump({"device": device, "identity": identity}, f)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, target)
+
+
+def main(argv=None, path=AXPORTS, run_dir=RUN_DIR):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", default="")
+    ap.add_argument("--identity", default="")
+    ap.add_argument("--port", default="")
+    ap.add_argument("--station", default="{}")
+    ap.add_argument("--chain", default="")
+    ap.add_argument("--callsign", default="")
+    ap.add_argument("--ports", default=None)
+    ap.add_argument("--print", dest="dry", action="store_true")     # DIAG: say what it would write, write nothing
+    # Arguments it does not know are ignored: an older copy keeps working when the reconciler adds one.
+    args, _ = ap.parse_known_args(argv)
+    if not args.chain:
+        if args.dry:
+            print(json.dumps({"files": {}}))
+        return 0
+    chain = json.loads(args.chain)
+    port = str(chain.get("ax25_port") or "")
+    callsign = (args.callsign or str(json.loads(args.station or "{}").get("callsign") or "")).strip().upper()
+    if not PORT.match(port):
+        print(f"ax25-configure: not a port name: {port!r}", file=sys.stderr)
+        return 2
+    if not CALL.match(callsign):
+        print(f"ax25-configure: the port's callsign is not set or not a callsign: {callsign!r}", file=sys.stderr)
+        return 2
+    try:
+        with open(path, encoding="utf-8") as f:
+            existing = f.read()
+    except FileNotFoundError:
+        existing = "# /etc/ax25/axports: name callsign speed paclen window description\n"
+    keep = None if args.ports is None else {p for p in args.ports.split(",") if p}
+    text = merged(existing, port, callsign, keep)
+    if args.dry:
+        device = json.dumps({"device": args.device, "identity": args.identity})
+        print(json.dumps({"files": {path: text, os.path.join(run_dir, f"{port}.device"): device}}))
+        return 0
+    record_device(port, args.device, args.identity, run_dir)
+    if text == existing:
+        return 0
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".axports.")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

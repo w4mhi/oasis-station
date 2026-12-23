@@ -1,0 +1,65 @@
+#!/bin/sh
+# oasis-netctl — privileged Wi-Fi helper for Setup and the masthead picker.
+# Core: installed by install.sh; granted in sudoers from privileges.json.
+# Invoked as: sudo -n oasis-netctl <cmd>
+set -eu
+
+AP_CON="OASIS-AP"
+# The Wi-Fi device, asked of NetworkManager each time (wlan0 on a Pi,
+# e.g. wlp58s0 on x86; wifi-p2p devices are not "wifi").
+IFACE=$(nmcli -t -f DEVICE,TYPE device 2>/dev/null | awk -F: '$2 == "wifi" { print $1; exit }')
+IFACE="${IFACE:-wlan0}"
+
+case "${1:-}" in
+  scan)
+    # Terse, stable columns for the dashboard picker. --rescan yes forces a fresh
+    # sweep; falls back to the cached list if the radio is busy (e.g. hosting AP).
+    nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY device wifi list --rescan yes 2>/dev/null \
+      || nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY device wifi list 2>/dev/null
+    ;;
+  status)
+    # One terse line per active connection: NAME:TYPE:DEVICE
+    nmcli -t -f NAME,TYPE,DEVICE connection show --active 2>/dev/null
+    ;;
+  connect)
+    ssid="${2:-}"
+    [ -n "$ssid" ] || { echo "ERR empty ssid" >&2; exit 2; }
+    # PSK arrives on stdin (one line) — kept out of argv/ps. `read` returns
+    # non-zero at EOF without a trailing newline but still assigns what it read,
+    # so `|| true` keeps the value instead of clobbering it.
+    IFS= read -r psk || true
+    len=${#psk}
+    if [ "$len" -lt 8 ] || [ "$len" -gt 63 ]; then
+      echo "ERR WPA2 password must be 8-63 characters" >&2; exit 2
+    fi
+    # Purge any stale saved profile for this SSID first. A leftover profile with
+    # an incomplete security section (e.g. a netplan-wlan-* keyfile) makes NM
+    # reactivate it and fail with "key-mgmt: property is missing". Never delete
+    # the OASIS AP profile. Matching by the profile's stored SSID (unescaped -g).
+    nmcli -g NAME connection show 2>/dev/null | while IFS= read -r cname; do
+      [ -z "$cname" ] && continue
+      [ "$cname" = "$AP_CON" ] && continue
+      ctype=$(nmcli -g connection.type connection show "$cname" 2>/dev/null || true)
+      [ "$ctype" = "802-11-wireless" ] || continue
+      csid=$(nmcli -g 802-11-wireless.ssid connection show "$cname" 2>/dev/null || true)
+      [ "$csid" = "$ssid" ] && nmcli connection delete id "$cname" >/dev/null 2>&1 || true
+    done
+    # Fresh join. NM auto-detects WPA2/WPA3 and saves the profile so it
+    # auto-reconnects on future boots. Joining drops the AP (single radio).
+    nmcli device wifi connect "$ssid" password "$psk" ifname "$IFACE"
+    ;;
+  forget)
+    # Delete the saved profile for the active client network so NetworkManager
+    # won't auto-rejoin; the radio disconnects and oasis-netwatch raises the AP.
+    # Never touches the OASIS AP profile itself.
+    con=$(nmcli -g GENERAL.CONNECTION device show "$IFACE" 2>/dev/null || true)
+    if [ -z "$con" ] || [ "$con" = "$AP_CON" ]; then
+      echo "not connected to a client network" >&2
+      exit 0
+    fi
+    nmcli connection delete id "$con"
+    ;;
+  *)
+    echo "ERR unknown command" >&2; exit 2
+    ;;
+esac

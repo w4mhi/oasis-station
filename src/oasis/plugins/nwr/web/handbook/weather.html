@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEATHER · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>WEATHER</h1>
+  <p class="lede">The weather alerts NOAA Weather Radio sends, heard by the station's own receiver: no internet needed.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>NOAA Weather Radio broadcasts on seven channels near 162 MHz. Besides the voice, every warning, watch and test
+    starts with a short digital header (SAME) that says what it is, which counties it covers and until when. The
+    station listens with an SDR, decodes those headers and lists the alerts here, so a warning reaches you when the
+    phones and the internet are down.</p>
+  <p>WEATHER also lets you listen to any of the seven channels, and choose the counties that are yours, so the
+    alerts for them stand out.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-weather">
+    <div class="frame">
+      <img src="img/weather-main.jpg" alt="WEATHER: the bar, the seven channels, the volume and one alert" data-taken="2.278.14" data-screen="plugins/nwr/web/panel">
+      <a class="mk" data-n="1" href="#l1" style="left:5.4%;top:4%">1</a>
+      <a class="mk" data-n="2" href="#l2" style="left:11.8%;top:5.4%">2</a>
+      <a class="mk" data-n="3" href="#l3" style="left:22.6%;top:5.4%">3</a>
+      <a class="mk" data-n="4" href="#l4" style="left:34%;top:5.4%">4</a>
+      <a class="mk" data-n="5" href="#l5" style="left:85.5%;top:5.4%">5</a>
+      <a class="mk" data-n="6" href="#l6" style="left:13.2%;top:30%">6</a>
+      <a class="mk" data-n="7" href="#l7" style="left:37.3%;top:37.8%">7</a>
+      <a class="mk" data-n="8" href="#l8" style="left:90%;top:38%">8</a>
+      <a class="mk" data-n="9" href="#l9" style="left:5.7%;top:93%">9</a>
+      <a class="mk" data-n="10" href="#l10" style="left:97.6%;top:94.6%">10</a>
+    </div>
+    <figcaption>WEATHER with one alert, over. <a href="img/weather-main.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-weather">
+    <li data-n="1" id="l1"><span class="num">1</span><span><b class="ui" data-key="layout.panel.weather">WEATHER</b> over its link to the station: <b class="ui ok" data-key="stream.live">LIVE</b> while alerts can arrive. Otherwise an empty list says nothing about the sky.</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span><b class="ui" data-key="nwr.cell.alerts">Alerts</b>: how many are not acknowledged yet.</span></li>
+    <li data-n="3" id="l3"><span class="num">3</span><span><b class="ui" data-key="nwr.channel">Channel</b>: <b class="ui" data-key="nwr.channel.auto">AUTO: the strongest</b>, or one channel the watch keeps to.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span><b class="ui" data-key="nwr.cell.band">Band</b>: the channel the watch follows and how far it stands above the others, in dB.</span></li>
+    <li data-n="5" id="l5"><span class="num">5</span><span><b class="ui info" data-key="nwr.test">TEST</b>: a test alert through the whole chain, as if heard. <b class="ui ok" data-key="nwr.ack.all">ACK ALL</b> joins it when alerts wait.</span></li>
+    <li data-n="6" id="l6"><span class="num">6</span><span>The seven channels, WX1 to WX7, each with its signal as a bar. Green: the one the watch follows. Tap one to listen, tap again to stop.</span></li>
+    <li data-n="7" id="l7"><span class="num">7</span><span><b class="ui" data-key="nwr.listen.volume">Volume</b> of what you listen to, on this screen.</span></li>
+    <li data-n="8" id="l8"><span class="num">8</span><span><b class="ui info" data-key="nwr.watch.button_all">COUNTIES: ALL</b>, or <b class="ui info">COUNTIES (3)</b>: the counties you watch.</span></li>
+    <li data-n="9" id="l9"><span class="num">9</span><span>An alert: its name and SAME code, <b class="ui" data-key="nwr.in_force">in force</b> or <b class="ui" data-key="nwr.over">over</b>, the counties, <b class="ui" data-key="nwr.col.issued">Issued</b>, <b class="ui" data-key="nwr.col.until">Until</b> and <b class="ui" data-key="nwr.col.from">From</b> (the office that sent it).</span></li>
+    <li data-n="10" id="l10"><span class="num">10</span><span><b class="ui ok" data-key="nwr.ack">ACK</b> on a new alert; once pressed, when it was acknowledged.</span></li>
+  </ol>
+
+  <h3 id="counties">Watched counties</h3>
+  <figure class="shot" data-legend="legend-counties">
+    <div class="frame">
+      <img src="img/weather-counties.jpg" alt="The watched counties sheet, none chosen" data-taken="2.278.14" data-screen="plugins/nwr/web/panel">
+      <a class="mk" data-n="1" href="#c1" style="left:84.3%;top:6.7%">1</a>
+      <a class="mk" data-n="2" href="#c2" style="left:96.7%;top:17.7%">2</a>
+      <a class="mk" data-n="3" href="#c3" style="left:91.9%;top:30.7%">3</a>
+    </div>
+    <figcaption>COUNTIES open. <a href="img/weather-counties.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-counties">
+    <li data-n="1" id="c1"><span class="num">1</span><span><b class="ui" data-key="nwr.watch">Watched counties</b>, and <b class="ui info" data-key="nwr.close">CLOSE</b>.</span></li>
+    <li data-n="2" id="c2"><span class="num">2</span><span>Search: a county's name, or its name and state.</span></li>
+    <li data-n="3" id="c3"><span class="num">3</span><span>The counties watched, or what the search found, the watched first. Tap one to watch it or stop. With none chosen, every alert is yours.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw a"></span>An amber name</td><td>An alert in force for a county you watch: the one to read.</td></tr>
+    <tr><td>Underlined name</td><td>Not acknowledged yet.</td></tr>
+    <tr><td><b class="ui" data-key="nwr.over">over</b>, dim</td><td>Past its Until time. It stays listed for 72 hours.</td></tr>
+    <tr><td>Faded row</td><td>For counties you do not watch.</td></tr>
+    <tr><td><b class="ui warn" data-key="nwr.suspect">unknown: the station's clock is off</b></td><td>Until cannot be trusted; the alert is held as in force for 6 hours.</td></tr>
+    <tr><td>A channel outlined blue</td><td>The one you are listening to.</td></tr>
+    <tr><td><span class="sw a"></span>The Band line amber</td><td>The signal is weak, or no samples come from the radio.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-watch">Watch your counties</h3>
+  <ol class="steps">
+    <li>Press <b class="ui info" data-key="nwr.watch.button_all">COUNTIES: ALL</b>.</li>
+    <li>Type a county's name (add the state if the name is common) and tap it in the list.
+      <span class="see">a tick beside it, and the button reads COUNTIES (1).</span></li>
+    <li>Press <b class="ui info" data-key="nwr.close">CLOSE</b>.
+      <span class="see">alerts for your counties in full colour, the others faded.</span></li>
+  </ol>
+  <h3 id="howto-listen">Listen to a channel</h3>
+  <ol class="steps">
+    <li>Tap a channel, WX1 to WX7.
+      <span class="see">the voice broadcast on this screen, the channel outlined blue with a speaker.</span></li>
+    <li>Tap it again to stop. If nothing is heard, the line beside the volume says the squelch is closed: nothing stands above the band there.</li>
+  </ol>
+  <h3 id="howto-test">Check the chain works</h3>
+  <ol class="steps">
+    <li>Press <b class="ui info" data-key="nwr.test">TEST</b>.
+      <span class="see">"Test sent", and a Required Weekly Test at the top of the list, for your first watched county (or for all, with none watched).</span></li>
+    <li>Press <b class="ui ok" data-key="nwr.ack">ACK</b> on it.</li>
+  </ol>
+  <p class="note">TEST only makes a test (RWT): the station can never make a warning. It goes through the same path as a real
+    alert, so every screen sees it.</p>
+  <h3 id="howto-channel">Keep to one channel</h3>
+  <ol class="steps">
+    <li>In <b class="ui" data-key="nwr.channel">Channel</b>, choose the channel of your local transmitter instead of AUTO.
+      <span class="see">the watch follows it, even when another is stronger.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">Band says "Not running: connect a radio to NWR in STATION"</div>
+    <p>No SDR feeds the weather radio. Connect one in <a href="/static/handbook/station.html#howto-connect">STATION</a>.</p></div>
+  <div class="trouble"><div class="sym">"Running, but no samples come from the radio"</div>
+    <p>The dongle is stuck or unplugged. Look at its line in STATION and at <a href="/static/handbook/diag.html">DIAG</a>.</p></div>
+  <div class="trouble"><div class="sym">"No alert heard in the last 72 hours"</div>
+    <p>Normal on a quiet week, but every NOAA transmitter sends a Required Weekly Test. If none appears in a week, listen
+      to the channel: no voice means no signal (antenna, or the channel is wrong).</p></div>
+  <div class="trouble"><div class="sym">Alerts for places far away</div>
+    <p>A transmitter covers many counties. Choose yours in COUNTIES and the others fade.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>SETTINGS in WEATHER's bar: whether the station says new alerts aloud. The channel and the counties are set here
+    on the screen and kept by the station.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>The list keeps 72 hours: alerts over stay, dim, so you can see what passed in the night.</li>
+    <li>Times are the station's; with a wrong clock, Until is shown as unknown rather than wrong.</li>
+    <li>Acknowledging is station-wide: an alert acknowledged on one screen is acknowledged on all.</li>
+    <li>NOAA Weather Radio is in the United States only.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

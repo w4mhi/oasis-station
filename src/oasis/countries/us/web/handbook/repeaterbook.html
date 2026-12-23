@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepeaterBook · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>RepeaterBook</h1>
+  <p class="lede">Your local repeaters, offline: your own export from repeaterbook.com, searched and filtered, and turned into a frequency plan.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>RepeaterBook lists the repeaters near you, with their offsets and tones. Its terms do not allow OASIS to ship the
+    list, so you download your area's export from repeaterbook.com (as a CHIRP file) once, while you have internet,
+    and upload it in Setup. From then on the station has it with no internet: search it, filter it, and save the
+    repeaters you want as a frequency plan for <a href="ics-forms.html#ics205">ICS-205</a>.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-rb">
+    <div class="frame">
+      <img src="img/repeaterbook.jpg" alt="RepeaterBook: search, filters, and the repeaters table" data-taken="2.278.23" data-screen="countries/us/web/repeaterbook">
+      <a class="mk" data-n="1" href="#l1" style="left:57.4%;top:8.1%">1</a>
+      <a class="mk" data-n="2" href="#l2" style="left:81%;top:8.1%">2</a>
+      <a class="mk" data-n="3" href="#l3" style="left:9.4%;top:22.8%">3</a>
+      <a class="mk" data-n="4" href="#l4" style="left:28.3%;top:22.8%">4</a>
+      <a class="mk" data-n="5" href="#l5" style="left:41.5%;top:22.8%">5</a>
+      <a class="mk" data-n="6" href="#l6" style="left:35.7%;top:28.1%">6</a>
+      <a class="mk" data-n="7" href="#l7" style="left:15.3%;top:51.6%">7</a>
+      <a class="mk" data-n="8" href="#l8" style="left:93.1%;top:51.6%">8</a>
+    </div>
+    <figcaption>A made-up export of ten repeaters. <a href="img/repeaterbook.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-rb">
+    <li data-n="1" id="l1"><span class="num">1</span><span>Search by name, callsign, frequency, mode or place; how many are shown of how many.</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span>Clear filters, Reload the file, Print, and Export to Frequency Plan.</span></li>
+    <li data-n="3" id="l3"><span class="num">3</span><span>Band, each with its count. Press one or more to show only those.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span>Mode: FM, DMR, D-STAR and so on.</span></li>
+    <li data-n="5" id="l5"><span class="num">5</span><span>Status: OPEN, CLOSED, PRIVATE; and EMCOMM for the repeaters that name ARES, RACES or SKYWARN.</span></li>
+    <li data-n="6" id="l6"><span class="num">6</span><span>Click a column's name to sort by it; click again to reverse.</span></li>
+    <li data-n="7" id="l7"><span class="num">7</span><span>EMCOMM beside a repeater used by an emergency group.</span></li>
+    <li data-n="8" id="l8"><span class="num">8</span><span>Where it is, and its notes.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td>-0.600, +5.000</td><td>The offset: transmit that many MHz below or above the frequency. "simplex": no offset.</td></tr>
+    <tr><td>100.0 Hz</td><td>The tone to send. "sql" after it: the repeater also sends it, so the radio can squelch on it.</td></tr>
+    <tr><td><span class="sw g"></span>OPEN</td><td>Anyone licensed may use it.</td></tr>
+    <tr><td><span class="sw r"></span>CLOSED, PRIVATE</td><td>For its members: listen, but ask before you transmit.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-upload">Load your area's repeaters</h3>
+  <ol class="steps">
+    <li>On repeaterbook.com, with internet, search your area and export it for CHIRP (a .csv file).</li>
+    <li>In <a href="/static/handbook/setup.html">SETUP</a>, under the US pack, press UPLOAD beside RepeaterBook and choose the file.
+      <span class="see">the RepeaterBook page lists them.</span></li>
+  </ol>
+  <h3 id="howto-find">Find a repeater for a net or an emergency</h3>
+  <ol class="steps">
+    <li>Press the band, then EMCOMM.
+      <span class="see">the repeaters an emergency group uses, on that band.</span></li>
+    <li>Or type a town or a call in the search.</li>
+  </ol>
+  <h3 id="howto-plan">Make a frequency plan</h3>
+  <ol class="steps">
+    <li>Filter the list down to the repeaters you want.</li>
+    <li>Press Export to Frequency Plan.
+      <span class="see">"Saved … in the station's chirp folder": open it in ICS-205 with Load Frequency Plan, or load it into a radio with CHIRP.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">No repeater list</div>
+    <p>None has been uploaded yet: see <a href="#howto-upload">Load your area's repeaters</a>.</p></div>
+  <div class="trouble"><div class="sym">"not a CHIRP export"</div>
+    <p>The file is another kind of export. On repeaterbook.com, choose the CHIRP format.</p></div>
+  <div class="trouble"><div class="sym">The plan was downloaded instead</div>
+    <p>The station could not save it, so the browser downloaded it. Copy it into the station's chirp folder by hand, or try again.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>In SETUP, under the US pack: RepeaterBook's file and UPLOAD to replace it.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>The list is as fresh as your last export: repeaters change, so upload a new one now and then.</li>
+    <li>A plan's name is the date and time it was made, with _repeaters.csv.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup and restore · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Backup and restore</h1>
+  <p class="lede">A copy of your whole station on a USB stick, and that station back on a new card or a new box, as it was.</p>
+  <div class="guide-meta"><span>TIME <b>about 10 minutes to back up; a restore as long as an install</b></span><span>YOU NEED <b>a USB stick, the station's terminal, its sudo password</b></span><span>SCREENS <b>the terminal, SETUP</b></span></div>
+  <div class="note">Back up after your first hour, before a drill, and before any big change. The details are on <a href="backup-reset.html">Backup, restore, factory reset</a>.</div>
+
+  <h2 id="backup">1 · Make a backup</h2>
+  <ol class="steps">
+    <li>Plug the USB stick into the station. The offline stick is the best one: a restore looks for backups beside the install.</li>
+    <li>Open a terminal on the station (its desktop, or the web terminal) and type:<br><code>cd ~/oasis-station</code><br><code>bash backup.sh</code>
+      <span class="see">what will be stopped, how many files and megabytes will be copied, and "Stop the station and back it up now? [y/N]".</span></li>
+    <li>Answer <code>y</code>, then the sudo password.</li>
+    <li>At "Where?", type the stick's number.
+      <span class="see">the copy, then every file checked against its fingerprint, and a summary: stop, checkpoint, copy, verify and start, each OK.</span></li>
+    <li>The station starts its services again by itself. The backup is on the stick in <code>oasis-station/backup/</code>, named by its date and time.</li>
+  </ol>
+
+  <h2 id="check">2 · Keep it safe</h2>
+  <ol class="steps">
+    <li>Take the stick out and keep it away from the station: a backup on the same box is lost with that box.</li>
+    <li>Remember it holds the station's passwords (Winlink, GrayWolf, Wi-Fi): treat it like a key.</li>
+  </ol>
+
+  <h2 id="restore">3 · Restore the station</h2>
+  <ol class="steps">
+    <li>On the new card or box, install the operating system (the README's Install section), then plug in the stick.</li>
+    <li>In a terminal type <code>bash /media/&lt;you&gt;/&lt;stick&gt;/oasis-station/install.sh --restore</code>.
+      <span class="see">"Restore the newest backup on this drive …? [y/N]".</span></li>
+    <li>Answer <code>y</code>. If the box has station data already, it asks before moving it aside.</li>
+    <li>Type a station PIN when asked: a backup never holds it.
+      <span class="see">every feature installed again, one by one, each OK or FAIL.</span></li>
+    <li>Reboot if it says so, then open OASIS.
+      <span class="see">your callsign, your features, your STATION connections and your net log, as they were.</span></li>
+  </ol>
+
+  <h2 id="after">4 · After a restore</h2>
+  <ol class="steps">
+    <li>Each phone and tablet asks for access again: approve them in <a href="setup.html">SETUP</a>, DEVICES.</li>
+    <li>A feature that failed: SETUP's log says why; press INSTALL to try it again.</li>
+    <li>Plug in the hardware and look at <a href="station.html">STATION</a>: devices are recognised by their serials, so their connections come back with them.</li>
+  </ol>
+
+  <h2 id="know">Good to know</h2>
+  <ul>
+    <li>A backup stops the station for the copy: do it when no net is running.</li>
+    <li>A factory reset can make the backup for you, on the station's own disk: <a href="backup-reset.html#howto-reset">Reset the station to nothing</a>.</li>
+    <li>Not in a backup: the station PIN and the approved devices.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

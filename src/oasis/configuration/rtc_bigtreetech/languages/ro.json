@@ -1,0 +1,9 @@
+{
+  "rtc_bigtreetech.caution": "Necesită panoul BigTreeTech de 7 inch: ceasul este pe cablul lui, nu pe conector.",
+  "rtc_bigtreetech.handbook.rtc-bigtreetech": "Ceasul panoului BigTreeTech",
+  "rtc_bigtreetech.setup.absent": "Nedetectat încă: repornește după instalare și verifică cablul panoului.",
+  "rtc_bigtreetech.setup.invalid": "{name}: ora lui nu este validă (baterie descărcată sau nesetată); se setează la următoarea sincronizare.",
+  "rtc_bigtreetech.setup.ok": "{name} · {time} UTC · {offset} s față de sistem",
+  "rtc_bigtreetech.summary": "Ceasul cu baterie (PCF8563) din panoul BigTreeTech de 7 inch: stația pornește cu ora corectă după o pană de curent, fără rețea și fără GPS încă.",
+  "rtc_bigtreetech.title": "Ceasul panoului BigTreeTech de 7 inch"
+}

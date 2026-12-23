@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>OASIS</h1>
+  <p class="lede">The off-grid amateur station's information and coordination screen: what the radios hear, the mail, the weather, the maps and the net, on any browser, with no internet.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>OASIS runs on a small computer (a Raspberry Pi or a laptop) beside the station's radios and receivers. It finds the
+    devices plugged into it, runs the programs each one needs, and shows what they bring in on one screen: aircraft and APRS
+    stations on a map, Winlink mail, weather alerts, satellite passes, the net's log, the forms to send.</p>
+  <p>Any phone, tablet or laptop on the station's network opens it in a browser, at <code>http://&lt;the station's address&gt;:8083</code>.
+    With no network around, the station raises its own Wi-Fi. Nothing needs the internet once the station is set up:
+    maps, the callsign database and the reference pages are on the station itself.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <p>Along the top, the <a href="dashboard.html">dashboard's</a> tiles: the time, the GPS, the computer's health and one tile per
+    service. Down the left, the rail, with the screens in four groups:</p>
+  <table class="words">
+    <tr><td><b class="ui" data-key="layout.group.air">ON AIR</b></td><td><a href="/plugins/traffic/handbook/traffic.html">TRAFFIC</a> (every station heard), <a href="/plugins/receiver/handbook/monitor.html">MONITOR</a> (the SDRs: listen to any frequency), <a href="/plugins/cat/handbook/radio.html">RADIO</a> (the station's radios) and <a href="netlog.html">NET LOGGER</a>.</td></tr>
+    <tr><td><b class="ui" data-key="layout.group.messages">MESSAGES</b></td><td><a href="/plugins/winlink/handbook/winlink.html">WINLINK</a> (mail over the radio or the internet) and <a href="/plugins/nwr/handbook/weather.html">WEATHER</a> (NOAA Weather Radio's alerts).</td></tr>
+    <tr><td><b class="ui" data-key="layout.group.maps">MAPS</b></td><td>The <a href="/plugins/traffic/handbook/traffic-map.html">traffic map</a> and <a href="/plugins/satellites/handbook/satellites.html">SATELLITES</a>.</td></tr>
+    <tr><td><b class="ui" data-key="layout.group.sysop">Sysop</b></td><td>Looking after the station: <a href="setup.html">SETUP</a>, <a href="station.html">STATION</a>, <a href="/plugins/bench/handbook/bench.html">BENCH</a>, <a href="diag.html">DIAG</a> and <a href="syslog.html">SYSLOG</a>.</td></tr>
+  </table>
+  <p>The pages menu holds the rest: the <a href="/countries/us/handbook/ics-forms.html">ICS forms</a>, the <a href="quick-references.html">quick references</a>,
+    the <a href="tools.html">tools</a> and the <a href="library.html">library</a>.</p>
+
+  <h2 id="howto"><span class="n">3</span>How to</h2>
+  <h3 id="howto-start">Start</h3>
+  <ol class="steps">
+    <li>A new station: follow <a href="guide-first-hour.html">Your first hour</a>, from the station PIN to the first service running.</li>
+    <li>Then read <a href="reading.html">Reading OASIS</a>: the colours and words every screen shares.</li>
+    <li>Before you depend on it: <a href="guide-backup-restore.html">Backup and restore</a>, and <a href="guide-drill.html">Get ready for a drill</a>.</li>
+  </ol>
+  <h3 id="howto-help">Find help on a screen</h3>
+  <ol class="steps">
+    <li>Press <b class="ui info" data-key="page.help">HELP</b>, at the right of any screen's bar or header.
+      <span class="see">this handbook, open at that screen's page, in a new tab.</span></li>
+    <li>Each screen's page has the same parts: what it's for, a picture with numbered marks and what each shows, its colours and words, how to do the usual things, troubleshooting, settings.</li>
+  </ol>
+
+  <h2 id="know"><span class="n">4</span>Good to know</h2>
+  <ul>
+    <li>OASIS never transmits on its own. What goes on the air is what someone pressed, and SYSLOG names the device. The exceptions are the ones you set: APRS beacons and digipeating, an alert you broadcast, the RMS gateway.</li>
+    <li>Listening, the maps and the net log are open to every screen on the network. Transmitting and sending forms need an approved device; Setup needs the station PIN. See <a href="reading.html#access">Who may do what</a>.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

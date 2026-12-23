@@ -1,0 +1,65 @@
+{
+  "id": "rmsgw",
+  "kind": "radio",
+  "group": "services",
+  "ready": "oasis.plugins.rmsgw.settings:missing",
+  "countries": "*",
+  "linux_only": true,
+  "arches": ["arm64", "amd64"],
+  "needs": ["ax25"],
+  "install": "oasis.plugins.rmsgw.install:install",
+  "remove": "oasis.plugins.rmsgw.install:remove",
+  "refresh": "oasis.plugins.rmsgw.install:refresh",
+  "routes": "oasis.plugins.rmsgw.routes:bp",
+  "access": {
+    "PUT /api/rmsgw/settings": "master"
+  },
+  "setup": true,
+  "apt": ["build-essential", "autoconf", "automake", "libtool", "pkg-config", "libax25-dev", "libxml2-dev",
+          "libncurses-dev", "libax25", "libxml2", "python3-requests", "python3-packaging", "python3-urllib3"],
+  "downloads": {
+    "rmsgw-src": {
+      "version": "2.5.1-3147f01",
+      "files": {
+        "arm64": {
+          "url": "https://github.com/nwdigitalradio/rmsgw/archive/3147f017545f43c4b83ef6a037b8b0e38d0719af.tar.gz",
+          "sha256": "eba985c25dfd3c9533f7015e97aa98a75db21ae71a5f612ba0fb80e23b04ba69"
+        },
+        "amd64": {
+          "url": "https://github.com/nwdigitalradio/rmsgw/archive/3147f017545f43c4b83ef6a037b8b0e38d0719af.tar.gz",
+          "sha256": "eba985c25dfd3c9533f7015e97aa98a75db21ae71a5f612ba0fb80e23b04ba69"
+        }
+      }
+    }
+  },
+  "services": {
+    "winlink-gw": {
+      "units": ["oasis-rmsgw", "oasis-rmsgw-aci.timer"],
+      "files": ["/etc/rmsgw/gateway.conf", "/etc/rmsgw/channels.xml", "/etc/rmsgw/banner", "/etc/rmsgw/sysop.xml", "/etc/ax25/oasis-ax25d.conf"],
+      "chain": true,
+      "configure": "rmsgw-configure",
+      "ax25_callsign": {"file": "rmsgw/settings.json", "key": "callsign"},
+      "ax25_frequency": {"file": "rmsgw/settings.json", "key": "frequency_mhz"},
+      "settings": {"file": "rmsgw/settings.json", "station": ["grid"]}
+    }
+  },
+  "helpers": {
+    "rmsgw-configure": {
+      "source": "rmsgw-configure",
+      "args": "*",
+      "_why": "Writes rmsgw's gateway.conf, channels.xml and sysop.xml and ax25d's oasis-ax25d.conf for the port the gateway is on, after ax25-configure's axports line."
+    },
+    "rmsgw-aci": {
+      "source": "rmsgw-aci",
+      "args": "*",
+      "_why": "The hourly channel listing to winlink.org (rmsgw_aci, and the sysop record when it changed); rmsgw's files it reads are root's."
+    }
+  },
+  "provides": {
+    "handler": "oasis.plugins.rmsgw.sessions:Sessions",
+    "calls": [],
+    "activity": [],
+    "retained": [],
+    "logged": ["rmsgw.session"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_doc": "Optional add-ons for radios the cat plugin has its own code for, keyed by Hamlib model number (plugins/cat/models.py checks it). Any radio Hamlib knows runs without an entry: what it reads and sets is Hamlib's (caps.py). civ: the CI-V address OASIS's code was proven at (the device's civ wins). civ_reads / civ_sets: words read or set by OASIS's own CI-V beside Hamlib. winlink_hold: FM-D under Winlink. scope: the IC-705's spectrum. watts (optional): [low MHz, high MHz, full power W] per band, so RF POWER reads in watts there.",
+  "extras": {
+    "3085": {
+      "civ": "0xA4",
+      "civ_reads": ["mode", "data", "filter", "width", "squelch_open", "duplex", "tsql", "supply", "gps"],
+      "civ_sets": ["data", "filter"],
+      "winlink_hold": true, "scope": true,
+      "watts": [[0.03, 470, 10]]
+    },
+    "3060": {
+      "civ": "0x70",
+      "civ_reads": ["mode", "data", "filter", "squelch_open", "tsql"],
+      "civ_sets": [],
+      "watts": [[1.8, 54, 100], [144, 148, 50], [430, 450, 35]]
+    }
+  }
+}

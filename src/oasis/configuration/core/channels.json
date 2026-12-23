@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "_comment": "Channels the station knows, shipped as the standard frequencies; editing this file is not supported. aprs: the APRS channels by region, for Setup's APRS frequency (what the FEED listens on) and BENCH's TUNE; code and ISS are names, shown as they are in every language; countries are ISO codes, a country in one entry at most; listen_only: no TUNE sweep there (the ISS: a pass is too short to rank settings, and Doppler reads as ppm), never offered in Setup. calling: the FM calling frequency by country, the first entry covering it (\"*\" any), where SIGINT starts when it has no station to come back to or the remembered one is out of the radio's range. references: steady signals CALIBRATE measures a radio against (name, mhz, bw_khz the width its power is read across, countries); any other is typed on the page. user: points of interest the ANTENNA SWEEP marks when they fall inside the swept range: name, mhz, bw_khz (the width its channel power is read across), countries (ISO codes, or \"*\" for every station).",
+  "aprs": [
+    {"code": "US - CA", "mhz": 144.39, "countries": ["US", "CA", "MX"]},
+    {"code": "EU", "mhz": 144.8, "countries": ["AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "RU", "SE", "SI", "SK", "SM", "TR", "UA", "VA", "ZA"]},
+    {"code": "AU", "mhz": 145.175, "countries": ["AU"]},
+    {"code": "NZ", "mhz": 144.575, "countries": ["NZ"]},
+    {"code": "JP", "mhz": 144.64, "countries": ["JP"]},
+    {"code": "CN", "mhz": 144.64, "countries": ["CN"]},
+    {"code": "AR", "mhz": 144.93, "countries": ["AR"]},
+    {"code": "BR", "mhz": 145.57, "countries": ["BR"]},
+    {"code": "ISS", "mhz": 145.825, "countries": [], "listen_only": true}
+  ],
+  "calling": [
+    {"mhz": 145.0, "countries": ["RO"]},
+    {"mhz": 146.52, "countries": "*"}
+  ],
+  "references": [
+    {"name": "NWR WX2", "mhz": 162.4, "bw_khz": 12, "countries": ["US", "CA"]},
+    {"name": "NWR WX4", "mhz": 162.425, "bw_khz": 12, "countries": ["US", "CA"]},
+    {"name": "NWR WX5", "mhz": 162.45, "bw_khz": 12, "countries": ["US", "CA"]},
+    {"name": "NWR WX3", "mhz": 162.475, "bw_khz": 12, "countries": ["US", "CA"]},
+    {"name": "NWR WX6", "mhz": 162.5, "bw_khz": 12, "countries": ["US", "CA"]},
+    {"name": "NWR WX7", "mhz": 162.525, "bw_khz": 12, "countries": ["US", "CA"]},
+    {"name": "NWR WX1", "mhz": 162.55, "bw_khz": 12, "countries": ["US", "CA"]}
+  ],
+  "user": [
+    {"name": "FM call", "mhz": 146.52, "bw_khz": 15, "countries": ["US", "CA"]},
+    {"name": "FM call", "mhz": 145.5, "bw_khz": 15, "countries": ["AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "RU", "SE", "SI", "SK", "SM", "TR", "UA", "VA", "ZA"]},
+    {"name": "SSB call", "mhz": 144.2, "bw_khz": 3, "countries": ["US", "CA"]},
+    {"name": "SSB call", "mhz": 144.3, "bw_khz": 3, "countries": ["AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "RU", "SE", "SI", "SK", "SM", "TR", "UA", "VA", "ZA"]},
+    {"name": "ISS", "mhz": 145.825, "bw_khz": 15, "countries": "*"},
+    {"name": "FM call", "mhz": 446.0, "bw_khz": 15, "countries": ["US", "CA"]},
+    {"name": "FM call", "mhz": 433.5, "bw_khz": 15, "countries": ["AD", "AL", "AT", "BA", "BE", "BG", "BY", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GB", "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MC", "MD", "ME", "MK", "MT", "NL", "NO", "PL", "PT", "RO", "RS", "RU", "SE", "SI", "SK", "SM", "TR", "UA", "VA", "ZA"]},
+    {"name": "SSB call", "mhz": 432.1, "bw_khz": 3, "countries": "*"},
+    {"name": "WX2", "mhz": 162.4, "bw_khz": 25, "countries": ["US", "CA"]},
+    {"name": "WX4", "mhz": 162.425, "bw_khz": 25, "countries": ["US", "CA"]},
+    {"name": "WX5", "mhz": 162.45, "bw_khz": 25, "countries": ["US", "CA"]},
+    {"name": "WX3", "mhz": 162.475, "bw_khz": 25, "countries": ["US", "CA"]},
+    {"name": "WX6", "mhz": 162.5, "bw_khz": 25, "countries": ["US", "CA"]},
+    {"name": "WX7", "mhz": 162.525, "bw_khz": 25, "countries": ["US", "CA"]},
+    {"name": "WX1", "mhz": 162.55, "bw_khz": 25, "countries": ["US", "CA"]},
+    {"name": "1090", "mhz": 1090.0, "bw_khz": 1000, "countries": "*"}
+  ]
+}

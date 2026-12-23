@@ -1,0 +1,73 @@
+#!/usr/bin/python3
+"""nwr-configure: which radio oasis-nwr listens with, from the device
+connected to NWR in STATION. Run as root by the reconciler (through sudo,
+granted from the nwr plugin's manifest) before each start:
+
+    nwr-configure --device ID --identity SERIAL --port rx --params JSON --station JSON
+
+Writes /etc/default/oasis-nwr (SOURCE, SERIAL, GAIN, PPM, RX) and nothing
+else. A Pluto (device id "pluto") is addressed, not enumerated: pluto.local,
+the name its own mDNS answers to. A root-owned copy: it imports nothing from
+the operator's tree.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+
+ENV = "/etc/default/oasis-nwr"
+SERIAL = re.compile(r"[A-Za-z0-9]{1,32}")
+GAIN = re.compile(r"auto|[0-9]{1,2}(\.[0-9])?")
+PLUTO_URI = "ip:pluto.local"
+
+
+def text(source, serial, gain, ppm, rx=1):
+    return ("# Written by nwr-configure (the nwr plugin) before each start of oasis-nwr.\n"
+            f"SOURCE={source}\nSERIAL={serial}\nGAIN={gain}\nPPM={ppm}\nRX={rx}\n")
+
+
+def settings(device, identity, params):
+    """(source, serial, gain, ppm, rx), or raise ValueError. rx: the Pluto's receive port (1 or 2)."""
+    gain = str(params.get("gain", "auto"))
+    ppm = int(params.get("ppm", 0))
+    rx = str(params.get("rx", "1"))
+    if not GAIN.fullmatch(gain) or abs(ppm) > 200 or rx not in ("1", "2"):
+        raise ValueError(f"gain {gain!r}, {ppm} ppm, RX{rx}")
+    if device == "pluto":
+        return f"pluto:{PLUTO_URI}", "", gain, ppm, int(rx)
+    if not SERIAL.fullmatch(identity or ""):
+        raise ValueError(f"serial {identity!r}")
+    return "rtl", identity, gain, ppm, 1
+
+
+def main(argv=None, env=ENV):
+    ap = argparse.ArgumentParser()
+    for name in ("--device", "--identity", "--port"):
+        ap.add_argument(name, required=name == "--device", default="" if name == "--identity" else "rx")
+    ap.add_argument("--params", default="{}")
+    ap.add_argument("--station", default="{}")
+    ap.add_argument("--print", dest="dry", action="store_true")     # DIAG: say what it would write, write nothing
+    # Arguments it does not know are ignored: an older copy keeps working when the reconciler adds one.
+    a, _unknown = ap.parse_known_args(argv)
+    try:
+        source, serial, gain, ppm, rx = settings(a.device, a.identity, json.loads(a.params))
+    except (ValueError, TypeError) as exc:
+        print(f"{a.device}: refusing {exc}", file=sys.stderr)
+        return 2
+    body = text(source, serial, gain, ppm, rx)
+    if a.dry:
+        print(json.dumps({"files": {env: body}}))
+        return 0
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(env), prefix=".oasis-nwr.")
+    with os.fdopen(fd, "w") as f:
+        f.write(body)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, env)
+    print(f"oasis-nwr: {source}" + (f" {serial}" if serial else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

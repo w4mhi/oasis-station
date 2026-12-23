@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Dashboard · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Web Dashboard</h1>
+  <p class="lede">The whole dashboard on the station's own screen: the browser full screen, without its bars, from the moment the desktop starts.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>For a station with its own monitor, keyboard and mouse, used as a desk. The feature starts Chromium with the
+    desktop, full screen in kiosk mode: no address bar, no tabs, nothing but the
+    <a href="/static/handbook/dashboard.html">dashboard</a>, the same one a laptop or a phone sees. Sound is allowed from
+    the start, so the station's voice speaks on its own speaker without anyone touching the screen first.</p>
+  <p>For a small touch screen with nobody at it, the KIOSK feature is the better fit. The two cannot share a screen:
+    install one or the other.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <p>In <a href="/static/handbook/setup.html">SETUP</a>, under
+    <b class="ui" data-key="setup.group.screen">Screen · one page on the station's own display</b>, with KIOSK. It has no
+    settings. While one of the two is installed, the other reads <b class="ui" data-key="setup.state.conflict">Not with</b>
+    and cannot be ticked.</p>
+  <p>On the station's screen, after the next login: the dashboard filling the whole screen, its tiles along the top and
+    the rail down the left, as described on <a href="/static/handbook/dashboard.html#see">The dashboard</a>. No browser
+    window around it.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-install">Put the dashboard on the station's screen</h3>
+  <ol class="steps">
+    <li>In <a href="/static/handbook/setup.html#howto-install">SETUP</a>, tick Web Dashboard and press
+      <b class="ui ok" data-key="setup.queue.run">INSTALL</b>. If KIOSK is installed, untick it in the same queue.
+      <span class="see">the log says the dashboard starts with the desktop. Nothing opens yet.</span></li>
+    <li>Log out of the station's desktop and in again, or restart the station.
+      <span class="see">the desktop, then within a minute or two the dashboard, full screen.</span></li>
+  </ol>
+  <h3 id="howto-leave">Get to the desktop</h3>
+  <ol class="steps">
+    <li>Press ✕ at the top right of the dashboard. <span class="see">the window closes and the desktop shows.</span></li>
+    <li>It opens again at the next login, or when you restart the station.</li>
+  </ol>
+  <h3 id="howto-remove">Stop it starting</h3>
+  <ol class="steps">
+    <li>Untick Web Dashboard in SETUP and press <b class="ui ok" data-key="setup.queue.run">INSTALL</b>.
+      <span class="see">from the next login the desktop comes up without it. A window already open stays until you close it.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">Installed, but the screen shows only the desktop</div>
+    <p>It opens at the start of a desktop session: log out and in again. It also waits for the station's web server
+      to answer, for a few minutes at most, then opens anyway.</p></div>
+  <div class="trouble"><div class="sym">No sound from the dashboard</div>
+    <p>The station turns its default speaker to full when the dashboard starts; the speaker's own knob, or the
+      desktop's sound output, decides the rest. Check which output the desktop uses.</p></div>
+  <div class="trouble"><div class="sym">The screen asks for a PIN in SETUP</div>
+    <p>The station's own screen may do everything the station allows an approved device, but SETUP still needs the
+      station PIN when one is set.</p></div>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>It is the full dashboard, not a reduced view: everything you can do from a laptop, you can do here.</li>
+    <li>The screen opens <code>http://localhost:8083/</code>: it reaches the station directly, with or without a network.</li>
+    <li>Pinch-zoom and swipe-back are off, so a touch screen does not leave the page by accident.</li>
+    <li>It comes up with the desktop: for a screen that shows the dashboard at power-on, the station must log in to its
+      desktop by itself (a setting of the operating system, not of OASIS).</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

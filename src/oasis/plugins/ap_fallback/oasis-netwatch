@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""oasis-netwatch — prefer known Wi-Fi, fall back to the OASIS AP.
+
+Installed by the ap_fallback plugin; run by oasis-netwatch.service.
+Logs every decision to stdout so `journalctl -u oasis-netwatch -f` shows what
+it's doing.
+
+It listens to NetworkManager instead of polling it: `nmcli monitor` prints a
+line whenever a device, connection or connectivity changes, and each line
+means "look again". It used to ask nmcli every 15 s whether anything had
+changed. The fallback grace is a deadline, not a count of polls, and a slow
+safety look (SAFETY_S) remains in case an event is missed or the monitor stalls.
+
+It also says what it sees: the Wi-Fi state (client with its SSID and address,
+the AP, or no link) goes to oasis-state as the retained ap_fallback.wifi, at
+start, on every change (a new address too), and again when oasis-state comes back. The masthead's Wi-Fi pill reads
+that instead of asking through sudo every 30 s. One persistent connection: a
+connect per change would log a client in SYSLOG each time. A root-owned copy,
+so plain sockets, nothing imported from the operator's tree.
+
+What this does NOT see, events or polls alike: a radio whose firmware has
+died while NetworkManager keeps answering from its cache (.31, 2026-08: two
+hours dead, nothing logged). That needs a kernel-level check; a follow-up."""
+import json
+import select
+import socket
+import subprocess
+import sys
+import time
+
+AP_CON    = "__AP_CON__"
+IFACE     = "__IFACE__"
+BOOT_WAIT = 25    # s: give NetworkManager time to auto-join a known network at boot
+GRACE     = 45    # s: a client link must be gone this long before we fall back to AP
+SAFETY_S  = 300   # s: look anyway, in case an event was missed
+RESTART_S = 5     # s: before starting the monitor again if it ends
+STATE_SOCKET = "/run/oasis/state.sock"
+TOPIC = "ap_fallback.wifi"
+AP_IP = "10.42.0.1"
+BUS_RETRY_S = 10  # s: while oasis-state is away, try again this often
+
+
+def log(msg):
+    print(f"[netwatch] {msg}", flush=True)
+
+
+def nm(*args, timeout=20):
+    try:
+        return subprocess.run(["nmcli", *args], capture_output=True,
+                              text=True, timeout=timeout)
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def active():
+    """(client_wifi_up, ap_up) from NetworkManager's active connections."""
+    r = nm("-t", "-f", "NAME,TYPE,DEVICE", "connection", "show", "--active")
+    client_up = ap_up = False
+    if r and r.returncode == 0:
+        for line in r.stdout.splitlines():
+            # terse mode escapes ':' inside fields as '\:'; split on unescaped ':'
+            parts = line.replace(r"\:", "\x00").split(":")
+            parts = [p.replace("\x00", ":") for p in parts]
+            if len(parts) < 3:
+                continue
+            name, ctype, device = parts[0], parts[1], parts[2]
+            if name == AP_CON:
+                ap_up = True
+            elif "wireless" in ctype and device == IFACE:
+                client_up = True
+    return client_up, ap_up
+
+
+def client_ssid():
+    """SSID of the active client link, for the log and the Wi-Fi pill; "?" if
+    unknown. The profile's SSID, not its name: a netplan profile is named
+    netplan-wlan0-<SSID> (.46, 2026-10-02: the pill read netplan-wlan0-MH-500).
+    The name is only the fallback."""
+    r = nm("-g", "GENERAL.CONNECTION", "device", "show", IFACE)
+    profile = r.stdout.strip() if r and r.returncode == 0 else ""
+    if not profile:
+        return "?"
+    r = nm("-g", "802-11-wireless.ssid", "connection", "show", profile)
+    return (r.stdout.strip() if r and r.returncode == 0 else "") or profile
+
+
+def client_ip():
+    """The Wi-Fi interface's first IPv4 address (the kiosk shows it), or None."""
+    r = nm("-g", "IP4.ADDRESS", "device", "show", IFACE)
+    first = (r.stdout.strip().split(" | ")[0] if r and r.returncode == 0 else "").split("/")[0]
+    return first or None
+
+
+def ap_up():
+    log(f"raising the {AP_CON} access point…")
+    r = nm("connection", "up", AP_CON, timeout=40)
+    if r and r.returncode == 0:
+        log(f"{AP_CON} is up — dashboard reachable at http://10.42.0.1:8083")
+        return True
+    err = (r.stderr.strip() if r and r.stderr else "nmcli failed")
+    log(f"could not raise {AP_CON}: {err}")
+    return False
+
+
+def state_str(client, ap):
+    if ap:
+        return "serving AP"
+    if client:
+        return f"client ({client_ssid()})"
+    return "no link"
+
+
+class Bus:
+    """One connection to oasis-state, kept: publish() says the Wi-Fi state;
+    a lost connection is opened again and the last state said again."""
+
+    def __init__(self, path=STATE_SOCKET):
+        self.path, self.sock, self.last = path, None, None
+
+    def connect(self):
+        try:
+            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            s.connect(self.path)
+            s.sendall(b'{"hello": "oasis-netwatch"}\n')
+        except OSError:
+            self.sock = None
+            return False
+        self.sock = s
+        if self.last is not None:
+            self._send(self.last)
+        return True
+
+    def _send(self, data):
+        try:
+            self.sock.sendall((json.dumps({"publish": TOPIC, "data": data}) + "\n").encode())
+            return True
+        except OSError:
+            self.drop()
+            return False
+
+    def publish(self, data):
+        self.last = data
+        if self.sock is None and not self.connect():
+            return False
+        return self._send(data)
+
+    def drop(self):
+        if self.sock is not None:
+            try:
+                self.sock.close()
+            except OSError:
+                pass
+        self.sock = None
+
+    def readable(self):
+        """oasis-state wrote (an error line) or went away: drain, or drop."""
+        try:
+            if not self.sock.recv(4096):
+                self.drop()
+        except OSError:
+            self.drop()
+
+
+def wifi(client, ap):
+    """What the pill shows: client and its SSID, the AP, or no link."""
+    if ap:
+        return {"supported": True, "mode": "ap", "ssid": AP_CON, "ap_ip": AP_IP, "ip": AP_IP}
+    if client:
+        return {"supported": True, "mode": "client", "ssid": client_ssid(), "ap_ip": AP_IP, "ip": client_ip()}
+    return {"supported": True, "mode": "none", "ssid": None, "ap_ip": AP_IP, "ip": None}
+
+
+class Watch:
+    """The decision, apart from NetworkManager and the clock: given what is
+    up now, whether to raise the AP, and when to look again with no event."""
+
+    def __init__(self, grace=GRACE, safety=SAFETY_S):
+        self.grace, self.safety = grace, safety
+        self.down_since = None
+
+    def look(self, now, client, ap):
+        """True when the AP should be raised now."""
+        if client or ap:
+            if self.down_since is not None:
+                log("client link restored — cancelling AP fallback")
+            self.down_since = None          # healthy (client) or already serving the AP
+            return False
+        if self.down_since is None:
+            self.down_since = now
+            log(f"client link lost — {self.grace}s grace before AP fallback")
+            return False
+        if now - self.down_since >= self.grace:
+            log(f"no client link for {int(now - self.down_since)}s — falling back to AP")
+            return True
+        return False
+
+    def wait(self, now):
+        """Seconds until the next look with no event: the grace deadline
+        while the link is down, the safety look otherwise."""
+        if self.down_since is not None:
+            return max(0.0, self.down_since + self.grace - now)
+        return self.safety
+
+
+def monitor():
+    try:
+        return subprocess.Popen(["nmcli", "monitor"], stdout=subprocess.PIPE,
+                                stderr=subprocess.DEVNULL, text=True, bufsize=1)
+    except OSError as exc:
+        log(f"cannot start nmcli monitor: {exc}")
+        return None
+
+
+def main():
+    log(f"starting — prefer known Wi-Fi on {IFACE}, else raise {AP_CON} "
+        f"(boot wait {BOOT_WAIT}s, drop grace {GRACE}s)")
+
+    # Boot: wait for NetworkManager to auto-join a saved network before deciding.
+    deadline = time.monotonic() + BOOT_WAIT
+    while time.monotonic() < deadline:
+        client, ap = active()
+        if client or ap:
+            break
+        time.sleep(2)
+
+    client, ap = active()
+    log(f"boot decision: {state_str(client, ap)}")
+    if not client and not ap:
+        log("no known network in range at boot")
+        ap_up()
+
+    # Monitor: fall back to the AP after a sustained loss of the client link.
+    watch = Watch()
+    bus = Bus()
+    client, ap = active()
+    last = wifi(client, ap)
+    bus.publish(last)
+    log(f"listening to NetworkManager — current: {state_str(client, ap)}")
+    proc = monitor()
+    while True:
+        timeout = watch.wait(time.monotonic())
+        if bus.sock is None:
+            timeout = min(timeout, BUS_RETRY_S)
+            if bus.connect():
+                log("oasis-state is back: Wi-Fi state said again")
+        if proc is None or proc.poll() is not None:
+            time.sleep(min(RESTART_S, timeout))
+            proc = monitor()
+        else:
+            watched = [proc.stdout] + ([bus.sock] if bus.sock is not None else [])
+            ready = select.select(watched, [], [], timeout)[0]
+            if bus.sock is not None and bus.sock in ready:
+                bus.readable()
+            if proc.stdout in ready:
+                if not proc.stdout.readline():
+                    log("nmcli monitor ended — starting it again")
+                    proc = None
+                    continue
+                # A burst of lines is one change: drain it before looking.
+                while select.select([proc.stdout], [], [], 0.5)[0] and proc.stdout.readline():
+                    pass
+        client, ap = active()
+        doc = wifi(client, ap)
+        if doc != last:                     # the link, or only its address (DHCP)
+            log(f"state change: {last['mode']} {last['ip']} → {doc['mode']} {doc['ip']}")
+            last = doc
+            bus.publish(doc)
+        if watch.look(time.monotonic(), client, ap) and ap_up():
+            watch.down_since = None
+            client, ap = active()
+            last = wifi(client, ap)
+            bus.publish(last)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(0)

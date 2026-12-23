@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "_comment": "Every privileged action core may take, in one place; a plugin's units and helpers come from its manifest (features.granted_units, granted_helpers). install generates /etc/sudoers.d/oasis from this file on every install and every feature install, validates it with visudo, and never edits it by hand, so a grant cannot go stale. The root worker runs only the job types listed here. Helpers are copied to a root-owned directory before they are granted, because a sudo rule must never point at a file the operator can edit.",
+  "sudoers_path": "/etc/sudoers.d/oasis",
+  "helper_dir": "/usr/local/libexec/oasis",
+  "unit_actions": [
+    "start",
+    "stop",
+    "restart"
+  ],
+  "units": [
+    "oasis-webssh.service",
+    "oasis-state.service",
+    "oasis-detect.service"
+  ],
+  "helpers": {
+    "netctl": {
+      "source": "cli/oasis-netctl",
+      "args": "*",
+      "_why": "Wi-Fi status/scan/connect/forget for Setup and the masthead picker (core); validates its own arguments."
+    },
+    "pin": {
+      "source": "cli/oasis-pin",
+      "args": "--check",
+      "_why": "The station PIN, checked for Setup (the PIN on stdin). --check alone: setting or resetting it needs the operator's own sudo, at the station."
+    }
+  },
+  "system_actions": [
+    "poweroff",
+    "reboot"
+  ],
+  "_system_actions": "reboot: the operator's REBOOT in Setup, when an install needs one: only a press reboots, never oasis on its own. poweroff: oasis-safety's clean shutdown when the battery's countdown runs out or its floor holds (decided 2026-10-19).",
+  "worker_jobs": [
+    "install_feature",
+    "remove_feature",
+    "refresh_feature",
+    "check_updates",
+    "factory_reset"
+  ]
+}

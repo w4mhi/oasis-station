@@ -1,0 +1,36 @@
+{
+  "announcements": [
+    {
+      "id": "bell.chime",
+      "on": true,
+      "say": "speech.say.bell",
+      "fields": []
+    },
+    {
+      "id": "bell.voice",
+      "on": true,
+      "say": "speech.say.hour",
+      "fields": [
+        "utc",
+        "local"
+      ],
+      "tag": "TIME",
+      "sample": {
+        "utc": "eighteen hundred",
+        "local": "eleven hundred"
+      }
+    },
+    {
+      "id": "greeting",
+      "on": true,
+      "say": "speech.say.greeting",
+      "fields": [
+        "name"
+      ],
+      "tag": "INTRO",
+      "sample": {
+        "name": "Jenny"
+      }
+    }
+  ]
+}

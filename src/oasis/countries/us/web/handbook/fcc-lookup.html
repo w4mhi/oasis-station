@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCC lookup · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>FCC lookup</h1>
+  <p class="lede">Who holds a US amateur callsign, with no internet: the FCC's licence database, kept on the station.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>The US pack keeps a copy of the FCC's amateur licence database on the station. FCC LOOKUP searches it by
+    callsign, by name or by grid square, and shows each licensee's name, city, state and grid. The same database fills
+    in a check-in in <a href="/static/handbook/netlog.html">NET LOGGER</a>, finds a station's grid in the grid
+    calculator, and says who a call is in TRAFFIC.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-fcc">
+    <div class="frame">
+      <img src="img/fcc-lookup.jpg" alt="FCC lookup: three searches, the results table" data-taken="2.278.23" data-screen="countries/us/web/lookup">
+      <a class="mk" data-n="1" href="#l1" style="left:27.8%;top:17.2%">1</a>
+      <a class="mk" data-n="2" href="#l2" style="left:8.9%;top:24.5%">2</a>
+      <a class="mk" data-n="3" href="#l3" style="left:8.9%;top:31.9%">3</a>
+      <a class="mk" data-n="4" href="#l4" style="left:11.2%;top:38.4%">4</a>
+      <a class="mk" data-n="5" href="#l5" style="left:14%;top:54%">5</a>
+      <a class="mk" data-n="6" href="#l6" style="left:91.8%;top:12.3%">6</a>
+    </div>
+    <figcaption>A prefix search. The licensees in this picture are made up. <a href="img/fcc-lookup.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-fcc">
+    <li data-n="1" id="l1"><span class="num">1</span><span>Callsign: one call, or the start of many with * (N0* lists those starting N0).</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span>Name: the last name, and the first if you know it.</span></li>
+    <li data-n="3" id="l3"><span class="num">3</span><span>Grid: everyone in a grid square, 4 or 6 characters.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span>How many licences were found, or why none.</span></li>
+    <li data-n="5" id="l5"><span class="num">5</span><span>The licences: callsign, name, city, state, grid.</span></li>
+    <li data-n="6" id="l6"><span class="num">6</span><span>LOOKUP: the other reference pages.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td>Grid</td><td>The centre of the licensee's ZIP code, not their station: good for a bearing, not for a map pin.</td></tr>
+    <tr><td>Not found (US licences only)</td><td>The call is not in the FCC's database: a Canadian or DX call, a typo, or a licence newer than the station's copy.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-call">Find who holds a call</h3>
+  <ol class="steps">
+    <li>Type the call in Callsign and press Enter or SEARCH.
+      <span class="see">one line, or "Not found".</span></li>
+  </ol>
+  <h3 id="howto-partial">Find a call you only half heard</h3>
+  <ol class="steps">
+    <li>Type what you are sure of, then * (at least two characters before it).
+      <span class="see">every call that starts so, up to 50.</span></li>
+    <li>If you heard the name, search by name instead.</li>
+  </ol>
+  <h3 id="howto-near">See who is licensed nearby</h3>
+  <ol class="steps">
+    <li>Type your grid square in Grid.
+      <span class="see">the licensees whose ZIP code falls in it, up to 100.</span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"The FCC database is not built yet"</div>
+    <p>The copy comes with the US pack's install, or ready-made from the offline stick. Press REFRESH under the US pack in <a href="/static/handbook/setup.html">SETUP</a> (it needs the internet once, about 160 MB).</p></div>
+  <div class="trouble"><div class="sym">A new licence is not found</div>
+    <p>The station's copy is as old as its last REFRESH. Refresh it in SETUP when there is internet.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>In SETUP, under the US pack: the FCC database's date and REFRESH.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>US licences only: the FCC's database has no other country.</li>
+    <li>It works with no internet: everything is on the station.</li>
+    <li>Results stop at 50 for a prefix or a name and 100 for a grid: narrow the search if the list is cut.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "_comment": "Copy to tools-dev/handbook-mask.json (gitignored) and fill in. replace: exact words on the screen and what a picture shows instead (local towns, a club's name, people). patterns: [regex, replacement] (JavaScript syntax): the station's position as numbers. The maintainer, 2026-10-23: the callsign and the grid may show; latitude and longitude never. calls: every callsign on the screen not in keep becomes prefix + AAA, AAB... (the same call, the same swap): other hams are never shown (2026-10-23). Also blanked: a network card's MAC address and the board's 16-digit serial.",
+  "replace": {
+    "Hometown": "Lakeview"
+  },
+  "patterns": [
+    [
+      "-?\\b\\d{1,3}\\.\\d{4,}(?!\\d|\\s*[kMG]Hz)°?",
+      "00.0000"
+    ],
+    [
+      "\\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\\b",
+      "00:00:00:00:00:00"
+    ],
+    [
+      "\\b[0-9a-f]{16}\\b",
+      "0000000000000000"
+    ]
+  ],
+  "calls": {
+    "keep": [
+      "N0YOU"
+    ],
+    "prefix": "N0"
+  }
+}

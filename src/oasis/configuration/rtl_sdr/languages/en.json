@@ -1,0 +1,15 @@
+{
+  "error.rtl_sdr.rename.bad_port": "That is not a USB socket.",
+  "error.rtl_sdr.rename.bad_serial": "A serial is letters and digits, 1 to 16 of them.",
+  "error.rtl_sdr.rename.busy": "The dongle is in use: stop the service it feeds (STATION), then rename it.",
+  "error.rtl_sdr.rename.failed": "The serial could not be written: see the station's journal.",
+  "error.rtl_sdr.rename.no_tool": "rtl_eeprom is not installed: install RTL-SDR support in Setup.",
+  "error.rtl_sdr.rename.not_found": "The dongle in that socket is not where librtlsdr lists it: unplug the others and try again.",
+  "error.rtl_sdr.rename.not_rtl": "No RTL-SDR is in that USB socket now.",
+  "error.rtl_sdr.rename.not_stopped": "The services this dongle feeds did not stop in time: nothing was written. Try again.",
+  "error.rtl_sdr.rename.not_verified": "Written, but the dongle reads back another serial: try again, then replug it.",
+  "error.rtl_sdr.rename.same": "The dongle already answers as {serial}.",
+  "error.rtl_sdr.rename.taken": "Another dongle plugged in answers as {serial}: choose another serial.",
+  "rtl_sdr.summary": "The drivers and tools for an RTL-SDR (rtl-sdr). One of the radios MONITOR and NOAA Weather Radio can listen with; the other is the Pluto.",
+  "rtl_sdr.title": "RTL-SDR support"
+}

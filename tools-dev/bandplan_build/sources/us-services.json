@@ -1,0 +1,163 @@
+{
+  "_comment": "Non-amateur services RADIO shows on its band strip, United States, 24-1766 MHz (the RTL-SDR's range). Hand-maintained. Frequencies in MHz, read as exact decimals. EVERY VALUE WAS TAKEN FROM THE RULE TEXT CITED BESIDE IT, fetched from the eCFR on 2026-09-16 (title as of 2026-09-15) -- none from memory. Left out because no text-form rule gives them: GPS L1/L2 (only the 47 CFR 2.106 table images), 1690-1710 MHz meteorological satellites (only implied by footnote 5.289), and TV channel 37 (608-614 MHz, radio astronomy, a kind this format does not have). NOAA Weather Radio is a NOAA service, not an FCC allocation; its channels match services/nwr/common/listener.py CHANNELS, which tests/test_band_plan_build.py pins. A band that overlaps another must name it in `overlaps`; scripts/build-band-plan.py refuses an undeclared or stale overlap.",
+  "unit": "MHz",
+  "sources": [
+    {"id": "47cfr2", "title": "47 CFR 2.106 Table of Frequency Allocations (footnote text)", "as_of": "2026-09-15", "license": "public domain (US Government work)"},
+    {"id": "47cfr18", "title": "47 CFR Part 18 Industrial, scientific and medical equipment", "as_of": "2026-09-15", "license": "public domain (US Government work)"},
+    {"id": "47cfr25", "title": "47 CFR Part 25 Satellite communications", "as_of": "2026-09-15", "license": "public domain (US Government work)"},
+    {"id": "47cfr73", "title": "47 CFR Part 73 Radio broadcast services", "as_of": "2026-09-15", "license": "public domain (US Government work)"},
+    {"id": "47cfr76", "title": "47 CFR Part 76 Multichannel video and cable television service", "as_of": "2026-09-15", "license": "public domain (US Government work)"},
+    {"id": "47cfr80", "title": "47 CFR Part 80 Stations in the maritime services", "as_of": "2026-09-15", "license": "public domain (US Government work)"},
+    {"id": "47cfr87", "title": "47 CFR Part 87 Aviation services", "as_of": "2026-09-15", "license": "public domain (US Government work)"},
+    {"id": "47cfr95", "title": "47 CFR Part 95 Personal radio services", "as_of": "2026-09-15", "license": "public domain (US Government work)"},
+    {"id": "14cfr91", "title": "14 CFR 91.227 ADS-B Out equipment performance requirements (FAA)", "as_of": "2026-09-15", "license": "public domain (US Government work)"},
+    {"id": "nws-nwr", "title": "NOAA National Weather Service, NOAA Weather Radio", "license": "public domain (US Government work)"}
+  ],
+  "bands": [
+    {
+      "id": "cb", "kind": "personal", "label": "CB", "title": "Citizens Band Radio Service",
+      "lo": 26.965, "hi": 27.405, "source": "47cfr95", "cite": "47 CFR 95.963",
+      "detail": "40 channels, designated by centre frequency, from 26.965 to 27.405 MHz and not evenly spaced. Channel 23 is 27.255 MHz, above channels 24 (27.235) and 25 (27.245).",
+      "overlaps": ["ism-27"], "spots": []
+    },
+    {
+      "id": "ism-27", "kind": "ism", "label": "ISM 27.12", "title": "ISM equipment, 27.12 MHz",
+      "lo": 26.957, "hi": 27.283, "source": "47cfr18", "cite": "47 CFR 18.301",
+      "detail": "27.12 MHz ± 163 kHz, designated for industrial, scientific and medical equipment.",
+      "overlaps": ["cb"], "spots": []
+    },
+    {
+      "id": "ism-40", "kind": "ism", "label": "ISM 40.68", "title": "ISM equipment, 40.68 MHz",
+      "lo": 40.66, "hi": 40.70, "source": "47cfr18", "cite": "47 CFR 18.301",
+      "detail": "40.68 MHz ± 20 kHz, designated for industrial, scientific and medical equipment.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "tv-2-4", "kind": "broadcast", "label": "TV 2–4", "title": "Television channels 2–4",
+      "lo": 54, "hi": 72, "source": "47cfr73", "cite": "47 CFR 73.603",
+      "detail": "Channel 2 54–60, channel 3 60–66, channel 4 66–72 MHz.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "tv-5-6", "kind": "broadcast", "label": "TV 5–6", "title": "Television channels 5–6",
+      "lo": 76, "hi": 88, "source": "47cfr73", "cite": "47 CFR 73.603",
+      "detail": "Channel 5 76–82, channel 6 82–88 MHz.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "fm-broadcast", "kind": "broadcast", "label": "FM broadcast", "title": "FM broadcast band",
+      "lo": 88.0, "hi": 108.0, "source": "47cfr73", "cite": "47 CFR 73.310(a)(11)",
+      "detail": "Channels 200 kHz wide, designated by centre frequency, from 88.1 through 107.9 MHz in 200 kHz steps.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "air-nav", "kind": "navigation", "label": "Air navigation", "title": "Aeronautical radionavigation, 108–117.975 MHz",
+      "lo": 108.000, "hi": 117.975, "source": "47cfr87", "cite": "47 CFR 87.173(b)",
+      "detail": "VHF omni-range 108.000–117.950 MHz, ILS localizer 108.100–111.950 MHz, differential GPS 108.000–117.975 MHz.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "air-voice", "kind": "aviation", "label": "Air band", "title": "Aeronautical mobile, 118–136.975 MHz",
+      "lo": 118.000, "hi": 136.975, "source": "47cfr87", "cite": "47 CFR 87.173(b)",
+      "detail": "Assignable carrier frequencies from 118.000 to 136.975 MHz.",
+      "overlaps": [],
+      "spots": [
+        {"freq": 121.500, "kind": "channel", "label": "121.500", "detail": "Emergency and distress", "cite": "47 CFR 87.173(b)"}
+      ]
+    },
+    {
+      "id": "wx-sat", "kind": "satellite-service", "label": "Weather satellites", "title": "Meteorological satellites, 137–138 MHz",
+      "lo": 137, "hi": 138, "source": "47cfr25", "cite": "47 CFR 25.259",
+      "detail": "NOAA meteorological satellite downlinks, time-shared with non-voice, non-geostationary mobile-satellite systems.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "marine-vhf", "kind": "marine", "label": "Marine VHF", "title": "Maritime VHF, the 156–162 MHz band",
+      "lo": 156.000, "hi": 162.025, "source": "47cfr80", "cite": "47 CFR 80.373(f), 80.371(c)",
+      "detail": "Ship and coast station channels in the 156–162 MHz band, up to channel 88B at 162.025 MHz.",
+      "overlaps": [],
+      "spots": [
+        {"freq": 156.525, "kind": "channel", "label": "Ch 70", "detail": "Digital Selective Calling", "cite": "47 CFR 80.373(f)"},
+        {"freq": 156.775, "kind": "channel", "label": "AIS 3", "detail": "Automatic Identification System", "cite": "47 CFR 80.393"},
+        {"freq": 156.800, "kind": "calling", "label": "Ch 16", "detail": "Distress, safety and calling watch", "cite": "47 CFR 80.303, 80.148"},
+        {"freq": 156.825, "kind": "channel", "label": "AIS 4", "detail": "Automatic Identification System", "cite": "47 CFR 80.393"},
+        {"freq": 161.975, "kind": "channel", "label": "AIS 1", "detail": "Automatic Identification System", "cite": "47 CFR 80.393"},
+        {"freq": 162.025, "kind": "channel", "label": "AIS 2", "detail": "Automatic Identification System", "cite": "47 CFR 80.393"}
+      ]
+    },
+    {
+      "id": "noaa-wx", "kind": "weather", "label": "NOAA WX", "title": "NOAA Weather Radio",
+      "lo": 162.400, "hi": 162.550, "source": "nws-nwr", "cite": "NOAA National Weather Service",
+      "detail": "Seven channels, 25 kHz apart. A NOAA service, not an FCC allocation.",
+      "overlaps": [],
+      "spots": [
+        {"freq": 162.400, "kind": "channel", "label": "WX2", "detail": "NOAA Weather Radio", "cite": "NOAA National Weather Service"},
+        {"freq": 162.425, "kind": "channel", "label": "WX4", "detail": "NOAA Weather Radio", "cite": "NOAA National Weather Service"},
+        {"freq": 162.450, "kind": "channel", "label": "WX5", "detail": "NOAA Weather Radio", "cite": "NOAA National Weather Service"},
+        {"freq": 162.475, "kind": "channel", "label": "WX3", "detail": "NOAA Weather Radio", "cite": "NOAA National Weather Service"},
+        {"freq": 162.500, "kind": "channel", "label": "WX6", "detail": "NOAA Weather Radio", "cite": "NOAA National Weather Service"},
+        {"freq": 162.525, "kind": "channel", "label": "WX7", "detail": "NOAA Weather Radio", "cite": "NOAA National Weather Service"},
+        {"freq": 162.550, "kind": "channel", "label": "WX1", "detail": "NOAA Weather Radio", "cite": "NOAA National Weather Service"}
+      ]
+    },
+    {
+      "id": "tv-7-13", "kind": "broadcast", "label": "TV 7–13", "title": "Television channels 7–13",
+      "lo": 174, "hi": 216, "source": "47cfr73", "cite": "47 CFR 73.603",
+      "detail": "Seven 6 MHz channels, 174–216 MHz.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "military-225", "kind": "aviation", "label": "Military UHF", "title": "Military aeronautical and mobile, 225–328.6 MHz",
+      "lo": 225, "hi": 328.6, "source": "47cfr2", "cite": "47 CFR 2.106 footnote G27; 76.612",
+      "detail": "Fixed and mobile services limited to the military services (G27); an aeronautical radiocommunication band (76.612).",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "military-335", "kind": "aviation", "label": "Military UHF", "title": "Military aeronautical and mobile, 335.4–399.9 MHz",
+      "lo": 335.4, "hi": 399.9, "source": "47cfr2", "cite": "47 CFR 2.106 footnote G27; 76.612",
+      "detail": "Fixed and mobile services limited to the military services (G27); an aeronautical radiocommunication band (76.612).",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "frs-gmrs-462", "kind": "personal", "label": "FRS/GMRS", "title": "FRS and GMRS, 462 MHz",
+      "lo": 462.5500, "hi": 462.7250, "source": "47cfr95", "cite": "47 CFR 95.563, 95.1763",
+      "detail": "Channel centres 462.5500–462.7250 MHz: GMRS main and interstitial channels, shared with FRS channels 1–7 and 15–22.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "frs-gmrs-467", "kind": "personal", "label": "FRS/GMRS", "title": "FRS and GMRS, 467 MHz",
+      "lo": 467.5500, "hi": 467.7250, "source": "47cfr95", "cite": "47 CFR 95.563, 95.1763",
+      "detail": "Channel centres 467.5500–467.7250 MHz: GMRS main channels (through a repeater) and interstitial channels, shared with FRS channels 8–14.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "tv-14-36", "kind": "broadcast", "label": "TV 14–36", "title": "Television channels 14–36",
+      "lo": 470, "hi": 608, "source": "47cfr73", "cite": "47 CFR 73.603",
+      "detail": "6 MHz channels, 470–608 MHz. Channel 37 (608–614 MHz) is reserved for radio astronomy and is not a television channel.",
+      "overlaps": [], "spots": []
+    },
+    {
+      "id": "ism-915", "kind": "ism", "label": "ISM 915", "title": "ISM equipment, 915 MHz",
+      "lo": 902, "hi": 928, "source": "47cfr18", "cite": "47 CFR 18.301",
+      "detail": "915 MHz ± 13 MHz, designated for industrial, scientific and medical equipment. Shared with the 33 cm amateur band.",
+      "overlaps": ["33cm"], "spots": []
+    },
+    {
+      "id": "air-navaids", "kind": "navigation", "label": "Air navaids", "title": "Electronic aids to air navigation, 960–1215 MHz",
+      "lo": 960, "hi": 1215, "source": "47cfr87", "cite": "47 CFR 87.173(b)",
+      "detail": "Electronic aids to air navigation.",
+      "overlaps": [],
+      "spots": [
+        {"freq": 978, "kind": "channel", "label": "UAT 978", "detail": "ADS-B, Universal Access Transceiver", "cite": "47 CFR 87.173(b); 14 CFR 91.227"},
+        {"freq": 1090, "kind": "channel", "label": "ADS-B 1090", "detail": "ADS-B, 1090 MHz extended squitter", "cite": "14 CFR 91.227; 47 CFR 87.173(b)"}
+      ]
+    }
+  ],
+  "spots": [
+    {"freq": 151.820, "kind": "channel", "label": "MURS", "detail": "Multi-Use Radio Service channel", "source": "47cfr95", "cite": "47 CFR 95.2763"},
+    {"freq": 151.880, "kind": "channel", "label": "MURS", "detail": "Multi-Use Radio Service channel", "source": "47cfr95", "cite": "47 CFR 95.2763"},
+    {"freq": 151.940, "kind": "channel", "label": "MURS", "detail": "Multi-Use Radio Service channel", "source": "47cfr95", "cite": "47 CFR 95.2763"},
+    {"freq": 154.570, "kind": "channel", "label": "MURS", "detail": "Multi-Use Radio Service channel", "source": "47cfr95", "cite": "47 CFR 95.2763"},
+    {"freq": 154.600, "kind": "channel", "label": "MURS", "detail": "Multi-Use Radio Service channel", "source": "47cfr95", "cite": "47 CFR 95.2763"}
+  ]
+}

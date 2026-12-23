@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="kiosk.page_title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/layout.css">
+<link rel="stylesheet" href="/css/cards.css">
+<link rel="stylesheet" href="/plugins/kiosk/kiosk.css">
+<link rel="stylesheet" href="/plugins/kiosk/cards/time/card.css">
+<link rel="stylesheet" href="/plugins/kiosk/cards/network/card.css">
+<link rel="stylesheet" href="/plugins/kiosk/cards/monitor/card.css">
+<link rel="stylesheet" href="/plugins/kiosk/cards/satellites/card.css">
+<link rel="stylesheet" href="/plugins/kiosk/cards/aprs/card.css">
+<link rel="stylesheet" href="/plugins/kiosk/cards/adsb/card.css">
+<link rel="stylesheet" href="/plugins/kiosk/views/traffic/view.css">
+<link rel="stylesheet" href="/plugins/kiosk/views/satellites/view.css">
+<link rel="stylesheet" href="/plugins/kiosk/views/winlink/view.css">
+<link rel="stylesheet" href="/plugins/kiosk/views/weather/view.css">
+<link rel="stylesheet" href="/plugins/kiosk/views/monitor/view.css">
+<link rel="stylesheet" href="/plugins/kiosk/setup.css">
+<script type="module" src="/plugins/kiosk/kiosk.js"></script>
+</head>
+<body class="kiosk">
+<!-- The kiosk (specs/2026-10-23-kiosk-spec.md, D8, D9, D15): seven cards, each
+     its own module in cards/<id>/, MONITOR two slots wide; this page is only the frame.
+     Jenny takes TIME (data-voice-place) while she speaks, the speaker under her. -->
+<div class="k-bar">
+  <span class="k-name" data-text="kiosk.name"></span><span id="k-ver"></span>
+  <span class="k-items" id="k-items"></span>
+  <button type="button" class="k-live" id="k-live" data-text="kiosk.live"></button>
+</div>
+<main class="k-board">
+  <section class="card" data-card="time" data-voice-place></section>
+  <section class="card" data-card="aprs"></section>
+  <section class="card" data-card="monitor"></section>
+  <section class="card" data-card="network"></section>
+  <section class="card" data-card="adsb"></section>
+  <section class="card" data-card="satellites"></section>
+  <section class="card" data-card="weather"></section>
+</main>
+<div class="k-nolink" id="k-nolink" hidden><span data-text="kiosk.nolink"></span> <span id="k-nolink-age"></span></div>
+<div class="k-take" id="k-take" hidden>
+  <div class="card down k-take-card">
+    <div class="top"><span id="k-take-what"></span></div>
+    <div class="k-take-big" id="k-take-left"></div>
+    <div class="row" id="k-take-why"></div>
+    <button type="button" class="sbtn cancel k-take-btn" id="k-take-cancel" data-text="kiosk.cancel"></button>
+  </div>
+</div>
+</body>
+</html>

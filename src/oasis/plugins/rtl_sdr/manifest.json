@@ -1,0 +1,27 @@
+{
+  "id": "rtl_sdr",
+  "kind": "radio",
+  "group": "boards",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.rtl_sdr.install:install",
+  "remove": "oasis.plugins.rtl_sdr.install:remove",
+  "refresh": "oasis.plugins.rtl_sdr.install:refresh",
+  "routes": "oasis.plugins.rtl_sdr.routes:bp",
+  "access": {
+    "POST /api/rtl_sdr/rename": "master"
+  },
+  "apt": [
+    "rtl-sdr"
+  ],
+  "capabilities": [
+    "sdr"
+  ],
+  "helpers": {
+    "rtl-sdr-rename": {
+      "source": "rtl-sdr-rename",
+      "args": "*",
+      "_why": "Writes a new serial into an RTL-SDR's EEPROM (BENCH), the dongle chosen by its USB socket: rtl_eeprom needs the USB device, and another dongle with the same serial is switched off on the bus for the write."
+    }
+  }
+}

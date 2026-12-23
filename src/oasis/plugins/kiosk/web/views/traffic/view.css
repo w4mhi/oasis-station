@@ -1,0 +1,42 @@
+/* TRAFFIC in the display area (view.js): the old kiosk's list, sized by the screen's
+   height (--u: 20 px at 600, 16 px at 480) as it was; TRAFFIC's own pills and badge
+   come from its list.css. */
+@layer plugin {
+  .k-tv { --u: calc(100vh / 30); }
+  .k-area-own .tr-badge, .k-area-own .panel-meta { font-size: calc(.5625 * var(--u)); font-weight: 600; letter-spacing: .12em; }
+  .k-tv .k-head { display: flex; align-items: center; gap: calc(.5 * var(--u)); font-size: calc(.5625 * var(--u)); font-weight: 600;
+    letter-spacing: .12em; color: var(--text-dim); padding-bottom: calc(.3125 * var(--u)); margin-bottom: calc(.125 * var(--u));
+    border-bottom: 1px solid color-mix(in srgb, var(--text-dim) 55%, var(--border)); }
+  .k-tv .k-head :is(.src-pill, .tr-age button, .tr-emerg) { min-height: calc(1.25 * var(--u)); }
+  .k-tv .k-alerts { margin-left: auto; display: flex; align-items: center; gap: calc(.5 * var(--u)); }
+  .k-tv .k-alerts .tr-emerg, .k-tv .k-alerts .src-pill { font-size: calc(.5625 * var(--u)); }
+  .k-tv .k-rows { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }   /* the common scrollbar */
+  /* SPEED as wide as "478 mph ↖ NW" (no degrees); COMMENT takes the rest. */
+  .k-tv .k-row { display: grid; align-items: center; gap: calc(.375 * var(--u));
+    grid-template-columns: calc(5.75 * var(--u)) calc(2 * var(--u)) calc(3.75 * var(--u)) calc(5.75 * var(--u))
+      calc(4.375 * var(--u)) calc(5.25 * var(--u)) calc(3.75 * var(--u)) minmax(0, 1fr);
+    height: calc(1.375 * var(--u)); flex: 0 0 auto; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    font-size: calc(.6875 * var(--u)); white-space: nowrap; }
+  .k-tv .k-row > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .k-tv .k-call { font-weight: 700; }
+  .k-tv .k-call .tr-op { display: none; }
+  .k-tv .k-sym .tr-sym { zoom: .7; }
+  .k-tv .k-ago { color: var(--text-dim); }
+  .k-tv .k-row.fresh .k-ago { color: var(--accent); }
+  .k-tv :is(.k-det, .k-grid) { color: var(--text-dim); }
+  /* The column names, the TRAFFIC panel's, as large as the rows (the maintainer, 2026-10-25). */
+  .k-tv .k-row.k-cols { height: calc(1.375 * var(--u)); font-size: calc(.6875 * var(--u)); font-weight: 600;
+    text-transform: uppercase; color: var(--blue); border-bottom-color: var(--border); }
+  .k-tv .k-cols > span:nth-child(5) { text-align: right; }
+  .k-tv .k-spd .tr-dir { color: var(--text-dim); }
+  .k-tv .k-alt { text-align: right; font-variant-numeric: tabular-nums; }
+  /* 800x480: COMMENT would keep ~4 characters, so it goes; the rows take the cards' size and
+     the columns their widest values (the maintainer, 2026-10-25). */
+  @media (max-height: 520px) {
+    .k-tv .k-row, .k-tv .k-row.k-cols { grid-template-columns: 9ch 5ch 8ch 13ch 10ch 11ch minmax(6ch, 1fr); font-size: var(--k-fs-line); }
+    .k-tv .k-row > :nth-child(8) { display: none; }
+  }
+  /* The map (ADS-B's view): TRAFFIC's map page under the header. */
+  .k-tv .k-map { flex: 1 1 0; min-height: 0; width: 100%; border: 0; border-radius: 4px; }
+  .k-tv [hidden] { display: none; }
+}

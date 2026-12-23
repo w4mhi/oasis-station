@@ -1,0 +1,32 @@
+{
+  "id": "kiosk",
+  "kind": "platform",
+  "group": "screen",
+  "countries": "*",
+  "linux_only": true,
+  "conflicts": [
+    "dashboard"
+  ],
+  "install": "oasis.plugins.kiosk.install:install",
+  "remove": "oasis.plugins.kiosk.install:remove",
+  "refresh": "oasis.plugins.kiosk.install:refresh",
+  "setup": true,
+  "routes": "oasis.plugins.kiosk.routes:bp",
+  "access": {
+    "PUT /api/kiosk/layout": "master",
+    "POST /api/kiosk/screen": "open"
+  },
+  "publishes": {
+    "retained": [
+      "kiosk.layout"
+    ]
+  },
+  "handbook": [
+    {
+      "page": "kiosk.html",
+      "group": "start",
+      "order": 40,
+      "portable": false
+    }
+  ]
+}

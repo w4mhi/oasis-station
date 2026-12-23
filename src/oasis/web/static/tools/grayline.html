@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="tools.grayline.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<style>
+/* Input panel */
+.input-row{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-start;}
+/* Date + Today + Calculate ride one line, grouped under the Date label so they
+   align with the Grid Square input (the grid hint hangs below without dropping
+   this row — the reason align-items is flex-start, not flex-end). */
+.control-row{display:flex;gap:.5rem;align-items:center;}
+input.filled{border-color:var(--green-dim);}
+input.error{border-color:var(--red);}
+
+/* .calc-btn, .today-btn AND .preset-btn WERE ALL .sbtn, rewritten from memory
+   three times on one page: same transparent ground, same 1px --border, same
+   --text-dim, same mono, same --fs-control, differing only in paddings nobody
+   picked on purpose (7px 18px, 7px 12px, 4px 10px against .sbtn's 4px 14px).
+   Calculate is the one that produces the answer this page exists for, so it
+   takes .primary; the other three are routine and take the plain shape.
+   .calc-btn used to be FILLED at rest and fill harder on hover. The house does
+   the opposite -- coloured text and border at rest, the colour filling on hover
+   -- and the reason is in .sbtn.info's comment in css/common.css: a rest state
+   that is already filled has nowhere to go, and on a page of outlined controls
+   it reads as pressed rather than as primary. */
+.preset-row{display:flex;gap:.4rem;align-items:center;margin-top:.6rem;flex-wrap:wrap;}
+.preset-saved{font-size:var(--fs-small);color:var(--accent);display:none;}
+.field-hint{font-size:var(--fs-small);color:var(--text-dim);margin-top:2px;}
+
+/* Results */
+.results{margin-bottom:.9rem;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.6rem;margin-bottom:.9rem;}
+.stat{border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:.7rem .9rem;}
+.stat-label{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:.2rem;}
+.stat-val{font-size:var(--fs-title);font-weight:700;color:var(--accent);}
+.stat-val.amber{color:var(--amber);}
+.stat-sub{font-size:var(--fs-small);color:var(--text-dim);margin-top:.1rem;}
+
+/* Timeline */
+.timeline-panel{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:1rem 1.25rem;margin-bottom:.9rem;}
+.timeline-wrap{position:relative;margin:.5rem 0 .3rem;}
+canvas#timeline{width:100%;border-radius:5px;display:block;}
+.tl-labels{display:flex;justify-content:space-between;font-size:var(--fs-label);color:var(--text-dim);margin-top:.3rem;}
+
+/* Windows table */
+.windows-panel{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:1rem 1.25rem;margin-bottom:.9rem;}
+.win-time{color:var(--accent);font-weight:700;white-space:nowrap;}
+.win-dur{color:var(--amber);}
+.win-bands{color:var(--text);}
+.win-note{color:var(--text-dim);font-size:var(--fs-small);}
+
+/* Propagation panel */
+.prop-panel{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:1rem 1.25rem;margin-bottom:.9rem;}
+.prop-item{padding:.5rem 0;border-bottom:1px solid var(--panel-2);}
+.prop-item:last-child{border-bottom:none;}
+.prop-title{font-size:var(--fs-base);font-weight:700;color:var(--text);margin-bottom:.2rem;}
+.prop-body{font-size:var(--fs-label);color:var(--text-dim);line-height:1.6;}
+.prop-body .hl{color:var(--accent);}
+.prop-body .hl-amber{color:var(--amber);}
+
+/* UTC note */
+.utc-note{font-size:var(--fs-small);color:var(--text-dim);margin-top:.4rem;}
+
+@media print{
+  body{background:#fff;color:#000;}
+  .input-panel{display:none!important;}
+  .stat,.timeline-panel,.windows-panel,.prop-panel{border-color:#ccc;background:#fff;}
+  .stat-val{color:#000;}
+  .win-time{color:#007a50;}
+  .win-dur{color:#7a5a00;}
+}
+</style>
+</head>
+<!-- page-bar, not page-frame: the suite's header bar over the 1280px layout. -->
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js (loaded at the bottom of this file). It resolves the
+         section from location.pathname, so this page declares nothing and
+         cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" data-text="tools.grayline.heading"></h1>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <p class="page-lede" data-text="tools.grayline.lede"></p>
+
+
+<div class="input-panel">
+  <div class="sec-label" data-text="tools.grayline.location_date"></div>
+  <div class="input-row">
+    <div class="field">
+      <label for="gridIn" data-text="tools.grid.grid_square"></label>
+      <input type="text" id="gridIn" data-placeholder="tools.grid.placeholder" maxlength="6">
+      <div class="field-hint" data-text="tools.grayline.grid_hint"></div>
+    </div>
+    <div class="field">
+      <label for="dateIn" data-text="tools.grayline.date"></label>
+      <div class="control-row">
+        <input type="date" id="dateIn">
+        <button class="sbtn nav" id="todayBtn" data-text="tools.grayline.today"></button>
+        <button class="sbtn ok" id="calcBtn" data-text="tools.grayline.calculate"></button>
+      </div>
+    </div>
+  </div>
+  <div class="input-row">
+    <div class="field">
+      <label for="dxGridIn"><span data-text="tools.grayline.dx_grid"></span> <span style="font-weight:400;color:var(--text-dim)" data-text="tools.grayline.optional"></span></label>
+      <input type="text" id="dxGridIn" data-placeholder="tools.grid.placeholder" maxlength="6">
+      <div class="field-hint" data-text="tools.grayline.dx_hint"></div>
+    </div>
+  </div>
+  <div class="preset-row">
+    <button class="sbtn ok" id="savePresetBtn" data-text="tools.grayline.save_mine"></button>
+    <button class="sbtn nav" id="loadPresetBtn" data-text="tools.grayline.load_mine"></button>
+    <span class="preset-saved" id="presetSaved" data-text="tools.grid.saved"></span>
+  </div>
+</div>
+
+<div id="output"><div class="empty" data-text="tools.grayline.empty"></div></div>
+
+</div>
+<script type="module" src="grayline.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dashboard · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>The dashboard</h1>
+  <p class="lede">The frame around every screen: the tiles along the top, the rail down the left, and the panel you chose between them.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>The dashboard keeps the station in view whatever you are doing. The tiles along the top say, at a glance, whether the
+    time, the GPS, the computer and every service are well; the rail opens the screens. A tile that turns amber or red is
+    the first sign something needs you.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-dash">
+    <div class="frame">
+      <img src="img/dashboard-main.jpg" alt="The dashboard: the tiles along the top, the rail at the left, DIAG open" data-taken="2.319.7" data-screen="web/index.html">
+      <a class="mk" data-n="1" href="#d1" style="left:19.6%;top:21.8%">1</a>
+      <a class="mk" data-n="2" href="#d2" style="left:13.2%;top:2%">2</a>
+      <a class="mk" data-n="3" href="#d3" style="left:93%;top:4.5%">3</a>
+      <a class="mk" data-n="4" href="#d4" style="left:98.2%;top:4.5%">4</a>
+      <a class="mk" data-n="5" href="#d5" style="left:3%;top:10.5%">5</a>
+      <a class="mk" data-n="6" href="#d6" style="left:14%;top:27.4%">6</a>
+      <a class="mk" data-n="7" href="#d7" style="left:31%;top:7.5%">7</a>
+      <a class="mk" data-n="8" href="#d8" style="left:41.8%;top:7.5%">8</a>
+      <a class="mk" data-n="9" href="#d9" style="left:52.6%;top:7.5%">9</a>
+      <a class="mk" data-n="10" href="#d10" style="left:63.8%;top:7.5%">10</a>
+      <a class="mk" data-n="11" href="#d11" style="left:74.5%;top:7.5%">11</a>
+      <a class="mk" data-n="12" href="#d12" style="left:85.5%;top:7.5%">12</a>
+      <a class="mk" data-n="13" href="#d13" style="left:96.3%;top:7.5%">13</a>
+      <a class="mk" data-n="14" href="#d14" style="left:26.5%;top:24.5%">14</a>
+      <a class="mk" data-n="15" href="#d15" style="left:1.3%;top:34%">15</a>
+      <a class="mk" data-n="16" href="#d16" style="left:3.4%;top:46.6%">16</a>
+      <a class="mk" data-n="17" href="#d17" style="left:1.3%;top:62%">17</a>
+      <a class="mk" data-n="18" href="#d18" style="left:1.3%;top:94%">18</a>
+      <a class="mk" data-n="19" href="#d19" style="left:45%;top:62%">19</a>
+    </div>
+    <figcaption>The dashboard with DIAG open. <a href="img/dashboard-main.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-dash">
+    <li data-n="1" id="d1"><span class="num">1</span><span>The speaker, the square in the clock's bottom-right corner: whether this screen speaks the station's announcements aloud. Each screen chooses for itself.</span></li>
+    <li data-n="2" id="d2"><span class="num">2</span><span><b>OASIS</b> and its version. Click the name to reload the dashboard. When the station is upgraded while the page is open, <b class="ui warn">NEW VERSION …</b> with <b class="ui" data-key="version.reload">RELOAD</b> shows beside it.</span></li>
+    <li data-n="3" id="d3"><span class="num">3</span><span><b class="ui info" data-key="page.help">HELP</b>: this page. Each panel's bar has its own.</span></li>
+    <li data-n="4" id="d4"><span class="num">4</span><span>Closes the page. On the station's own screen, the browser closes and the desktop shows.</span></li>
+    <li data-n="5" id="d5"><span class="num">5</span><span><b class="ui" data-key="layout.clock">TIME</b>: UTC at the top right, local time large, with its time zone and the date. Click either time to change its colour.</span></li>
+    <li data-n="6" id="d6"><span class="num">6</span><span>The station's callsign and grid. Click to change them.</span></li>
+    <li data-n="7" id="d7"><span class="num">7</span><span><b>GPS</b>: the fix (<b class="ui ok" data-key="layout.gps.fix.3d">3D FIX</b>, <b class="ui" data-key="layout.gps.fix.2d">2D FIX</b>, <b class="ui" data-key="layout.gps.fix.none">NO FIX</b>), satellites used of those seen, which receiver, how the clock is kept (<b class="ui" data-key="layout.gps.sync.pps">PPS SYNC</b>, <b class="ui" data-key="layout.gps.sync.gps">GPS SYNC</b>, <b class="ui" data-key="layout.gps.sync.ntp">NTP SYNC</b>…) and the grid the GPS puts you in.</span></li>
+    <li data-n="8" id="d8"><span class="num">8</span><span><b>CPU</b>: load, temperature and memory, in lamps; the power line reads <b class="ui ok" data-key="layout.cpu.power.ok">OK</b> unless the board was short of power or slowed itself down. Click for the busiest programs.</span></li>
+    <li data-n="9" id="d9"><span class="num">9</span><span><b class="ui" data-key="layout.core">CORE</b>: the station's own programs, how many are up, and how long since the computer started. The unit word (<b>IMPERIAL</b> or <b>METRIC</b>) switches every distance and temperature.</span></li>
+    <li data-n="10" id="d10"><span class="num">10</span><span><b class="ui" data-key="layout.assign.short">HW ASSIGN</b>: how many installed services have their device, a lamp each, and what is missing. <b class="ui info" data-key="layout.assign.station">STATION</b> opens <a href="station.html">STATION</a> to connect it.</span></li>
+    <li data-n="11" id="d11"><span class="num">11</span><span><b class="ui" data-key="layout.network">Network</b>: the Wi-Fi and its strength, the station's address and its name. While the station runs its own Wi-Fi, the tile turns blue: see <a href="wifi-offline.html">Wi-Fi and offline access</a>.</span></li>
+    <li data-n="12" id="d12"><span class="num">12</span><span><b class="ui" data-key="layout.health">System Health</b>: <b class="ui ok" data-key="safety.ok">Fully operational</b>, or what is past its limit, and what the safety service watches (the battery too, when there is one). See <a href="safety-battery.html">Safety and the battery</a>.</span></li>
+    <li data-n="13" id="d13"><span class="num">13</span><span><b class="ui" data-key="layout.data">DATA</b>: the station's databases (the FCC's callsigns, Winlink's gateways, the satellites' orbits…), how many are up to date. Open it to <b class="ui ok" data-key="layout.data.update">UPDATE</b> one while the station has internet (the station PIN).</span></li>
+    <li data-n="14" id="d14"><span class="num">14</span><span>One tile per service: its state, a line of what it does, and its buttons. <b class="ui bad" data-key="layout.service.stop">STOP</b> asks twice (<b class="ui" data-key="layout.service.stop_confirm">CONFIRM</b>); <b class="ui ok" data-key="layout.service.start">START</b> starts it; <b class="ui info" data-key="layout.service.open">OPEN</b> goes to its screen.</span></li>
+    <li data-n="15" id="d15"><span class="num">15</span><span>The rail: <b class="ui" data-key="layout.group.air">ON AIR</b>, <b class="ui" data-key="layout.group.messages">MESSAGES</b>, <b class="ui" data-key="layout.group.maps">MAPS</b> and <b class="ui" data-key="layout.group.sysop">Sysop</b>. Press one and its screens open in a list over the panel; pick one.</span></li>
+    <li data-n="16" id="d16"><span class="num">16</span><span>A mark on a group: something in it wants a look. On Sysop, SYSLOG has warnings or errors this screen has not shown yet; on MESSAGES, new mail; on MAPS, a satellite up or about to rise. Hover it to read what.</span></li>
+    <li data-n="17" id="d17"><span class="num">17</span><span>The pages: <b class="ui" data-key="layout.nav.forms">Forms</b>, <b class="ui" data-key="layout.nav.procedure">Procedures</b>, <b class="ui" data-key="layout.nav.lookup">Lookup</b>, <b class="ui" data-key="layout.nav.library">Library</b> and <b class="ui" data-key="layout.nav.tools">Tools</b>. Each opens in its own tab.</span></li>
+    <li data-n="18" id="d18"><span class="num">18</span><span><b class="ui" data-key="layout.nav.all">ALL</b>: every page at a glance. Press <code>G</code> anywhere, then a page's key, to open it without the mouse.</span></li>
+    <li data-n="19" id="d19"><span class="num">19</span><span>The panel you chose. Its bar starts with its name over its state; see <a href="reading.html#bar">A panel's bar</a>.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <p>A tile takes one colour: green when well, amber for a warning, red for an error, dim and dashed when there is nothing
+    to show (not installed, no device). A service tile with a screen of its own is blue when it runs.</p>
+  <table class="words">
+    <tr><td>An amber strip across the top</td><td>Safety counts down: <b class="ui warn">every service stops in … s</b>, with <b class="ui bad" data-key="safety.cancel">CANCEL</b>. Anyone may press it. See <a href="safety-battery.html">Safety and the battery</a>.</td></tr>
+  </table>
+  <p>The words every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-tile">See more of a tile</h3>
+  <ol class="steps">
+    <li>Click the tile's face.
+      <span class="see">the rest of what it holds, in a box under it.</span></li>
+    <li>Click it again, press Escape or click elsewhere to close it.</li>
+  </ol>
+  <h3 id="howto-callsign">Change the callsign or the grid</h3>
+  <ol class="steps">
+    <li>Click the callsign under the clock, type, and save. It needs the station PIN.
+      <span class="see">the new callsign and grid under the clock, on every screen.</span></li>
+  </ol>
+  <h3 id="howto-stop">Stop or start a service</h3>
+  <ol class="steps">
+    <li>On its tile press <b class="ui bad" data-key="layout.service.stop">STOP</b>, then <b class="ui" data-key="layout.service.stop_confirm">CONFIRM</b> within 4 seconds.
+      <span class="see">the tile without colour, and a SYSLOG line naming who stopped it.</span></li>
+    <li>It stays stopped, even after a reboot, until someone presses <b class="ui ok" data-key="layout.service.start">START</b>. Both need an approved device or the station's own screen.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">The panel bar reads RECONNECTING or OFFLINE</div>
+    <p>The screen lost the station: the network, or the station is restarting. It comes back by itself; until then nothing shown is current.</p></div>
+  <div class="trouble"><div class="sym">A service tile is red</div>
+    <p>Open <a href="syslog.html">SYSLOG</a> for what happened, then <a href="diag.html">DIAG</a> for what holds it.</p></div>
+  <div class="trouble"><div class="sym">The time is wrong</div>
+    <p>With no GPS fix and no internet, the clock runs on its own. Look at the GPS tile's clock line, and at the GPS's antenna.</p></div>
+
+  <h2 id="know"><span class="n">6</span>Good to know</h2>
+  <ul>
+    <li>Every tile is drawn, even for what is not installed, dimmed: the station shows what it could do.</li>
+    <li>The tiles update by themselves; nothing on the dashboard needs a reload.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

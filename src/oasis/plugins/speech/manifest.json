@@ -1,0 +1,134 @@
+{
+  "id": "speech",
+  "kind": "platform",
+  "group": "services",
+  "countries": "*",
+  "linux_only": true,
+  "arches": [
+    "arm64",
+    "amd64"
+  ],
+  "install": "oasis.plugins.speech.install:install",
+  "remove": "oasis.plugins.speech.install:remove",
+  "routes": "oasis.plugins.speech.routes:bp",
+  "access": {
+    "PUT /api/speech/settings": "master"
+  },
+  "setup": true,
+  "capabilities": [
+    "speech"
+  ],
+  "apt": [
+    "python3-numpy",
+    "python3-pathvalidate"
+  ],
+  "downloads": {
+    "onnxruntime": {
+      "version": "1.22.1",
+      "files": {
+        "arm64": {
+          "url": "https://files.pythonhosted.org/packages/d2/a6/444291524cb52875b5de980a6e918072514df63a57a7120bf9dfae3aeed1/onnxruntime-1.22.1-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "460487d83b7056ba98f1f7bac80287224c31d8149b15712b0d6f5078fcc33d0f"
+        },
+        "amd64": {
+          "url": "https://files.pythonhosted.org/packages/87/9d/45a995437879c18beff26eacc2322f4227224d04c6ac3254dce2e8950190/onnxruntime-1.22.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "b0c37070268ba4e02a1a9d28560cd00cd1e94f0d4f275cbef283854f861a65fa"
+        }
+      }
+    },
+    "piper-tts": {
+      "version": "1.6.0",
+      "files": {
+        "arm64": {
+          "url": "https://files.pythonhosted.org/packages/87/c7/0839e798a8577e539105e74834165ea43c3898d0889dfd98b2037e28dd1a/piper_tts-1.6.0-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "f42386c8674959f5f1cc396d54f9b4e417d1956cc87ab1daa7728f43ff1f5fa1"
+        },
+        "amd64": {
+          "url": "https://files.pythonhosted.org/packages/60/45/e4393b88d31672993c9b916c6847593f63c1fbf7db323f2446e4192182e9/piper_tts-1.6.0-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "3120d5cc45e07fb99bdede8feef85116fd45bf488aa1d89c7b1aefb657d38683"
+        }
+      }
+    },
+    "jenny-model": {
+      "version": "piper-voices c10ece1a",
+      "files": {
+        "arm64": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_GB/jenny_dioco/medium/en_GB-jenny_dioco-medium.onnx",
+          "sha256": "469c630d209e139dd392a66bf4abde4ab86390a0269c1e47b4e5d7ce81526b01"
+        },
+        "amd64": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_GB/jenny_dioco/medium/en_GB-jenny_dioco-medium.onnx",
+          "sha256": "469c630d209e139dd392a66bf4abde4ab86390a0269c1e47b4e5d7ce81526b01"
+        }
+      }
+    },
+    "jenny-config": {
+      "version": "piper-voices c10ece1a",
+      "files": {
+        "arm64": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_GB/jenny_dioco/medium/en_GB-jenny_dioco-medium.onnx.json",
+          "sha256": "a9a7a93a317c9a3cb6563e37eb057df9ef09c06188a8a4341b0fcb58cba54dd4"
+        },
+        "amd64": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/en/en_GB/jenny_dioco/medium/en_GB-jenny_dioco-medium.onnx.json",
+          "sha256": "a9a7a93a317c9a3cb6563e37eb057df9ef09c06188a8a4341b0fcb58cba54dd4"
+        }
+      }
+    },
+    "mihai-model": {
+      "version": "piper-voices c10ece1a",
+      "files": {
+        "arm64": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/ro/ro_RO/mihai/medium/ro_RO-mihai-medium.onnx",
+          "sha256": "e0608bbbd53c80267c09ece681b09f5199f54e792356684c8073738e5f15d29f"
+        },
+        "amd64": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/ro/ro_RO/mihai/medium/ro_RO-mihai-medium.onnx",
+          "sha256": "e0608bbbd53c80267c09ece681b09f5199f54e792356684c8073738e5f15d29f"
+        }
+      }
+    },
+    "mihai-config": {
+      "version": "piper-voices c10ece1a",
+      "files": {
+        "arm64": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/ro/ro_RO/mihai/medium/ro_RO-mihai-medium.onnx.json",
+          "sha256": "8cc0c9f077dc0cec3c25a6a055ec8046db8e40a2510591582f2c9c869f4bc47e"
+        },
+        "amd64": {
+          "url": "https://huggingface.co/rhasspy/piper-voices/resolve/c10ece1aade47bb51c153c893d14e5bf8e5b7117/ro/ro_RO/mihai/medium/ro_RO-mihai-medium.onnx.json",
+          "sha256": "8cc0c9f077dc0cec3c25a6a055ec8046db8e40a2510591582f2c9c869f4bc47e"
+        }
+      }
+    }
+  },
+  "masthead": [
+    {
+      "module": "/plugins/speech/sound.js",
+      "css": "/plugins/speech/sound.css",
+      "slot": "clock"
+    }
+  ],
+  "speaks": [
+    {
+      "kind": "bell",
+      "module": "/plugins/speech/bell.js"
+    }
+  ],
+  "suites": [
+    "trixie"
+  ],
+  "voices": [
+    {
+      "id": "en_GB-jenny_dioco-medium",
+      "model": "jenny-model",
+      "config": "jenny-config"
+    },
+    {
+      "id": "ro_RO-mihai-medium",
+      "model": "mihai-model",
+      "config": "mihai-config"
+    }
+  ],
+  "storage": [{"id": "cache", "path": "speech/cache", "budget_bytes": 52428800}]
+}

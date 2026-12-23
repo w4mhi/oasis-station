@@ -1,0 +1,12 @@
+/* The US pack's section of the Setup page. */
+@layer plugin {
+  .us-note { color: var(--text-dim); font-size: var(--fs-small); margin-bottom: .6rem; }
+  .us-row { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+  .us-label { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .08em; color: var(--blue); }
+  .us-val { font-family: var(--mono); }
+  .us-val.stale { color: var(--amber); }
+  .us-val.none { color: var(--text-dim); }
+  .us-row + .us-msg + .us-row { margin-top: .9rem; }
+  .us-msg { font-size: var(--fs-small); color: var(--text-dim); margin-top: .5rem; }
+  .us-msg.err { color: var(--red); }
+}

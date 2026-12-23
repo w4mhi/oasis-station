@@ -1,0 +1,37 @@
+{
+  "id": "draws",
+  "kind": "radio",
+  "group": "boards",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.draws.install:install",
+  "remove": "oasis.plugins.draws.install:remove",
+  "apt": [
+    "alsa-utils"
+  ],
+  "refresh": "oasis.plugins.draws.install:refresh",
+  "capabilities": [
+    "draws"
+  ],
+  "conflicts": [
+    "drapi",
+    "l76x",
+    "ep0152"
+  ],
+  "reboot": true,
+  "gpio": [
+    2,
+    3,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    18,
+    19,
+    20,
+    21,
+    23
+  ]
+}

@@ -1,0 +1,46 @@
+<!-- SYSLOG: what happened to the station, newest first, in the consoles' look.
+     EVENTS is what happened out there (off-air alerts); this is devices,
+     services, the state service. At the right, DIAG's reading of what the
+     chosen event is about, as it is now; with none chosen, the station. -->
+<div class="panel-hdr sl-head con-head">
+  <div class="con-bar">
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="layout.panel.syslog"></div>
+      <!-- The stream can fail: the badge says so, so an empty table is never
+           mistaken for a quiet station. -->
+      <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box" id="sl-badge"></span></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="syslog.cell.level"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="src-pills" id="sl-levels"></span></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="syslog.cell.from"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="seg con-seg" id="sl-pills"></span></div>
+    </div>
+    <div class="con-cell con-grow">
+      <div class="con-cell-l" data-text="syslog.cell.events"></div>
+      <div class="con-cell-v con-cell-ctl"><span id="sl-count">&mdash;</span><small id="sl-only"></small></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="syslog.cell.since"></div>
+      <div class="con-cell-v con-cell-ctl" id="sl-since">&mdash;</div>
+    </div>
+  </div>
+</div>
+<div class="sl-con">
+  <section class="con-card sl-list">
+    <div class="panel-table">
+      <table>
+        <thead><tr><th data-text="syslog.col.time"></th><th data-text="syslog.col.level"></th><th data-text="syslog.col.topic"></th>
+                   <th data-text="syslog.col.source"></th><th data-text="syslog.col.what"></th></tr></thead>
+        <tbody id="sl-tbody"><tr><td colspan="5" class="sl-empty" data-text="syslog.empty"></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="con-card sl-dx">
+    <div class="con-card-h sl-dx-h"><b data-text="layout.panel.diag"></b><span id="sl-dx-sub"></span><span class="sl-sp"></span><span id="sl-dx-when"></span></div>
+    <div class="sl-scroll" id="sl-dx"></div>
+    <div class="sl-act" id="sl-act" hidden></div>
+  </section>
+</div>

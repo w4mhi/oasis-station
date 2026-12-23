@@ -1,0 +1,167 @@
+/* RADIO (the cat plugin): the station's radios, technical. Station tokens and con-* parts
+   only; this sheet adds what is RADIO's own. The look is the mock-up's of 2026-10-18. */
+@layer plugin {
+  #radio-panel .rd-bar .con-cell-v small { color: var(--text-dim); font-size: var(--fs-small); margin-left: .5em; font-weight: 400; }
+  #radio-panel .rd-bar .rd-pre { margin: 0 .5em 0 0; }
+  #radio-panel .rd-body { flex: 1 1 auto; min-height: 0; display: flex; padding: .4rem; background: var(--bg); }
+  #radio-panel .rd-main { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: .4rem; }
+  #radio-panel .rd-row { display: flex; gap: .4rem; min-height: 0; }
+  #radio-panel .rd-col { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+  #radio-panel .rd-grow { flex: 1 1 0; min-width: 0; }
+  #radio-panel .con-card-h { min-height: 1.5rem; gap: .2rem .6rem; padding: .1rem .6rem; }
+  #radio-panel .rd-sp { flex: 1 1 0; }
+  #radio-panel .rd-hint { font-size: var(--fs-micro); color: var(--text-dim); letter-spacing: .06em; }
+  #radio-panel .rd-read { font-size: var(--fs-small); color: var(--text); font-variant-numeric: tabular-nums; }
+  #radio-panel .rd-dim, #radio-panel .rd-dash { color: var(--text-dim); }
+  #radio-panel .rd-dash { opacity: .6; font-size: var(--fs-small); }
+  #radio-panel .rd-b { padding: .5rem .6rem; display: flex; flex-direction: column; gap: .45rem; min-height: 0; }
+  #radio-panel .rd-lbl { font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim); text-transform: uppercase; }
+  #radio-panel .rd-line { display: flex; align-items: center; gap: .5rem; }
+  #radio-panel .rd-grp { display: flex; flex-direction: column; gap: .3rem; }
+  #radio-panel .rd-none { margin: 0; padding: .6rem; color: var(--text-dim); font-size: var(--fs-small); }
+  #radio-panel .rd-none[hidden] { display: none; }
+  /* RADIO SETUP (setup.js): labels left, fields right, in the station's settings drawer. */
+  #radio-panel .rd-setup-grid { display: grid; grid-template-columns: 7rem 1fr; gap: .4rem .7rem; align-items: center; }
+  #radio-panel .rd-setup-extra { grid-column: 1 / -1; }
+  #radio-panel .rd-setup-extra[hidden], #radio-panel #rd-setup-form[hidden] { display: none; }
+  #radio-panel #rd-setup-rig { height: auto; }
+  #radio-panel #rd-setup .con-facts { margin-bottom: .6rem; }
+  #radio-panel #rd-setup .rd-line { margin-bottom: .6rem; }
+  #radio-panel #rd-setup-ptt [hidden] { display: none; }
+  #radio-panel .rd-mine-row { padding: .3rem 0; border-bottom: 1px solid var(--border); }
+  #radio-panel .rd-mine-row:last-child { border-bottom: 0; }
+  #radio-panel .rd-mine-row.on b { color: var(--blue); }       /* the radio the form holds */
+
+  /* The boxes keep the width of their longest word, so the bar never moves. */
+  #radio-panel .rd-state { box-sizing: content-box; width: 11ch; text-align: center; }
+  #radio-panel .rd-holder { box-sizing: content-box; width: 12ch; text-align: center; }
+  #radio-panel .rd-holder.rd-opens { cursor: pointer; }
+  #radio-panel .rd-holder.rd-opens:hover, #radio-panel .rd-holder.rd-opens:focus-visible { text-decoration: underline; }
+  #radio-panel .rd-calls { position: absolute; z-index: 20; margin-top: 0.3rem; padding: 0.5rem; min-width: 16rem;
+    display: flex; flex-direction: column; gap: 0.35rem; background: var(--panel); border: 1px solid var(--border); }
+  #radio-panel .rd-calls[hidden] { display: none; }                  /* display: flex alone outranks hidden */
+  #radio-panel .rd-calls-list { display: flex; flex-direction: column; gap: 0.35rem; }
+  #radio-panel .rd-calls-hint { color: var(--text-dim); font-size: var(--fs-micro); }
+  #radio-panel .rd-ptt { min-width: 2.4em; text-align: center; }
+  #radio-panel .rd-gps { box-sizing: content-box; width: 11ch; text-align: center; }
+
+  /* One strip per radio. */
+  #radio-panel .rd-strips { flex: none; }
+  #radio-panel .rd-strips:empty { display: none; }
+  #radio-panel .rd-strip { flex: 1 1 0; min-width: 0; font: inherit; color: var(--text); text-align: left; cursor: pointer;
+    display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; gap: .15rem .9rem; align-items: center;
+    padding: .4rem .7rem; background: var(--panel); }
+  #radio-panel .rd-strip.on { box-shadow: inset 0 -2px 0 var(--blue); background: color-mix(in srgb, var(--blue) 8%, var(--panel)); }
+  #radio-panel .rd-strip:hover { background: var(--panel-2); }
+  #radio-panel .rd-strip.gone { opacity: 0.45; background: none; }      /* NO DEVICE: not chosen, only disconnected */
+  #radio-panel .rd-offer { display: flex; align-items: center; gap: .6rem; padding: .35rem .7rem; font-size: var(--fs-small); }
+  #radio-panel .rd-offer[hidden] { display: none; }
+  #radio-panel .rd-st-l { display: flex; flex-direction: column; gap: .1rem; grid-row: 1 / 3; }
+  #radio-panel .rd-st-l b { font-size: var(--fs-small); letter-spacing: .08em; }
+  #radio-panel .rd-st-f { font-size: var(--fs-3, 1.15rem); font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+  #radio-panel .rd-st-f .u { font-size: var(--fs-micro); color: var(--text-dim); font-weight: 400; letter-spacing: .08em; }
+  #radio-panel .rd-st-f .rd-dim { font-size: var(--fs-micro); letter-spacing: .1em; font-weight: 400; }
+  #radio-panel .rd-st-r { display: flex; gap: .35rem; justify-content: flex-end; }
+  #radio-panel .rd-st-h { grid-column: 2 / 4; text-align: right; }
+
+  /* The layout (the maintainer, 2026-10-31), top to bottom: TUNE (32 %, as MONITOR's), REPEATER, MODE,
+     FILTERS and a free card; the main area (free for now, it takes the spare height);
+     TRANSMIT, WHO HOLDS IT, SERVICES and CAT over the controls' four columns; the free cards are placeholders; the controls two by two, at MONITOR's
+     widths: its control columns share alike (1fr), AUDIO 28 rem. */
+  #radio-panel .rd-top, #radio-panel .rd-info, #radio-panel .rd-low { flex: none; }
+  #radio-panel .rd-mid { flex: 1 1 0; min-height: 0; }
+  #radio-panel .rd-top > .rd-tune { flex: 0 0 32%; min-width: 0; }
+  #radio-panel .rd-top > .rd-mode, #radio-panel .rd-top > .rd-filters { flex: 0 0 150px; }
+  #radio-panel .rd-top > .rd-repeater { flex: 0 0 160px; }
+  #radio-panel .rd-top .rd-repeater .rd-b { gap: .3rem; }
+  #radio-panel .rd-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 28rem; gap: .4rem; min-height: 0; }
+  #radio-panel .rd-grid > .con-card, #radio-panel .rd-grid > .rd-col { min-width: 0; }
+  /* The controls, every card one height (common.css --con-ctl-h, MONITOR's too): the stacks share the
+     grid's rows (display: contents); every card's lamps one height (--con-lamp-h), SIGNAL's and AUDIO's over their line. */
+  #radio-panel .rd-low { grid-template-rows: var(--con-ctl-h) var(--con-ctl-h); grid-auto-flow: column; }
+  #radio-panel .rd-low > .rd-col { display: contents; }
+  #radio-panel .rd-low .con-card { min-width: 0; }
+  #radio-panel .rd-low .con-card > .rd-b { flex: 1 1 auto; justify-content: space-between; }
+  #radio-panel .rd-low .rd-lamps, #radio-panel .rd-low .rd-lamps.rd-tall { flex-shrink: 0; height: var(--con-lamp-h); }   /* every control card's lamps one height (common.css), over rd-tall; a knob's still grow wide */
+  /* TRANSMIT over SIGNAL, at its width: its four meters 2 x 2. */
+  #radio-panel #rd-transmit .rd-tx { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem 1rem; }
+
+  /* TUNE: the digits are the only large thing. */
+  #radio-panel .rd-freq { display: flex; align-items: center; justify-content: center; user-select: none;
+    font-size: clamp(2.2rem, 3.1vw, var(--fs-7)); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); }
+  #radio-panel .rd-freq .d { position: relative; cursor: ns-resize; padding: .26em .03em; border-radius: 4px; }
+  #radio-panel .rd-freq .d::before, #radio-panel .rd-freq .d::after { position: absolute; left: 0; right: 0; text-align: center;
+    font-size: .22em; opacity: 0; color: var(--text-dim); }
+  #radio-panel .rd-freq .d::before { content: "\25B2"; top: .2em; }
+  #radio-panel .rd-freq .d::after { content: "\25BC"; bottom: .2em; }
+  #radio-panel .rd-freq .d:hover { background: var(--panel-2); }
+  #radio-panel .rd-freq .d:hover::before, #radio-panel .rd-freq .d:hover::after { opacity: 1; }
+  #radio-panel .rd-freq .d.last { color: var(--accent); }
+  #radio-panel .rd-freq .d.lead { color: var(--text-dim); opacity: .35; }
+  #radio-panel .rd-freq .pt { color: var(--text-dim); }
+  #radio-panel .rd-freq .u { font-size: var(--fs-small); color: var(--text-dim); margin-left: .5rem; letter-spacing: .1em; }
+  #radio-panel .rd-tape { position: relative; height: 54px; cursor: ew-resize; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg); overflow: hidden; touch-action: none; }
+  #radio-panel .rd-tape canvas { display: block; width: 100%; height: 100%; }
+  #radio-panel .rd-scale { display: flex; justify-content: space-between; font-size: var(--fs-micro); color: var(--text-dim);
+    font-variant-numeric: tabular-nums; }
+
+  /* Lamps: every meter. */
+  #radio-panel .rd-lamps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 16px; }
+  #radio-panel .rd-lamps i { background: var(--panel-2); border-radius: 1px; min-width: 4px; }
+  #radio-panel .rd-lamps i.on.g { background: var(--green); }
+  #radio-panel .rd-lamps i.on.a { background: var(--amber); }
+  #radio-panel .rd-lamps i.on.r { background: var(--red); }
+  #radio-panel .rd-lamps i.on.b { background: var(--blue); }
+  #radio-panel .rd-lamps i.pk { outline: 1px solid var(--text); outline-offset: -1px; }
+  #radio-panel .rd-lamps i.mk { background: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+  #radio-panel .rd-lamps.rd-tall { height: 26px; }
+  #radio-panel .rd-knob { display: flex; align-items: center; gap: .4rem; }
+  #radio-panel .rd-knob .rd-lamps { flex: 1 1 auto; }
+  #radio-panel .rd-knob .rd-read { min-width: 4.2em; text-align: right; }
+  #radio-panel .rd-knob .rd-read.rd-grow { text-align: center; }
+  #radio-panel .nudge { width: 1.6rem; height: 1.4rem; font-size: var(--fs-small); color: var(--blue); border-color: var(--blue); border-radius: 3px; }
+  #radio-panel .nudge:hover:not(:disabled) { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue); border-color: var(--blue); }
+  #radio-panel .nudge:disabled { color: var(--text-dim); border-color: var(--border); opacity: .4; }
+
+  /* The choices: MODE in two columns, FILTERS stacked, equal parts elsewhere. */
+  #radio-panel .rd-cols2 { display: inline-grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  #radio-panel .rd-cols2 button { border-top: 1px solid var(--blue); }
+  #radio-panel .rd-cols2 button:nth-child(-n+2) { border-top: 0; }
+  #radio-panel .rd-cols2 button:nth-child(odd) { border-left: 0; }
+  #radio-panel .rd-stack { display: flex; flex-direction: column; width: 100%; }
+  #radio-panel .rd-stack button { border-left: 0; border-top: 1px solid var(--blue); text-align: left; padding: .18rem .45rem; text-transform: none; }
+  #radio-panel .rd-stack button:first-child { border-top: 0; }
+  #radio-panel .rd-eq { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; }
+  #radio-panel .rd-eq button { padding-left: 0; padding-right: 0; text-align: center; }
+  #radio-panel .rd-eq.rd-pm { grid-auto-flow: row; grid-template-columns: 1fr 1.6rem 1.6rem; }
+  #radio-panel .con-seg button:disabled { color: var(--text-dim); opacity: .35; cursor: default; background: none; }
+
+  /* What a radio lacks: there, dimmed, never hidden; the title too. */
+  #radio-panel .rd-off > .con-card-h b, #radio-panel .rd-off .rd-lbl, #radio-panel .rd-off .rd-read { color: var(--text-dim); }
+  #radio-panel .rd-off .rd-lamps { opacity: .35; }
+  #radio-panel .rd-off .rd-freq .d { color: var(--text-dim); cursor: default; }
+  #radio-panel .rd-off .rd-freq .d::before, #radio-panel .rd-off .rd-freq .d::after { display: none; }
+  #radio-panel .rd-off .rd-freq .d:hover { background: none; }
+  #radio-panel .rd-off .con-seg, #radio-panel .rd-off .con-seg button { border-color: var(--border); }
+  #radio-panel .rd-set { color: var(--blue); letter-spacing: .1em; }
+  #radio-panel .rd-mute .rd-ctl { opacity: .55; }
+
+  /* Held: only what the holder holds is dimmed. */
+  #radio-panel .rd-locked .rd-ctl { opacity: .4; pointer-events: none; }
+  #radio-panel .rd-lock-word { color: var(--amber); }
+
+  /* TRANSMIT: its meters dim while receiving; who keyed it in red. */
+  #radio-panel .rd-tx.idle .rd-lamps { opacity: .35; }
+  #radio-panel .rd-keyed { color: var(--red); letter-spacing: .1em; }
+
+  /* SERVICES, WHO HOLDS IT, CAT. */
+  #radio-panel .rd-ports { display: flex; flex-direction: column; gap: .35rem; }
+  #radio-panel .rd-port { display: grid; grid-template-columns: 5rem 1fr; align-items: baseline; gap: .6rem; font-size: var(--fs-small); }
+  #radio-panel .rd-svcs { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; }
+  #radio-panel .rd-svc { display: inline-flex; gap: .5rem; align-items: baseline; }
+  #radio-panel .rd-end { border-top: 1px solid var(--border); padding-top: .4rem; }
+
+  /* The side column is common.css's con-side (MONITOR's look); here only RADIO's own. */
+  #radio-panel .con-mem-it .con-mem-end .m { text-align: right; }
+}

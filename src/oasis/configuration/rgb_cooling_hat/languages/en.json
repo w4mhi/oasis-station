@@ -1,0 +1,19 @@
+{
+  "error.rgb_cooling_hat.bad_setting": "Not saved: {field_text}",
+  "rgb_cooling_hat.error.fan_off": "the fan's off temperature must be below its on temperature, from 35 °C.",
+  "rgb_cooling_hat.error.fan_on": "the fan's on temperature is 35 to 85 °C.",
+  "rgb_cooling_hat.error.leds": "choose what the LEDs show from the list.",
+  "rgb_cooling_hat.error.settings": "the settings must be a set of fields.",
+  "rgb_cooling_hat.handbook.rgb-cooling-hat": "RGB Cooling HAT",
+  "rgb_cooling_hat.setup.fan_off": "Fan off at (°C)",
+  "rgb_cooling_hat.setup.fan_on": "Fan on at (°C)",
+  "rgb_cooling_hat.setup.leds": "LEDs",
+  "rgb_cooling_hat.setup.leds.fan": "Amber while the fan runs",
+  "rgb_cooling_hat.setup.leds.off": "Off",
+  "rgb_cooling_hat.setup.leds.thermal": "By temperature: blue, amber, red",
+  "rgb_cooling_hat.setup.note": "The fan is on or off (no speed): on from the first temperature, off again at the second, so it does not chatter. The small screen shows CPU, temperature and RAM, then the station's address. A change applies within seconds.",
+  "rgb_cooling_hat.setup.save": "SAVE",
+  "rgb_cooling_hat.setup.saved": "Saved: the HAT follows it within seconds.",
+  "rgb_cooling_hat.summary": "The Yahboom RGB Cooling HAT on the I²C bus: its fan on and off by the CPU's temperature, its three LEDs, and its small screen showing CPU, temperature, RAM and the station's address. Turns I²C on (a reboot if it was off) and replaces old oasis's fan daemon if one is still running.",
+  "rgb_cooling_hat.title": "RGB Cooling HAT"
+}

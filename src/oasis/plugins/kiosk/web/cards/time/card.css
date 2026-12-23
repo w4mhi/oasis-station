@@ -1,0 +1,29 @@
+/* Card 1's own parts: the clocks over the GPS card (kiosk.css .stack). */
+@layer plugin {
+  /* The clocks scale with the card (800 x 480: about the mock-up's; the 10" larger), capped by
+     its height: a wider card (a 3-column board, core/layout.js) must not push the callsign out. */
+  .stack > .clk { flex: 2 1 0; position: relative; container-type: size; cursor: pointer; justify-content: flex-start; }   /* two thirds: the GPS card in line with card 2's last */
+  .clk .ttl { font-size: var(--k-fs-name); font-weight: 700; letter-spacing: .12em; color: var(--text); }
+  .clk .utc { position: absolute; right: 10px; top: 6px; text-align: right; color: var(--clk, var(--text)); }
+  .clk .utc .t { font-size: min(12.5cqw, 17cqh); line-height: 1; font-weight: 700; }
+  .clk .utc .t small { font-size: var(--k-fs-src); margin-left: 2px; }
+  .clk .utc .d { font-size: var(--k-fs-src); color: var(--text-dim); }
+  .clk .zone { font-size: 10px; line-height: 1.2; letter-spacing: .1em; color: var(--text-dim); text-transform: uppercase; }
+  .clk .time { font-size: min(27cqw, 38cqh); font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--clk, var(--text)); }
+  .clk .time .s { font-size: 9cqw; color: var(--text-dim); font-weight: 600; }
+  .clk .date { font-size: var(--k-fs-line); color: var(--text-dim); }
+  @media (max-height: 520px) {                 /* the 4.3": the clocks a size down, the callsign line in */
+    .clk .utc .t { font-size: min(11cqw, 14cqh); }
+    .clk .time { font-size: min(23cqw, 30cqh); }
+  }
+  /* The opener (control mode) in the clocks' bottom-right, on the card itself; under Jenny
+     while she speaks (her corner is z-index 5; the maintainer, 2026-10-26). */
+  .stack > .k-opener { position: absolute; z-index: 4; right: 10px; bottom: calc((100% - 6px) / 3 + 12px); }
+  .clk .cs { display: flex; align-items: center; gap: .3rem; font-size: var(--k-fs-line); }   /* .cs-call, .cs-grid, .sep-dot: layout.css */
+  /* The GPS card, as the dashboard's tile: name, badge at the right; the marker;
+     the receiver and its sync, the grid at the right in the state's colour. */
+  .gps .top svg { flex: none; }
+  .gps .gpsline { display: flex; gap: 6px; }
+  .gps .gpsline .iface { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .gps .gpsline .grid { margin-left: auto; flex: none; color: var(--state); font-weight: 600; letter-spacing: .06em; }   /* as .gps-grid */
+}

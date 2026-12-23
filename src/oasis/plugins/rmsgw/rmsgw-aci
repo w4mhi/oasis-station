@@ -1,0 +1,86 @@
+#!/usr/bin/python3
+"""rmsgw-aci: the gateway's channel listed on winlink.org (oasis-rmsgw-aci,
+hourly while the gateway runs, as root: rmsgw's files are root's). Over the
+internet only, never the radio; nothing when NetworkManager says the
+internet is not up. rmsgw_aci sends the channel and the version with the
+access code upstream ships (winlinkservice.xml). The sysop record replaces
+the one Winlink holds, so it goes only when filled in (a name, an email, a
+country) and changed since it was last accepted. A root-owned copy: it imports
+nothing from the operator's tree.
+"""
+import argparse
+import hashlib
+import os
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+ACI = "/usr/local/bin/rmsgw_aci"
+UPDATESYSOP = "/etc/rmsgw/updatesysop.py"
+SYSOP = "/etc/rmsgw/sysop.xml"
+STAMP = "/var/lib/oasis-rmsgw/sysop.sha256"
+REQUIRED = ("SysopName", "Email", "Country")
+
+
+def _run(argv):
+    try:
+        return subprocess.run(argv, timeout=300).returncode
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"rmsgw-aci: {argv[-1]}: {exc}", file=sys.stderr)
+        return 1
+
+
+def online():
+    """True / False / None: NetworkManager's connectivity, never probed."""
+    try:
+        r = subprocess.run(["nmcli", "-t", "-f", "CONNECTIVITY", "general"], capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout.strip().lower() == "full" if r.returncode == 0 else None
+
+
+def _digest(path):
+    try:
+        with open(path, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return None
+
+
+def filled(path):
+    """True when the sysop record names its sysop: never blank Winlink's."""
+    try:
+        sysop = ET.parse(path).getroot().find("sysop")
+    except (OSError, ET.ParseError):
+        return False
+    return sysop is not None and all((sysop.findtext(k) or "").strip() for k in REQUIRED)
+
+
+def _read(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read().strip()
+    except OSError:
+        return None
+
+
+def main(run=_run, online=online, sysop=SYSOP, stamp=STAMP):
+    if online() is not True:
+        print("rmsgw-aci: the internet is not up: nothing sent")
+        return 0
+    digest = _digest(sysop)
+    if not filled(sysop):
+        print("rmsgw-aci: the sysop record is not filled in (Setup): not sent")
+    elif digest and digest != _read(stamp):
+        if run(["/usr/bin/python3", UPDATESYSOP]) == 0:
+            os.makedirs(os.path.dirname(stamp), mode=0o700, exist_ok=True)
+            with open(stamp, "w", encoding="utf-8") as f:
+                f.write(digest + "\n")
+        else:
+            print("rmsgw-aci: the sysop record was not accepted; tried again next hour", file=sys.stderr)
+    return run([ACI])
+
+
+if __name__ == "__main__":
+    argparse.ArgumentParser().parse_known_args()
+    sys.exit(main())

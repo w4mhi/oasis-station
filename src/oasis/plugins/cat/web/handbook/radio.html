@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RADIO · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>RADIO</h1>
+  <p class="lede">The station's transceivers, run by CAT: the dial, the mode, the repeater, the levels and the meters,
+    from any screen.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>RADIO is the front panel of a radio connected to the station by its CAT port (an Icom on USB, or a radio on a
+    DigiRig). It reads the radio a few times a second and sets what the radio takes over CAT: you tune, change mode,
+    set a repeater's shift and tone, and listen through its sound card, from the Pi's screen or a phone.</p>
+  <p>RADIO never keys the radio. Only Winlink and the RMS gateway transmit; while they use the radio, RADIO shows who
+    holds it and what is locked.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-main">
+    <div class="frame">
+      <img src="img/radio-main.jpg" alt="RADIO with an IC-7000 on a DigiRig, held by Winlink: the bar, the radio's strip, TUNE, SIGNAL, SQUELCH, AUDIO, VOLUME, MODE, FILTERS, REPEATER, LEVELS, TRANSMIT, SERVICES, WHO HOLDS IT, CAT and the memories at the right" data-taken="2.304.0" data-screen="plugins/cat/web/panel">
+      <a class="mk" data-n="1" href="#m1" style="left:6.6%;top:4.7%">1</a>
+      <a class="mk" data-n="2" href="#m2" style="left:14.9%;top:4.7%">2</a>
+      <a class="mk" data-n="3" href="#m3" style="left:18.6%;top:1.8%">3</a>
+      <a class="mk" data-n="4" href="#m4" style="left:35%;top:4.7%">4</a>
+      <a class="mk" data-n="5" href="#m5" style="left:53.9%;top:4.7%">5</a>
+      <a class="mk" data-n="6" href="#m6" style="left:57.6%;top:4.7%">6</a>
+      <a class="mk" data-n="7" href="#m7" style="left:60.3%;top:4.7%">7</a>
+      <a class="mk" data-n="8" href="#m8" style="left:67%;top:1.8%">8</a>
+      <a class="mk" data-n="9" href="#m9" style="left:22%;top:12.4%">9</a>
+      <a class="mk" data-n="10" href="#m10" style="left:8%;top:19.3%">10</a>
+      <a class="mk" data-n="11" href="#m11" style="left:13.5%;top:35.5%">11</a>
+      <a class="mk" data-n="12" href="#m12" style="left:40%;top:19.3%">12</a>
+      <a class="mk" data-n="13" href="#m13" style="left:40%;top:33.4%">13</a>
+      <a class="mk" data-n="14" href="#m14" style="left:68%;top:19.3%">14</a>
+      <a class="mk" data-n="15" href="#m15" style="left:72%;top:33.4%">15</a>
+      <a class="mk" data-n="16" href="#m16" style="left:5.6%;top:49.4%">16</a>
+      <a class="mk" data-n="17" href="#m17" style="left:5.6%;top:68.6%">17</a>
+      <a class="mk" data-n="18" href="#m18" style="left:18%;top:45.6%">18</a>
+      <a class="mk" data-n="19" href="#m19" style="left:29%;top:45.6%">19</a>
+      <a class="mk" data-n="20" href="#m20" style="left:45%;top:45.6%">20</a>
+      <a class="mk" data-n="21" href="#m21" style="left:68%;top:49%">21</a>
+      <a class="mk" data-n="22" href="#m22" style="left:14%;top:82.6%">22</a>
+      <a class="mk" data-n="23" href="#m23" style="left:25%;top:90.6%">23</a>
+      <a class="mk" data-n="24" href="#m24" style="left:40%;top:82.6%">24</a>
+      <a class="mk" data-n="25" href="#m25" style="left:63%;top:82.6%">25</a>
+      <a class="mk" data-n="26" href="#m26" style="left:89.5%;top:1.9%">26</a>
+      <a class="mk" data-n="27" href="#m27" style="left:98.4%;top:6.9%">27</a>
+      <a class="mk" data-n="28" href="#m28" style="left:93%;top:15.8%">28</a>
+      <a class="mk" data-n="29" href="#m29" style="left:84.6%;top:90.6%">29</a>
+      <a class="mk" data-n="30" href="#m30" style="left:91.45%;top:96.6%">30</a>
+    </div>
+    <figcaption>An IC-7000 on a DigiRig, Winlink connected to it. <a href="img/radio-main.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-main">
+    <li data-n="1" id="m1"><span class="num">1</span><span>RADIO and the radio's state: <b class="ui ok" data-key="cat.radio.state.active">ACTIVE</b>, <b class="ui warn" data-key="cat.radio.state.noanswer">NO ANSWER</b>, <b class="ui" data-key="cat.radio.state.waiting">CHECKING</b>, <b class="ui" data-key="cat.radio.state.stopped">STOPPED</b>, <b class="ui" data-key="cat.radio.state.nodevice">NO DEVICE</b>, or <b class="ui" data-key="cat.radio.state.audio_only">AUDIO ONLY</b> for a radio on a DigiRig with no CAT.</span></li>
+    <li data-n="2" id="m2"><span class="num">2</span><span><b class="ui" data-key="cat.radio.held_by">Held by</b>: <b class="ui" data-key="cat.radio.holder.free">FREE</b>, or in amber <b class="ui warn" data-key="cat.radio.holder.winlink">WINLINK</b>, <b class="ui warn" data-key="cat.radio.holder.gateway">RMS GATEWAY</b> or <b class="ui warn" data-key="cat.radio.holder.satellites">SATELLITES</b>. Held by Winlink or the gateway it is a button: see <a href="#see-calls">CHECK MAIL</a>.</span></li>
+    <li data-n="3" id="m3"><span class="num">3</span><span><b class="ui" data-key="cat.radio.ptt">PTT</b>: <b class="ui ok" data-key="cat.radio.rx">RX</b>, or red <b class="ui down" data-key="cat.radio.tx">TX</b> and the seconds keyed. A dash while the radio does not answer.</span></li>
+    <li data-n="4" id="m4"><span class="num">4</span><span><b class="ui" data-key="cat.radio.dial">On the dial</b>: the frequency and mode (-D in data mode), and the band.</span></li>
+    <li data-n="5" id="m5"><span class="num">5</span><span><b class="ui" data-key="cat.radio.repeater">Repeater</b>: <b class="ui" data-key="cat.radio.simplex">SIMPLEX</b>, or the shift and offset, and the tone.</span></li>
+    <li data-n="6" id="m6"><span class="num">6</span><span><b class="ui" data-key="cat.radio.supply">Supply</b>: the radio's voltage, labelled <b class="ui" data-key="cat.radio.battery">Battery</b> or <b class="ui" data-key="cat.radio.external">External</b>, on a radio that reports it.</span></li>
+    <li data-n="7" id="m7"><span class="num">7</span><span><b class="ui" data-key="cat.radio.gps">GPS</b>: the radio's own GPS, <b class="ui ok" data-key="cat.radio.gps_active">ACTIVE</b>, <b class="ui warn" data-key="cat.radio.gps_searching">SEARCHING</b> or <b class="ui" data-key="cat.radio.gps_off">OFF</b>, on a radio that has one.</span></li>
+    <li data-n="8" id="m8"><span class="num">8</span><span><b class="ui" data-key="cat.radio.cat">CAT</b>: <b class="ui cancel" data-key="cat.radio.stop">STOP</b> stops this radio's CAT service for the whole station (a second press within 4 s, <b class="ui" data-key="cat.radio.confirm">CONFIRM</b>); <b class="ui ok" data-key="cat.radio.start">START</b> starts it.</span></li>
+    <li data-n="9" id="m9"><span class="num">9</span><span>A strip per radio connected to CAT: its name, the dial, its state, PTT, and who holds it. With two radios, a click on a strip chooses the one below; a click on the chosen one (or on one not plugged in) offers <b class="ui cancel" data-key="cat.radio.disconnect">DISCONNECT</b>, which takes a second press. Its settings stay: SETUP connects it again.</span></li>
+    <li data-n="10" id="m10"><span class="num">10</span><span><b class="ui" data-key="cat.radio.tune">Tune</b>: the frequency in large digits. <b class="ui" data-key="cat.radio.tune_hint">digit: top up, bottom down</b>: a click on a digit's top half steps it up, on its bottom half down; the wheel works too. The digit last used stays green.</span></li>
+    <li data-n="11" id="m11"><span class="num">11</span><span>The slide rule: drag it, turn the wheel over it or use the arrow keys, in 5 kHz steps. Under it, the band plan; on it, your memories as ticks.</span></li>
+    <li data-n="12" id="m12"><span class="num">12</span><span><b class="ui" data-key="cat.radio.signal">Signal</b>: the radio's S-meter, S1 to +60, and <b class="ui ok" data-key="cat.radio.open">OPEN</b> or <b class="ui" data-key="cat.radio.closed">CLOSED</b>. The amber lamp marks where the squelch sits.</span></li>
+    <li data-n="13" id="m13"><span class="num">13</span><span><b class="ui" data-key="cat.radio.squelch">Squelch</b>: <b class="ui" data-key="cat.radio.knob">the radio's knob</b>, − and + by 5 %.</span></li>
+    <li data-n="14" id="m14"><span class="num">14</span><span><b class="ui" data-key="cat.radio.audio">Audio</b>: <b class="ui ok" data-key="cat.radio.listen">LISTEN</b> plays the radio's sound card in this browser; <b class="ui" data-key="cat.radio.not_playing">NOT PLAYING</b> until then, <b class="ui" data-key="cat.radio.this_screen">THIS SCREEN</b> while it plays.</span></li>
+    <li data-n="15" id="m15"><span class="num">15</span><span><b class="ui" data-key="cat.radio.volume">Volume, this screen</b>.</span></li>
+    <li data-n="16" id="m16"><span class="num">16</span><span><b class="ui" data-key="cat.radio.mode">Mode</b>: the modes this radio offers; the others are dimmed. <b class="ui warn" data-key="cat.radio.holder.winlink">WINLINK</b> in the corner while Winlink holds it.</span></li>
+    <li data-n="17" id="m17"><span class="num">17</span><span><b class="ui info" data-key="cat.radio.voice">VOICE</b> or <b class="ui info" data-key="cat.radio.data">DATA</b>: the radio's data mode, on a radio that sets it by CAT.</span></li>
+    <li data-n="18" id="m18"><span class="num">18</span><span><b class="ui" data-key="cat.radio.filters">Filters</b>: the mode's three filter widths, the chosen one lit, on a radio that sets them by CAT.</span></li>
+    <li data-n="19" id="m19"><span class="num">19</span><span><b class="ui" data-key="cat.radio.repeater">Repeater</b> (FM): <b class="ui" data-key="cat.radio.operation">Operation</b> <b class="ui info" data-key="cat.radio.simplex">SIMPLEX</b>, − or +; <b class="ui" data-key="cat.radio.offset">Offset</b> by 100 kHz; <b class="ui" data-key="cat.radio.tone">Tone</b> <b class="ui info" data-key="cat.radio.off">OFF</b>, <b class="ui info" data-key="cat.radio.tone_tone">TONE</b> or <b class="ui info" data-key="cat.radio.tsql">TSQL</b> and its frequency.</span></li>
+    <li data-n="20" id="m20"><span class="num">20</span><span>The levels, a card each: <b class="ui" data-key="cat.radio.af">AF</b>, <b class="ui" data-key="cat.radio.rf_gain">RF gain</b> and <b class="ui" data-key="cat.radio.rf_power">RF power</b>, − and + by 5 %, a lamp a press. A level the radio does not take by CAT is dimmed. <b class="ui" data-key="cat.radio.rx_gain">RX gain</b>, on a DigiRig: its sound card, 1 dB a press, at once (0 dB to start; speech should light AUDIO's green lamps without reaching the red), kept as the DigiRig's RX gain, Winlink's input included; dimmed on a radio without one. Nothing restarts.</span></li>
+    <li data-n="21" id="m21"><span class="num">21</span><span><b class="ui" data-key="cat.radio.transmit">Transmit</b>, while the radio is keyed: <b class="ui" data-key="cat.radio.tx_time">TX time</b> against 180 s, and <b class="ui" data-key="cat.radio.po">PO</b>, <b class="ui" data-key="cat.radio.swr">SWR</b> and <b class="ui" data-key="cat.radio.alc">ALC</b> on a radio that reports them. Its corner: <b class="ui" data-key="cat.radio.only_they_key">only Winlink and the gateway key it</b>, or <b class="ui down" data-key="cat.radio.keyed_by">KEYED BY</b> and who.</span></li>
+    <li data-n="22" id="m22"><span class="num">22</span><span><b class="ui" data-key="cat.radio.services">Services</b>, <b class="ui" data-key="cat.radio.services_hint">what its ports feed</b>: each port of the radio, the service on it and its state, or <b class="ui" data-key="cat.radio.not_connected">NOT CONNECTED</b> and what it could feed.</span></li>
+    <li data-n="23" id="m23"><span class="num">23</span><span><b class="ui info" data-key="cat.radio.station">STATION</b> opens STATION, where ports are connected.</span></li>
+    <li data-n="24" id="m24"><span class="num">24</span><span><b class="ui" data-key="cat.radio.who_holds">Who holds it</b>: <b class="ui" data-key="cat.radio.now">Now</b>, the <b class="ui" data-key="cat.radio.locks">Locks</b>, <b class="ui" data-key="cat.radio.why">Why</b>, and for the gateway the frequency it <b class="ui" data-key="cat.radio.rests_on">Rests on</b>.</span></li>
+    <li data-n="25" id="m25"><span class="num">25</span><span><b class="ui" data-key="cat.radio.cat">CAT</b>: the <b class="ui" data-key="cat.radio.fact.link">Link</b> (<b class="ui" data-key="cat.radio.answering">ANSWERING</b> or <b class="ui" data-key="cat.radio.no_answer">NO ANSWER</b>), the <b class="ui" data-key="cat.radio.fact.port">Slot</b> and speed, the <b class="ui" data-key="cat.radio.fact.model">Model</b> and Hamlib number, and how <b class="ui" data-key="cat.radio.fact.ptt">PTT</b> is keyed. <a href="#howto-setup">RADIO SETUP</a> opens from SETUP at the end of the bar.</span></li>
+    <li data-n="26" id="m26"><span class="num">26</span><span><b class="ui" data-key="cat.radio.memories">Memories</b>: <b class="ui" data-key="cat.radio.click_tunes">a click tunes</b>, or who holds the dial.</span></li>
+    <li data-n="27" id="m27"><span class="num">27</span><span><b class="ui" data-key="cat.radio.find">find a channel or a name</b>.</span></li>
+    <li data-n="28" id="m28"><span class="num">28</span><span>A memory: frequency, mode, band, the repeater and tone, its name. A click tunes there and sets its mode, shift and tone.</span></li>
+    <li data-n="29" id="m29"><span class="num">29</span><span><b class="ui ok" data-key="cat.radio.store">STORE</b> the dial with its mode, shift and tone. On a frequency already stored it reads <b class="ui cancel" data-key="cat.radio.forget">FORGET</b> (press twice).</span></li>
+    <li data-n="30" id="m30"><span class="num">30</span><span><b class="ui info" data-key="cat.radio.load">LOAD</b> a CHIRP plan, from <b class="ui" data-key="cat.radio.shared_plans">SHARED PLANS</b> or <b class="ui" data-key="cat.radio.my_saves">RADIO'S SAVES</b>: it replaces the list. <b class="ui info" data-key="cat.radio.save">SAVE</b> writes the list as a new CHIRP file in RADIO'S SAVES.</span></li>
+  </ol>
+
+  <h3 id="see-calls">CHECK MAIL</h3>
+  <figure class="shot" data-legend="legend-calls">
+    <div class="frame">
+      <img src="img/radio-calls.jpg" alt="RADIO with CHECK MAIL open under HELD BY: the stations Winlink called before, OPEN WINLINK and RELEASE" data-taken="2.304.0" data-screen="plugins/cat/web/panel">
+      <a class="mk" data-n="1" href="#c1" style="left:14.9%;top:4.7%">1</a>
+      <a class="mk" data-n="2" href="#c2" style="left:34%;top:14.5%">2</a>
+      <a class="mk" data-n="3" href="#c3" style="left:34%;top:24.5%">3</a>
+      <a class="mk" data-n="4" href="#c4" style="left:34%;top:28.2%">4</a>
+      <a class="mk" data-n="5" href="#c5" style="left:34%;top:32.2%">5</a>
+    </div>
+    <figcaption>HELD BY WINLINK, pressed. <a href="img/radio-calls.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-calls">
+    <li data-n="1" id="c1"><span class="num">1</span><span>Press <b class="ui warn" data-key="cat.radio.holder.winlink">WINLINK</b> to open <b class="ui" data-key="cat.radio.calls.title">CHECK MAIL</b>; again, or Esc, to close it.</span></li>
+    <li data-n="2" id="c2"><span class="num">2</span><span>The stations Winlink called before, with their frequencies.</span></li>
+    <li data-n="3" id="c3"><span class="num">3</span><span><b class="ui" data-key="cat.radio.calls.hint">A press calls the station now: the radio transmits.</b> The session shows in WINLINK; you stay on RADIO and watch the radio.</span></li>
+    <li data-n="4" id="c4"><span class="num">4</span><span><b class="ui info" data-key="cat.radio.open_winlink">Open WINLINK</b>.</span></li>
+    <li data-n="5" id="c5"><span class="num">5</span><span><b class="ui cancel" data-key="cat.radio.calls.release">RELEASE</b> (press twice): Winlink lets go of this radio. It holds it again once connected again in STATION.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw g"></span>Green lamp</td><td>A meter in its normal range; on TX TIME, the first two minutes.</td></tr>
+    <tr><td><span class="sw a"></span>Amber lamp</td><td>On SIGNAL, where the squelch sits. On TX TIME, past two minutes; on SWR, from 1.5.</td></tr>
+    <tr><td><span class="sw r"></span>Red lamp</td><td>TX TIME at 180 s, SWR from 2, ALC over 70 %.</td></tr>
+    <tr><td><b class="ui warn" data-key="cat.radio.holder.winlink">WINLINK</b> in a corner</td><td>Winlink holds that card: its buttons wait until the session ends.</td></tr>
+    <tr><td><b class="ui" data-key="cat.radio.holds">HOLDS IT</b></td><td>The gateway in a session, or SATELLITES listening, holds the dial.</td></tr>
+    <tr><td><b class="ui" data-key="cat.radio.not_by_cat">NOT BY CAT</b></td><td>This radio does not take that control over CAT: use the radio's own knob.</td></tr>
+    <tr><td><b class="ui" data-key="cat.radio.as_set">AS SET</b> (blue)</td><td>A value OASIS set that the radio cannot read back: what is shown is what was sent.</td></tr>
+    <tr><td>Dimmed card</td><td>What this radio lacks, or the radio not answering. Never hidden: the same panel for every radio.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-setup">Put a radio on RADIO</h3>
+  <p>Any radio Hamlib knows works, as in WSJT-X or FLRIG: its own USB (an IC-7300), a DigiRig, or any USB serial
+    CAT cable. An IC-705 on USB needs no setup.</p>
+  <ol class="steps">
+    <li>In SETUP, install <b class="ui" data-key="cat.title">CAT radio control (Hamlib)</b>, then plug the radio in.</li>
+    <li>On RADIO, press <b class="ui nav" data-key="cat.setup.open">SETUP</b> at the end of the bar. <span class="see"><b class="ui" data-key="cat.setup.title">RADIO SETUP</b> opens under the bar; SETUP again closes it.</span></li>
+    <li>Choose its <b class="ui" data-key="cat.setup.port">Port</b>, type its model in <b class="ui" data-key="cat.setup.rig">Radio</b> and pick it from the list.</li>
+    <li>Set the <b class="ui" data-key="cat.setup.baud">Baud</b> the radio's own CAT menu shows, and how it is keyed:
+      <b class="ui" data-key="cat.setup.ptt.cat">CAT</b>, <b class="ui" data-key="cat.setup.ptt.rts">RTS</b> (a DigiRig),
+      <b class="ui" data-key="cat.setup.ptt.dtr">DTR</b> or <b class="ui" data-key="cat.setup.ptt.vox">VOX</b>. <b class="ui nav" data-key="cat.setup.more">MORE</b> holds the rest, rarely needed.</li>
+    <li>Press <b class="ui ok" data-key="cat.setup.connect">CONNECT</b>. <span class="see">its strip on RADIO, behind the drawer, STARTING then ACTIVE; its CAT port is connected in STATION, nothing to do there.</span></li>
+    <li>Press <b class="ui ok" data-key="cat.setup.test">TEST</b>. <span class="see">its frequency and mode; it never transmits.</span></li>
+    <li>Press <b class="ui ok" data-key="cat.setup.save">SAVE</b>: the radio is kept in <b class="ui" data-key="cat.setup.mine">My radios</b>. SAVE wakes only after a TEST that answered with the settings on screen.</li>
+    <li>Next time, on any port, press <b class="ui ok" data-key="cat.setup.load">LOAD</b> on its row in My radios, then CONNECT. A changed setting on a connected radio reads <b class="ui ok" data-key="cat.setup.apply">APPLY</b> (CAT restarts).</li>
+    <li>In <a href="/static/handbook/station.html#howto-connect">STATION</a>, connect its audio port to the service that will use it (Winlink, for one).</li>
+  </ol>
+  <h3 id="howto-tune">Tune to a frequency</h3>
+  <ol class="steps">
+    <li>Click the top half of a digit to step it up, the bottom half to step it down; or turn the wheel over it.</li>
+    <li>For a nearby frequency, drag the slide rule, or click a memory.</li>
+    <li>Choose its MODE.</li>
+  </ol>
+  <h3 id="howto-repeater">Work a repeater</h3>
+  <ol class="steps">
+    <li>Tune to the repeater's output in FM.</li>
+    <li>In REPEATER, choose − or +, set the offset, then TONE and its frequency.</li>
+    <li>Press <b class="ui ok" data-key="cat.radio.store">STORE</b> to keep it all as a memory.</li>
+  </ol>
+  <h3 id="howto-listen">Listen</h3>
+  <ol class="steps">
+    <li>Press <b class="ui ok" data-key="cat.radio.listen">LISTEN</b>. <span class="see">THIS SCREEN; the AUDIO lamps move.</span></li>
+    <li>Open the squelch with + under SQUELCH until SIGNAL reads OPEN on a signal.</li>
+    <li>Use <b class="ui" data-key="cat.radio.volume">Volume, this screen</b>; press LISTEN again to stop.</li>
+  </ol>
+  <h3 id="howto-mail">Check mail over the radio</h3>
+  <ol class="steps">
+    <li>With Winlink connected to the radio, press <b class="ui warn" data-key="cat.radio.holder.winlink">WINLINK</b> in HELD BY.</li>
+    <li>Press a station. <span class="see">the radio transmits; TRANSMIT counts the seconds.</span></li>
+    <li>Read the result in WINLINK. The first time, follow <a href="/static/handbook/guide-winlink-radio.html">Winlink over the radio</a>.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"No radio is connected to CAT"</div>
+    <p>Press <b class="ui nav" data-key="cat.setup.open">SETUP</b> and <a href="#howto-setup">put the radio on RADIO</a>.</p></div>
+  <div class="trouble"><div class="sym">NO ANSWER, or TEST says the radio did not answer</div>
+    <p>Check that the radio is switched on, that its CAT speed menu matches <b class="ui" data-key="cat.setup.baud">Baud</b>,
+      and on an Icom that its CI-V address matches (MORE). Then look at <a href="/static/handbook/syslog.html">SYSLOG</a>.</p></div>
+  <div class="trouble"><div class="sym">A card stays dim on a radio that has the control</div>
+    <p>Hamlib said the radio had it, but the radio kept refusing it: RADIO stops asking until CAT restarts. Use the
+      radio's own knob.</p></div>
+  <div class="trouble"><div class="sym">NO DEVICE</div>
+    <p>The radio is unplugged or off its USB. Plug it back in: RADIO finds it again by itself.</p></div>
+  <div class="trouble"><div class="sym">AUDIO ONLY</div>
+    <p>A radio on a DigiRig with no radio chosen: only its audio and PTT are used. If it has CAT, choose it in
+      RADIO SETUP.</p></div>
+  <div class="trouble"><div class="sym">A button does nothing, or "The radio did not take it."</div>
+    <p>The card is held (its corner says by whom), or the radio refused the value. Wait for the session to end, or set
+      it on the radio.</p></div>
+  <div class="trouble"><div class="sym">LISTEN plays nothing</div>
+    <p>The squelch is shut: SIGNAL reads CLOSED. Turn SQUELCH down. Or the volume on this screen is low.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>Each radio's CAT settings (radio, baud, PTT and MORE) are set in <a href="#howto-setup">RADIO SETUP</a>; an
+    IC-705 on USB needs nothing. A DigiRig's RX gain (also in RADIO's LEVELS, live) and TX level, and a DigiRig Lite's PTT GPIO pin (3 unless its
+    maker says otherwise), are in <a href="/static/handbook/station.html">STATION</a>.</p>
+  <p>On the screen, the radio's dial, mode and levels, and the memories, are the station's: every screen sees them.
+    LISTEN, the volume, the radio chosen and the digit last used are each screen's own.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>RADIO never transmits. Only Winlink, when you connect, and the RMS gateway, when a station calls it, key the
+      radio.</li>
+    <li>While Winlink is connected it holds the mode, data mode and filters; the gateway in a session holds the dial
+      and returns to its frequency 10 s after; SATELLITES listening holds the dial and mode for Doppler.</li>
+    <li>A radio is drawn the same on every screen; what it cannot do by CAT is dimmed, not hidden.</li>
+    <li>RADIO's memories are its own. LOAD reads the same CHIRP plans as MONITOR's PRE-SET.</li>
+    <li>A DigiRig Lite, or any CM108 sound interface with its PTT on a GPIO pin, has no CAT: it never shows on RADIO.
+      Its radio is tuned by hand; Winlink or APRS key it through the CM108's pin. It is named by its USB socket:
+      plugged into another socket, it is a new device, connected again in STATION.</li>
+    <li>A DigiRig Lite that never keys: watch <a href="/static/handbook/syslog.html">SYSLOG</a> while Winlink
+      connects. "Using /dev/hidraw… GPIO 3" means OASIS asked; then the PTT pin or the cable is at fault. The Lite's
+      own VOX switch is the fallback.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

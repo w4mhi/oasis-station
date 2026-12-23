@@ -1,0 +1,8 @@
+{
+  "_comment": "A 12 V battery's voltages by chemistry (volts at rest): the lamps run empty..full; at or above charging the reading is the charger's, not a state of charge; low, critical and floor are Setup's defaults, which the operator may change. CRITICAL: the guardian's cancellable 60 s countdown, then a clean poweroff; the floor: a poweroff nobody cancels (decided 2026-10-19).",
+  "default": "lifepo4",
+  "chemistries": {
+    "lifepo4": {"name": "LiFePO4", "empty": 12.0, "full": 13.4, "charging": 13.8, "low": 12.8, "critical": 12.4, "floor": 12.0},
+    "agm": {"name": "AGM", "empty": 11.8, "full": 12.8, "charging": 13.4, "low": 12.2, "critical": 11.9, "floor": 11.5}
+  }
+}

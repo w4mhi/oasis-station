@@ -1,0 +1,40 @@
+/* Bluetooth's section of the Setup page. */
+@layer plugin {
+  .bt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .bt-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .bt-card { margin: 0; min-width: 0; }
+  .bt-h { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .1em;
+          color: var(--blue); margin: 0 0 .5rem; }
+  @media (max-width: 1000px) { .bt-cards { grid-template-columns: 1fr; } }
+  .bt-note { color: var(--text-dim); font-size: var(--fs-small); margin-bottom: .6rem; }
+  .bt-actions { display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem; }
+  .bt-msg { font-size: var(--fs-small); color: var(--text-dim); }
+  .bt-msg.err { color: var(--red); }
+  .bt-msg.ok { color: var(--accent); }
+  .bt-badge { margin-right: .8rem; white-space: normal; }
+  .bt-list { display: flex; flex-direction: column; gap: .4rem; }
+  /* The name over its details, the buttons stacked at the right; under them when the card is too narrow. */
+  .bt-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; border: 1px solid var(--border);
+            border-radius: 6px; padding: .45rem .7rem; background: var(--panel-2); }
+  .bt-info { flex: 1 1 9rem; min-width: 0; display: flex; flex-direction: column; gap: .2rem; }
+  .bt-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bt-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; }
+  .bt-dim { color: var(--text-dim); font-size: var(--fs-small); }
+  .bt-on { font-size: var(--fs-label); color: var(--green); }
+  .bt-btns { flex: none; margin-left: auto; display: flex; flex-direction: column; align-items: stretch; gap: .3rem; }
+  .bt-tag { font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+  .bt-empty { color: var(--text-dim); font-size: var(--fs-small); padding: .3rem 0; }
+  .bt-pairing { border: 1px solid var(--accent); border-radius: 6px; padding: .8rem 1rem; margin: .6rem 0; }
+  .bt-pairing.failed { border-color: var(--amber); }
+  .bt-stage { font-size: var(--fs-subtitle); margin-bottom: .5rem; }
+  .bt-question { font-size: var(--fs-subtitle); margin: .4rem 0 .7rem; }
+  .bt-passkey { font-size: var(--fs-6); font-weight: 700; letter-spacing: .25em; color: var(--accent);
+                margin: .2rem 0 .7rem; }
+  .bt-answer { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .bt-sep { align-self: stretch; width: 1px; background: var(--border); margin: 0 .6rem; }
+  .bt-answer input { background: var(--bg); border: 1px solid var(--border); color: var(--text);
+                     font-family: var(--mono); font-size: var(--fs-subtitle); padding: 4px 8px;
+                     border-radius: 4px; width: 12rem; letter-spacing: .15em; }
+  .bt-answer input:focus { outline: none; border-color: var(--accent); }
+  .bt-hint { color: var(--text-dim); font-size: var(--fs-small); margin-top: .6rem; }
+}

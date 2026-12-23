@@ -1,0 +1,14 @@
+<!-- APRS in Setup: GrayWolf's login, so an alert placed on the traffic map can
+     be broadcast as an APRS object (broadcast.py). -->
+<p class="ap-set-note" data-text="aprs.setup.note"></p>
+<div class="ap-set-grid">
+  <label for="ap-set-user" data-text="aprs.setup.username"></label>
+  <input type="text" id="ap-set-user" autocomplete="off" maxlength="64" spellcheck="false">
+  <label for="ap-set-pw" data-text="aprs.setup.password"></label>
+  <input type="password" id="ap-set-pw" autocomplete="off" maxlength="64" data-placeholder="aprs.setup.password_hint">
+</div>
+<div class="ap-set-actions">
+  <button type="button" class="sbtn ok" id="ap-set-save" data-text="aprs.setup.save"></button>
+  <button type="button" class="sbtn nav" id="ap-set-test" data-text="aprs.setup.test" data-title="aprs.setup.test_tip"></button>
+  <span class="ap-set-msg" id="ap-set-msg" aria-live="polite"></span>
+</div>

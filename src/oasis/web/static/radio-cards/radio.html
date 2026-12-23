@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="radiocards.card.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/static/radio-cards/cards.css">
+<style>
+/* Page-specific: the rest lives in cards.css */
+#load-error {
+  color: var(--text-dim);
+  font-size: var(--fs-small);
+  padding: 1rem .2rem;
+}
+</style>
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- /js/page-nav.js inserts the section menu here, found from the URL. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" id="radio-title">&hellip;</h1>
+      <span class="ph-sub" id="radio-subtitle" data-text="radiocards.card.subtitle"></span>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="sbtn nav" id="rc-print" data-title="radiocards.print.title" data-text="tools.print"></button>
+    <button class="sbtn ok" id="rc-save" data-title="radiocards.save.title" data-text="radiocards.save"></button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="rc-print-head"><h1 id="rc-print-title"></h1><p id="rc-print-sub"></p></div>
+
+
+
+  <div class="sec">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th data-text="radiocards.col.operation"></th><th data-text="radiocards.col.steps"></th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="2" id="load-error" data-text="files.status.loading"></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="/static/radio-cards/radio.js"></script>
+</body>
+</html>

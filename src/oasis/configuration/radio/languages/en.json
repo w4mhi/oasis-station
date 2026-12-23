@@ -1,0 +1,4 @@
+{
+  "radio.summary": "What MONITOR and NOAA Weather Radio share: the radio sources and the DSP (numpy on the system Python). It needs an SDR: RTL-SDR support, the Pluto, or both.",
+  "radio.title": "SDR radio support"
+}

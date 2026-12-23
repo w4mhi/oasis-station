@@ -1,0 +1,17 @@
+/* The satellites' kinds and their colours, one sheet for the satellites page and
+   the kiosk's SATELLITES card. */
+@layer plugin {
+  /* The kinds' colours (decided with the maintainer 2026-10-07): a satellite
+     is drawn in its most telling label's (roster-model.js kindOf). Three are
+     this page's own: violet for linear transponders, cyan for weather, sand
+     for data (nine birds in ten: calm, and apart from every other kind). */
+  :root { --sat-crewed: var(--text); --sat-voice: var(--orange); --sat-linear: #b478ff; --sat-aprs: var(--src-rf);
+          --sat-sstv: var(--blue); --sat-weather: #39c5cf; --sat-data: #e6d39a; }
+  .k-crewed { --k: var(--sat-crewed); }
+  .k-voice { --k: var(--sat-voice); }
+  .k-linear { --k: var(--sat-linear); }
+  .k-aprs { --k: var(--sat-aprs); }
+  .k-sstv { --k: var(--sat-sstv); }
+  .k-weather { --k: var(--sat-weather); }
+  .k-data { --k: var(--sat-data); }
+}

@@ -1,0 +1,47 @@
+/* WEATHER in the display area (view.js): the channels on top, the volume under them, the
+   alerts filling the rest; boxes sized by the screen's height (--u), words by the cards' sizes (--k-fs-*). */
+@layer plugin {
+  .k-xv { --u: calc(100vh / 30); gap: calc(.4 * var(--u)); }
+  /* The channels: seven keys, the name, the frequency, the signal's bar. */
+  .k-xv .kx-band { flex: 0 0 auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: calc(.3 * var(--u)); }
+  .k-xv .kx-ch { cursor: pointer; display: flex; flex-direction: column; align-items: stretch; gap: calc(.15 * var(--u));
+    padding: calc(.3 * var(--u)) calc(.3 * var(--u)) calc(.35 * var(--u)); border: 1px solid var(--border);
+    border-bottom-width: 4px; border-radius: calc(.3125 * var(--u)); background: var(--panel-2); color: var(--text); }
+  .k-xv .kx-ch:active { background: color-mix(in srgb, var(--blue) 18%, var(--panel-2)); }
+  .k-xv .kx-ch-name { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: var(--k-fs-val); font-weight: 700; }
+  .k-xv .kx-ch-name svg { width: calc(.65 * var(--u)); height: calc(.65 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  .k-xv .kx-ch-hz { text-align: center; font-size: var(--k-fs-src); color: var(--text-dim); }
+  .k-xv .kx-ch-bar { height: calc(.3 * var(--u)); border-radius: 2px; background: color-mix(in srgb, var(--border) 60%, transparent); overflow: hidden; }
+  .k-xv .kx-ch-bar span { display: block; height: 100%; background: var(--blue); }
+  /* The watch follows it: green. Heard: outlined blue, the speaker; heard with its squelch shut: amber. */
+  .k-xv .kx-ch.on { border-color: var(--green); color: var(--green); }
+  .k-xv .kx-ch.on .kx-ch-bar span { background: var(--green); }
+  .k-xv .kx-ch.heard { outline: 2px solid var(--blue); outline-offset: -1px; background: color-mix(in srgb, var(--blue) 14%, var(--panel-2)); }
+  .k-xv .kx-ch.heard.quiet { outline-color: var(--amber); }
+  /* The volume: this screen's. */
+  .k-xv .kx-vol { flex: 0 0 auto; display: flex; align-items: center; gap: calc(.4 * var(--u)); padding: 0 calc(.2 * var(--u));
+    font-size: var(--k-fs-line); color: var(--text-dim); }
+  .k-xv .kx-spk svg { display: block; width: calc(.9 * var(--u)); height: calc(.9 * var(--u)); fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-linecap: round; }
+  .k-xv .kx-vol input { flex: 1 1 auto; min-width: 0; height: calc(1.4 * var(--u)); accent-color: var(--blue); }
+  .k-xv .kx-vol b { width: 4ch; text-align: right; color: var(--text); }
+  .k-xv .kx-note { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--amber); }
+  .k-xv .kx-note:empty { display: none; }
+  /* The alerts: in force first; red until acknowledged, amber acknowledged, dim once over. */
+  .k-xv .kx-alerts { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: calc(.3 * var(--u));
+    border-top: 1px solid color-mix(in srgb, var(--text-dim) 55%, var(--border)); padding-top: calc(.4 * var(--u)); }
+  .k-xv .kx-alert { --a: var(--amber); border: 1px solid var(--border); border-left: 3px solid var(--a); border-radius: calc(.3125 * var(--u));
+    padding: calc(.3 * var(--u)) calc(.45 * var(--u)); display: flex; flex-direction: column; gap: calc(.15 * var(--u)); }
+  .k-xv .kx-alert.force.new { --a: var(--red); background: color-mix(in srgb, var(--red) 8%, var(--panel)); }
+  .k-xv .kx-alert.info { --a: var(--blue); }
+  .k-xv .kx-alert.over { --a: var(--border); opacity: .6; }
+  .k-xv .kx-alert-h { display: flex; align-items: center; gap: calc(.4 * var(--u)); font-size: var(--k-fs-val); }
+  .k-xv .kx-alert-h b { color: var(--a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .k-xv .kx-alert.over .kx-alert-h b { color: var(--text-dim); }
+  .k-xv .kx-code { font-size: var(--k-fs-src); color: var(--text-dim); letter-spacing: .06em; }
+  .k-xv .kx-state { font-size: var(--k-fs-src); letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); }
+  .k-xv .kx-alert-h .sbtn { margin-left: auto; }
+  .k-xv .kx-acked { margin-left: auto; font-size: var(--k-fs-src); color: var(--text-dim); white-space: nowrap; }
+  .k-xv .kx-areas { font-size: var(--k-fs-line); color: var(--text); }
+  .k-xv .kx-when { font-size: var(--k-fs-src); color: var(--text-dim); }
+  .k-xv .k-empty { font-size: var(--k-fs-line); color: var(--text-dim); }
+}

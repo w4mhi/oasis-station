@@ -1,0 +1,156 @@
+#!/usr/bin/python3
+"""adsb-configure: pin dump1090-fa to one dongle, at its gain. Run as root by the
+reconciler (through sudo, granted from the adsb plugin's manifest) before it
+starts dump1090-fa, with the device that feeds ADS-B:
+
+    adsb-configure --device ID --identity SERIAL --port rx --params JSON
+
+It writes RECEIVER_SERIAL, RECEIVER_GAIN, ADAPTIVE_DYNAMIC_RANGE and the two
+input ports in /etc/default/dump1090-fa and nothing else (with --print it writes
+nothing and says what it would): the dongle's gain from STATION, "auto" being
+the package's adaptive gain (start at 60, adapt down), a number that gain,
+fixed. A root-owned copy: it imports nothing from the operator's tree.
+
+The inputs (Beast 30004/30104, raw 30001) are closed with 0: on the LAN anyone
+could inject aircraft into TRAFFIC. Empty is not closed: the start script then
+passes no flag and dump1090 opens its defaults (.46, 2026-10-22).
+
+Old oasis's lessons, every one of them found on a real box:
+  - the knob is RECEIVER_SERIAL. The FlightAware package's start script is
+    config style 6: it emits --device-index $RECEIVER_SERIAL itself, and a
+    device written into RECEIVER_OPTIONS is silently dropped (pi5draws,
+    2026-08-16: assigned in the console, index 0 opened);
+  - a stale device token in RECEIVER_OPTIONS is removed, not left: with no
+    CONFIG_STYLE the script infers style 5 from a non-empty RECEIVER_OPTIONS
+    and builds the whole command line from empty *_OPTIONS, dropping the gain,
+    the network ports and the JSON the rest of ADS-B reads;
+  - OVERRIDE_OPTIONS replaces the whole command line, so the pin would be
+    stored and ignored: that is an error here, not a warning;
+  - the file is the package's: when it is missing this refuses rather than
+    write a stand-in (one collided with the package's conffile and dump1090-fa
+    refused to start).
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+
+ENV = "/etc/default/dump1090-fa"
+SERIAL = re.compile(r"[A-Za-z0-9]{1,32}")
+GAIN = re.compile(r"auto|[0-9]{1,2}(\.[0-9])?")
+_RECEIVER_SERIAL = re.compile(r"\s*RECEIVER_SERIAL\s*=.*")
+_RECEIVER_OPTIONS = re.compile(r'\s*RECEIVER_OPTIONS\s*=\s*"?(.*?)"?\s*')
+_DEVICE_TOKEN = re.compile(r"--device(-index)?\s+\S+")
+_OPTION_KEYS = ("RECEIVER_OPTIONS", "DECODER_OPTIONS", "NET_OPTIONS", "JSON_OPTIONS")
+INPUTS_CLOSED = {"NET_RAW_INPUT_PORTS": "0", "NET_BEAST_INPUT_PORTS": "0"}
+
+
+def value(text, key):
+    """A shell assignment's value; the last one wins, as sourcing would."""
+    rx = re.compile(rf'\s*{key}\s*=\s*"?(.*?)"?\s*')
+    found = None
+    for line in text.splitlines():
+        m = rx.fullmatch(line)
+        if m:
+            found = m.group(1)
+    return found
+
+
+def style(text):
+    declared = (value(text, "CONFIG_STYLE") or "").strip()
+    if declared:
+        return declared
+    return "5" if any((value(text, k) or "").strip() for k in _OPTION_KEYS) else "6"
+
+
+def override_active(text):
+    return style(text) != "5" and bool((value(text, "OVERRIDE_OPTIONS") or "").strip())
+
+
+def pinned(existing, serial):
+    """The file's text with the dongle pinned to serial; everything else kept."""
+    out, seen = [], False
+    for line in existing.splitlines():
+        if _RECEIVER_SERIAL.fullmatch(line):
+            seen = True
+            out.append(f"RECEIVER_SERIAL={serial}")
+            continue
+        m = _RECEIVER_OPTIONS.fullmatch(line)
+        if m:
+            out.append(f'RECEIVER_OPTIONS="{_DEVICE_TOKEN.sub("", m.group(1)).strip()}"')
+            continue
+        out.append(line)
+    if not seen:
+        out.append(f"RECEIVER_SERIAL={serial}")
+    return "\n".join(out) + "\n"
+
+
+def gain_settings(gain):
+    """{key: value} for a STATION gain: auto is the package's own default."""
+    if gain == "auto":
+        return {"RECEIVER_GAIN": "60", "ADAPTIVE_DYNAMIC_RANGE": "yes"}
+    return {"RECEIVER_GAIN": gain, "ADAPTIVE_DYNAMIC_RANGE": "no"}
+
+
+def with_settings(existing, settings):
+    """The file's text with these keys set; everything else kept."""
+    out, seen = [], set()
+    for line in existing.splitlines():
+        key = line.split("=", 1)[0].strip() if "=" in line and not line.lstrip().startswith("#") else None
+        if key in settings:
+            seen.add(key)
+            out.append(f"{key}={settings[key]}")
+            continue
+        out.append(line)
+    out += [f"{k}={v}" for k, v in settings.items() if k not in seen]
+    return "\n".join(out) + "\n"
+
+
+def main(argv=None, env=ENV):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", required=True)
+    ap.add_argument("--identity", required=True)
+    ap.add_argument("--port", default="rx")
+    ap.add_argument("--params", default="{}")
+    ap.add_argument("--station", default="{}")              # every helper gets it; ADS-B needs none of it
+    ap.add_argument("--print", dest="dry", action="store_true")     # DIAG: say what it would write, write nothing
+    # Arguments it does not know are ignored: an older copy keeps working when the reconciler adds one.
+    args, _unknown = ap.parse_known_args(argv)
+    if not SERIAL.fullmatch(args.identity):
+        print(f"{args.device}: serial {args.identity!r} is not an SDR serial", file=sys.stderr)
+        return 2
+    try:
+        gain = str(json.loads(args.params).get("gain", "auto")).strip().lower()
+    except (ValueError, AttributeError):
+        gain = None
+    if gain is None or not GAIN.fullmatch(gain):
+        print(f"{args.device}: gain {gain!r} is not auto or a number of dB", file=sys.stderr)
+        return 2
+    try:
+        with open(env) as f:
+            existing = f.read()
+    except OSError:
+        print(f"{env} is missing: dump1090-fa is not installed (install ADS-B again)", file=sys.stderr)
+        return 2
+    if override_active(existing):
+        print(f"OVERRIDE_OPTIONS is set in {env}: dump1090-fa would ignore the SDR. Clear that line.",
+              file=sys.stderr)
+        return 3
+    text = with_settings(pinned(existing, args.identity), {**gain_settings(gain), **INPUTS_CLOSED})
+    if args.dry:
+        print(json.dumps({"files": {env: text}}))
+        return 0
+    if text != existing:
+        fd, tmp = tempfile.mkstemp(dir=os.path.dirname(env), prefix=".dump1090-fa.")
+        with os.fdopen(fd, "w") as f:
+            f.write(text)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, env)
+    print(f"dump1090-fa pinned to {args.identity}, gain {gain}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

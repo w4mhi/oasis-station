@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>52Pi Fan HAT (EP-0152) · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>52Pi Fan HAT (EP-0152)</h1>
+  <p class="lede">52Pi's EP-0152 on the Pi's header: a fan whose speed follows the CPU's temperature, four LEDs and a small screen.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>The EP-0152 keeps a Pi cool in a closed box. With this feature installed, the Pi's own system runs the fan on a
+    temperature curve, faster as the CPU warms, whether OASIS runs or not. OASIS adds the rest: the four LEDs show how
+    warm the CPU is, and the small screen shows CPU, temperature and memory, then the station's name and address.</p>
+  <p>It uses GPIO 14 (the fan), GPIO 19, 13, 6 and 5 (the LEDs), and GPIO 2 and 3 (I²C, the screen). It is offered on
+    a 64-bit Raspberry Pi only.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <ul>
+    <li><b>In <a href="/static/handbook/setup.html">SETUP</a></b>, under
+      <b class="ui" data-key="setup.group.station">Machine · cooling, clock</b>: its name and
+      <b class="ui info" data-key="setup.row.settings_btn">SETTINGS</b>. Its settings show the fan's preset, its steps
+      (each temperature with the fan's speed, such as 60 °C: 49 %), and what the LEDs show.</li>
+    <li><b>In <a href="/static/handbook/diag.html#services">DIAG</a></b>: 52Pi Fan HAT (EP-0152) under
+      <b class="ui" data-key="diag.kind.base">ALWAYS ON</b>, its program <code>oasis-ep0152</code>. It drives the LEDs
+      and the screen only; the fan is the system's.</li>
+    <li><b>In DIAG's <a href="/static/handbook/diag.html#host">HOST</a> view</b>: the fan's line in
+      <b class="ui" data-key="diag.host.sec.boot">BOOT CONFIG</b>, <code>pwm-gpio-fan,fan_gpio=14,…</code>.</li>
+    <li><b>On the HAT</b>: the screen, every two seconds, <code>CPU 23%  52C  RAM 31%</code> over the station's name
+      and address (<code>no address</code> without a network). The LEDs, as chosen below.</li>
+  </ul>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="ep0152.preset.quiet">Quiet: the Pi 5 firmware's own curve</b></td><td>The fan from 50 °C: 50, 60, 67.5 and 75 °C. The default.</td></tr>
+    <tr><td><b class="ui" data-key="ep0152.preset.cool">Cool: on from 35 °C</b></td><td>As Quiet, but its first step at 35 °C: the fan runs nearly all the time.</td></tr>
+    <tr><td><b class="ui" data-key="ep0152.preset.max">Max: earlier and faster</b></td><td>35, 45, 55 and 65 °C, the last at full speed.</td></tr>
+    <tr><td>LEDs, by temperature</td><td>One more LED for each step of the curve reached: none lit below the first, four at the last.</td></tr>
+  </table>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-install">Install it</h3>
+  <ol class="steps">
+    <li>Fit the HAT with the Pi off.</li>
+    <li>In <a href="/static/handbook/setup.html#howto-install">SETUP</a>, tick 52Pi Fan HAT (EP-0152) and press
+      <b class="ui ok" data-key="setup.queue.run">INSTALL</b>.
+      <span class="see">the log turns I²C on, adds the fan's line on GPIO 14 and asks for a reboot.</span></li>
+    <li>Press <b class="ui bad" data-key="setup.reboot">REBOOT</b>, then <b class="ui" data-key="setup.reboot.confirm">CONFIRM</b>.
+      <span class="see">the fan follows the curve; the screen shows the CPU line and the station's address.</span></li>
+  </ol>
+  <h3 id="howto-preset">Change the fan's preset</h3>
+  <ol class="steps">
+    <li>Open the feature's <b class="ui info" data-key="setup.row.settings_btn">SETTINGS</b> and choose a
+      <b class="ui" data-key="ep0152.setup.preset">Fan preset</b>. The steps under it show each one.</li>
+    <li>Press <b class="ui ok" data-key="ep0152.setup.save">SAVE</b>.
+      <span class="see"><b class="ui" data-key="ep0152.setup.saved_reboot">Saved: the fan's new preset takes effect after a reboot (REBOOT below).</b></span></li>
+    <li>Press <b class="ui bad" data-key="setup.reboot">REBOOT</b> when it suits you.</li>
+  </ol>
+  <h3 id="howto-leds">Change the LEDs</h3>
+  <ol class="steps">
+    <li>Choose under <b class="ui" data-key="ep0152.setup.leds">LEDs</b> and press <b class="ui ok" data-key="ep0152.setup.save">SAVE</b>.
+      <span class="see"><b class="ui" data-key="ep0152.setup.saved">Saved: the LEDs follow it within seconds.</b></span></li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">The install stops: "config.txt turns the UART on" or "config.txt loads the DRA-Pi"</div>
+    <p>The serial port is turned on (the L76X GPS, or a serial console): GPIO 14 is its transmit line and this fan's.
+      Or the DRA-Pi is set up: its blue LED is on GPIO 5, one of this HAT's LEDs. Remove the other one first.</p></div>
+  <div class="trouble"><div class="sym">The fan runs flat out all the time</div>
+    <p>The curve is not loaded: after an install or a new preset, the station needs its reboot. A fan at full speed
+      after removing the feature is expected.</p></div>
+  <div class="trouble"><div class="sym">The screen or the LEDs stay dark</div>
+    <p>Look at 52Pi Fan HAT (EP-0152) in <a href="/static/handbook/diag.html#services">DIAG</a>: its journal says
+      which part does not answer. Each one works without the other; the screen is tried again every two seconds.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="ep0152.setup.preset">Fan preset</b></td><td>Quiet (the default), Cool or Max. Each step drops back 5 °C lower. A change takes a reboot.</td></tr>
+    <tr><td><b class="ui" data-key="ep0152.setup.leds">LEDs</b></td><td><b class="ui" data-key="ep0152.setup.leds.thermal">By temperature: one for each step of the fan's curve reached</b> (the default), <b class="ui" data-key="ep0152.setup.leds.fan">All lit while the fan runs</b>, or <b class="ui" data-key="ep0152.setup.leds.off">Off</b>. At once.</td></tr>
+  </table>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>The fan does not need OASIS: the system runs it from boot, so a stopped station still cools.</li>
+    <li>When its program stops, the LEDs go out and the screen is blanked; the fan carries on.</li>
+    <li>Not with the RGB Cooling HAT, the L76X GPS HAT or the DRA-Pi HAT. SETUP greys out the one you cannot add.</li>
+    <li>PWM Cooling can run this HAT's fan instead, on GPIO 14, without the LEDs and the screen. Install one or the
+      other, never both for the same fan.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

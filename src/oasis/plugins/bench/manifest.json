@@ -1,0 +1,63 @@
+{
+  "id": "bench",
+  "kind": "radio",
+  "group": "services",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.bench.install:install",
+  "remove": "oasis.plugins.bench.install:remove",
+  "refresh": "oasis.plugins.bench.install:refresh",
+  "routes": "oasis.plugins.bench.routes:bp",
+  "access": {
+    "POST /api/bench/start": "open",
+    "POST /api/bench/stop": "open",
+    "POST /api/bench/set": "open",
+    "POST /api/bench/keepalive": "open",
+    "POST /api/bench/identify": "open",
+    "POST /api/bench/sweeps/<sid>/label": "open",
+    "POST /api/bench/sweeps/<sid>/delete": "open",
+    "POST /api/bench/records": "open",
+    "POST /api/bench/records/<rid>/delete": "open",
+    "POST /api/bench/records/import": "open",
+    "POST /api/bench/apply": "open"
+  },
+  "apt": [
+    "direwolf",
+    "rtl-sdr"
+  ],
+  "system_python": {
+    "numpy": "python3-numpy"
+  },
+  "needs": [
+    "sdr",
+    "radio"
+  ],
+  "panels": [
+    "bench"
+  ],
+  "connect_ports": [
+    8093
+  ],
+  "keep_running": [
+    "oasis-bench"
+  ],
+  "publishes": {
+    "retained": [
+      "bench.run"
+    ],
+    "calls": [
+      "bench.identify",
+      "bench.keepalive",
+      "bench.set",
+      "bench.start",
+      "bench.stop"
+    ]
+  },
+  "handbook": [
+    {
+      "page": "bench.html",
+      "group": "sysop",
+      "order": 30
+    }
+  ]
+}

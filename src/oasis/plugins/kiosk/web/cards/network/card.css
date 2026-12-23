@@ -1,0 +1,8 @@
+/* Card 2's own parts: three equal cards stacked (kiosk.css .stack), three lines each. */
+@layer plugin {
+  .trio .core-wifi { display: inline-flex; align-items: center; gap: 6px; font-size: var(--k-fs-line); }
+  .trio .vals { justify-content: flex-start; gap: .3rem; }
+  .trio .vals .val { font-size: var(--k-fs-line); }
+  .trio .says { color: var(--state); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+  .trio .hmark { display: flex; align-items: center; gap: 6px; }
+}

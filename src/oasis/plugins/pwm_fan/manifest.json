@@ -1,0 +1,28 @@
+{
+  "id": "pwm_fan",
+  "kind": "platform",
+  "group": "station",
+  "countries": "*",
+  "linux_only": true,
+  "arches": [
+    "arm64"
+  ],
+  "install": "oasis.plugins.pwm_fan.install:install",
+  "remove": "oasis.plugins.pwm_fan.install:remove",
+  "refresh": "oasis.plugins.pwm_fan.install:refresh",
+  "routes": "oasis.plugins.pwm_fan.routes:bp",
+  "access": {
+    "PUT /api/pwm_fan/settings": "master"
+  },
+  "ready": "oasis.plugins.pwm_fan.settings:missing",
+  "gpio_set": "oasis.plugins.pwm_fan.settings:pins",
+  "setup": true,
+  "reboot": true,
+  "handbook": [
+    {
+      "page": "pwm-cooling.html",
+      "group": "sysop",
+      "order": 140
+    }
+  ]
+}

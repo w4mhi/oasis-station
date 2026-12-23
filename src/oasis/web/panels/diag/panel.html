@@ -1,0 +1,248 @@
+<!-- DIAG: why a service is or is not running. BENCH is the hardware; this is
+     the services and their chains. The bar counts them by who holds them. -->
+<div class="panel-hdr dg-head con-head">
+  <div class="dg-bar con-bar">
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="layout.panel.diag"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box" id="dg-link"></span></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="diag.cell.view"></div>
+      <div class="con-cell-v con-cell-ctl">
+        <span class="seg con-seg" id="dg-viewsel">
+          <button type="button" data-view="services" aria-pressed="true" data-text="diag.view.services"></button>
+          <button type="button" data-view="station" aria-pressed="false" data-text="diag.view.station"></button>
+          <button type="button" data-view="host" aria-pressed="false" data-text="diag.view.host"></button>
+          <button type="button" data-view="installs" aria-pressed="false" data-text="diag.view.installs"></button>
+        </span>
+      </div>
+    </div>
+    <div class="con-cell dg-sv">
+      <div class="con-cell-l" data-text="diag.section.fault"></div>
+      <div class="con-cell-v dg-k down" id="dg-n-service">&mdash;</div>
+    </div>
+    <div class="con-cell dg-sv">
+      <div class="con-cell-l" data-text="diag.owner.system"></div>
+      <div class="con-cell-v dg-k warn" id="dg-n-system">&mdash;</div>
+    </div>
+    <div class="con-cell dg-sv">
+      <div class="con-cell-l" data-text="diag.owner.operator"></div>
+      <div class="con-cell-v" id="dg-n-operator">&mdash;</div>
+    </div>
+    <div class="con-cell dg-sv">
+      <div class="con-cell-l" data-text="diag.owner.running"></div>
+      <div class="con-cell-v dg-k up" id="dg-n-running">&mdash;</div>
+    </div>
+    <div class="con-cell dg-sv">
+      <div class="con-cell-l" data-text="diag.owner.nothing"></div>
+      <div class="con-cell-v dg-k none" id="dg-n-nothing">&mdash;</div>
+    </div>
+    <div class="con-cell con-grow dg-sv">
+      <div class="con-cell-l" data-text="diag.cell.chosen"></div>
+      <div class="con-cell-v con-cell-ctl"><span id="dg-chosen">&mdash;</span><small id="dg-chosen-state"></small>
+        <!-- Its events in SYSLOG, across reboots too (the journal here is this boot's). -->
+        <span class="seg con-seg"><button type="button" id="dg-syslog" data-text="layout.panel.syslog" data-title="diag.syslog.title"></button></span></div>
+    </div>
+    <div class="con-cell dg-sv">
+      <div class="con-cell-l" data-text="diag.cell.boot"></div>
+      <div class="con-cell-v" id="dg-boot">&mdash;</div>
+    </div>
+    <!-- The STATION view's cells: what VERIFY last found, the disk now, the last report. -->
+    <div class="con-cell dg-st" hidden>
+      <div class="con-cell-l" data-text="diag.cell.tree"></div>
+      <div class="con-cell-v" id="dg-c-tree">&mdash;</div>
+    </div>
+    <div class="con-cell dg-st" hidden>
+      <div class="con-cell-l" data-text="diag.cell.grants"></div>
+      <div class="con-cell-v" id="dg-c-grants">&mdash;</div>
+    </div>
+    <div class="con-cell dg-st" hidden>
+      <div class="con-cell-l" data-text="diag.cell.disk"></div>
+      <div class="con-cell-v" id="dg-c-disk">&mdash;</div>
+    </div>
+    <div class="con-cell con-grow dg-st" hidden>
+      <div class="con-cell-l" data-text="diag.cell.verified"></div>
+      <div class="con-cell-v" id="dg-c-when">&mdash;</div>
+    </div>
+    <div class="con-cell dg-st" hidden>
+      <div class="con-cell-l" data-text="diag.cell.report"></div>
+      <div class="con-cell-v" id="dg-c-rep">&mdash;</div>
+    </div>
+    <!-- The HOST view's cells: the machine, read on a look. -->
+    <div class="con-cell dg-ho" hidden>
+      <div class="con-cell-l" data-text="diag.cell.board"></div>
+      <div class="con-cell-v" id="dg-h-board">&mdash;</div>
+    </div>
+    <div class="con-cell dg-ho" hidden>
+      <div class="con-cell-l" data-text="diag.cell.cpu"></div>
+      <div class="con-cell-v" id="dg-h-cpu">&mdash;</div>
+    </div>
+    <div class="con-cell dg-ho" hidden>
+      <div class="con-cell-l" data-text="diag.cell.memory"></div>
+      <div class="con-cell-v" id="dg-h-ram">&mdash;</div>
+    </div>
+    <div class="con-cell dg-ho" hidden>
+      <div class="con-cell-l" data-text="diag.cell.disk"></div>
+      <div class="con-cell-v" id="dg-h-disk">&mdash;</div>
+    </div>
+    <div class="con-cell dg-ho" hidden>
+      <div class="con-cell-l" data-text="diag.cell.usb"></div>
+      <div class="con-cell-v" id="dg-h-usb">&mdash;</div>
+    </div>
+    <div class="con-cell dg-ho" hidden>
+      <div class="con-cell-l" data-text="diag.cell.power"></div>
+      <div class="con-cell-v" id="dg-h-power">&mdash;</div>
+    </div>
+    <div class="con-cell dg-ho" hidden>
+      <div class="con-cell-l" data-text="diag.cell.read"></div>
+      <div class="con-cell-v con-cell-ctl"><span id="dg-h-read">&mdash;</span>
+        <span class="seg con-seg"><button type="button" id="dg-h-refresh" data-text="diag.host.refresh"></button></span></div>
+    </div>
+    <!-- The INSTALLS view's cells: the installer's jobs kept, the failed, the newest. -->
+    <div class="con-cell dg-in" hidden>
+      <div class="con-cell-l" data-text="diag.cell.jobs"></div>
+      <div class="con-cell-v dg-k" id="dg-i-jobs">&mdash;</div>
+    </div>
+    <div class="con-cell dg-in" hidden>
+      <div class="con-cell-l" data-text="diag.cell.failed"></div>
+      <div class="con-cell-v dg-k" id="dg-i-failed">&mdash;</div>
+    </div>
+    <div class="con-cell con-grow dg-in" hidden>
+      <div class="con-cell-l" data-text="diag.cell.last_job"></div>
+      <div class="con-cell-v con-cell-ctl"><span id="dg-i-last">&mdash;</span>
+        <span class="seg con-seg"><button type="button" id="dg-i-refresh" data-text="diag.host.refresh"></button></span></div>
+    </div>
+  </div>
+</div>
+<div class="dg-con" id="dg-services">
+  <!-- Every service and core process, under who holds it; faults first. -->
+  <aside class="dg-pnl con-card">
+    <div class="dg-pnl-h con-card-h"><b data-text="diag.services"></b><span class="dg-sp"></span><span id="dg-count"></span></div>
+    <div class="dg-scroll" id="dg-list" role="listbox" data-aria-label="diag.services"></div>
+  </aside>
+  <div class="dg-col dg-main">
+    <!-- WHY: the reconciler's questions in its order; the first no holds the service. -->
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.why"></b><span id="dg-why-h"></span></div>
+      <div id="dg-why"></div>
+    </section>
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.chain"></b><span id="dg-chain-h"></span></div>
+      <div class="dg-chain" id="dg-chain"></div>
+    </section>
+    <!-- The journal; a host file chosen at the right takes its place. -->
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b id="dg-view-t"></b><span class="dg-view-h" id="dg-view-h"></span><span class="dg-sp"></span>
+        <span class="dg-ctl" id="dg-jctl">
+          <span class="seg con-seg" id="dg-since">
+            <button type="button" data-since="start" aria-pressed="true" data-text="diag.since.start"></button>
+            <button type="button" data-since="boot" aria-pressed="false" data-text="diag.since.boot"></button>
+          </span>
+          <span class="seg con-seg" id="dg-level">
+            <button type="button" data-level="all" aria-pressed="true" data-text="diag.level.all"></button>
+            <button type="button" data-level="problems" aria-pressed="false" data-text="diag.level.problems"></button>
+          </span>
+          <span class="seg con-seg">
+            <button type="button" id="dg-follow" aria-pressed="true" data-text="diag.follow" data-title="diag.follow.title"></button>
+            <button type="button" id="dg-reload" data-text="diag.reload"></button>
+          </span>
+        </span>
+        <span class="seg con-seg" id="dg-back" hidden><button type="button" data-text="diag.journal"></button></span>
+      </div>
+      <div class="dg-scroll" id="dg-view"></div>
+    </section>
+  </div>
+  <!-- SETTINGS: what OASIS handed over, above what is on the host. -->
+  <div class="dg-col dg-side">
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.settings"></b><span data-text="diag.settings.oasis"></span></div>
+      <dl class="dg-kv dg-scroll" id="dg-kv"></dl>
+    </section>
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.settings"></b><span data-text="diag.settings.host"></span>
+        <span class="dg-sp"></span><span class="dg-k warn" id="dg-files-h"></span></div>
+      <div class="dg-scroll" id="dg-files"></div>
+    </section>
+  </div>
+</div>
+<!-- STATION: what is not about one service. Verify | storage | report. -->
+<div class="dg-con dg-station" id="dg-station" hidden>
+  <div class="dg-col dg-two">
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.verify"></b><span data-text="diag.verify.tree.sub"></span><span class="dg-sp"></span>
+        <span id="dg-v-when"></span><span class="seg con-seg"><button type="button" id="dg-verify" data-text="diag.verify.run"></button></span></div>
+      <div class="dg-tally" id="dg-tally"></div>
+      <div class="dg-scroll" id="dg-tree"></div>
+    </section>
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.verify"></b><span data-text="diag.verify.grants.sub"></span></div>
+      <div class="dg-tally" id="dg-gtally"></div>
+      <div class="dg-scroll" id="dg-grants"></div>
+    </section>
+  </div>
+  <!-- The disk on safety's own scale, then who holds it. -->
+  <section class="dg-pnl con-card">
+    <div class="dg-pnl-h con-card-h"><b data-text="diag.storage"></b><span data-text="diag.storage.sub"></span><span class="dg-sp"></span>
+      <span id="dg-s-when"></span><span class="seg con-seg"><button type="button" id="dg-read" data-text="diag.storage.read"></button></span></div>
+    <div id="dg-disk"></div>
+    <div class="dg-scroll" id="dg-use"></div>
+  </section>
+  <!-- The evidence as a file, before a reboot loses the journal. -->
+  <div class="dg-col dg-rep">
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.report"></b><span data-text="diag.report.sub"></span></div>
+      <div class="dg-pick" id="dg-pick"></div>
+      <div class="dg-act"><span class="seg con-seg dg-ok"><button type="button" id="dg-save" data-text="diag.report.save"></button></span>
+        <small data-text="diag.report.note"></small></div>
+    </section>
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.saved"></b><span data-text="diag.saved.sub"></span><span class="dg-sp"></span><span id="dg-n-rep"></span></div>
+      <div class="dg-scroll" id="dg-saved"></div>
+    </section>
+  </div>
+</div>
+<!-- INSTALLS: the installer's jobs | the chosen one's log. -->
+<div class="dg-con dg-installs" id="dg-installs" hidden>
+  <aside class="dg-pnl con-card">
+    <div class="dg-pnl-h con-card-h"><b data-text="diag.installs"></b><span data-text="diag.installs.sub"></span></div>
+    <div class="dg-scroll" id="dg-i-list" role="listbox" data-aria-label="diag.installs"></div>
+  </aside>
+  <section class="dg-pnl con-card">
+    <div class="dg-pnl-h con-card-h"><b data-text="diag.installs.log"></b><span id="dg-i-log-h"></span></div>
+    <div class="dg-scroll" id="dg-i-log"></div>
+  </section>
+</div>
+<!-- HOST: the machine OASIS runs on. Machine and power | USB and boards | disks and the network. -->
+<div class="dg-con dg-host" id="dg-host" hidden>
+  <div class="dg-col dg-hl">
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.host.machine"></b><span data-text="diag.host.machine.sub"></span></div>
+      <div class="dg-scroll" id="dg-h-machine"></div>
+    </section>
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.host.power"></b><span data-text="diag.host.power.sub"></span></div>
+      <div id="dg-h-pwr"></div>
+    </section>
+  </div>
+  <div class="dg-col dg-hm">
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.host.usb"></b><span id="dg-h-usb-n"></span></div>
+      <div id="dg-h-budget"></div>
+      <div class="dg-scroll" id="dg-h-usbs"></div>
+    </section>
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.host.boards"></b><span data-text="diag.host.boards.sub"></span></div>
+      <div class="dg-scroll" id="dg-h-boards"></div>
+    </section>
+  </div>
+  <div class="dg-col dg-hr">
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.host.disks"></b><span data-text="diag.host.disks.sub"></span></div>
+      <div id="dg-h-disks"></div>
+    </section>
+    <section class="dg-pnl con-card">
+      <div class="dg-pnl-h con-card-h"><b data-text="diag.host.network"></b><span data-text="diag.host.network.sub"></span></div>
+      <div class="dg-scroll" id="dg-h-net"></div>
+    </section>
+  </div>
+</div>

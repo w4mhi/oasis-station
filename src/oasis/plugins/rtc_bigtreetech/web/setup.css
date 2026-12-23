@@ -1,0 +1,5 @@
+/* The panel clock's line in Setup. */
+@layer plugin {
+  .rtcb-state { margin: 0; }
+  .rtcb-state.warn { color: var(--amber); }
+}

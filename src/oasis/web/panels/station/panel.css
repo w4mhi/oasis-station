@@ -1,0 +1,100 @@
+/* STATION: one colour along a running path, device line to page. Green runs;
+   blue runs but is finished inside the service (GrayWolf); red dashed is
+   stopped against the operator's wish (on its own, retrying); dim dashed is
+   stopped by the operator (a choice, not an error); dotted amber is a device
+   gone, connection kept. */
+@layer plugin {
+/* No rule on #station-panel itself: the layout makes every panel a flex column
+   (css/layout.css .panel-wrap > .panel), and an id rule setting display beat
+   .panel[hidden]: STATION, once opened, stayed over TRAFFIC and NET LOGGER (.46). */
+.st-stage { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0 .6rem; }
+.st-stage svg { display: block; }   /* 1:1: panel.js sets its width and height */
+/* The question, in the bar after RUNNING: its buttons first, then its words; HARDWARE stays right. */
+.st-strip { display: contents; }
+.st-strip > div { min-width: 0; padding: .2rem .6rem .3rem; border-right: 1px solid var(--border); display: flex;
+                  justify-content: center; font-size: var(--fs-small); }
+.st-strip .st-btns { flex: none; flex-direction: row; align-items: center; gap: .5rem; }
+.st-strip .st-btns:empty { display: none; }
+.st-strip .st-say { flex: 1 1 18rem; flex-direction: column; gap: .2rem; }
+.st-strip .st-msg { color: var(--text); line-height: 1.35; }
+.st-strip .st-hint { color: var(--text-dim); font-size: var(--fs-micro); }
+.st-strip .st-ask { color: var(--amber); }
+.st-strip .st-warn { color: var(--amber); }
+.st-strip .st-err { color: var(--red); }
+.st-strip .st-rename-in { width: 11rem; font-family: var(--mono); text-transform: uppercase; }
+
+#st-svg text { font-family: var(--mono); fill: var(--text); }
+#st-svg .st-colhd { fill: var(--text-dim); font-size: 11px; letter-spacing: .14em; }
+#st-svg .st-lanehd { fill: var(--text-dim); font-size: 10px; letter-spacing: .16em; }
+#st-svg .st-rule { stroke: var(--border); }
+
+#st-svg .st-row .st-bg { fill: var(--panel-2); stroke: var(--border); }
+#st-svg .st-row.st-sub .st-bg { fill: var(--panel); }
+#st-svg .st-row .st-name { font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+#st-svg .st-row .st-id,
+#st-svg .st-row .st-feed { font-size: 11px; fill: var(--text-dim); }
+#st-svg .st-dot { stroke-width: 1.6; fill: none; stroke: var(--text-dim); }
+#st-svg .st-row.st-present .st-dot { fill: var(--green); stroke: var(--green); }
+#st-svg .st-row.st-gone .st-dot { stroke: var(--amber); }
+#st-svg .st-row.st-gone .st-id { fill: var(--amber); }
+#st-svg .st-row.st-ghost { opacity: .36; }
+#st-svg .st-row.st-ghost .st-bg { fill: none; stroke-dasharray: 3 3; }
+#st-svg .st-row.st-ghost .st-dot { stroke-dasharray: 2 2; }
+#st-svg .st-row.st-off { opacity: .55; }
+#st-svg .st-row.st-sel .st-bg { stroke: var(--amber); stroke-width: 1.6; }
+#st-svg .st-row.st-active .st-feed { fill: var(--green); }
+#st-svg .st-row.st-inside .st-feed { fill: var(--blue); }
+#st-svg .st-row.st-clock .st-feed { fill: var(--green-dim); }
+#st-svg .st-board { stroke: var(--text-dim); }
+
+#st-svg .st-svc > .st-box { fill: var(--panel-2); stroke: var(--border); stroke-width: 1.2; }
+#st-svg .st-svc .st-sname { font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+#st-svg .st-svc .st-word { font-size: 11px; letter-spacing: .1em; fill: var(--text-dim); }
+#st-svg .st-svc .st-sfeed { font-size: 11px; fill: var(--text-dim); }
+#st-svg .st-svc .st-sfeed.st-warn { fill: var(--amber); }  #st-svg .st-svc .st-sfeed.st-hot { fill: var(--red); }
+#st-svg .st-svc.st-active > .st-box { stroke: var(--green); }  #st-svg .st-svc.st-active .st-word { fill: var(--green); }
+#st-svg .st-svc.st-inside > .st-box { stroke: var(--blue); }   #st-svg .st-svc.st-inside .st-word { fill: var(--blue); }
+#st-svg .st-svc.st-stopped > .st-box { stroke: var(--red); }   #st-svg .st-svc.st-stopped .st-word { fill: var(--red); }
+#st-svg .st-svc.st-paused > .st-box { stroke: var(--amber); }  #st-svg .st-svc.st-paused .st-word { fill: var(--amber); }
+#st-svg .st-svc.st-off > .st-box { stroke: var(--text-dim); stroke-dasharray: 6 4; }  #st-svg .st-svc.st-off .st-word { fill: var(--text-dim); }
+#st-svg .st-svc.st-idle { opacity: .45; }
+#st-svg .st-svc.st-idle > .st-box { stroke-dasharray: 3 3; }
+#st-svg .st-svc.st-target > .st-box { stroke: var(--amber); stroke-dasharray: 5 3; stroke-width: 1.6; }
+#st-svg .st-svc.st-dim { opacity: .25; }
+#st-svg .st-svc.st-focus > .st-box { stroke-width: 2.4; }
+
+#st-svg .st-unit .st-box { fill: var(--panel); stroke: var(--border); }
+#st-svg .st-unit text { font-size: 11px; fill: var(--text-dim); }
+#st-svg .st-unit.st-active .st-box { stroke: var(--green); }  #st-svg .st-unit.st-active text { fill: var(--text); }
+#st-svg .st-unit.st-inside .st-box { stroke: var(--blue); }   #st-svg .st-unit.st-inside text { fill: var(--text); }
+/* The whole picture: a service not installed yet still shows what it will run, dotted. */
+#st-svg .st-unit.st-idle .st-box { fill: none; stroke: var(--text-dim); stroke-dasharray: 3 3; opacity: .55; }
+#st-svg .st-unit.st-idle text { opacity: .55; }
+#st-svg .st-link.st-idle { stroke: var(--text-dim); stroke-dasharray: 2 4; opacity: .55; }
+
+#st-svg .st-edge { fill: none; stroke-width: 2; stroke: var(--border); }
+#st-svg .st-edge.st-active { stroke: var(--green); }
+#st-svg .st-edge.st-inside { stroke: var(--blue); }
+#st-svg .st-edge.st-stopped { stroke: var(--red); stroke-dasharray: 6 4; }
+#st-svg .st-edge.st-gone { stroke: var(--amber); stroke-dasharray: 2 4; }
+#st-svg .st-edge.st-paused { stroke: var(--amber); stroke-dasharray: 6 4; }
+#st-svg .st-edge.st-off { stroke: var(--text-dim); stroke-dasharray: 6 4; }
+#st-svg .st-edge.st-clock { stroke: var(--green); stroke-dasharray: 2 4; stroke-width: 1.2; opacity: .8; }
+#st-svg .st-edge.st-idle { stroke: var(--text-dim); stroke-dasharray: 2 4; opacity: .6; }
+#st-svg .st-edge.st-can { stroke: var(--amber); stroke-dasharray: 2 5; stroke-width: 1.4; }
+#st-svg .st-edge.st-dim { opacity: .18; }
+#st-svg .st-edge.st-focus { stroke-width: 3.2; }
+#st-svg .st-link { stroke: var(--border); stroke-width: 1.5; fill: none; }
+#st-svg .st-link.st-active { stroke: var(--green); }
+#st-svg .st-link.st-inside { stroke: var(--blue); }
+#st-svg .st-tx { font-size: 10px; letter-spacing: .1em; fill: var(--amber); }
+#st-svg .st-txbg { fill: var(--panel); }
+#st-svg .st-hit { cursor: pointer; fill: transparent; }
+#st-svg .st-hit:focus-visible { outline: 2px solid var(--blue); }
+/* A device's settings in the strip, with its port selected. */
+.st-params { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; }
+.st-param { display: inline-flex; align-items: center; gap: .5rem; color: var(--text-dim); font-size: var(--fs-small); }
+.st-param select, .st-param input { font: inherit; color: var(--text); background: var(--panel-2);
+                                    border: 1px solid var(--border); border-radius: 4px; padding: 1px 4px; }
+.st-param input { width: 5.5em; }
+}

@@ -1,0 +1,80 @@
+<div class="panel-hdr con-head">
+  <div class="con-bar">
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="layout.panel.survey"></div>
+      <div class="con-cell-v con-cell-ctl" id="sv-state"></div>
+    </div>
+    <div class="con-cell con-grow">
+      <div class="con-cell-l" data-text="survey.cell.name"></div>
+      <div class="con-cell-v con-cell-ctl"><input class="sv-in sv-title" id="sv-name" maxlength="60" data-placeholder="survey.name.placeholder">
+        <!-- A template: the setup (name, objectives, teams, plans) kept by name; LOAD starts a new survey of one. -->
+        <button class="sbtn ok" data-act="tplsave" id="sv-tplsave" data-text="survey.btn.save"></button>
+        <button class="sbtn nav" data-act="tplopen" id="sv-tplopen" data-text="survey.btn.load"></button></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" id="sv-teams-l"></div>
+      <div class="con-cell-v con-cell-ctl" id="sv-teams-v"></div>
+    </div>
+    <div class="con-cell" id="sv-ex-cell">
+      <div class="con-cell-l" id="sv-ex-l"></div>
+      <div class="con-cell-v con-cell-ctl" id="sv-ex-v"></div>
+    </div>
+    <!-- The buttons in cells of their own, as MONITOR's and RADIO's: STARTEX | NEW SURVEY, EXPORT CSV | HELP. -->
+    <div class="con-cell" id="sv-ex-btn-cell">
+      <div class="con-cell-l" aria-hidden="true">&nbsp;</div>
+      <div class="con-cell-v con-cell-ctl" id="sv-ex-btn"></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" aria-hidden="true">&nbsp;</div>
+      <div class="con-cell-v con-cell-ctl">
+        <button class="sbtn ok" id="sv-new" data-text="survey.btn.new"></button>
+        <button class="sbtn nav" id="sv-csv" data-text="survey.btn.csv"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="sv-tplbox"></div>
+<div class="sv-body">
+  <!-- BOARD: the EOC scriber's side (objectives, teams, their stages); LOG: net control's. -->
+  <section class="sv-board">
+    <div class="con-card sv-objcard">
+      <div class="con-card-h"><b data-text="survey.objs.title"></b>
+        <span id="sv-mode" title=""></span>
+        <span class="sv-who" id="sv-objs-hint"></span>
+        <button class="sbtn nav" data-act="rot" id="sv-rot" data-text="survey.btn.overview"></button>
+        <span class="sv-sp"></span>
+        <input class="sv-in" id="sv-newobj" maxlength="60" size="22" data-placeholder="survey.objs.placeholder">
+        <button class="sbtn ok" data-act="addobj" data-text="survey.btn.add"></button>
+      </div>
+      <div id="sv-objs"></div>
+    </div>
+    <div class="con-card sv-teams">
+      <div class="con-card-h"><b data-text="survey.teams.title"></b>
+        <span class="sv-who" id="sv-plan-line"></span>
+        <span id="sv-plan-btn"></span>
+        <span class="sv-sp"></span>
+        <input class="sv-in" id="sv-newteam" maxlength="60" size="14" data-placeholder="survey.teams.placeholder">
+        <button class="sbtn ok" data-act="addteam" data-text="survey.btn.add"></button>
+      </div>
+      <div id="sv-planbox"></div>
+      <div class="sv-row hd"><span data-text="survey.col.team"></span><span data-text="survey.col.state"></span>
+        <span data-text="survey.col.stage"></span>
+        <span class="sv-num" data-text="survey.col.due"></span><span class="sv-num" data-text="survey.col.this"></span>
+        <span class="sv-num" data-text="survey.col.total"></span><span></span></div>
+      <div class="sv-tl" id="sv-teams"></div>
+    </div>
+  </section>
+  <section class="sv-logs">
+    <div class="con-card sv-repcard">
+      <div class="con-card-h"><b data-text="survey.report.title"></b><span class="sv-who" data-text="survey.report.hint"></span></div>
+      <div class="sv-rep" id="sv-rep"></div>
+    </div>
+    <div class="con-card sv-log">
+      <!-- LOG or SCRIBE, this screen's choice: what was logged, or what SCRIBE wrote (read-only). -->
+      <div class="con-card-h"><span class="seg con-seg"><button data-act="view" data-v="log" id="sv-v-log" data-text="survey.log.title"></button><button data-act="view" data-v="scribe" id="sv-v-scribe" data-text="survey.scribe.title"></button></span>
+        <span class="sv-who" id="sv-log-hint"></span>
+        <span class="sv-sp"></span><select class="sv-lsel" id="sv-lsel"></select><span class="sv-m" id="sv-log-n"></span></div>
+      <div class="sv-ll" id="sv-log"></div>
+    </div>
+  </section>
+</div>

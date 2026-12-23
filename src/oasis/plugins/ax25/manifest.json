@@ -1,0 +1,27 @@
+{
+  "id": "ax25",
+  "kind": "radio",
+  "group": "shared",
+  "countries": "*",
+  "linux_only": true,
+  "arches": ["arm64", "amd64"],
+  "install": "oasis.plugins.ax25.install:install",
+  "remove": "oasis.plugins.ax25.install:remove",
+  "refresh": "oasis.plugins.ax25.install:refresh",
+  "apt": ["ax25-tools", "socat", "direwolf", "nftables"],
+  "capabilities": ["ax25"],
+  "chain_units": [
+    "oasis-tnc-draws",
+    "oasis-kissbridge@0", "oasis-kissbridge@1",
+    "oasis-kissattach@0", "oasis-kissattach@1",
+    "oasis-tnc-drapi", "oasis-drapi-bridge", "oasis-drapi-attach",
+    "oasis-btkiss", "oasis-btkiss-attach"
+  ],
+  "helpers": {
+    "ax25-configure": {
+      "source": "ax25-configure",
+      "args": "*",
+      "_why": "Writes OASIS's block of /etc/ax25/axports (the radio port and the station's callsign) and records which device feeds the port."
+    }
+  }
+}

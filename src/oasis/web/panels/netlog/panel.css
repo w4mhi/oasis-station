@@ -1,0 +1,138 @@
+/* NET LOGGER panel. Loaded with the panel; @layer plugin so it overrides
+   @layer common regardless of specificity. */
+@layer plugin {
+  /* The toolbar: several buttons, so the container aligns them (an auto margin
+     on each would split the free space between them). */
+  #nl-actions { flex: none; margin-bottom: 0; justify-content: flex-end; align-items: center; padding: 0 .6rem; }
+  .nl-ident { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The bar beside the toolbar stays one line: the net's name shortens (it is whole in NET). */
+  .nl-head .con-bar { flex-wrap: nowrap; }
+  #nl-actions .ctl-btn { width: auto; padding: 0 .9rem; }
+  .nl-wrap {
+    flex: 1 1 auto; min-height: 0; display: grid;
+    grid-template-columns: 26rem 1fr;
+    gap: .6rem; padding: .45rem .7rem .55rem;
+  }
+  .nl-wrap > * { min-width: 0; min-height: 0; }
+  .nl-rail { display: flex; flex-direction: column; gap: .6rem; min-height: 0;
+             overflow-y: auto; }
+  .nl-rail > .sub-card { flex: 0 0 auto; }
+  .nl-rail > .nl-grow { flex: 1 1 auto; min-height: 0; }
+  .nl-rail .sub-card-body { gap: .3rem; padding: .35rem .45rem .4rem;
+                          justify-content: flex-start; }
+  .nl-field { display: flex; align-items: center; gap: .4rem; }
+  .nl-field > label {
+    flex: 0 0 3.6rem; font-size: var(--fs-label); text-transform: uppercase;
+    letter-spacing: .08em; color: var(--blue);
+  }
+  .nl-field > input, .nl-field > .nl-callwrap { flex: 1 1 auto; min-width: 0; }
+  .nl-in {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--mono); font-size: var(--fs-small);
+    padding: 3px 7px; border-radius: 4px;
+  }
+  .nl-in:focus { outline: none; border-color: var(--accent); }
+  .nl-in.nl-filled { border-color: var(--green-dim); }
+  .nl-pair { display: flex; gap: .35rem; flex: 1 1 auto; min-width: 0; }
+  .nl-pair > .nl-in { min-width: 0; }
+  .nl-w-st { flex: 0 0 3rem; }
+  .nl-w-grid { flex: 0 0 5rem; }
+  .nl-w-rst { flex: 0 0 3.2rem; }
+  .nl-sub { font-size: var(--fs-micro); color: var(--text-dim);
+            letter-spacing: .06em; text-transform: uppercase; align-self: center; }
+  .nl-logrow { display: flex; margin-top: .2rem; }
+  .nl-logrow .ctl-btn { width: auto; flex: 1 1 auto; min-width: 0; }
+  .nl-callwrap { position: relative; display: flex; align-items: center; gap: .35rem; }
+  .nl-callwrap > .nl-in { flex: 1 1 auto; min-width: 0; }
+  .nl-lkstat { font-size: var(--fs-micro); pointer-events: none; white-space: nowrap;
+               flex: 0 0 auto; min-width: 2.2rem; }
+  .nl-lkstat.nl-ok { color: var(--accent); }
+  .nl-lkstat.nl-nf { color: var(--amber); }
+  .nl-lkstat.nl-err { color: var(--red); }
+  .nl-sug { padding: 4px 9px; font-family: var(--mono); font-size: var(--fs-small);
+            color: var(--text); cursor: pointer; display: flex;
+            justify-content: space-between; gap: .8rem; white-space: nowrap; }
+  .nl-sug:hover { background: var(--panel-2); color: var(--accent); }
+  .nl-sug-call { font-weight: 700; color: var(--accent); }
+  .nl-sug-name { font-size: var(--fs-micro); color: var(--text-dim);
+                 overflow: hidden; text-overflow: ellipsis; max-width: 11rem; }
+  .nl-log { min-height: 0; }
+  #nl-table th[data-sort] { cursor: pointer; user-select: none; }
+  #nl-table th[data-sort]:hover { color: var(--text); }
+  #nl-table th.nl-asc::after { content: ' \25B2'; color: var(--accent); }
+  #nl-table th.nl-desc::after { content: ' \25BC'; color: var(--accent); }
+  #nl-table td.nl-c-call { color: var(--accent); font-weight: 700; }
+  #nl-table td.nl-c-call.nl-nofcc { color: var(--amber); }
+  .nl-nofcc-mark { font-weight: 400; opacity: .75; }
+  #nl-table th.nl-notes-h { width: 100%; }
+  #nl-table td.nl-notes { white-space: normal; word-break: break-word; }
+  #nl-table td.nl-acts { white-space: nowrap; text-align: right; }
+  #nl-table td.nl-dim { color: var(--text-dim); }
+  #nl-table td.nl-nowrap { white-space: nowrap; }
+  #nl-table td.nl-empty { color: var(--text-dim); text-align: center;
+                          padding: 1.2rem 0; }
+  #nl-table tr.nl-editing td { background: var(--panel-2); }
+  .nl-edit {
+    background: var(--bg); border: 1px solid var(--green-dim); color: var(--text);
+    font-family: var(--mono); font-size: var(--fs-small); padding: 1px 4px;
+    border-radius: 3px; width: 100%; min-width: 1.8rem;
+  }
+  .nl-edit:focus { outline: none; border-color: var(--accent); }
+  #nl-actions .sep { align-self: center; }
+  #nl-suggest {
+    position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 5px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.45); z-index: 200; display: none;
+    overflow: hidden;
+  }
+  #nl-suggest.nl-open { display: block; }
+  /* Printing is gated on body.nl-printing, set only while this panel is the
+     visible one, so Ctrl+P on any other panel prints that panel instead. */
+  @media print {
+    body.nl-printing { background: #fff !important; color: #000 !important; }
+    body.nl-printing > *:not(.panel-section) { display: none !important; }
+    body.nl-printing .panel-split > *:not(.panel-wrap) { display: none !important; }
+    body.nl-printing .panel-section,
+    body.nl-printing .panel-split,
+    body.nl-printing .panel-wrap {
+      display: block !important; position: static !important; inset: auto !important;
+      height: auto !important; min-height: 0 !important; max-height: none !important;
+      overflow: visible !important; padding: 0 !important; margin: 0 !important;
+      background: #fff !important;
+    }
+    body.nl-printing .panel-wrap > *:not(#netlog-panel) { display: none !important; }
+    body.nl-printing #netlog-panel {
+      display: flex !important; position: static !important; inset: auto !important;
+      height: auto !important; max-height: none !important; overflow: visible !important;
+      border: none !important; background: #fff !important; color: #000 !important;
+    }
+    body.nl-printing #netlog-panel .panel-hdr {
+      background: #fff !important; color: #000 !important;
+      border-bottom: 1px solid #999 !important;
+    }
+    body.nl-printing .nl-wrap { display: block !important; padding: 0 !important; }
+    body.nl-printing .nl-rail { overflow: visible !important; }
+    body.nl-printing .nl-rail .sub-card { border-color: #ccc !important;
+                                        background: #fff !important; }
+    body.nl-printing .nl-rail .sub-card-hdr { border-color: #ccc !important; }
+    body.nl-printing .nl-rail .sub-card-title { color: #000 !important; }
+    body.nl-printing .nl-field > label, body.nl-printing .nl-sub { color: #444 !important; }
+    body.nl-printing .nl-in { border: none !important; background: #fff !important;
+                              color: #000 !important; }
+    body.nl-printing .nl-log { overflow: visible !important; padding: 0 !important; }
+    body.nl-printing #nl-table th { color: #555 !important; }
+    body.nl-printing #nl-table td, body.nl-printing #nl-table th {
+      border-color: #ddd !important; color: #000 !important;
+    }
+    body.nl-printing #nl-table td.nl-acts,
+    body.nl-printing #nl-table th.nl-acts-h { display: none !important; }
+    body.nl-printing #nl-table tr.nl-pagebreak {
+      display: block; page-break-before: always; height: 0;
+    }
+    body.nl-printing #nl-table tr.nl-rehdr th {
+      color: #555 !important; font-weight: 700;
+      border-bottom: 1px solid #999 !important;
+    }
+  }
+
+}

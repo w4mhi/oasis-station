@@ -1,0 +1,2 @@
+# The Windows launcher keeps its CRLF line endings, byte for byte.
+*.bat -text

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MONITOR · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>MONITOR</h1>
+  <p class="lede">The station's receiver: an RTL-SDR or the Pluto, tuned from the screen, with what it hears drawn as it happens.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>MONITOR listens where you tune it: a repeater during a net, a simplex channel, the FM broadcast band, an airband
+    frequency. It shows the band around the dial as a scope and a waterfall, how strong each signal stands over the
+    noise, who has been on the air in the last minutes, and plays it in your browser when you ask.</p>
+  <p>It only receives: MONITOR never transmits. With its options it also decodes DMR and writes what is said as text
+    (SCRIBE).</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-main">
+    <div class="frame">
+      <img src="img/monitor-main.jpg" alt="MONITOR on a 2 m repeater: the bar, TUNE, ACTIVITY, the scope and waterfall, the controls along the bottom, the memories at the right" data-taken="2.303.4" data-screen="plugins/receiver/web/panel">
+      <a class="mk" data-n="1" href="#m1" style="left:7.3%;top:5.8%">1</a>
+      <a class="mk" data-n="2" href="#m2" style="left:22.6%;top:5.8%">2</a>
+      <a class="mk" data-n="3" href="#m3" style="left:36.6%;top:5.8%">3</a>
+      <a class="mk" data-n="4" href="#m4" style="left:65.8%;top:5.8%">4</a>
+      <a class="mk" data-n="5" href="#m5" style="left:78.2%;top:5.8%">5</a>
+      <a class="mk" data-n="6" href="#m6" style="left:7.9%;top:12.4%">6</a>
+      <a class="mk" data-n="7" href="#m7" style="left:24.3%;top:35%">7</a>
+      <a class="mk" data-n="8" href="#m8" style="left:46.4%;top:12.6%">8</a>
+      <a class="mk" data-n="9" href="#m9" style="left:60%;top:30%">9</a>
+      <a class="mk" data-n="10" href="#m10" style="left:21%;top:50.7%">10</a>
+      <a class="mk" data-n="11" href="#m11" style="left:50.6%;top:50.7%">11</a>
+      <a class="mk" data-n="12" href="#m12" style="left:68%;top:50.7%">12</a>
+      <a class="mk" data-n="13" href="#m13" style="left:45%;top:63%">13</a>
+      <a class="mk" data-n="14" href="#m14" style="left:5.1%;top:72.6%">14</a>
+      <a class="mk" data-n="15" href="#m15" style="left:13.6%;top:72.6%">15</a>
+      <a class="mk" data-n="16" href="#m16" style="left:21.6%;top:72.6%">16</a>
+      <a class="mk" data-n="17" href="#m17" style="left:38%;top:78.3%">17</a>
+      <a class="mk" data-n="18" href="#m18" style="left:31.6%;top:89.5%">18</a>
+      <a class="mk" data-n="19" href="#m19" style="left:48%;top:72.6%">19</a>
+      <a class="mk" data-n="20" href="#m20" style="left:50%;top:95.2%">20</a>
+      <a class="mk" data-n="21" href="#m21" style="left:73.6%;top:72.8%">21</a>
+      <a class="mk" data-n="22" href="#m22" style="left:66%;top:85%">22</a>
+      <a class="mk" data-n="23" href="#m23" style="left:96.3%;top:3.5%">23</a>
+      <a class="mk" data-n="24" href="#m24" style="left:83.9%;top:9.3%">24</a>
+      <a class="mk" data-n="25" href="#m25" style="left:93.5%;top:24.8%">25</a>
+      <a class="mk" data-n="26" href="#m26" style="left:83.9%;top:63.6%">26</a>
+      <a class="mk" data-n="27" href="#m27" style="left:91.45%;top:71%">27</a>
+      <a class="mk" data-n="28" href="#m28" style="left:92.5%;top:78.3%">28</a>
+    </div>
+    <figcaption>MONITOR on a repeater, between overs. <a href="img/monitor-main.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-main">
+    <li data-n="1" id="m1"><span class="num">1</span><span>MONITOR and its state: <b class="ui ok" data-key="receiver.console.state.active">ACTIVE</b>, <b class="ui" data-key="receiver.console.state.nodevice">NO DEVICE</b>, <b class="ui warn" data-key="receiver.console.state.silent">SILENT</b> (running, no samples) or <b class="ui" data-key="receiver.console.state.stopped">STOPPED</b>.</span></li>
+    <li data-n="2" id="m2"><span class="num">2</span><span><b class="ui" data-key="receiver.cell.device">Device</b>: the radio feeding it, how it is connected and how wide it hears.</span></li>
+    <li data-n="3" id="m3"><span class="num">3</span><span><b class="ui" data-key="receiver.cell.dial">On the dial</b>: the frequency and mode, and what is there: your memory's name, the plan's channel, or the band plan's name.</span></li>
+    <li data-n="4" id="m4"><span class="num">4</span><span><b class="ui" data-key="receiver.scribe.cell">Scribe</b>: <b class="ui info" data-key="receiver.scribe.open">OPEN</b> shows its window on this screen (with the SCRIBE option).</span></li>
+    <li data-n="5" id="m5"><span class="num">5</span><span><b class="ui" data-key="receiver.console.service">Service</b>: <b class="ui cancel" data-key="receiver.stop">STOP</b> stops the receiver for the whole station (a second press within 4 s confirms); <b class="ui ok" data-key="receiver.start">START</b> starts it.</span></li>
+    <li data-n="6" id="m6"><span class="num">6</span><span><b class="ui" data-key="receiver.section.tune">Tune</b>: the frequency in large digits. <b class="ui" data-key="receiver.console.tune_hint">digit: top up, bottom down</b>: a click on a digit's top half steps it up, on its bottom half down; the wheel works too.</span></li>
+    <li data-n="7" id="m7"><span class="num">7</span><span>The slide rule: drag it in 5 kHz steps, or turn the wheel over it. Under it, the band plan's segment.</span></li>
+    <li data-n="8" id="m8"><span class="num">8</span><span><b class="ui" data-key="receiver.monitor.title">Activity</b>: <b class="ui info" data-key="receiver.monitor.main">MAIN</b>, <b class="ui info" data-key="receiver.monitor.mon">MON</b>, <b class="ui info" data-key="receiver.heard.title">SCAN</b>, <b class="ui info" data-key="receiver.monitor.all">ALL</b> (see below), and the colours: blue under 10 dB, green 10 to 20, amber over 20.</span></li>
+    <li data-n="9" id="m9"><span class="num">9</span><span>MAIN: the dial's last five minutes, how far it stood over the noise, the squelch dashed. What stayed under the squelch is dimmed.</span></li>
+    <li data-n="10" id="m10"><span class="num">10</span><span><b class="ui" data-key="receiver.section.scope">Scope</b>: how wide (the widths the radio offers), and <b class="ui" data-key="receiver.console.scope_hint">IQ · 10 lines a second</b>. At the right, its two edges in MHz: type the lower one and press Enter to choose where the scope starts; the upper follows by the width, and the dial stays if it is still inside (else it goes to that edge).</span></li>
+    <li data-n="11" id="m11"><span class="num">11</span><span>How the trace is drawn: <b class="ui info" data-key="receiver.style.line">LINE</b>, <b class="ui info" data-key="receiver.style.fill">FILL</b> or <b class="ui info" data-key="receiver.style.bars">BARS</b>.</span></li>
+    <li data-n="12" id="m12"><span class="num">12</span><span>The scope's edges in MHz, and the bulb: the waterfall on or off on this screen.</span></li>
+    <li data-n="13" id="m13"><span class="num">13</span><span>The trace over the waterfall, the dial the orange line, your memories as flags. A click tunes there; a flag tunes to its memory.</span></li>
+    <li data-n="14" id="m14"><span class="num">14</span><span><b class="ui" data-key="receiver.section.mode">Mode</b>: FM, AM, USB, LSB, CW, WFM (broadcast), and DMR with its option.</span></li>
+    <li data-n="15" id="m15"><span class="num">15</span><span><b class="ui" data-key="receiver.section.band">Band</b>: the audio filter: <b class="ui info" data-key="receiver.band.off">OFF</b>, <b class="ui info" data-key="receiver.band.voice">VOICE</b> (300 to 3000 Hz), <b class="ui info" data-key="receiver.band.tight">TIGHT</b> (300 to 2400 Hz).</span></li>
+    <li data-n="16" id="m16"><span class="num">16</span><span><b class="ui" data-key="receiver.section.sound">Sound</b>: <b class="ui info" data-key="receiver.deemph.on">DE-EMPH</b>, the FM de-emphasis, or <b class="ui info" data-key="receiver.deemph.off">FLAT</b>.</span></li>
+    <li data-n="17" id="m17"><span class="num">17</span><span><b class="ui" data-key="receiver.section.signal">Signal</b>: the dial in dB over the noise, lamps on a 0 to 60 scale, <b class="ui ok" data-key="receiver.console.open">OPEN</b> or <b class="ui" data-key="receiver.console.closed">CLOSED</b>. Click or drag on the lamps to set the squelch there.</span></li>
+    <li data-n="18" id="m18"><span class="num">18</span><span><b class="ui" data-key="receiver.console.squelch">Squelch</b>, <b class="ui" data-key="receiver.console.squelch_dsp">over the noise</b>: − and + by 2 dB, or a click on its lamps.</span></li>
+    <li data-n="19" id="m19"><span class="num">19</span><span><b class="ui" data-key="receiver.console.gain">Gain</b>: the radio's gain, <b class="ui" data-key="receiver.console.auto">AUTO</b> below the lowest step. Its corner reads the input in dBFS, red <b class="ui down" data-key="receiver.console.overload">OVERLOAD</b> when it clips.</span></li>
+    <li data-n="20" id="m20"><span class="num">20</span><span><b class="ui" data-key="receiver.console.volume_here">Volume, this screen</b>.</span></li>
+    <li data-n="21" id="m21"><span class="num">21</span><span><b class="ui" data-key="receiver.section.audio">Audio</b>: <b class="ui ok" data-key="receiver.hear">LISTEN</b> plays the receiver in this browser; <b class="ui" data-key="receiver.console.not_playing">NOT PLAYING</b> until then.</span></li>
+    <li data-n="22" id="m22"><span class="num">22</span><span>The sound's spectrum, 100 Hz to 3 kHz, while you listen; its bulb turns these lamps off on this screen.</span></li>
+    <li data-n="23" id="m23"><span class="num">23</span><span><b class="ui" data-key="receiver.section.memories">Memories</b>, and how many are inside the scope: <b class="ui" data-key="receiver.console.in_scope">IN SCOPE</b>.</span></li>
+    <li data-n="24" id="m24"><span class="num">24</span><span><b class="ui info" data-key="receiver.console.memory">MEMORY</b>: yours. <b class="ui info" data-key="receiver.console.preset">PRE-SET</b>: a CHIRP frequency plan. <b class="ui info" data-key="receiver.heard.title">SCAN</b>: whoever was heard. Under the tabs, <b class="ui" data-key="receiver.find">find a channel or a name</b>.</span></li>
+    <li data-n="25" id="m25"><span class="num">25</span><span>A memory: frequency, mode, band, name, and while inside the scope how busy it is. A click tunes there. The ring watches it in ACTIVITY's MON (every screen); the pencil renames it.</span></li>
+    <li data-n="26" id="m26"><span class="num">26</span><span><b class="ui ok" data-key="receiver.mem.store">STORE</b> the dial as a memory. On a frequency already stored it reads <b class="ui cancel" data-key="receiver.mem.forget">FORGET</b> (press twice).</span></li>
+    <li data-n="27" id="m27"><span class="num">27</span><span><b class="ui info" data-key="receiver.load">LOAD</b> and <b class="ui info" data-key="receiver.save">SAVE</b>: the memories as a file (name, frequency, mode), or a CHIRP export; under PRE-SET, a CHIRP plan.</span></li>
+    <li data-n="28" id="m28"><span class="num">28</span><span>The radio: <b class="ui" data-key="receiver.console.fact_stream">IQ</b> <b class="ui ok" data-key="receiver.console.streaming">STREAMING</b> or <b class="ui down" data-key="receiver.console.not_streaming">NO DATA</b>, its <b class="ui" data-key="receiver.console.fact_source">Link</b>, <b class="ui" data-key="receiver.console.fact_rate">Rate</b> and <b class="ui" data-key="receiver.console.fact_ppm">PPM</b>.</span></li>
+  </ol>
+
+  <h3 id="see-scan">SCAN and ACTIVITY</h3>
+  <figure class="shot" data-legend="legend-scan">
+    <div class="frame">
+      <img src="img/monitor-scan.jpg" alt="MONITOR with SCAN open: the channels heard in the scope, ACTIVITY showing SCAN's columns" data-taken="2.303.4" data-screen="plugins/receiver/web/panel">
+      <a class="mk" data-n="1" href="#s1" style="left:42.5%;top:5.8%">1</a>
+      <a class="mk" data-n="2" href="#s2" style="left:53.4%;top:12.6%">2</a>
+      <a class="mk" data-n="3" href="#s3" style="left:60%;top:30%">3</a>
+      <a class="mk" data-n="4" href="#s4" style="left:83.9%;top:9.3%">4</a>
+      <a class="mk" data-n="5" href="#s5" style="left:93%;top:21.8%">5</a>
+      <a class="mk" data-n="6" href="#s6" style="left:83.9%;top:71%">6</a>
+    </div>
+    <figcaption>After a net: what SCAN heard. <a href="img/monitor-scan.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-scan">
+    <li data-n="1" id="s1"><span class="num">1</span><span>On a plan's channel, its name and number.</span></li>
+    <li data-n="2" id="s2"><span class="num">2</span><span>How long one lamp lasts in MON and SCAN: <b class="ui info" data-key="receiver.monitor.slot3">3s</b>, 6s or 9s, so 20 lamps make one, two or three minutes.</span></li>
+    <li data-n="3" id="s3"><span class="num">3</span><span>A column per channel: MON the memories you ringed, SCAN the signals you kept, ALL every memory in the list. A click on a column tunes there.</span></li>
+    <li data-n="4" id="s4"><span class="num">4</span><span><b class="ui info" data-key="receiver.heard.title">SCAN</b>: every signal heard inside the scope, those on the air first.</span></li>
+    <li data-n="5" id="s5"><span class="num">5</span><span>A signal: its frequency, how many transmissions, its name if it is a memory, how long ago, and its strength as lamps. <b class="ui" data-key="receiver.heard.new">NEW</b> when just heard. The ring keeps it in SCAN and in ACTIVITY; × sets it aside with the faint and the steady carriers (<b class="ui" data-key="receiver.heard.aside">SET ASIDE</b>), where ▲ brings it back. A click tunes there.</span></li>
+    <li data-n="6" id="s6"><span class="num">6</span><span><b class="ui cancel" data-key="receiver.heard.clear">CLEAR</b> (press twice): forget what SCAN heard, on every screen. Your memories are never touched.</span></li>
+  </ol>
+
+  <h3 id="see-last">LAST</h3>
+  <p>In ACTIVITY's header, <b class="ui info" data-key="receiver.monitor.last_btn">LAST</b> names the channel that spoke last and the
+    seconds since its signal ended, for "last station, come again". It shows only while nobody is over the squelch,
+    for three minutes at most or until the next transmission ends. Press it to tune there. On a single repeater it
+    simply counts since the last over.</p>
+
+  <h3 id="see-rds">RDS</h3>
+  <p>On the FM broadcast band (WFM), the line under the dial says what the station sends: its programme type and its
+    text (the song, the show). Point at it for the rest: other frequencies, the station's clock, how clean the signal
+    is. An emergency it announces is named in amber. The station's name is not shown: stations scroll it a word at a
+    time.</p>
+
+  <h3 id="see-dmr">DMR</h3>
+  <p>With the DMR option, DMR joins MODE. Choose it and a <b class="ui" data-key="receiver.dmr.card">DMR</b> card takes the left of
+    the scope's row: its state (<b class="ui" data-key="receiver.dmr.state.listening">LISTENING</b>,
+    <b class="ui ok" data-key="receiver.dmr.state.voice">VOICE</b>, <b class="ui down" data-key="receiver.dmr.state.emergency">EMERGENCY</b>,
+    <b class="ui" data-key="receiver.dmr.state.encrypted">ENCRYPTED</b>), both time slots with the talkgroup and who talks,
+    <b class="ui" data-key="receiver.dmr.hear">HEAR</b> <b class="ui info" data-key="receiver.dmr.ts1">TS1</b>,
+    <b class="ui info" data-key="receiver.dmr.ts2">TS2</b> or <b class="ui info" data-key="receiver.dmr.both">BOTH</b>, and
+    <b class="ui" data-key="receiver.dmr.last_calls">LAST CALLS</b>. Names come from your ID file in the station's user files
+    (<code>dmr</code>); without one, only the numbers.</p>
+
+  <h3 id="see-scribe">SCRIBE</h3>
+  <p>With the SCRIBE option, <b class="ui info" data-key="receiver.scribe.open">OPEN</b> in the bar shows its window left of the scope.
+    <b class="ui ok" data-key="receiver.scribe.start">START</b> in the window makes the station write what is said on the dial, one
+    line a transmission (its time, frequency, length and strength), callsigns picked out. Its word says what it does:
+    <b class="ui" data-key="receiver.scribe.state.listening">LISTENING</b>, <b class="ui warn" data-key="receiver.scribe.state.hearing">HEARING</b>
+    and the seconds, <b class="ui ok" data-key="receiver.scribe.state.writing">WRITING</b>, or <b class="ui" data-key="receiver.scribe.state.off">OFF</b>.
+    A long transmission grows in pieces of about 10 seconds, marked <b class="ui" data-key="receiver.scribe.still">STILL TALKING</b>,
+    so you can correct while it goes on.</p>
+  <ul>
+    <li>Grey words are the ones it is unsure of. Click any word to correct it: <b class="ui ok" data-key="receiver.scribe.correct">CORRECT</b>,
+      or <b class="ui info" data-key="receiver.scribe.add_glossary">ADD TO GLOSSARY</b> so the station learns it.</li>
+    <li>The pencil corrects a whole line once it has ended: the way to remove a word said twice. × deletes a line
+      (press twice).</li>
+    <li><b class="ui info" data-key="receiver.scribe.save">SAVE</b>: today's transcript as a text file, unsure words in brackets,
+      <b class="ui" data-key="receiver.scribe.weak">WEAK COPY</b> and <b class="ui" data-key="receiver.scribe.edited">EDITED</b> flagged.
+      <b class="ui cancel" data-key="receiver.scribe.clear">CLEAR</b> deletes today's lines on every screen and on the station.</li>
+    <li>OPEN and CLOSE are this screen's; START and STOP are the station's: closed, it goes on writing.</li>
+  </ul>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw b"></span>Blue lamp</td><td>Under 10 dB over the noise: weak.</td></tr>
+    <tr><td><span class="sw g"></span>Green lamp</td><td>10 to 20 dB: readable.</td></tr>
+    <tr><td><span class="sw a"></span>Amber lamp</td><td>Over 20 dB: strong.</td></tr>
+    <tr><td>Dashed line</td><td>The squelch: over it, MONITOR opens.</td></tr>
+    <tr><td><b class="ui down" data-key="receiver.console.overload">OVERLOAD</b></td><td>The radio's input clips: turn GAIN down.</td></tr>
+    <tr><td>Dimmed cards</td><td>No receiver running: the controls wait, the state's word in their corner. VOLUME and LISTEN stay, they are this screen's.</td></tr>
+    <tr><td><b class="ui" data-key="receiver.heard.carrier">CARRIER</b>, <b class="ui" data-key="receiver.heard.faint">FAINT</b></td><td>In SCAN: a signal that never stops, or that never rises far over the noise. Set aside on their own.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-tune">Tune to a frequency</h3>
+  <ol class="steps">
+    <li>Click the top half of a digit to step it up, the bottom half to step it down; or turn the wheel over it.</li>
+    <li>For a nearby signal, click it on the scope or the waterfall. <span class="see">the dial jumps there.</span></li>
+    <li>Choose its MODE: FM for a repeater, WFM for broadcast, AM for airband.</li>
+  </ol>
+  <h3 id="howto-listen">Listen</h3>
+  <ol class="steps">
+    <li>Press <b class="ui ok" data-key="receiver.hear">LISTEN</b>. <span class="see">it fills; the AUDIO lamps move.</span></li>
+    <li>Set the squelch just over the noise: click a SIGNAL lamp a little above the lamps lit between overs.</li>
+    <li>Use <b class="ui" data-key="receiver.console.volume_here">Volume, this screen</b>; press LISTEN again to stop.</li>
+  </ol>
+  <h3 id="howto-memory">Keep a frequency</h3>
+  <ol class="steps">
+    <li>Tune to it, then press <b class="ui ok" data-key="receiver.mem.store">STORE</b>. <span class="see">it appears in MEMORY.</span></li>
+    <li>Click its pencil to name it, and its ring to watch it in ACTIVITY's MON.</li>
+    <li>Press <b class="ui info" data-key="receiver.save">SAVE</b> to keep the list in its file.</li>
+  </ol>
+  <h3 id="howto-net">Follow a net</h3>
+  <ol class="steps">
+    <li>Tune to the repeater, LISTEN, and leave ACTIVITY on MAIN: each over is a column of lamps, each pause a gap.</li>
+    <li>Missed a call? <b class="ui info" data-key="receiver.monitor.last_btn">LAST</b> says which channel spoke and how long ago; press it to go there.</li>
+    <li>With SCRIBE: OPEN, START, and correct the lines as they come.</li>
+  </ol>
+  <h3 id="howto-scan">Find who is on the air</h3>
+  <ol class="steps">
+    <li>Choose a wide scope, then the <b class="ui info" data-key="receiver.heard.title">SCAN</b> tab. <span class="see">every signal heard in the window, on the air first.</span></li>
+    <li>Ring the ones you care about; × the steady carriers. Choose SCAN in ACTIVITY to watch the ringed ones side by side.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"No radio connected"</div>
+    <p>The receiver needs a radio of its own, an RTL-SDR or the Pluto. Connect one to it in
+      <a href="/static/handbook/station.html#howto-connect">STATION</a>.</p></div>
+  <div class="trouble"><div class="sym">"Radio not present"</div>
+    <p>The radio it was given is unplugged. Plug it back in, or connect another in STATION.</p></div>
+  <div class="trouble"><div class="sym">"The radio has not answered" or "The radio has gone quiet"</div>
+    <p>It is open but no samples come. The receiver restarts it by itself; an RTL-SDR stuck on the bus is reset. If it
+      stays, look at <a href="/static/handbook/diag.html">DIAG</a>.</p></div>
+  <div class="trouble"><div class="sym">"Receiver stopped"</div>
+    <p>Someone pressed STOP, or it stopped for a reason SYSLOG gives. Press START.</p></div>
+  <div class="trouble"><div class="sym">LISTEN is on but nothing is heard</div>
+    <p>The squelch is shut: SIGNAL reads CLOSED. Click a lower SIGNAL lamp. Or the volume on this screen is low.</p></div>
+  <div class="trouble"><div class="sym">OVERLOAD in GAIN, or signals everywhere on the scope</div>
+    <p>The input clips. Turn GAIN down until OVERLOAD goes.</p></div>
+  <div class="trouble"><div class="sym">"… is outside this radio's range"</div>
+    <p>The radio cannot tune there (the Pluto and each RTL-SDR have their own range; point at DEVICE to see it).</p></div>
+  <div class="trouble"><div class="sym">The screen is slow on a small Pi</div>
+    <p>Turn off the waterfall and the AUDIO lamps with their bulbs: they are drawn by this browser only.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>In <a href="/static/handbook/setup.html">SETUP</a>, MONITOR's options install DMR and SCRIBE. SCRIBE's section keeps its
+    transcripts a number of days (30 unless you choose otherwise) and holds the station's glossary: the club, the
+    towns, the repeaters and the regulars' names, one per line, so they are written right.</p>
+  <p>On the screen, the dial, the mode, the squelch, the gain, the memories and the rings are the station's: every
+    screen sees them. LISTEN, the volume, the bulbs, the scope's style and ACTIVITY's view are each screen's own.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>MONITOR never transmits.</li>
+    <li>A dial set on one screen moves on every screen: tell the others before you tune away during a net.</li>
+    <li>If the last frequency is outside a new radio's range, MONITOR starts on the calling frequency instead and
+      SYSLOG says so.</li>
+    <li>The scope and the waterfall cost the Pi most while drawn: close MONITOR when you are done.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

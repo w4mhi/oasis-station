@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L76X GPS HAT · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>L76X GPS HAT</h1>
+  <p class="lede">Waveshare's L76X GPS HAT on the Pi's header: the station's position and its clock, with no USB GPS.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>A station off the grid has no internet time and often no known position. The L76X (a Quectel L76: GPS, BeiDou,
+    QZSS) sits on the 40-pin header and talks over the header's serial port. This feature hands that port to the
+    station's GPS service, so the station takes its position and its time from the sky.</p>
+  <p>It needs <b class="ui" data-key="gps.title">GPS and the clock</b>, which SETUP installs with it. It uses GPIO 14 and 15 (the serial port) and,
+    when you wire it, GPIO 4 for the 1PPS.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <h3 id="see-station">In STATION</h3>
+  <figure class="shot" data-legend="legend-station">
+    <div class="frame">
+      <img src="img/l76x-station.jpg" alt="STATION: the L76X GPS HAT in the GPS lane, wired to GPS (gpsd), which runs gpsd and chrony" data-taken="2.303.4" data-screen="web/panels/station">
+      <a class="mk" data-n="1" href="#t1" style="left:12.5%;top:34%">1</a>
+      <a class="mk" data-n="2" href="#t2" style="left:30.5%;top:34%">2</a>
+      <a class="mk" data-n="3" href="#t3" style="left:67.3%;top:81.5%">3</a>
+      <a class="mk" data-n="4" href="#t4" style="left:87.5%;top:82%">4</a>
+    </div>
+    <figcaption>STATION with the L76X working. <a href="img/l76x-station.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-station">
+    <li data-n="1" id="t1"><span class="num">1</span><span><b class="ui" data-key="hardware.gps-l76x">L76X GPS HAT</b> in the <b class="ui" data-key="station.view.lane.gps">GPS</b> lane. It shows once the GPS service hears its sentences on the port: a fix is not needed.</span></li>
+    <li data-n="2" id="t2"><span class="num">2</span><span>What it feeds: <b class="ui" data-key="hardware.service.gpsd">GPS (gpsd)</b>, <b class="ui" data-key="station.view.in_use">in use</b> (the GPS that gives the position).</span></li>
+    <li data-n="3" id="t3"><span class="num">3</span><span>The GPS service. Every GPS plugged in feeds it; you connect nothing by hand.</span></li>
+    <li data-n="4" id="t4"><span class="num">4</span><span>What it runs: gpsd reads the GPS, chrony keeps the clock from it.</span></li>
+  </ol>
+  <p>On the dashboard, the GPS tile names the receiver <b class="ui" data-key="layout.gps.iface.l76x">L76X</b> under the fix.</p>
+
+  <h3 id="see-setup">In SETUP</h3>
+  <figure class="shot" data-legend="legend-setup">
+    <div class="frame">
+      <img src="img/l76x-setup.jpg" alt="SETUP with the L76X chosen: its summary, what it needs, its port and the 1PPS box" data-taken="2.303.4" data-screen="plugins/l76x/web">
+      <a class="mk" data-n="1" href="#u1" style="left:57.5%;top:5%">1</a>
+      <a class="mk" data-n="2" href="#u2" style="left:31%;top:41.5%">2</a>
+      <a class="mk" data-n="3" href="#u3" style="left:21.5%;top:60%">3</a>
+      <a class="mk" data-n="4" href="#u4" style="left:37%;top:68%">4</a>
+      <a class="mk" data-n="5" href="#u5" style="left:82.5%;top:81%">5</a>
+      <a class="mk" data-n="6" href="#u6" style="left:11.5%;top:95%">6</a>
+    </div>
+    <figcaption>The L76X's settings on a Pi 4. <a href="img/l76x-setup.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-setup">
+    <li data-n="1" id="u1"><span class="num">1</span><span><b class="ui ok" data-key="setup.state.installed">Installed</b>.</span></li>
+    <li data-n="2" id="u2"><span class="num">2</span><span><b class="ui" data-key="setup.row.needs">Needs</b>: GPS and the clock, installed with it.</span></li>
+    <li data-n="3" id="u3"><span class="num">3</span><span><b class="ui" data-key="l76x.setup.port">Port</b>: the serial port the GPS is read on (<code>/dev/ttyS0</code> on a Pi 4, <code>/dev/ttyAMA0</code> on a Pi 5). Before the first reboot: <b class="ui" data-key="l76x.setup.no_port">not there yet (the UART comes up after the reboot)</b>.</span></li>
+    <li data-n="4" id="u4"><span class="num">4</span><span><b class="ui" data-key="l76x.setup.pps">Its 1PPS is wired to GPIO 4</b>: tick it only when the wire is there.</span></li>
+    <li data-n="5" id="u5"><span class="num">5</span><span>Why: with the 1PPS the clock takes the edge of each second; without it, about half a second.</span></li>
+    <li data-n="6" id="u6"><span class="num">6</span><span><b class="ui ok" data-key="l76x.setup.save">SAVE</b>.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="station.view.in_use">in use</b></td><td>This GPS gives the station's position.</td></tr>
+    <tr><td><b class="ui" data-key="layout.gps.iface.l76x">L76X</b></td><td>On the GPS tile: the fix comes from the HAT.</td></tr>
+    <tr><td><b class="ui warn" data-key="setup.row.reboot">NEEDS REBOOT</b></td><td>The serial port and the 1PPS come up only at boot.</td></tr>
+  </table>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-install">Install it</h3>
+  <ol class="steps">
+    <li>Fit the HAT with the Pi off; put its antenna where it sees the sky.</li>
+    <li>In <a href="/static/handbook/setup.html#howto-install">SETUP</a>, tick Waveshare L76X GPS HAT and press
+      <b class="ui ok" data-key="setup.queue.run">INSTALL</b>.
+      <span class="see">GPS and the clock installed with it; the log turns the serial port on and takes the login console off it.</span></li>
+    <li>Press <b class="ui bad" data-key="setup.reboot">REBOOT</b>, then <b class="ui" data-key="setup.reboot.confirm">CONFIRM</b>.
+      <span class="see">after the reboot, the L76X GPS HAT in STATION's GPS lane. A first fix outdoors can take a few minutes.</span></li>
+  </ol>
+  <h3 id="howto-pps">Use the 1PPS</h3>
+  <ol class="steps">
+    <li>Check the HAT's 1PPS reaches GPIO 4. Some revisions need pin 4 of Q1 soldered to it (Waveshare's FAQ).</li>
+    <li>In SETUP, open the L76X, tick <b class="ui" data-key="l76x.setup.pps">Its 1PPS is wired to GPIO 4</b>, press
+      <b class="ui ok" data-key="l76x.setup.save">SAVE</b>.
+      <span class="see"><b class="ui" data-key="l76x.setup.saved_reboot">Saved: the change is applied now and takes effect after a reboot.</b></span></li>
+    <li>Press <b class="ui bad" data-key="setup.reboot">REBOOT</b> when it suits you.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">Installed, but no L76X in STATION</div>
+    <p>Reboot first if SETUP asks. If it still does not show, the GPS service hears nothing on the port: seat the HAT
+      again with the Pi off. Look at GPS (gpsd) in <a href="/static/handbook/diag.html#services">DIAG</a>: its journal
+      is gpsd's own log.</p></div>
+  <div class="trouble"><div class="sym">The install stops at "DRAWS" or "GPIO 14"</div>
+    <p>The DRAWS board is set up on this card (its GPS has the same job), or a fan runs on GPIO 14 (the 52Pi EP-0152,
+      or a PWM fan on that pin): GPIO 14 is the serial port's transmit line. Remove the other one first.</p></div>
+  <div class="trouble"><div class="sym">STATION shows it, but no fix</div>
+    <p>The HAT talks, the sky does not reach it: move the antenna outdoors or to a window. A first fix with no
+      almanac can take several minutes.</p></div>
+  <div class="trouble"><div class="sym">The clock is off by a fraction of a second</div>
+    <p>Without the 1PPS the clock follows the sentences alone, to about half a second. Wire the 1PPS and tick it.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="l76x.setup.pps">Its 1PPS is wired to GPIO 4</b></td><td>Off unless you tick it. A change takes a reboot.</td></tr>
+  </table>
+  <p><b class="ui" data-key="l76x.setup.port">Port</b> is shown, not set: the station finds it.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>The Pi's serial login console is taken off the port, or it would swallow the GPS's sentences. What was there
+      is noted, and removing the feature puts it back.</li>
+    <li>While the L76X is fitted, the clock follows it alone; a USB GPS still gives its position to gpsd, but not the
+      time.</li>
+    <li>Not with a DRAWS (its own GPS) nor with the 52Pi Fan HAT (EP-0152), whose fan uses GPIO 14. SETUP greys out
+      the one you cannot add.</li>
+    <li>One L76X per station.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

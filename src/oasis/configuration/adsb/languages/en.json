@@ -1,0 +1,8 @@
+{
+  "adsb.lead": "{placed} of {seen} aircraft",
+  "adsb.reading": "{msgs} msg/min",
+  "adsb.reading.hot": "{msgs} msg/min · overloaded",
+  "adsb.reading.warn": "{msgs} msg/min · noisy",
+  "adsb.summary": "Hears aircraft on 1090 MHz with an RTL-SDR (FlightAware's dump1090-fa, installed from the internet; Raspberry Pi only for now). Connect an SDR to ADS-B in STATION to run it; the aircraft show in TRAFFIC.",
+  "adsb.title": "ADS-B aircraft"
+}

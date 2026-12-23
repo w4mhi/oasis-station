@@ -1,0 +1,28 @@
+{
+  "id": "victron",
+  "kind": "platform",
+  "group": "power",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.victron.install:install",
+  "remove": "oasis.plugins.victron.install:remove",
+  "routes": "oasis.plugins.victron.routes:bp",
+  "access": {
+    "PUT /api/victron/settings": "master",
+    "POST /api/victron/discover": "master",
+    "POST /api/victron/test": "master"
+  },
+  "setup": true,
+  "ready": "oasis.plugins.victron.settings:missing",
+  "apt": [
+    "python3-bleak",
+    "python3-pycryptodome"
+  ],
+  "system_python": {
+    "bleak": "python3-bleak",
+    "Cryptodome": "python3-pycryptodome"
+  },
+  "safety": {
+    "battery": "oasis.plugins.victron.reader"
+  }
+}

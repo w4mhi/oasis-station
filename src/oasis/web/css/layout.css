@@ -1,0 +1,424 @@
+/* The index layout: masthead, clock, then the board: the rail at the left, the panel.
+   Same look as old oasis's dashboard. The layout classes were renamed from
+   aprs-* to panel-*: they hold every panel, not APRS. */
+@layer common {
+  /* --right-w: a panel's side column (BENCH, TRAFFIC, RADIO), one original masthead
+     card wide (6 of the old 36 columns, the gaps taken out). */
+  /* The dashboard reads at 12 px where the station's pages read at 14 (the maintainer,
+     2026-10-08). The names are set again here, not only the steps: a name is worked
+     out where it is declared (:root), so changing a step on body alone moves nothing. */
+  body { --right-w: calc((100vw - 2.5rem - 5 * .6rem) / 6);
+         --fs-small: 0.75rem; --fs-label: 0.75rem; --fs-base: 0.75rem;
+         --fs-subtitle: 0.875rem; --fs-icon: 0.875rem; --fs-clock: 1rem;
+         padding: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  /* The bar over the masthead: OASIS and the version, the tagline at the right. */
+  .brand-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; padding: .375rem 1.25rem; flex-shrink: 0;
+               background: var(--panel); border-bottom: 1px solid var(--border); }
+  /* run-portable says so: no services, no hardware (layout.js sets body.portable). */
+  .brand-portable { display: none; }
+  body.portable .brand-portable { display: inline; margin-left: .75rem; font-size: .6875rem; font-weight: 700;
+                                  letter-spacing: .06em; text-transform: uppercase; color: var(--amber); }
+  body.portable .tiles { display: none; }
+  .brand-bar .brand-sub { margin: 0 0 0 auto; font-size: .6875rem; text-transform: uppercase; letter-spacing: .06em; }
+  .brand-actions { display: flex; align-items: center; gap: .625rem; }
+  .compact-header .brand-actions { margin-left: auto; }
+  .topbar[hidden], .compact-header :is(.brand-ver, .brand-sub) { display: none; }
+  #compact:not([hidden]) { display: flex; flex: 1 1 16rem; min-width: 0; flex-wrap: wrap; align-items: center;
+                           gap: .35rem 1rem; font-size: var(--fs-base); font-variant-numeric: tabular-nums; }
+  #compact > span:empty { display: none; }
+  #compact .clk-items { position: static; margin-left: auto; }
+  #compact-health { color: var(--green); }
+  #compact-link { color: var(--amber); }
+  .link-off #compact-link { color: var(--red); }
+  .link-down #compact :is(#compact-battery, #compact-health, #compact-alert) { display: none; }
+  @media (max-width: 960px) {
+    .brand-actions { margin-left: auto; }
+    .brand-bar .brand-sub, #compact .compact-local { display: none; }
+  }
+  @media (max-width: 760px) {
+    .brand-bar { padding: .375rem .5rem; gap: .375rem; }
+    .brand-actions { gap: .375rem; }
+    .brand-actions .brand-rule { margin-inline: .375rem; }
+    #compact :is(#compact-health, #compact-battery) { display: none; }
+    #compact:not([hidden]) { gap: .375rem; }
+  }
+  @media (max-width: 560px) {
+    #compact:not([hidden]) { order: 1; flex-basis: 100%; }
+  }
+  .brand-rule { margin-left: .9rem; margin-right: .9rem; }                     /* HELP and X apart: X closes the dashboard */
+  .brand-close { background: none; border: 0; padding: 0 .2rem; font: inherit; color: var(--text-dim); cursor: pointer; }
+  .brand-close:hover { color: var(--red); }
+
+  /* ── masthead ──────────────────────────────────────────────────────────── */
+  .topbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: .6rem;
+    padding: .6rem 1.25rem;
+    background: var(--panel);
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    margin: 0;
+    flex-shrink: 0;
+  }
+  /* The masthead is a <header>: common.css's header box (the tool pages') must not
+     reach it, nor its clearfix, which in a grid is an empty 4th row and one more gap. */
+  .topbar::after { content: none; }
+  /* The clock, wide enough for both clocks and holding the station; the tiles
+     beside it (the maintainer, 2026-10-08). */
+  .topbar > .clk-card { grid-row: 1; grid-column: 1; }
+  .topbar > .tiles { grid-row: 1; grid-column: 2; }
+
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+          padding: .4rem .7rem; display: flex; flex-direction: column; gap: .3rem; }
+  .card-name { font-size: var(--fs-subtitle); font-weight: 700; color: var(--text); letter-spacing: .1em; }
+
+  .brand-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .brand-name .brand-sub { color: var(--blue); }
+  button.brand-name { font-family: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button.brand-name:hover { filter: brightness(1.3); }
+  button.brand-name.reloading { pointer-events: none; animation: brand-pulse .4s ease-in-out infinite alternate; }
+  @keyframes brand-pulse { to { opacity: .35; } }
+  .brand-sub {
+    font-size: var(--fs-subtitle);
+    color: var(--text-dim);
+    letter-spacing: .05em;
+    margin-top: 2px;
+  }
+  .brand-ver {
+    font-size: .6875rem;
+    color: var(--text-dim);
+    letter-spacing: .05em;
+    font-weight: 400;
+    text-transform: none;
+    margin-left: 6px;
+  }
+  .callsign-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .18rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--panel-2);
+    font-size: var(--fs-label);
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: .03em;
+    line-height: 1.3;
+  }
+  .callsign-pill { border-color: var(--green-dim); cursor: pointer; color: inherit; }
+  .callsign-pill:hover { background: var(--panel); border-color: var(--accent); }
+  /* In the clock: text only, after the date on its line. */
+  .clk-card .callsign-pill { border: 0; background: none; padding: 0; font-size: .8125rem; font-weight: 400; gap: .3rem; }
+  .clk-card .callsign-pill:hover { background: none; filter: brightness(1.25); }
+  .host-ip { color: var(--text); }
+  .host-name { color: var(--text-dim); }
+  .sep-dot { color: var(--text-dim); flex: 0 0 auto; }
+  .sep-dot::before { content: "\00B7"; }
+  .cs-call { color: var(--accent); letter-spacing: .08em; }
+  .cs-grid { color: var(--amber); }
+
+
+  /* Plugin-registered masthead items (the Wi-Fi picker) land here. */
+  .masthead-items { display: inline-flex; align-items: center; gap: .45rem; }
+  .masthead-items:empty { display: none; }
+
+  /* The warnings area. A placeholder until its design is settled. */
+  .masthead-warnings {
+    display: inline-flex;
+    align-items: center;
+    padding: .18rem .7rem;
+    border: 1px dashed var(--border);
+    border-radius: 999px;
+    font-size: var(--fs-label);
+    color: var(--text-dim);
+    letter-spacing: .05em;
+  }
+  /* The safety service in the warnings pill (layout/safety.js): a countdown
+     and its CANCEL in amber, a stop in red, a warning in amber. */
+  .masthead-warnings.sf-armed, .masthead-warnings.sf-warn {
+    border-style: solid; border-color: var(--amber); color: var(--amber); gap: .6rem;
+  }
+  .masthead-warnings.sf-tripped { border-style: solid; border-color: var(--red); color: var(--red); gap: .6rem; }
+  .masthead-warnings .sf-msg { font-weight: 700; }
+  .masthead-warnings .sf-cancel { padding: .05rem .6rem; }
+  /* The battery on System Health (layout/safety.js): amber words for what is not a
+     fault (SET UP BATTERY, NO SIGNAL), the charging lamps blue, its drawer. */
+  .tile-mark .mark-k.sf-amber { color: var(--amber); }
+  .leds i.b { background: var(--blue); }
+  #warn-card .sf-bat-title { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .07em;
+                             color: var(--text-dim); margin-bottom: .35rem; }
+  #warn-card .tile-more .card-status { margin-top: .375rem; }
+  #warn-card .sf-bat-btns { display: flex; justify-content: flex-end; padding-top: .375rem; }
+
+  /* ── clock card (the mockup the maintainer chose, 2026-10-08) ──────────── */
+  /* TIME and UTC in its corner on top, the zone, the time large with its seconds
+     dim and its date under it (as UTC's), then the station and the speaker. */
+  .clk-card { position: relative; overflow: hidden; display: grid; width: 20rem; box-sizing: border-box;
+              grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr auto auto; row-gap: 2px;
+              padding: .625rem .75rem; background: var(--panel); border-color: var(--border); }
+  .clk-title { grid-column: 1; grid-row: 1; font-size: .75rem; font-weight: 600; letter-spacing: .12em; color: var(--text); }
+  .clk-utcx { grid-column: 2; grid-row: 1 / 3; justify-self: end; text-align: right; line-height: 1.2; white-space: nowrap;
+              cursor: pointer; color: var(--clk, var(--text)); }
+  .clk-utcx-t { font-size: 2rem; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .clk-utcx-lbl { font-size: .875rem; font-weight: 600; margin-left: .25rem; }   /* the time's own colour, as chosen */
+  .clk-utcx-d { font-size: .75rem; color: var(--text-dim); }
+  .clk-zn { grid-column: 1; grid-row: 2; display: flex; align-items: baseline; gap: .4rem; align-self: end; }
+  .clk-tz { font-size: .625rem; letter-spacing: .1em; color: var(--text-dim); text-transform: uppercase; }
+  .clk-time { grid-column: 1 / 3; grid-row: 3; align-self: center; font-size: 4.25rem; line-height: .95; font-weight: 700;
+              font-variant-numeric: tabular-nums; color: var(--clk, var(--text)); }
+  .clk-time .s { font-size: 1.875rem; color: var(--text-dim); }
+  .clk-d { grid-column: 1 / 3; grid-row: 4; font-size: .8125rem; color: var(--text-dim); white-space: nowrap; }
+  .clk-line { grid-column: 1 / 3; grid-row: 5; display: flex; align-items: center; gap: .4rem; min-width: 0;
+              font-size: .8125rem; color: var(--text-dim); white-space: nowrap; }
+  .clk-items { position: absolute; right: .75rem; bottom: .625rem; display: inline-flex; }
+  /* Old oasis's other row-2 cards (GPS, CPU, services) set the row height. Until
+     they exist the clock card holds that height itself. */
+  .clk-card { cursor: pointer; }
+
+  /* ── the board: the rail at the left, then the chosen panel (decided 2026-10-12) ──
+     The rail: a button per group of panels and per section of page links, a
+     glyph over its word. A button's list is the drawer, over the panel's left. */
+  .board { flex: 1 1 auto; min-height: 0; display: grid; gap: .6rem; padding: .6rem 1.25rem .6rem;
+           background: var(--panel); grid-template-columns: auto minmax(0, 1fr); }
+  .board > * { min-width: 0; min-height: 0; }
+  .rail { display: flex; flex-direction: column; gap: .5rem; width: 4.4rem; overflow-y: auto; }
+  .rail-set { display: flex; flex-direction: column; gap: .3rem; }
+  .rail-set:empty { display: none; }
+  .rail-set + .rail-set { padding-top: .5rem; border-top: 1px solid var(--border); }
+  .rail-sep { margin: .1rem .5rem; border-top: 1px solid var(--border); }      /* a break inside the page links */
+  .rail-btn { position: relative; display: grid; justify-items: center; gap: 2px; padding: .45rem 0 .35rem;
+              font-family: inherit; cursor: pointer; border: 1px solid var(--border); border-radius: 4px;
+              background: var(--bg); color: var(--text-dim); }
+  .rail-glyph { display: block; line-height: 0; }
+  .rail-ico { width: 1.375rem; height: 1.375rem; }
+  .rail-word { font-size: .5625rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .rail-btn:hover { color: var(--text); border-color: var(--text-dim); }
+  .rail-btn.rail-pages { --sc: var(--blue); color: color-mix(in srgb, var(--sc) 75%, var(--bg)); }
+  /* each section of page links wears its own colour, as in ALL */
+  .rail-btn[data-rail="forms"] { --sc: var(--sec-forms); }
+  .rail-btn[data-rail="procedure"] { --sc: var(--sec-procedure); }
+  .rail-btn[data-rail="lookup"] { --sc: var(--sec-lookup); }
+  .rail-btn[data-rail="library"] { --sc: var(--sec-library); }
+  .rail-btn[data-rail="tools"] { --sc: var(--sec-tools); }
+  .rail-btn.rail-pages:hover { color: var(--sc); border-color: color-mix(in srgb, var(--sc) 60%, var(--border)); }
+  .rail-btn.rail-pages[aria-expanded="true"] { color: var(--bg); background: var(--sc); border-color: var(--sc); }
+  /* ALL reads as a group of panels: dim white at rest, blue while open */
+  .rail-btn.rail-pages[data-rail="all"]:not([aria-expanded="true"]) { color: var(--text-dim); }
+  .rail-btn.rail-pages[data-rail="all"]:not([aria-expanded="true"]):hover { color: var(--text); border-color: var(--text-dim); }
+  /* The group of the panel shown wears the accent; an open drawer's button is filled. */
+  .rail-btn.here { color: var(--accent); border-color: var(--green-dim); box-shadow: inset 3px 0 0 var(--accent); }
+  .rail-btn[aria-expanded="true"] { color: var(--bg); background: var(--blue); border-color: var(--blue); box-shadow: none; }
+  /* A group's mark: one of its panels' tags says something; amber when it counts what waits. */
+  .rail-mark { position: absolute; top: .25rem; right: .3rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--blue); }
+  .rail-mark.up { background: var(--green); }
+  .rail-mark.alert { background: var(--amber); }
+  .rail-mark.fault { background: var(--red); }
+  .rail-mark[hidden], .drawer[hidden], .drawer-sec[hidden] { display: none; }
+  .rail-btn[aria-expanded="true"] .rail-mark { outline: 1px solid var(--bg); }
+  .centre { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); }
+  .drawer { position: absolute; z-index: 5; inset: 0 auto 0 0; width: 19rem; max-width: 100%; overflow-y: auto;
+            background: var(--panel); border: 1px solid var(--blue); border-radius: 6px 0 0 6px;
+            box-shadow: .9rem 0 1.9rem color-mix(in srgb, var(--bg) 70%, transparent); }
+  .drawer-h { padding: .5rem .7rem; font-size: var(--fs-base); font-weight: 700; letter-spacing: .16em;
+              text-transform: uppercase; color: var(--blue); border-bottom: 1px solid var(--border); }
+  /* A panel's tab or a page link, in a group's drawer: read as the page sections'
+     links (two lines: its name, its tag at the right; then what it is). */
+  .section-hdr-title, .tab-link { display: flex; flex-direction: column; align-items: stretch; gap: 0; width: 100%;
+                       padding: .4rem .6rem; font-family: inherit; font-size: var(--fs-base); font-weight: 400;
+                       text-align: left; color: var(--text); text-decoration: none;
+                       background: none; border: 0; border-left: 3px solid transparent;
+                       border-bottom: 1px solid var(--border); cursor: pointer; }
+  .tab-top { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+  .section-hdr-title:hover, .tab-link:hover { color: var(--accent); }
+  .section-hdr-title[aria-selected="true"] { color: var(--accent); border-left-color: var(--accent);
+                                             background: color-mix(in srgb, var(--accent) 9%, transparent); }
+  .section-hdr-title:disabled { cursor: default; opacity: .45; }
+  .section-hdr-tag { margin-left: .45em; font-size: var(--fs-small); font-weight: 400; letter-spacing: .02em;
+                     text-transform: none; color: var(--text-dim); }
+  .section-hdr-tag[data-level="down"] { color: var(--red); font-weight: 700; }
+  .section-hdr-tag[data-level="warn"] { color: var(--amber); font-weight: 700; }
+  /* A page link in a drawer is two lines: its name, then what it is. */
+  .drawer .nav-links a { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: .4rem 0; }
+  .drawer .nav-meta { font-size: var(--fs-micro); white-space: normal; letter-spacing: .04em; }
+
+  /* ALL: every page link as a periodic table, a column per section. */
+  .drawer[data-open="all"] { width: 41rem; }
+  .drawer[data-open="forms"] { --sc: var(--sec-forms); }
+  .drawer[data-open="procedure"] { --sc: var(--sec-procedure); }
+  .drawer[data-open="lookup"] { --sc: var(--sec-lookup); }
+  .drawer[data-open="library"] { --sc: var(--sec-library); }
+  .drawer[data-open="tools"] { --sc: var(--sec-tools); }
+  .drawer[data-open="forms"], .drawer[data-open="procedure"], .drawer[data-open="lookup"],
+  .drawer[data-open="library"], .drawer[data-open="tools"] { border-color: var(--sc); }
+  :is(.drawer[data-open="forms"], .drawer[data-open="procedure"], .drawer[data-open="lookup"],
+      .drawer[data-open="library"], .drawer[data-open="tools"]) .drawer-h { color: var(--sc); }
+  .drawer-h .glance-help { margin-left: .8rem; font-size: var(--fs-micro); font-weight: 400; letter-spacing: .04em;
+                           text-transform: none; color: var(--text-dim); }
+  .glance { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; padding: .8rem .9rem 1rem; align-items: start; }
+  .glance-col { --sc: var(--text-dim); display: grid; gap: .4rem; }
+  .glance-col[data-sec="forms"] { --sc: var(--sec-forms); }
+  .glance-col[data-sec="procedure"] { --sc: var(--sec-procedure); }
+  .glance-col[data-sec="lookup"] { --sc: var(--sec-lookup); }
+  .glance-col[data-sec="library"] { --sc: var(--sec-library); }
+  .glance-col[data-sec="tools"] { --sc: var(--sec-tools); }
+  .glance-h { display: flex; gap: .45rem; padding-bottom: .35rem; border-bottom: 2px solid var(--sc); color: var(--sc);
+              font-size: var(--fs-micro); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .glance-n { color: var(--text-dim); font-weight: 400; letter-spacing: .04em; }
+  .glance-el { display: grid; grid-template-rows: auto 1fr auto; height: 5.6rem; padding: .3rem .4rem .35rem;
+               text-decoration: none; color: var(--sc); background: color-mix(in srgb, var(--sc) 7%, var(--bg));
+               border: 1px solid color-mix(in srgb, var(--sc) 40%, var(--border)); border-radius: 3px; }
+  .glance-el:hover, .glance-el:focus-visible { background: color-mix(in srgb, var(--sc) 16%, var(--bg)); border-color: var(--sc); }
+  .glance-z { display: flex; justify-content: space-between; font-size: .5625rem; color: var(--text-dim); }
+  .glance-z kbd { font: inherit; color: var(--sc); border: 1px solid color-mix(in srgb, var(--sc) 50%, transparent);
+                  border-radius: 2px; padding: 0 3px; }
+  .glance-sym { align-self: center; font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+  .glance-sym.num { font-size: 1.45rem; }
+  .glance-nm { font-size: .625rem; color: var(--text); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drawer .section-hdr-title .nav-meta, .drawer .tab-link .nav-meta { text-align: left; }
+  /* A panel with its side column (layout.json "side": BENCH): the panel at the left,
+     the column at its right as wide as the rail. */
+  .panel-wrap > .panel.with-side { display: grid; grid-template-columns: minmax(0, 1fr) var(--right-w); }   /* over .panel-wrap > .panel below */
+  .panel-wrap > .panel.with-side[hidden] { display: none; }
+  .panel-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .panel-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: auto;
+                border-left: 1px solid var(--border); }
+  .panel-close { margin-left: auto; }
+  .con-head > .panel-close { align-self: center; margin-right: .6rem; }
+  .panel-page { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; background: var(--bg); }
+
+  .panel-wrap { position: relative; min-height: 0; }
+  .panel-wrap > .panel { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .panel-wrap > .panel[hidden] { display: none; }
+  .panel {
+    border: 1px solid var(--text-dim);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+  .panel-title {
+    font-size: var(--fs-base);
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .panel-error { padding: 1rem; color: var(--amber); }
+
+  /* Parts every panel uses: the header row, the sub-cards of a left rail, and
+     the scrolling table. Renamed from old oasis's aprs-section-hdr, rx-sub and
+     aprs-tbl-wrap, which every panel had borrowed. */
+  .panel-hdr {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .28rem .6rem;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--green-dim);
+  }
+  .panel-meta { font-size: var(--fs-small); color: var(--text-dim); white-space: nowrap; }
+
+  .sub-card { display: flex; flex-direction: column; border: 1px solid var(--border);
+              border-radius: 4px; overflow: hidden; background: var(--panel-2); }
+  .sub-card-hdr { display: flex; align-items: center; gap: .5rem; padding: .2rem .45rem;
+                  border-bottom: 1px solid var(--border); font-size: var(--fs-label);
+                  font-family: var(--mono); }
+  .sub-card-title { font-size: var(--fs-subtitle); font-weight: 700; color: var(--text);
+                    letter-spacing: .1em; text-transform: uppercase; }
+  .sub-card-body { display: flex; flex-direction: column; gap: .35rem;
+                   flex: 1 1 auto; justify-content: space-between;
+                   padding: .4rem .45rem .45rem; }
+
+  .panel-table { flex: 1 1 0; min-height: 0; overflow: auto; padding: 0 .6rem;
+                 --panel-colgap: clamp(.5rem, calc(.5rem + (100vw - 1920px) * .066), 4rem); }
+  .panel-table table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+  .panel-table th {
+    text-align: left;
+    font-size: var(--fs-small);
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    color: var(--blue);
+    border-bottom: 1px solid var(--border);
+    padding: .2rem var(--panel-colgap) .2rem 0;
+  }
+  .panel-table td {
+    padding: .22rem var(--panel-colgap) .22rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .panel-table tr:last-child td { border-bottom: none; }
+  .panel-table th:not(:last-child),
+  .panel-table td:not(:last-child) { width: 1%; white-space: nowrap; }
+
+  .nav-links { list-style: none; padding: 0 .6rem; }
+  .nav-links[hidden] { display: none; }
+  .nav-links li { border-bottom: 1px solid var(--border); }
+  .nav-links li:last-child { border-bottom: none; }
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .27rem 0;
+    text-decoration: none;
+    color: var(--text);
+    font-size: var(--fs-base);
+    gap: .5rem;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-meta {
+    font-size: var(--fs-small);
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .page-footer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: .3rem;
+    padding: .1rem 1.25rem;
+    line-height: 1.2;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-micro);
+    color: var(--text-dim);
+    opacity: .65;
+    flex-shrink: 0;
+  }
+  .foot-heart { color: var(--red); }
+
+  @media (max-width: 560px) { .topbar { gap: .5rem; } }
+  /* A phone: the masthead alone is taller than its screen, and the frame (one screen,
+     nothing scrolls) left the board out of reach. The page scrolls; the board keeps
+     almost a screen of its own, so a panel's own scrolling still works. */
+  @media (max-width: 760px), (max-height: 560px) {
+    body { height: auto; min-height: 100vh; overflow-y: auto; }
+    .board { flex: none; height: 92vh; height: 92dvh; }
+  }
+
+  /* The station's own form (layout/station-edit.js), over the page. */
+  .st-edit-back { position: fixed; inset: 0; z-index: 150; display: flex; align-items: flex-start; justify-content: center;
+                  padding-top: 12vh; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+  .st-edit { display: flex; flex-direction: column; gap: .6rem; min-width: min(22rem, 90vw); padding: 1rem 1.2rem;
+             background: var(--panel-2); border: 1px solid var(--border); border-radius: .5rem; }
+  .st-edit label { display: flex; flex-direction: column; gap: .25rem; font-size: var(--fs-small); color: var(--text-dim); }
+  .st-edit input { font: 600 1rem var(--mono); text-transform: uppercase; background: var(--panel); color: var(--text);
+                   border: 1px solid var(--border); border-radius: 4px; padding: .4rem .5rem; }
+  .st-edit-msg { font-size: var(--fs-small); color: var(--red); min-height: 1em; }
+  .st-edit-row { display: flex; gap: .5rem; justify-content: flex-end; }
+}

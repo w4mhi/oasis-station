@@ -1,0 +1,85 @@
+{
+  "_comment": "The alerts an operator places on the traffic map (old oasis's warnings.json): id, and the APRS symbol and object name abbreviation a broadcast will use. Labels are text keys (traffic.alert.<id>).",
+  "types": [
+    {
+      "id": "animal_shelter",
+      "symbol": "/p",
+      "abbr": "ANSHLT"
+    },
+    {
+      "id": "eoc",
+      "symbol": "/o",
+      "abbr": "EOC"
+    },
+    {
+      "id": "fire",
+      "symbol": "/:",
+      "abbr": "FIRE"
+    },
+    {
+      "id": "first_aid",
+      "symbol": "/+",
+      "abbr": "AID"
+    },
+    {
+      "id": "flood",
+      "symbol": "\\w",
+      "abbr": "FLOOD"
+    },
+    {
+      "id": "hazmat",
+      "symbol": "\\!",
+      "abbr": "HAZMAT"
+    },
+    {
+      "id": "wind",
+      "symbol": "\\g",
+      "abbr": "WIND"
+    },
+    {
+      "id": "ice",
+      "symbol": "\\*",
+      "abbr": "ICE"
+    },
+    {
+      "id": "medical",
+      "symbol": "/a",
+      "abbr": "MEDIC"
+    },
+    {
+      "id": "power",
+      "symbol": "\\J",
+      "abbr": "POWER"
+    },
+    {
+      "id": "roadblock",
+      "symbol": "\\j",
+      "abbr": "ROADBLK"
+    },
+    {
+      "id": "shelter",
+      "symbol": "\\z",
+      "abbr": "SHELTR"
+    },
+    {
+      "id": "storm",
+      "symbol": "\\T",
+      "abbr": "STORM"
+    },
+    {
+      "id": "tornado",
+      "symbol": "\\t",
+      "abbr": "TORNADO"
+    },
+    {
+      "id": "water",
+      "symbol": "/w",
+      "abbr": "WATER"
+    },
+    {
+      "id": "weather",
+      "symbol": "\\W",
+      "abbr": "WXALRT"
+    }
+  ]
+}

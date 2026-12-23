@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oasis-station"
+dynamic = ["version"]
+description = "OASIS: the information and coordination layer of an off-grid amateur-radio station"
+requires-python = ">=3.11"
+dependencies = [
+    "Flask>=3.1,<4",
+    "gunicorn>=23,<27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "sgp4>=2.22"]
+
+[tool.setuptools.dynamic]
+version = {attr = "oasis.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["oasis*"]
+
+[tool.setuptools.package-data]
+oasis = ["**/*.json", "**/*.html", "**/*.css", "**/*.js", "**/*.svg", "**/*.png", "**/*.jpg", "**/*.webp", "**/*.ico", "**/*.pbf",
+         "**/*.woff2", "**/*.mp4", "**/*.pdf", "**/*.md", "**/*.txt", "**/*.csv", "**/*-configure", "**/oasis-net*", "**/oasis-pin", "**/rmsgw-aci", "**/winlink-audio-store", "**/rtl-sdr-rename"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

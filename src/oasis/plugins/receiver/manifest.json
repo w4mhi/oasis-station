@@ -1,0 +1,196 @@
+{
+  "id": "receiver",
+  "kind": "radio",
+  "group": "services",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.receiver.install:install",
+  "remove": "oasis.plugins.receiver.install:remove",
+  "refresh": "oasis.plugins.receiver.install:refresh",
+  "routes": "oasis.plugins.receiver.routes:bp",
+  "access": {
+    "POST /api/receiver/tune": "open",
+    "POST /api/receiver/mode": "open",
+    "POST /api/receiver/gain": "open",
+    "POST /api/receiver/span": "open",
+    "POST /api/receiver/window": "open",
+    "POST /api/receiver/squelch": "open",
+    "POST /api/receiver/marks": "open",
+    "POST /api/receiver/scan/choices": "open",
+    "POST /api/receiver/scan/clear": "open",
+    "POST /api/receiver/deemphasis": "open",
+    "POST /api/receiver/memory-file": "open",
+    "POST /api/receiver/memories": "open",
+    "POST /api/receiver/scribe": "open",
+    "POST /api/receiver/scribe/correct": "open",
+    "POST /api/receiver/scribe/delete": "open",
+    "POST /api/receiver/scribe/clear": "open",
+    "PUT /api/receiver/scribe/settings": "master",
+    "PUT /api/receiver/scribe/glossary": "master",
+    "POST /api/receiver/scribe/glossary/add": "master"
+  },
+  "needs": [
+    "radio"
+  ],
+  "system_python": {
+    "numpy": "python3-numpy"
+  },
+  "panels": [
+    "sigint"
+  ],
+  "connect_ports": [
+    8090,
+    8085,
+    8086
+  ],
+  "roots": [
+    "radio-memory",
+    "dmr"
+  ],
+  "capabilities": [
+    "receiver"
+  ],
+  "options": {
+    "dmr": {
+      "caution": true,
+      "needs": [],
+      "apt": [
+        "build-essential",
+        "cmake",
+        "pkg-config",
+        "libsndfile1-dev",
+        "libpulse-dev",
+        "libncurses-dev"
+      ],
+      "downloads": {
+        "dsd-fme-src": {
+          "version": "2026-10-21-587181f",
+          "files": {
+            "arm64": {
+              "url": "https://github.com/lwvmobile/dsd-fme/archive/587181f4dea29f1ce73758f7f0e6f940b5c5a028.tar.gz",
+              "sha256": "8cca8ecf0a410f761f1f2d5aeb582f31e6f7f216c8a8d77b352d534a8c2c91aa"
+            },
+            "amd64": {
+              "url": "https://github.com/lwvmobile/dsd-fme/archive/587181f4dea29f1ce73758f7f0e6f940b5c5a028.tar.gz",
+              "sha256": "8cca8ecf0a410f761f1f2d5aeb582f31e6f7f216c8a8d77b352d534a8c2c91aa"
+            }
+          }
+        },
+        "mbelib-src": {
+          "version": "1.3.4-30dc790",
+          "files": {
+            "arm64": {
+              "url": "https://github.com/lwvmobile/mbelib/archive/30dc79074ca022366a27d705b8023011d9600339.tar.gz",
+              "sha256": "1a62063c0c55c22c1eb25aa6dca845d82eb354060085c32ac85cfdd99fb6c66a"
+            },
+            "amd64": {
+              "url": "https://github.com/lwvmobile/mbelib/archive/30dc79074ca022366a27d705b8023011d9600339.tar.gz",
+              "sha256": "1a62063c0c55c22c1eb25aa6dca845d82eb354060085c32ac85cfdd99fb6c66a"
+            }
+          }
+        }
+      },
+      "capabilities": [
+        "dmr"
+      ],
+      "keep_running": [
+        "oasis-dmr"
+      ],
+      "data": [
+        {
+          "id": "dmr_ids",
+          "kind": "user",
+          "status": "oasis.plugins.receiver.dmr_ids:status"
+        }
+      ],
+      "install": "oasis.plugins.receiver.install:install_dmr",
+      "remove": "oasis.plugins.receiver.install:remove_dmr",
+      "refresh": "oasis.plugins.receiver.install:refresh_dmr"
+    },
+    "scribe": {
+      "needs": [],
+      "downloads": {
+        "needle": {
+          "version": "3-d6c7d6a",
+          "files": {
+            "arm64": {
+              "url": "https://huggingface.co/Cactus-Compute/needle3/resolve/d6c7d6a2e9655505e0f8e23339356dd1705900eb/linux-arm64/needle",
+              "sha256": "a7dd07f740763507edbca760dc7e7065b6da6b6bd6c3a05288ca974f14ce0fcb"
+            },
+            "amd64": {
+              "url": "https://huggingface.co/Cactus-Compute/needle3/resolve/d6c7d6a2e9655505e0f8e23339356dd1705900eb/linux-x86_64/needle",
+              "sha256": "77cd35ee75c53df8532b397e11ed7cf94a45d89a9f14f50881fd9c68ba54a2d0"
+            }
+          }
+        },
+        "whistle": {
+          "version": "1-7411186",
+          "files": {
+            "arm64": {
+              "url": "https://huggingface.co/Cactus-Compute/whistle/resolve/741118687e1f008f06d1351a402a731274789790/whistle.cact",
+              "sha256": "b6e02f048568ac5d01a2042556c658061e699acbc0aa2a1439f52f3d461dffeb"
+            },
+            "amd64": {
+              "url": "https://huggingface.co/Cactus-Compute/whistle/resolve/741118687e1f008f06d1351a402a731274789790/whistle.cact",
+              "sha256": "b6e02f048568ac5d01a2042556c658061e699acbc0aa2a1439f52f3d461dffeb"
+            }
+          }
+        }
+      },
+      "capabilities": [
+        "scribe"
+      ],
+      "keep_running": [
+        "oasis-scribe"
+      ],
+      "install": "oasis.plugins.receiver.install:install_scribe",
+      "remove": "oasis.plugins.receiver.install:remove_scribe",
+      "refresh": "oasis.plugins.receiver.install:refresh_scribe"
+    }
+  },
+  "services": {
+    "receiver": {
+      "units": [
+        "oasis-receiver"
+      ],
+      "files": [
+        "/etc/default/oasis-receiver"
+      ],
+      "configure": "receiver-configure",
+      "flow": "receiver.flow",
+      "panel": "sigint"
+    }
+  },
+  "provides": {
+    "handler": "oasis.plugins.receiver.flow:Flow",
+    "calls": [],
+    "activity": [
+      "receiver.flow"
+    ],
+    "retained": [],
+    "logged": []
+  },
+  "helpers": {
+    "receiver-configure": {
+      "source": "receiver-configure",
+      "args": "*",
+      "_why": "Writes /etc/default/oasis-receiver: which radio (an RTL-SDR by serial, or the Pluto) the receiver listens with."
+    }
+  },
+  "publishes": {
+    "activity": [
+      "receiver.level", "receiver.summary"
+    ],
+    "logged": [
+      "receiver.start_moved"
+    ]
+  },
+  "setup": true,
+  "handbook": [
+    {
+      "page": "monitor.html",
+      "group": "on_air",
+      "order": 20
+    }
+  ]
+}

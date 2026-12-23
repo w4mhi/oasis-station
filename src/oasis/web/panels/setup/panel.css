@@ -1,0 +1,162 @@
+/* SETUP: the list at the left, the middle (the station or what is chosen, over
+   what the station can run), Wi-Fi and the log at the right. A line's state is
+   ONE data-state, which sets --state. 1920 is the target; 1440 must still work. */
+@layer plugin {
+  .su-go { cursor: pointer; }
+  .su-head .con-cell.con-grow { flex-basis: 0; }   /* only the spare width: at 1568 the 12em pushed HELP to a second line */
+  .su-go:hover .con-cell-v { color: var(--blue); }
+  .su-of, .su-qn { color: var(--text-dim); font-weight: 400; font-size: var(--fs-small); }
+  .su-sp { flex: 1; }
+  .su-dim { color: var(--text-dim); font-size: var(--fs-micro); letter-spacing: .08em; text-transform: uppercase; margin-left: .6rem; }
+  .su-help { font-size: var(--fs-micro); color: var(--text-dim); line-height: 1.45; }
+  .su-pad { padding: .4rem .7rem; margin: 0; }
+  .su-msg { font-size: var(--fs-micro); color: var(--text-dim); }
+  .su-msg.ok, .su-ok { color: var(--green); }
+  .su-msg.err { color: var(--red); }
+  .su-warn { color: var(--amber); }
+  .su-actions { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; padding: .5rem .7rem; }
+
+  /* three columns; the middle's card takes what CAN RUN (a fixed list, as tall as its rows) leaves */
+  /* DEVICES (panels/setup/devices.js): who asked, who is approved. */
+  .su-wait { color: var(--amber); font-weight: 400; font-size: var(--fs-small); }
+  .su-wait[hidden] { display: none; }
+  .su-dev-h { padding: .5rem .7rem .2rem; font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim); text-transform: uppercase; }
+  .su-dev { display: flex; align-items: center; gap: .6rem; padding: .4rem .7rem; border-bottom: 1px solid var(--border); }
+  .su-dev-ask { border-left: 3px solid var(--amber); }
+  .su-dev-code { font-size: 1.4rem; font-weight: 600; letter-spacing: .3em; color: var(--blue); min-width: 5.5rem; }
+  .su-dev-name { display: flex; flex-direction: column; min-width: 0; color: var(--text); }
+  .su-dev-name small { color: var(--text-dim); font-size: var(--fs-micro); }
+  /* Locked (panels/setup/lock.js): the lock card in place of the body. */
+  .su-body[hidden] { display: none; }
+  .su-lock { margin: 3rem auto; width: min(34rem, calc(100% - 2rem)); padding-bottom: .8rem; }
+  .su-lock[hidden] { display: none; }
+  .su-lock .con-card-h { padding: .3rem .7rem; min-height: 2rem; }
+  .su-lock p { margin: .7rem .7rem .4rem; font-size: var(--fs-small); color: var(--text-dim); line-height: 1.45; }
+  .su-lock code { margin: 0 .7rem .4rem; color: var(--text); }
+  .su-lock .sbtn { align-self: flex-start; margin: .4rem .7rem 0; }
+  .su-body { flex: 1 1 auto; min-height: 0; display: grid; gap: .5rem; padding: .5rem;
+             grid-template-columns: minmax(18rem, .85fr) minmax(0, 1.45fr) minmax(18rem, .85fr); }
+  .su-mid, .su-right { display: grid; gap: .5rem; min-height: 0; }
+  .su-mid { grid-template-rows: minmax(14rem, 1fr) auto; }
+  .su-right { grid-template-rows: auto minmax(0, 1fr); }
+  .su-body .con-card-h { gap: .4rem; padding: .3rem .7rem; min-height: 2rem; }
+  .su-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; }
+
+  /* the state colours: one word, one colour */
+  [data-state="installed"] { --state: var(--green); }
+  [data-state="pulled"] { --state: var(--green-dim); }
+  [data-state="attention"], [data-state="drop"] { --state: var(--amber); }
+  [data-state="add"], [data-state="running"], [data-state="update"] { --state: var(--blue); }
+  [data-state="failed"] { --state: var(--red); }
+
+  /* FEATURES: the tick, the name, its word */
+  .su-sec { top: 0; padding: .25rem .7rem; font-size: var(--fs-micro); letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
+  .su-sec-in { position: static; border-top: 1px solid var(--border); }
+  .su-line { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr) auto; align-items: center; gap: .55rem;
+             padding: .22rem .7rem; border-left: 2px solid transparent; }
+  .su-line.sub { padding-left: 2rem; }
+  .su-line:hover { background: color-mix(in srgb, var(--blue) 6%, transparent); }
+  .su-line.chosen { border-left-color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, transparent); }
+  .su-tick { width: 1rem; height: 1rem; padding: 0; border: 1px solid var(--text-dim); border-radius: 2px; background: none;
+             cursor: pointer; position: relative; }
+  .su-tick[aria-checked="true"] { border-color: var(--state, var(--green)); background: var(--state, var(--green)); }
+  .su-tick[aria-checked="true"]::after { content: ""; position: absolute; left: .3rem; top: .08rem; width: .25rem; height: .5rem;
+                                         border: solid var(--bg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .su-tick:disabled { opacity: .4; cursor: default; }
+  .su-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+  .su-line.sub .su-name { color: var(--text-dim); }
+  .su-ap .su-name { cursor: default; white-space: normal; }
+  .su-set { margin-left: .5rem; font-size: var(--fs-micro); letter-spacing: .08em; color: var(--blue); }
+  .su-name:hover .su-set { text-decoration: underline; }
+  .su-reboot { margin-left: .35rem; color: var(--amber); }
+  .su-caution { margin-left: .5rem; color: var(--amber); font-size: var(--fs-micro); letter-spacing: .04em; }
+  .su-reboot-ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+  .su-tag { font-size: var(--fs-micro); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; color: var(--state, var(--text-dim)); }
+  .su-line[data-state="add"] .su-name { color: var(--blue); }
+  .su-line[data-state="drop"] .su-name { color: var(--amber); text-decoration: line-through; }
+  .su-line:is([data-state="unavailable"], [data-state="future"]) { opacity: .55; }
+  .su-danger { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; padding: .5rem .7rem; border-top: 1px dashed var(--border); }
+
+  /* the middle: STATION › what is chosen */
+  .su-ask[hidden] { display: none; }
+  .su-crumb { text-transform: uppercase; background: none; border: 0; padding: 0; font: inherit; font-weight: 600; letter-spacing: inherit; color: var(--blue); cursor: pointer; }
+  .su-crumb:hover { text-decoration: underline; }
+  .su-gt { margin: 0 .1rem; }
+  .su-tagbox { font-size: var(--fs-micro); letter-spacing: .1em; text-transform: uppercase; padding: 0 .4rem;
+               border: 1px solid currentColor; border-radius: 3px; color: var(--state, var(--text-dim)); }
+  /* Four columns; a row starts again at the region (country) and at the radio (APRS). */
+  .su-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem .8rem; padding: .55rem .7rem .2rem; }
+  .su-fld.su-row { grid-column-start: 1; }
+  .su-fld { display: flex; flex-direction: column; gap: .2rem; min-width: 0; font-size: var(--fs-micro); letter-spacing: .08em;
+            color: var(--text-dim); text-transform: uppercase; }
+  .su-fld :is(input, select) { width: 100%; text-transform: none; letter-spacing: 0; }
+  .su-fld.changed :is(input, select) { border-color: var(--amber); }
+  .su-sum { margin: 0; padding: .5rem .7rem .3rem; line-height: 1.5; }
+  .su-upd { display: flex; align-items: flex-start; gap: .75rem; padding: .5rem .75rem; }
+  .su-upd-l { flex: 1; min-width: 0; }
+  .su-meta { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .8rem; margin: 0; padding: .2rem .7rem .5rem;
+             border-bottom: 1px solid var(--border); }
+  /* .su-meta dt, .su-kv dt: the console's fact label (common.css, .con-facts dt). */
+  .su-meta dd { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem; }
+  .su-chip { padding: 0 .4rem; border: 1px solid var(--border); border-radius: 3px; font-size: var(--fs-micro); white-space: nowrap; }
+  .su-chip[data-hw="seen"] { border-color: var(--green-dim); color: var(--green); }
+  .su-chip[data-hw="offer"] { border-color: var(--amber-dim); color: var(--amber); }
+  .su-chip[data-hw="known"] { color: var(--text-dim); }
+  .su-settings { padding: .5rem .7rem; }
+  .su-reset { display: grid; gap: .4rem; padding: .4rem .7rem; }
+  .su-reset p { margin: 0; }
+  .su-choice { display: flex; gap: .4rem; align-items: center; }
+  .su-net { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: .7rem; align-items: center;
+            padding: .3rem .7rem; border-top: 1px solid var(--border); }
+  .su-join { grid-column: 1 / -1; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  .su-join input { flex: 1; min-width: 0; }
+  .su-join .su-warn { flex-basis: 100%; font-size: var(--fs-micro); }
+
+  /* WHAT THIS STATION CAN RUN */
+  .su-cr-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 6rem; align-items: center; gap: .6rem; padding: .2rem .7rem;
+               border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  .su-cr-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .su-cr-hw { display: flex; gap: .25rem; overflow: hidden; }
+  .su-cr-st { font-size: var(--fs-micro); letter-spacing: .08em; text-transform: uppercase; text-align: right; color: var(--text-dim); }
+  .su-cr-row[data-cr="ready"] .su-cr-st { color: var(--green); }
+  .su-cr-row[data-cr="unlocked"] .su-cr-st { color: var(--amber); }
+  .su-cr-row[data-cr="locked"] .su-cr-n { color: var(--text-dim); }
+  .su-cr { overflow: auto; }
+  @media (max-width: 1600px) {
+    .su-cr-row { grid-template-columns: minmax(0, 1fr) 6rem; }
+    .su-cr-hw { display: none; }
+  }
+
+  /* the right: Wi-Fi with OFFLINE ACCESS, then the queue over the log */
+  .su-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem .8rem; margin: 0; padding: .45rem .7rem; }
+  .su-kv dd { margin: 0; overflow-wrap: anywhere; }
+  .su-ssid { color: var(--green); }
+  .su-bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 11px; margin-left: .3rem; }
+  .su-bars i { display: block; width: 3px; background: var(--green); }
+  .su-bars i:nth-child(1) { height: 4px; }
+  .su-bars i:nth-child(2) { height: 6px; }
+  .su-bars i:nth-child(3) { height: 9px; }
+  .su-bars i:nth-child(4) { height: 11px; }
+  .su-bars i.off { background: var(--border); }
+  .su-log { display: flex; flex-direction: column; }
+  .su-ask { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .4rem .7rem; border-bottom: 1px solid var(--border); color: var(--amber); }
+  .su-queue { flex: none; padding: .4rem .7rem; border-bottom: 1px solid var(--border); max-height: 40%; overflow: auto; }
+  .su-ql { font-size: var(--fs-micro); letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); margin: .15rem 0; }
+  .su-q { display: flex; align-items: center; justify-content: space-between; padding: .1rem 0; color: var(--state); }
+  .su-q.now { background: color-mix(in srgb, var(--state) 12%, transparent); }
+  .su-q-why, .su-refused { color: var(--text-dim); font-size: var(--fs-micro); }
+  .su-refused { color: var(--amber); padding: .2rem 0; }
+  .su-pick { border: 1px solid var(--blue); border-radius: 4px; margin: .4rem 0 0; padding: .4rem .5rem; font-size: var(--fs-micro);
+             display: grid; gap: .25rem; }
+  .su-pick legend { color: var(--blue); padding: 0 .3rem; }
+  .su-x { background: none; border: 0; color: var(--text-dim); cursor: pointer; padding: 0 .2rem; }
+  .su-x:hover { color: var(--red); }
+  .su-body .su-warn[id] { padding: .3rem .7rem; font-size: var(--fs-micro); border-bottom: 1px solid var(--border); }
+  .su-term { flex: 1 1 auto; min-height: 0; overflow: auto; margin: .5rem; padding: .5rem .6rem;
+             background: color-mix(in srgb, var(--bg) 55%, black); border: 1px solid var(--border);
+             font-size: var(--fs-micro); line-height: 1.5; color: var(--text-dim); white-space: pre-wrap;
+             overflow-wrap: anywhere; }  /* an unbroken apt line must not widen the column */
+  .su-term .step { color: var(--blue); }
+  .su-term .ok { color: var(--green); }
+  .su-term .err { color: var(--red); }
+}

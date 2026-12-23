@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Every pinned download against its upstream: a table, exit 1 when a versioned pin is behind.
+
+    tools-dev/check-pins              # every manifest
+    tools-dev/check-pins winlink      # one feature
+
+The maintainer's tool: never shipped, never run on a station. A station follows
+the pins of the OASIS it runs; bumping one is a commit of its own, tried on a Pi.
+A commit or a revision pin has no "newer version": it says when upstream's head
+is another, for a look. Downloads with curl (some front ends refuse urllib).
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+COMMIT = re.compile(r"https://github\.com/([^/]+/[^/]+)/archive/([0-9a-f]{40})\.tar\.gz$")
+RELEASE = re.compile(r"https://github\.com/([^/]+/[^/]+)/(?:releases/download|archive/refs/tags)/v?(.+?)(?:\.tar\.gz$|/)")
+HF = re.compile(r"https://huggingface\.co/([^/]+/[^/]+)/resolve/([0-9a-f]{40})/")
+PYPI = re.compile(r"https://files\.pythonhosted\.org/.+/([A-Za-z0-9_.]+?)-(\d[^-]*)-[^/]+\.whl$")
+FORMS = re.compile(r"https://api\.getpat\.io/v1/forms/standard-templates/Standard_Forms_([\d.]+)\.zip$")
+ASK = {"release": "https://api.github.com/repos/{}/releases/latest", "commit": "https://api.github.com/repos/{}/commits?per_page=1",
+       "pypi": "https://pypi.org/pypi/{}/json", "hf": "https://huggingface.co/api/models/{}",
+       "forms": "https://api.getpat.io/v1/forms/standard-templates/latest{}"}
+READ = {"release": lambda d: d["tag_name"].lstrip("v"), "commit": lambda d: d[0]["sha"], "pypi": lambda d: d["info"]["version"],
+        "hf": lambda d: d["sha"], "forms": lambda d: d["version"]}
+VERSIONED = ("release", "pypi", "forms")
+
+
+def shape(url):
+    """(kind, what to ask upstream about, what the URL pins), or (None, "", "")."""
+    for kind, pattern in (("commit", COMMIT), ("release", RELEASE), ("hf", HF), ("pypi", PYPI)):
+        m = pattern.match(url)
+        if m:
+            return kind, m[1].replace("_", "-") if kind == "pypi" else m[1], m[2]
+    m = FORMS.match(url)
+    return ("forms", "", m[1]) if m else (None, "", "")
+
+
+def downloads(manifest):
+    """[(owner, name, version, one of its URLs)] for a manifest and its options."""
+    nodes = [(manifest["id"], manifest)] + [(f"{manifest['id']}.{k}", o) for k, o in (manifest.get("options") or {}).items()]
+    return [(owner, name, spec["version"], next(iter(spec["files"].values()))["url"])
+            for owner, node in nodes for name, spec in (node.get("downloads") or {}).items()]
+
+
+def upstream(kind, key):
+    """What upstream has now, or None when it does not answer."""
+    r = subprocess.run(["curl", "--fail", "--silent", "--location", "--max-time", "30", "-H", "User-Agent: check-pins",
+                        ASK[kind].format(key)], capture_output=True, text=True)
+    try:
+        return READ[kind](json.loads(r.stdout)) if r.returncode == 0 else None
+    except (ValueError, KeyError, IndexError, TypeError):
+        return None
+
+
+def main(argv):
+    only, behind, seen = set(argv[1:]), 0, {}
+    for path in sorted((ROOT / "src" / "oasis").glob("*/*/manifest.json")):
+        manifest = json.loads(path.read_text())
+        if only and manifest["id"] not in only:
+            continue
+        for owner, name, version, url in downloads(manifest):
+            kind, key, pinned = shape(url)
+            if kind is None:
+                word, now = "?", ""
+            else:
+                if (kind, key) not in seen:
+                    seen[(kind, key)] = upstream(kind, key)
+                now = seen[(kind, key)]
+                word = "no answer" if now is None else "current" if now == pinned else "BEHIND" if kind in VERSIONED else "head moved"
+                behind += word == "BEHIND"
+            print(f"{owner:<16} {name:<28} {version:<24} {word:<11} {(now or '')[:40]}")
+    return 1 if behind else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,0 +1,34 @@
+{
+  "announcements": [
+    {
+      "id": "alert",
+      "on": true,
+      "fresh_s": 120,
+      "say": "nwr.say.alert_until",
+      "fields": [
+        "event",
+        "areas",
+        "time"
+      ],
+      "sample": {
+        "event": "Required Weekly Test",
+        "areas": "Example County, Sample County",
+        "time": "eighteen forty-five"
+      }
+    },
+    {
+      "id": "alert.open",
+      "on": true,
+      "fresh_s": 120,
+      "say": "nwr.say.alert",
+      "fields": [
+        "event",
+        "areas"
+      ],
+      "sample": {
+        "event": "Required Weekly Test",
+        "areas": "Example County, Sample County"
+      }
+    }
+  ]
+}

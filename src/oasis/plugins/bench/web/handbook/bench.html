@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BENCH · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>BENCH</h1>
+  <p class="lede">The station's test bench for its SDRs: the settings an SDR decodes APRS best at, how far off it hears, and whether a change of antenna made things better.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>An RTL-SDR or the Pluto works out of the box, but not always at its best: too much gain and strong signals swamp
+    the weak ones, a dongle's crystal can be a few kHz off, an antenna can hear less than you think. BENCH measures
+    instead of guessing, with three tools:</p>
+  <ul>
+    <li><b class="ui info" data-key="bench.tool.tune">TUNE</b>: listens to APRS and tries gains, ppm corrections, filters
+      and volumes, counting the packets each one decodes.</li>
+    <li><b class="ui info" data-key="bench.tool.sweep">ANTENNA SWEEP</b>: measures a whole band, so you can compare two
+      sweeps with one change between them (another antenna, a filter, another place).</li>
+    <li><b class="ui info" data-key="bench.tool.cal">CALIBRATE</b>: hears a signal whose frequency you know and gives the ppm
+      that corrects the SDR.</li>
+  </ul>
+  <p>BENCH measures only with a free SDR: one not feeding a service. Free one in STATION first; its service is off
+    the air meanwhile.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-tune">
+    <div class="frame">
+      <img src="img/bench-tune.jpg" alt="BENCH with TUNE after a LISTEN: the SDRs, their settings and the live settings at the left, the readings and every packet direwolf started on in the middle, the last settings and the saved records at the right" data-taken="2.306.6" data-screen="plugins/bench/web/panel">
+      <a class="mk" data-n="1" href="#t1" style="left:1.0%;top:4.3%">1</a>
+      <a class="mk" data-n="2" href="#t2" style="left:5.4%;top:4.3%">2</a>
+      <a class="mk" data-n="3" href="#t3" style="left:23.4%;top:4.3%">3</a>
+      <a class="mk" data-n="4" href="#t4" style="left:1.5%;top:13.3%">4</a>
+      <a class="mk" data-n="5" href="#t5" style="left:1.5%;top:42.0%">5</a>
+      <a class="mk" data-n="6" href="#t6" style="left:1.5%;top:96.4%">6</a>
+      <a class="mk" data-n="7" href="#t7" style="left:1.5%;top:65.4%">7</a>
+      <a class="mk" data-n="8" href="#t8" style="left:23.3%;top:13.3%">8</a>
+      <a class="mk" data-n="9" href="#t9" style="left:67.8%;top:20.3%">9</a>
+      <a class="mk" data-n="10" href="#t10" style="left:22.6%;top:26.5%">10</a>
+      <a class="mk" data-n="11" href="#t11" style="left:22.6%;top:30.9%">11</a>
+      <a class="mk" data-n="12" href="#t12" style="left:84.2%;top:6.4%">12</a>
+      <a class="mk" data-n="13" href="#t13" style="left:84.2%;top:15.2%">13</a>
+      <a class="mk" data-n="14" href="#t14" style="left:84.2%;top:52.4%">14</a>
+      <a class="mk" data-n="15" href="#t15" style="left:84.2%;top:83.9%">15</a>
+    </div>
+    <figcaption>TUNE after a ten-minute LISTEN; every SDR back with its service. <a href="img/bench-tune.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-tune">
+    <li data-n="1" id="t1"><span class="num">1</span><span><b class="ui" data-key="bench.title">BENCH</b> and its state: <b class="ui" data-key="bench.state.idle">IDLE</b> or <b class="ui ok" data-key="bench.state.running">RUNNING</b>. While it runs, the panel cannot be closed: STOP first.</span></li>
+    <li data-n="2" id="t2"><span class="num">2</span><span><b class="ui" data-key="bench.param.tool">Tool</b>: <b class="ui info" data-key="bench.tool.tune">TUNE</b>, <b class="ui info" data-key="bench.tool.sweep">ANTENNA SWEEP</b> or <b class="ui info" data-key="bench.tool.cal">CALIBRATE</b>.</span></li>
+    <li data-n="3" id="t3"><span class="num">3</span><span><b class="ui" data-key="bench.cell.what">About</b>: what the tool does.</span></li>
+    <li data-n="4" id="t4"><span class="num">4</span><span><b class="ui" data-key="bench.setup.dongle">SDR</b>: each SDR and the service it feeds. One in use can be read, not measured or changed: <b class="ui" data-key="bench.dongle.none_free">Free a device in STATION.</b></span></li>
+    <li data-n="5" id="t5"><span class="num">5</span><span><b class="ui" data-key="bench.sdr.title">SDR settings</b>, read-only: what the chosen SDR was read as (its tuner chip and the words its USB reports) and the gain, ppm, volume and FIR filter its service runs with. <b class="ui info" data-key="bench.records.load">LOAD</b> puts them into the live settings.</span></li>
+    <li data-n="6" id="t6"><span class="num">6</span><span><b class="ui ok" data-key="bench.apply.to">APPLY TO</b> the SDR, under the live settings: what you tested, stored for it. Only on a free SDR with nothing running: STOP first; the values you were hearing stay.</span></li>
+    <li data-n="7" id="t7"><span class="num">7</span><span><b class="ui" data-key="bench.setup.channel">Channel</b>: the APRS frequency to listen to, from a list or typed in MHz; further down the live settings (the gain steps down to AUTO), the sweep step, <b class="ui ok" data-key="bench.tune.listen">LISTEN</b> and SWEEP.</span></li>
+    <li data-n="8" id="t8"><span class="num">8</span><span>The readings: <b class="ui" data-key="bench.cell.snr">SNR · tones over hiss</b>, the audio level, direwolf's level, how many packets <b class="ui" data-key="bench.cell.decoded">Decoded</b> and <b class="ui" data-key="bench.cell.failed">Failed</b>, the step and the time left.</span></li>
+    <li data-n="9" id="t9"><span class="num">9</span><span><b class="ui" data-key="bench.cell.audio">Audio · this screen</b>: LISTEN to what is decoded, and its volume.</span></li>
+    <li data-n="10" id="t10"><span class="num">10</span><span>The packets by what happened to them: <b class="ui info" data-key="bench.why.all">ALL</b>, then one button per result. A sweep shows its steps here instead: the gains, the ppm values, the FIR filters and the volumes it will try; click a value to run it or leave it out.</span></li>
+    <li data-n="11" id="t11"><span class="num">11</span><span><b class="ui" data-key="bench.pk.title">PACKETS</b>: each one direwolf started on, decoded or not, and why. Under it <b class="ui" data-key="bench.dw.title">DIREWOLF LOG</b>, the decoder's own lines.</span></li>
+    <li data-n="12" id="t12"><span class="num">12</span><span><b class="ui" data-key="bench.ov.now">Now</b>: what runs, and how far it has got.</span></li>
+    <li data-n="13" id="t13"><span class="num">13</span><span><b class="ui" data-key="bench.ov.current">Current settings</b> while LISTEN plays or after it, <b class="ui" data-key="bench.ov.best">Best so far</b> during a sweep: the settings that decoded most; when the sweep ends they go into the live settings.</span></li>
+    <li data-n="14" id="t14"><span class="num">14</span><span><b class="ui" data-key="bench.saved.records">Saved records</b>: a run's settings and packets per minute; <b class="ui info" data-key="bench.records.load">LOAD</b> puts them back into TUNE.</span></li>
+    <li data-n="15" id="t15"><span class="num">15</span><span><b class="ui ok" data-key="bench.record.save">SAVE RECORD</b> with a label and the environment; <b class="ui info" data-key="bench.records.export">EXPORT</b> and <b class="ui info" data-key="bench.records.import">IMPORT</b> the records as a file.</span></li>
+  </ol>
+
+  <h3 id="see-sweep">ANTENNA SWEEP</h3>
+  <figure class="shot" data-legend="legend-sweep">
+    <div class="frame">
+      <img src="img/bench-sweep.jpg" alt="BENCH with ANTENNA SWEEP: two sweeps of the 2 m band, A and B, and their difference" data-taken="2.319.5" data-screen="plugins/bench/web/panel">
+      <a class="mk" data-n="1" href="#s1" style="left:5.5%;top:85.8%">1</a>
+      <a class="mk" data-n="2" href="#s2" style="left:59.5%;top:12.8%">2</a>
+      <a class="mk" data-n="3" href="#s3" style="left:48.3%;top:29.6%">3</a>
+      <a class="mk" data-n="4" href="#s4" style="left:40%;top:77.3%">4</a>
+      <a class="mk" data-n="5" href="#s5" style="left:97.5%;top:20.4%">5</a>
+      <a class="mk" data-n="6" href="#s6" style="left:83.2%;top:26.3%">6</a>
+    </div>
+    <figcaption>The same antenna by a window (A) and inside (B). <a href="img/bench-sweep.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-sweep">
+    <li data-n="1" id="s1"><span class="num">1</span><span><b class="ui" data-key="bench.param.preset">Band</b>: 2 m, 70 cm, NWR, ADS-B or custom (from, to). Further down the bin width, the dwell, a label for what changed, and <b class="ui ok" data-key="bench.sweep.start">START SWEEP</b>.</span></li>
+    <li data-n="2" id="s2"><span class="num">2</span><span>The two sweeps compared, A and B, with their labels and dates.</span></li>
+    <li data-n="3" id="s3"><span class="num">3</span><span>Both sweeps over the band, the strongest signals marked, the band plan's calling frequencies dashed. Hover to read a frequency.</span></li>
+    <li data-n="4" id="s4"><span class="num">4</span><span><b class="ui" data-key="bench.chart.delta">Difference · B − A · dB</b>: where B hears more (up) or less (down). Under it, a table of the readings and what they say (the noise floor, what rose, what fell).</span></li>
+    <li data-n="5" id="s5"><span class="num">5</span><span>The saved sweeps: pick an A and a B.</span></li>
+    <li data-n="6" id="s6"><span class="num">6</span><span>A sweep: A or B, its label, the SDR, the range, the gain and the bin; LABEL renames it, × deletes it.</span></li>
+  </ol>
+
+  <h3 id="see-cal">CALIBRATE</h3>
+  <p>The set-up column takes a <b class="ui" data-key="bench.cal.reference">Reference</b> (a weather radio channel from the list, or another
+    frequency with its width) and how long to listen; <b class="ui ok" data-key="bench.cal.start">MEASURE</b>
+    starts it. The main column shows how far off the SDR heard it (<b class="ui" data-key="bench.cal.offset">Heard off by</b>),
+    how far it stood <b class="ui" data-key="bench.cal.snr">Over the noise</b>, the
+    <b class="ui" data-key="bench.cal.suggested">Correction</b> in ppm, the spectrum round the reference, and
+    <b class="ui ok" data-key="bench.cal.apply">APPLY</b> to store that ppm for the SDR.</p>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw r"></span>A red dot</td><td>In use by the service named at its right: settings only.</td></tr>
+    <tr><td>A, B</td><td>The two sweeps compared: B is the one after your change.</td></tr>
+    <tr><td><b class="ui" data-key="bench.level.low">LOW</b>, <b class="ui ok" data-key="bench.level.good">GOOD</b>, <b class="ui warn" data-key="bench.level.high">HIGH</b></td><td>The audio level direwolf gets: it decodes best in the middle.</td></tr>
+    <tr><td>ppm</td><td>Parts per million: how far the SDR's crystal is off. 1 ppm is 144 Hz at 144 MHz.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-tune">Find the best settings for APRS</h3>
+  <ol class="steps">
+    <li>In <a href="/static/handbook/station.html#howto-drop">STATION</a>, free the SDR you want to tune.</li>
+    <li>In BENCH choose <b class="ui info" data-key="bench.tool.tune">TUNE</b>, the SDR, and the APRS channel.</li>
+    <li>Press SWEEP. <span class="see">each step in turn, the packets decoded counting; Best so far fills.</span></li>
+    <li>When it ends, the best settings are in the live settings. LISTEN to check them, then STOP.</li>
+    <li><b class="ui ok" data-key="bench.apply.to">APPLY TO</b> the SDR, then connect it back to its service in STATION.
+      <span class="see">the service starts with what you tested.</span></li>
+  </ol>
+  <p class="note">A sweep needs traffic: run it when stations are on the air. On a satellite channel only LISTEN is offered:
+    a pass is too short to rank settings.</p>
+  <h3 id="howto-compare">Compare two antennas</h3>
+  <ol class="steps">
+    <li>Free an SDR, choose <b class="ui info" data-key="bench.tool.sweep">ANTENNA SWEEP</b> and a band; label it ("whip on the roof") and <b class="ui ok" data-key="bench.sweep.start">START SWEEP</b>.</li>
+    <li>Change one thing only (the antenna, its place, a filter), keep the gain, and sweep again.</li>
+    <li>Pick the first as A and the second as B. <span class="see">the difference: up where B hears more.</span></li>
+  </ol>
+  <h3 id="howto-cal">Correct an SDR's frequency</h3>
+  <ol class="steps">
+    <li>Free the SDR, choose <b class="ui info" data-key="bench.tool.cal">CALIBRATE</b> and a steady reference (a weather radio channel works well).</li>
+    <li><b class="ui ok" data-key="bench.cal.start">MEASURE</b>. <span class="see">how far off it heard it, and the correction.</span></li>
+    <li><b class="ui ok" data-key="bench.cal.apply">APPLY</b>: stored as the SDR's ppm; the services it feeds restart with it.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"Free a device in STATION." and nothing starts</div>
+    <p>Every SDR feeds a service. Drop one in <a href="/static/handbook/station.html#howto-drop">STATION</a>; reconnect it when you
+      are done.</p></div>
+  <div class="trouble"><div class="sym">"The sweep returned no data" or "The radio returned no samples"</div>
+    <p>The SDR is busy, unplugged or stuck. Unplug it and plug it back in.</p></div>
+  <div class="trouble"><div class="sym">"No step has heard … packets yet"</div>
+    <p>Nobody transmitted on the channel during the sweep. Run it again when there is traffic.</p></div>
+  <div class="trouble"><div class="sym">"The reference stood only … dB over the noise"</div>
+    <p>CALIBRATE did not hear the reference well: check its frequency, the antenna and the gain.</p></div>
+  <div class="trouble"><div class="sym">A was swept at one gain and B at another</div>
+    <p>The difference then measures the gain, not the antenna. Sweep both at the same gain.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>BENCH has no settings of its own. What it stores (an SDR's gain, ppm, FIR and volume) is used by the service that
+    SDR feeds, from its next start.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>BENCH never transmits.</li>
+    <li>While BENCH measures with an SDR, that SDR's service is off the air.</li>
+    <li>Do not calibrate the Pluto on 144.390 MHz: it hears a spur of its own there.</li>
+    <li>Saved sweeps and records stay on the station; EXPORT takes the records with you.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

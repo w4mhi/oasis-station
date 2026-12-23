@@ -1,0 +1,26 @@
+{
+  "_comment": "The handbook's contents (specs/2026-10-21-handbook-spec.md): its groups in the sidebar's order, and core's pages in web/static/handbook/. A feature's pages are named in its manifest (\"handbook\": [{\"page\": \"monitor.html\", \"group\": \"on_air\", \"order\": 20}]) and live in its web/handbook/. A page's title is the key handbook.page.<id> (core) or <feature>.handbook.<id> (a feature), <id> its file's name. \"stub\": true until the page is written: its HELP opens it, the tests list it. \"portable\": false leaves a page out of run-portable's contents.",
+  "groups": ["start", "guides", "on_air", "messages", "maps", "sysop", "pages"],
+  "pages": [
+    {"page": "introduction.html", "group": "start", "order": 10},
+    {"page": "reading.html", "group": "start", "order": 20},
+    {"page": "dashboard.html", "group": "start", "order": 30, "portable": false},
+    {"page": "guide-first-hour.html", "group": "guides", "order": 10, "portable": false},
+    {"page": "guide-run-a-net.html", "group": "guides", "order": 20},
+    {"page": "guide-winlink-radio.html", "group": "guides", "order": 30, "portable": false},
+    {"page": "guide-drill.html", "group": "guides", "order": 40, "portable": false},
+    {"page": "guide-backup-restore.html", "group": "guides", "order": 50, "portable": false},
+    {"page": "netlog.html", "group": "on_air", "order": 40},
+    {"page": "setup.html", "group": "sysop", "order": 10, "portable": false},
+    {"page": "station.html", "group": "sysop", "order": 20, "portable": false},
+    {"page": "diag.html", "group": "sysop", "order": 40, "portable": false},
+    {"page": "syslog.html", "group": "sysop", "order": 50, "portable": false},
+    {"page": "wifi-offline.html", "group": "sysop", "order": 60, "portable": false},
+    {"page": "safety-battery.html", "group": "sysop", "order": 70, "portable": false},
+    {"page": "backup-reset.html", "group": "sysop", "order": 80, "portable": false},
+    {"page": "portable.html", "group": "sysop", "order": 90},
+    {"page": "tools.html", "group": "pages", "order": 10},
+    {"page": "quick-references.html", "group": "pages", "order": 50},
+    {"page": "library.html", "group": "pages", "order": 60}
+  ]
+}

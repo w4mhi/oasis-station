@@ -1,0 +1,20 @@
+/* Satellites' section of the Setup page. */
+@layer plugin {
+  .sa-set-note { color: var(--text-dim); font-size: var(--fs-micro); margin: 0 0 .6rem; }   /* help: small and short */
+  .sa-set-state { font-size: var(--fs-small); color: var(--text-dim); }
+  .sa-set-state b { color: var(--text); font-weight: 600; }
+  .sa-set-state b.stale { color: var(--amber); }
+  .sa-set-actions { display: flex; gap: .8rem; align-items: center; margin-top: .7rem; flex-wrap: wrap; }
+  .sa-set-msg { font-size: var(--fs-small); color: var(--text-dim); }
+  .sa-set-msg.ok { color: var(--accent); }
+  .sa-set-msg.err { color: var(--red); }
+  .sa-set-sub:first-child { margin-top: 0; }
+  .sa-set-sub { margin-top: 1.2rem; font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim); text-transform: uppercase; }
+  .sa-set-mask { font-size: var(--fs-small); margin: .4rem 0; }
+  .sa-set-mask.warn { color: var(--amber); }
+  .sa-set-mask.err { color: var(--red); }
+  .sa-set-sky { display: block; width: 100%; height: 64px; border: 1px solid var(--border); background: var(--bg); }
+  .sa-set-sky .sa-sky-land { fill: color-mix(in srgb, var(--green) 25%, transparent); stroke: var(--green); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .sa-set-sky .sa-sky-min { stroke: var(--amber); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+  .sa-set-axis { display: flex; justify-content: space-between; font-size: var(--fs-micro); color: var(--text-dim); margin: 2px 0 .4rem; }
+}

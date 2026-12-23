@@ -1,0 +1,19 @@
+/* Card 5's own parts: the last station moving (a slow pulse, its course's arrow);
+   the list's columns at fixed widths so the symbols line up: callsign, symbol,
+   age; a row as tall as its symbol, so the rows counted (core/rows.js) are the
+   rows drawn. */
+@layer plugin {
+  .k-aprs { --ac-name: 10ch; }
+  .k-aprs .call.moving { animation: k-pulse 2s ease-in-out infinite; }
+  @keyframes k-pulse { 50% { opacity: .45; } }
+  .k-aprs .crs { display: inline-block; font-style: normal; margin-right: 4px; color: var(--text); }
+  .k-aprs .crs[hidden] { display: none; }
+  .k-aprs .ac { grid-template-columns: var(--ac-name) 20px 1fr; min-height: 20px; align-items: center; }
+  .k-aprs .ac .a { justify-self: start; }
+  /* The tall card's extra lines (card.js more()): only on a full-height slot (core/layout.js, data-h 6). */
+  .k-aprs .k-more { display: none; }
+  .k-aprs[data-h="6"] .k-more:not([hidden]) { display: block; }
+  .k-aprs .k-more .row, .k-aprs .k-more .src { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k-aprs .k-more .row:empty { display: none; }
+  .k-aprs .k-wx[hidden] { display: none; }
+}

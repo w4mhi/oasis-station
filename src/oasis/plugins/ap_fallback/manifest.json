@@ -1,0 +1,28 @@
+{
+  "id": "ap_fallback",
+  "kind": "platform",
+  "group": "station",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.ap_fallback.install:install",
+  "remove": "oasis.plugins.ap_fallback.install:remove",
+  "refresh": "oasis.plugins.ap_fallback.install:refresh",
+  "masthead": [
+    {
+      "module": "/plugins/ap_fallback/wifi-picker.js",
+      "css": "/plugins/ap_fallback/wifi-picker.css"
+    }
+  ],
+  "capabilities": [
+    "wifi_picker",
+    "wifi_fallback"
+  ],
+  "keep_running": [
+    "oasis-netwatch"
+  ],
+  "publishes": {
+    "retained": [
+      "ap_fallback.wifi"
+    ]
+  }
+}

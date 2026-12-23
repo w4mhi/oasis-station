@@ -1,0 +1,61 @@
+/* ICS-309 Communications Log (US pack). */
+@layer plugin {
+  body { font-size: var(--fs-subtitle); }
+  .fg-gap { margin-bottom: .6rem; }
+  .add-row { margin-top: .5rem; }
+  @media (max-width: 600px) { .g2, .g3, .g4 { grid-template-columns: 1fr 1fr; } }
+
+  /* Log table.
+     `td input`, NOT `tr:last-child td input`. Scoped to the last row, this
+     borderless treatment reached exactly one row: every other row kept the
+     bordered default from common.css, and the last one rendered as bare text
+     with no visible field -- which reads as "that row cannot be edited". It was
+     always editable; it just did not look like it. ICS-205 carries this same
+     block with the correct selector. */
+  td input {
+    background: transparent; border: 1px solid transparent; color: var(--text);
+    font-family: var(--mono); font-size: var(--fs-base); padding: 2px 4px; border-radius: 3px; width: 100%;
+  }
+  td input:hover { border-color: var(--border); }
+  /* Column widths.
+     c-time holds HHmmL -- five monospace characters. At 72px it did not fit,
+     and the arithmetic says why: the cell loses 16px to td padding (5px 8px)
+     and another 10px to the input's own padding and border, leaving 46px for
+     ~41px of text plus a caret. Zero slack, so any monospace fallback with
+     wider metrics clipped it. 88px leaves room for the font to vary.
+     The table is width:100% with auto layout, so these are hints the browser
+     distributes -- the message column absorbs the difference. */
+  .c-time { width: 88px; }
+  .c-cs { width: 105px; }
+  .c-mn { width: 52px; }
+  .cd { width: 24px; text-align: center; }
+
+  .fld input[type="date"] { color-scheme: dark; }
+  .save-ts { font-size: var(--fs-micro); color: var(--text-dim); opacity: .6; margin-top: .25rem; }
+  .inst-note strong { color: var(--text); }
+
+  /* The fallback print only: Print fills the FEMA PDF, and this styles the page
+     when pdf-lib or the template is missing. */
+  @media print {
+    @page { size: letter portrait; margin: .45in; }
+    body { background: #fff; color: #000; font-size: 8pt; padding: 0; }
+    .wrap { max-width: 100%; }
+    .actions, .add-row, .del-btn, .inst { display: none !important; }
+    .sec { border: 1px solid #999; border-radius: 0; background: #fff; padding: .25rem .4rem; margin-bottom: .25rem; page-break-inside: avoid; }
+    .form-title { color: #000; font-size: 10pt; }
+    .sec-lbl { color: #444; font-size: 6pt; margin-bottom: .15rem; }
+    .fld label { color: #444; font-size: 6pt; }
+    .fld input { background: #fff; color: #000; border: none; border-bottom: 1px solid #aaa; border-radius: 0; padding: 1px 0; font-size: 8pt; }
+    table { font-size: 7.5pt; }
+    th { color: #444; font-size: 6pt; padding: 2px 4px; border-bottom: 1px solid #999; }
+    td { padding: 1px 2px; border-bottom: 1px solid #ddd; }
+    td input { font-size: 7.5pt; border: none; border-bottom: 1px solid #ddd; border-radius: 0; padding: 1px 2px; background: #fff; color: #000; }
+    .cd { display: none; }
+    /* Keep the printed Message column as wide as it was: at 7.5pt with 2px
+       padding the time needs ~38px, so the screen's 88px would be wasted here. */
+    .c-time { width: 56px; }
+    #sec-log { page-break-inside: auto; }
+    .print-page-break { display: block; page-break-before: always; height: 0; }
+    .print-repeat-hdr th { font-size: 6pt; color: #444; padding: 2px 4px; border-bottom: 1px solid #999; }
+  }
+}

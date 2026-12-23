@@ -1,0 +1,14 @@
+/* The RMS gateway's section of the Setup page. */
+@layer plugin {
+  .gw-set-note { color: var(--text-dim); font-size: var(--fs-small); margin: 0 0 .6rem; max-width: 46rem; }
+  .gw-set-grid { display: grid; grid-template-columns: max-content minmax(0, 18rem); gap: .4rem 1rem; align-items: center;
+                 font-size: var(--fs-small); }
+  .gw-set-grid input, .gw-set-grid select { font: inherit; color: var(--text); background: var(--panel-2);
+                                             border: 1px solid var(--border); border-radius: 4px; padding: .25rem .4rem; }
+  .gw-set-sysop { margin-top: .7rem; font-size: var(--fs-small); }
+  .gw-set-sysop summary { cursor: pointer; color: var(--text-dim); margin-bottom: .5rem; }
+  .gw-set-actions { display: flex; gap: .8rem; align-items: center; margin-top: .7rem; }
+  .gw-set-msg { font-size: var(--fs-small); color: var(--text-dim); }
+  .gw-set-msg.ok { color: var(--accent); }
+  .gw-set-msg.err { color: var(--red); }
+}

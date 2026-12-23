@@ -1,0 +1,27 @@
+<div class="panel-hdr con-head">
+  <div class="con-bar">
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="layout.panel.station"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box" id="st-link"></span></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="station.cell.running"></div>
+      <div class="con-cell-v con-cell-ctl" id="st-meta">&mdash;</div>
+    </div>
+    <!-- The question, after RUNNING: its buttons first, always in the same place, then its words.
+         What it is about is the amber in the drawing. -->
+    <div class="st-strip" id="st-strip" aria-live="polite"></div>
+    <!-- HARDWARE: DETECTED (the default) draws only what is plugged in; ALL adds the absent and the kinds never seen, dim. -->
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="station.cell.hardware"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="seg con-seg" id="st-ghosts">
+        <button type="button" data-ghosts="show" aria-pressed="false" data-text="station.hardware.all" data-title="station.hardware.all_tip"></button>
+        <button type="button" data-ghosts="hide" aria-pressed="true" data-text="station.hardware.detected" data-title="station.hardware.detected_tip"></button>
+      </span></div>
+    </div>
+  </div>
+</div>
+<!-- Devices by lane, their ports, the services they feed, and what each
+     service runs. Drawn by panel.js from hardware.devices and
+     hardware.services; nothing here is polled. -->
+<div class="st-stage"><svg id="st-svg" viewBox="0 0 1180 400" role="img"></svg></div>

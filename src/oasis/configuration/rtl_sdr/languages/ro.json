@@ -1,0 +1,15 @@
+{
+  "error.rtl_sdr.rename.bad_port": "Acesta nu este un port USB.",
+  "error.rtl_sdr.rename.bad_serial": "O serie are litere și cifre, de la 1 la 16.",
+  "error.rtl_sdr.rename.busy": "Adaptorul este folosit: oprește serviciul pe care îl alimentează (STATION), apoi redenumește-l.",
+  "error.rtl_sdr.rename.failed": "Seria nu a putut fi scrisă: vezi jurnalul stației.",
+  "error.rtl_sdr.rename.no_tool": "rtl_eeprom nu este instalat: instalează suportul RTL-SDR din Setup.",
+  "error.rtl_sdr.rename.not_found": "Adaptorul din acel port nu este unde îl listează librtlsdr: scoate-le pe celelalte și încearcă din nou.",
+  "error.rtl_sdr.rename.not_rtl": "Niciun RTL-SDR nu este acum în acel port USB.",
+  "error.rtl_sdr.rename.not_stopped": "Serviciile pe care le alimentează acest adaptor nu s-au oprit la timp: nu s-a scris nimic. Încearcă din nou.",
+  "error.rtl_sdr.rename.not_verified": "Scris, dar adaptorul citește altă serie: încearcă din nou, apoi reconectează-l.",
+  "error.rtl_sdr.rename.same": "Adaptorul răspunde deja ca {serial}.",
+  "error.rtl_sdr.rename.taken": "Alt adaptor conectat răspunde ca {serial}: alege altă serie.",
+  "rtl_sdr.summary": "Driverele și uneltele pentru un RTL-SDR (rtl-sdr). Unul dintre radiourile cu care pot asculta MONITOR și NOAA Weather Radio; celălalt este Pluto.",
+  "rtl_sdr.title": "Suport RTL-SDR"
+}

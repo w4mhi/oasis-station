@@ -1,0 +1,24 @@
+{
+  "id": "rtc_bigtreetech",
+  "kind": "platform",
+  "group": "station",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.rtc_bigtreetech.install:install",
+  "remove": "oasis.plugins.rtc_bigtreetech.install:remove",
+  "refresh": "oasis.plugins.rtc_bigtreetech.install:refresh",
+  "routes": "oasis.plugins.rtc_bigtreetech.routes:bp",
+  "setup": true,
+  "apt": [
+    "util-linux-extra"
+  ],
+  "caution": true,
+  "reboot": true,
+  "handbook": [
+    {
+      "page": "rtc-bigtreetech.html",
+      "group": "sysop",
+      "order": 112
+    }
+  ]
+}

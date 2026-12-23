@@ -1,0 +1,19 @@
+{
+  "error.us.callsign_required": "A callsign is needed.",
+  "error.us.csv_empty": "The file is empty.",
+  "error.us.csv_not_chirp": "This is not a CSV for CHIRP: it needs the columns {columns}.",
+  "error.us.csv_too_big": "The file is larger than {mb} MB.",
+  "error.us.fcc_missing": "The FCC database is not built yet: install the US pack, or REFRESH it in Setup.",
+  "error.us.grid_too_short": "A grid square needs at least {n} characters.",
+  "error.us.name_too_short": "A last name needs at least {n} characters.",
+  "error.us.plan_name": "A frequency plan's name is letters, digits, dots, dashes and underscores, ending in .csv.",
+  "error.us.prefix_too_short": "A prefix needs at least {n} characters before the *.",
+  "us.data.band_plan": "Band plan",
+  "us.data.fcc": "FCC callsigns",
+  "us.data.repeaterbook": "RepeaterBook",
+  "us.handbook.fcc-lookup": "FCC lookup",
+  "us.handbook.ics-forms": "ICS forms",
+  "us.handbook.repeaterbook": "RepeaterBook",
+  "us.summary": "What is US-specific: the FCC callsign lookup (the net logger fills in name, city, state and grid on check-in), and next the ICS forms and RepeaterBook. Installing downloads the FCC licence database (~160 MB, several minutes) unless the offline bundle carries it.",
+  "us.title": "United States pack"
+}

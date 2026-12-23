@@ -1,0 +1,5 @@
+{
+  "drapi.handbook.drapi": "Placa HAT DRA-Pi",
+  "drapi.summary": "Pornește placa DRA-Pi (MastersComm DRA-Pi-Zero, o placă de sunet WM8731 cu PTT pentru stația ta): overlay-ul în config.txt (o repornire îl termină), mixerul codecului setat o singură dată la o bază verificată și captura partajată, ca mai multe programe să audă stația. O singură placă HAT: nu împreună cu un DRAWS.",
+  "drapi.title": "Placa HAT DRA-Pi (MastersComm)"
+}

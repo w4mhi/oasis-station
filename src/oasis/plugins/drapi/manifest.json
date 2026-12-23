@@ -1,0 +1,39 @@
+{
+  "id": "drapi",
+  "kind": "radio",
+  "group": "boards",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.drapi.install:install",
+  "remove": "oasis.plugins.drapi.install:remove",
+  "apt": [
+    "alsa-utils"
+  ],
+  "refresh": "oasis.plugins.drapi.install:refresh",
+  "capabilities": [
+    "drapi"
+  ],
+  "conflicts": [
+    "draws",
+    "ep0152"
+  ],
+  "reboot": true,
+  "gpio": [
+    2,
+    3,
+    5,
+    12,
+    16,
+    18,
+    19,
+    20,
+    21
+  ],
+  "handbook": [
+    {
+      "page": "drapi.html",
+      "group": "sysop",
+      "order": 120
+    }
+  ]
+}

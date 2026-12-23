@@ -1,0 +1,74 @@
+<!-- WEATHER (redesigned 2026-10-09 for the small screen too): a bar of controls on
+     top, the alerts across the width as TRAFFIC's list. -->
+<div class="panel-hdr wx-hdr con-head" data-settings="speech:nwr">
+  <div class="con-bar">
+    <!-- The traffic bus can fail: the box says so, so an empty list is never
+         mistaken for a quiet sky. -->
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="layout.panel.weather"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box" id="wx-badge"></span></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="nwr.cell.alerts"></div>
+      <div class="con-cell-v con-cell-ctl wx-small" id="wx-count"></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l"><label for="wx-channel" data-text="nwr.channel"></label></div>
+      <div class="con-cell-v con-cell-ctl wx-field">
+        <select id="wx-channel">
+          <option value="" data-text="nwr.channel.auto"></option>
+          <option value="162400000">WX2 162.400</option>
+          <option value="162425000">WX4 162.425</option>
+          <option value="162450000">WX5 162.450</option>
+          <option value="162475000">WX3 162.475</option>
+          <option value="162500000">WX6 162.500</option>
+          <option value="162525000">WX7 162.525</option>
+          <option value="162550000">WX1 162.550</option>
+        </select>
+      </div>
+    </div>
+    <div class="con-cell con-grow">
+      <div class="con-cell-l" data-text="nwr.cell.band"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="wx-state" id="wx-state"></span></div>
+    </div>
+    <!-- An empty label, so the buttons sit on the line of the others (SETTINGS follows). -->
+    <div class="con-cell">
+      <div class="con-cell-l" aria-hidden="true">&nbsp;</div>
+      <div class="con-cell-v con-cell-ctl">
+        <button type="button" class="sbtn ok" id="wx-ack-all" hidden data-text="nwr.ack.all"></button>
+        <button type="button" class="sbtn nav" id="wx-test" data-text="nwr.test"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- The watch's second line: the seven channels (a tap listens, a second stops),
+     the volume, and the watched counties behind their button. -->
+<div class="wx-bar">
+  <div class="wx-band" id="wx-band"></div>
+  <label class="wx-vol" data-title="nwr.listen.volume">
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M2.5 6h2.5l3.5-3v10l-3.5-3h-2.5z" fill="currentColor" stroke="none"></path><path d="M10.8 5.6a3.2 3.2 0 0 1 0 4.8"></path></svg>
+    <input type="range" id="wx-vol" min="0" max="100" step="1" data-aria-label="nwr.listen.volume"><b id="wx-vol-n"></b></label>
+  <span class="wx-quiet" id="wx-quiet" aria-live="polite"></span>
+  <span class="wx-msg" id="wx-msg"></span>
+  <button type="button" class="sbtn nav wx-counties-btn" id="wx-counties-btn"></button>
+</div>
+<div class="panel-table wx-list">
+  <table class="wx-table">
+    <thead><tr><th data-text="nwr.col.event"></th><th data-text="nwr.col.areas"></th>
+      <th data-text="nwr.col.issued"></th><th data-text="nwr.col.until"></th>
+      <th data-text="nwr.col.from"></th><th></th></tr></thead>
+    <tbody id="wx-tbody"><tr><td colspan="6" class="wx-empty" data-text="nwr.empty"></td></tr></tbody>
+  </table>
+</div>
+<!-- The watched counties' sheet, over the list (old oasis's one list): the watched
+     ones, or a search's matches with the watched marked and first; a tap toggles. -->
+<div class="wx-sheet" id="wx-sheet" hidden role="dialog" data-aria-label="nwr.watch">
+  <div class="wx-sheet-hdr">
+    <span class="wx-sheet-title" data-text="nwr.watch"></span>
+    <button type="button" class="sbtn close" id="wx-sheet-close" data-text="nwr.close"></button>
+  </div>
+  <input type="search" class="wx-search" id="wx-search" autocomplete="off" data-placeholder="nwr.watch.search">
+  <ul class="wx-counties" id="wx-counties"></ul>
+  <div class="wx-trunc" id="wx-trunc"></div>
+</div>

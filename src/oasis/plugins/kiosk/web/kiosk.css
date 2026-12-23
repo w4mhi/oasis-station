@@ -1,0 +1,176 @@
+/* The kiosk's common sheet (spec D15): every card uses these parts; a card's own
+   card.css only overrides. Palette and font: css/common.css; card states (which
+   set --state): css/cards.css. Sizes: the mock-up's at x1.00 (spec D12). */
+@layer plugin {
+  :root { --k-fs-name: 13px; --k-fs-val: 19px; --k-fs-line: 14px; --k-fs-src: 12px; --k-fs-clock: 48px; --k-led: 8px; }
+  /* line-height normal: the mock-up's (about 1.3 in Plex Mono); common.css's 1.5 cost the 4.3" a line a card. */
+  body.kiosk { margin: 0; width: 100vw; height: 100vh; overflow: hidden; font-family: var(--mono); line-height: normal;
+    display: grid; grid-template-rows: 30px 1fr; }
+  .k-bar { display: flex; align-items: center; gap: 10px; padding: 0 10px; border-bottom: 1px solid var(--border);
+    background: var(--panel); font-size: var(--k-fs-src); color: var(--text-dim); }
+  .k-name { color: var(--green); font-weight: 700; letter-spacing: .12em; font-size: 14px; }
+  /* LIVE is the page's refresh (the maintainer, 2026-10-24): a tap reloads it; a new
+     version shows there in amber. */
+  .k-live { all: unset; cursor: pointer; padding: 4px 0 4px 12px; margin-left: auto; display: inline-flex; align-items: center; gap: .4em; font-weight: 700; letter-spacing: .08em; color: var(--green); }
+  .k-live::before { content: ""; width: .6em; height: .6em; border-radius: 50%; background: currentColor; }
+  body.nolink .k-live { color: var(--red); }
+  .k-live.new { color: var(--amber); }
+  /* The speaker's lamp (speech's, sound.css) before LIVE: the sound's state at a glance. */
+  .k-items { margin-left: auto; display: inline-flex; align-items: center; }
+  .k-items + .k-live { margin-left: 0; }
+  .k-layout .kl { padding: 8px; }
+
+  /* Control mode (core/control-view.js): the opener green, amber while open; the cards that
+     became keys wear a white border; the cards they cover stay mounted, hidden. */
+  .k-opener { all: unset; box-sizing: border-box; width: 40px; height: 40px; display: grid; place-items: center;
+    border: 1px solid var(--green); border-radius: 6px; color: var(--green); background: var(--panel); cursor: pointer; }
+  .k-opener.on { border-color: var(--amber); color: var(--amber); background: color-mix(in srgb, var(--amber) 18%, var(--panel)); }
+  .k-opener svg { width: 22px; height: 22px; }
+  .k-ctl { border-color: var(--text); }
+  .k-ctl-on > .k-mini:not(.k-ctl, .clk) { display: none; }     /* GPS in TIME's stack; NETWORK, CPU, HEALTH in theirs */
+  .stack > .k-mini.k-ctl-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; }   /* over .stack > .k-mini's column */
+  .k-ctl-key { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; border: 1px solid var(--text); border-bottom-width: 4px; border-radius: 6px; color: var(--blue);
+    font: 700 var(--k-fs-src) var(--mono); letter-spacing: .08em; cursor: pointer; }
+  .k-ctl-key svg { width: 26px; height: 26px; }
+  .k-ctl-key:disabled { opacity: .3; cursor: default; }
+  .k-ctl-key.on { background: color-mix(in srgb, var(--blue) 22%, var(--panel)); }
+  .k-ctl-sound { flex: 3 1 0; justify-content: flex-start; gap: 5px; }
+  .k-ctl-sound .sound-row .sbtn { flex: 1; min-height: 34px; }
+  .k-ctl-sound .sound-row:has(input) { flex: 1 1 0; min-height: 0; border-top: 1px dashed var(--border); }
+  .k-ctl-sound input[type="checkbox"] { width: 18px; height: 18px; }
+
+  /* The board (core/layout.js): 3 or 4 columns, a row of three thirds; each card's place is set
+     by kiosk.js. Hidden until laid, so the cards never show in the grid's own order. */
+  .k-board { display: grid; grid-template-columns: repeat(var(--k-cols, 4), 1fr); grid-template-rows: repeat(6, 1fr); gap: 8px; padding: 8px; min-height: 0; }
+  .k-board:not(.laid) { visibility: hidden; }
+  .k-board > [hidden], .stack > .k-mini[hidden] { display: none; }
+  .k-board > .card { min-width: 0; padding: 8px 10px; gap: 3px; overflow: hidden; }
+  .k-board > .card.old :is(.last, .mark, .row b) { opacity: .5; }
+  /* A slot of stacked cards (the maintainer's trial, 2026-10-24): the slot is no card
+     itself; each part is a dashboard card wearing its own state (css/cards.css). */
+  .k-board > .card.stack { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; }
+  .stack > .k-mini { flex: 1 1 0; min-height: 0; padding: 6px 10px; display: flex; flex-direction: column;
+    justify-content: space-between; overflow: hidden; }
+
+  /* A grown part of the stack (cards/weather/card.js build(), spec §4): lines from the top, a list that
+     takes the room; wide, two halves with a dashed rule; every line cut with an ellipsis. */
+  .stack > .k-mini[data-big] { justify-content: flex-start; gap: 2px; }
+  .k-two { flex: 1 1 0; min-height: 0; display: grid; column-gap: 10px; }
+  .k-two-wx { grid-template-columns: 1fr 2fr; }
+  .k-two-wl { grid-template-columns: 2fr 3fr; }
+  .k-two-data { grid-template-columns: 3fr 2fr; }
+  .k-two > div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .k-two > div + div { border-left: 1px dashed var(--border); padding-left: 10px; }
+  .k-two .row, .k-two .src, .k-mini[data-big] > .src { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k-fill { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 2px; }
+  .k-msg { font-size: var(--k-fs-src); line-height: 1.25; }
+  .k-msg > div { display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; }
+  .k-msg > div > *, .k-msg .s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The sender white and bold (amber while unread), the subject and age dim: never alike (the maintainer). */
+  .k-msg b { color: var(--text); font-weight: 700; }
+  .k-msg span, .k-msg .s { color: var(--text-dim); }
+  .k-msg.new b { color: var(--amber); }
+  .k-k { letter-spacing: .08em; }
+  .k-warn, .k-ev.k-new { color: var(--amber); }
+  .k-ev.k-over { color: var(--text-dim); font-weight: 400; }
+
+  /* A heard card (APRS, ADS-B, SATELLITES): the last one on top, a list, a foot;
+     an APRS symbol is TRAFFIC's 20 px sheet cell. */
+  .k-heard { display: flex; flex-direction: column; }
+  .k-heard .last .call { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .k-heard .tr-sym { position: relative; display: block; width: 20px; height: 20px; background-size: 320px 120px;
+    background-repeat: no-repeat; image-rendering: pixelated; }
+  .k-heard .tr-ovl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font: 700 11px/1 var(--mono); color: var(--text); text-shadow: 0 0 2px var(--bg), 0 0 2px var(--bg); }
+
+  /* A heard card's rows (ADS-B's arrivals, SATELLITES' next passes): a small table,
+     the name whole, the two values aligned right; a row not heard for a minute dims. */
+  .k-heard .ac { display: grid; grid-template-columns: var(--ac-name, 8ch) 1fr auto; column-gap: 6px; align-items: baseline;
+    font-size: var(--k-fs-line); white-space: nowrap; }
+  .k-heard .ac .c { color: var(--text); font-weight: 700; }
+  .k-heard .ac .a { color: var(--text-dim); text-align: right; }
+  .k-heard .ac .d { color: var(--text-dim); text-align: right; min-width: 4ch; }
+  .k-heard .ac.old { opacity: .45; }
+  .k-heard .acs { flex: 1 1 0; min-height: 0; overflow: hidden; }   /* the room between the top lines and the foot (core/rows.js) */
+  .k-heard .ac { min-height: 1.3em; }                               /* an empty row still counts its height */
+  @media (max-height: 520px) { .k-heard .ac { font-size: var(--k-fs-src); } }   /* the 4.3": three columns in ~170 px */
+
+  /* A small screen (the 4.3" BigTreeTech, 800 x 480; the maintainer, 2026-10-24): one
+     size down and thinner chrome, so three cards of three lines fit a slot (card 2's
+     SMALL is the same query). */
+  @media (max-height: 520px) {
+    :root { --k-fs-name: 12px; --k-fs-val: 17px; --k-fs-line: 13px; --k-fs-src: 11px; --k-led: 6px; }
+    .k-board > .card.stack { gap: 3px; }
+    .stack > .k-mini { padding: 3px 8px; }
+  }
+
+  /* A card that opens a view (the maintainer, 2026-10-24): a key, its lower edge
+     thick; pressed, it fills with its colour. */
+  .k-tap { cursor: pointer; border-bottom-width: 4px; }
+  .k-tap:active { background: color-mix(in srgb, var(--state) 22%, var(--panel)); border-color: var(--state); }
+
+
+  /* A feature not installed (core/install-face.js): OASIS, big, a dim blue; "Install <feature>"
+     under it. The card at full strength, still dashed; only its top line stays. */
+  .card.noinst { opacity: 1; }
+  .card.noinst > :not(.top, .k-noinst), .card.noinst > .top .badge, .card:not(.noinst) > .k-noinst { display: none; }
+  .k-noinst { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 4px; }
+  .k-noinst b { font-size: calc(2 * var(--k-fs-val)); font-weight: 700; letter-spacing: .12em; line-height: 1;
+    color: color-mix(in srgb, var(--blue) 45%, var(--panel)); }
+  .k-mini > .k-noinst b { font-size: calc(1.2 * var(--k-fs-val)); }   /* one size on every card, one on the small */
+  .k-noinst span { font-size: var(--k-fs-line); color: var(--text-dim); white-space: nowrap; }
+
+  /* The display area (core/area.js): every card but TIME and NETWORK gives its slot to one view. */
+  .k-area { display: none; }
+  .k-board.area > .card:not([data-card="time"], [data-card="network"], .k-area) { display: none; }
+  .k-board.area > .k-area { display: flex; flex-direction: column; gap: 4px; grid-column: 2 / -1; grid-row: 1 / -1; }
+  .k-area-bar { display: flex; align-items: center; }
+  .k-area-tools { margin-left: auto; display: flex; align-items: center; }
+  .k-area-tools > span:not([hidden]) { display: flex; align-items: center; gap: 8px; }
+  .k-area-tools > span:not(:empty)::after { content: ""; flex: none; width: 1px; height: 18px; margin: 0 10px 0 2px; background: var(--text-dim); }
+  .k-area-head > span:not([hidden]) { display: flex; align-items: center; gap: 10px; color: var(--state); font-size: var(--k-fs-name);
+    font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  .k-area-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  .k-area-body[hidden] { display: none; }
+  .k-area-own .panel-meta.k-refused { color: var(--red); text-transform: none; letter-spacing: .02em; }   /* a view's refusal, for a few seconds */
+
+  /* The parts every card is made of. */
+  .top { display: flex; align-items: center; gap: 6px; color: var(--state); font-size: var(--k-fs-name);
+    font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  .top .badge { margin-left: auto; letter-spacing: .06em; font-weight: 700; }
+  .top .badge small { font-size: 1em; text-transform: none; }
+  .last { display: flex; align-items: center; gap: 6px; font-size: var(--k-fs-val); font-weight: 700; white-space: nowrap; }
+  .last .age { margin-left: auto; font-size: var(--k-fs-line); font-weight: 400; color: var(--text-dim); }
+  .row { display: flex; justify-content: space-between; gap: 6px; font-size: var(--k-fs-line); color: var(--text-dim); white-space: nowrap; }
+  .row b { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .src, .cmt { font-size: var(--k-fs-src); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tbd { font-size: var(--k-fs-src); color: var(--text-dim); opacity: .5; font-style: italic; }
+  .mark { display: flex; align-items: center; gap: 6px; font-size: var(--k-fs-line); white-space: nowrap; }
+  .mark .k { color: var(--text-dim); }
+  .leds i { width: var(--k-led); height: var(--k-led); }         /* the dashboard's meter, at the kiosk's 8 px */
+
+  /* Sections (D14): a dashed rule between them; a card's last part sits on its
+     floor and the first line under its rule has one height, so a row's feet line up. */
+  .sep { border-top: 1px dashed var(--border); margin: 4px 0 2px; }
+  .half { display: flex; flex-direction: column; gap: 3px; }
+  .half > .sep:first-child { margin-top: 0; }
+  .half.foot { margin-top: auto; }
+  .foot > .sep + :not(.src) { height: 18px; align-items: center; }
+  .half.off { --state: var(--text-dim); opacity: .5; }
+
+  /* NO LINK (spec 4): every card grey under a hatch; the banner says for how long. */
+  body.nolink .k-board > .card { border-color: var(--border); }
+  body.nolink .k-board { background-image: repeating-linear-gradient(135deg, transparent 0 9px,
+    color-mix(in srgb, var(--red) 6%, transparent) 9px 10px); }
+  .k-nolink { position: fixed; left: 50%; top: 40px; transform: translateX(-50%); padding: 6px 14px; border-radius: 4px;
+    background: var(--red); color: var(--bg); font-weight: 700; letter-spacing: .08em; }
+
+  /* TAKEOVER (D10): the board dimmed, one red card over it. */
+  .k-take:not([hidden]) { position: fixed; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 80%, transparent); }
+  .k-take-card { width: 640px; height: 340px; padding: 18px 22px; gap: 10px; display: flex; flex-direction: column;
+    border: 2px solid var(--state); border-radius: 6px; }
+  .k-take-big { font-size: 96px; font-weight: 700; line-height: 1; color: var(--state); }
+  .k-take-btn { min-height: 96px; font-size: 24px; margin-top: auto; }
+}

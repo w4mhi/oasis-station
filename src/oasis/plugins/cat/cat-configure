@@ -1,0 +1,122 @@
+#!/usr/bin/python3
+"""cat-configure: which radio oasis-rigctld and oasis-cat talk to, from the
+device connected to CAT in STATION. Run as root by the reconciler before each
+start:
+
+    cat-configure --device ID --identity SERIAL --port cat --slot N --cat '{"rig": N, "baud": N,
+        "serial": "8N1", "handshake": "none", "civ": "", "ptt": "cat", "line_by": "", "by": "serial"}'
+
+line_by "rigctld": Hamlib keys PTT on the port's RTS or DTR itself (a radio with
+no CI-V code of OASIS's); "" otherwise (CAT PTT, VOX, or oasis-cat's sharer).
+
+Writes /etc/default/oasis-cat-<slot> (one radio per slot: oasis-cat@<slot>,
+oasis-rigctld@<slot>) and nothing else. A root-owned copy: it imports
+nothing from the operator's tree."""
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+
+ENV = "/etc/default/oasis-cat-{slot}"
+SLOTS = 8                       # hardware.SLOTS
+RIGCTLD_PORT = 4532             # slot 0's (the plugin's rig.PORT); slot n: + n
+IDENTITY = re.compile(r"[A-Za-z0-9 _.-]{1,64}")
+DEVICE_ID = re.compile(r"[A-Za-z0-9_.-]{1,80}")
+BAUDS = {1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200}
+SERIAL = re.compile(r"([78])([NEO])([12])")
+HANDSHAKES = {"none", "hardware"}
+PTTS = {"cat", "rts", "dtr", "vox"}
+CIV = re.compile(r"0x[0-9A-Fa-f]{2}")
+
+
+def udev_serial(serial):
+    """As udev writes ID_SERIAL_SHORT (the cat plugin's names.udev_serial; a test holds them equal)."""
+    s = re.sub(r"\s+", "_", serial.strip())
+    return re.sub(r"[^0-9A-Za-z#+\-.:=@_]", "_", s)
+
+
+def settings(device, identity, port, cat):
+    """{rig, tty, baud, serial, handshake, civ, ptt, line_by}, or raise ValueError."""
+    if not DEVICE_ID.fullmatch(device or "") or not IDENTITY.fullmatch(identity or ""):
+        raise ValueError(f"device {device!r}, serial {identity!r}")
+    if port != "cat":
+        raise ValueError(f"port {port!r}: CAT runs on a radio's cat port")
+    rig, baud = cat.get("rig"), cat.get("baud")
+    if not isinstance(rig, int) or isinstance(rig, bool) or not 1 <= rig <= 99999 or baud not in BAUDS:
+        raise ValueError(f"rig {rig!r}, baud {baud!r}")
+    serial, civ = SERIAL.fullmatch(cat.get("serial") or ""), cat.get("civ") or ""
+    if not serial or cat.get("handshake") not in HANDSHAKES or (civ and not CIV.fullmatch(civ)):
+        raise ValueError(f"serial {cat.get('serial')!r}, handshake {cat.get('handshake')!r}, civ {civ!r}")
+    ptt, line_by = cat.get("ptt"), cat.get("line_by") or ""
+    if ptt not in PTTS or cat.get("by", "serial") not in ("serial", "socket") or line_by not in ("", "rigctld") \
+            or (line_by and ptt not in ("rts", "dtr")):
+        raise ValueError(f"ptt {ptt!r}, line_by {line_by!r}, by {cat.get('by')!r}")
+    if ptt == "rts" and cat["handshake"] == "hardware":
+        raise ValueError("PTT on RTS with hardware handshake: RTS cannot be both")
+    tty = (f"/dev/oasis-usb-{identity}-cat" if cat.get("by") == "socket"
+           else f"/dev/oasis-{udev_serial(identity)}-{port}")
+    return {"rig": rig, "tty": tty, "baud": baud, "serial": serial.group(0), "handshake": cat["handshake"],
+            "civ": civ, "ptt": ptt, "line_by": line_by}
+
+
+def card_gain(params):
+    """A DigiRig's rx_gain (0..35, the CM108's capture steps) for its sound card, or "" (left alone)."""
+    g = (params or {}).get("rx_gain")
+    return str(g) if isinstance(g, int) and not isinstance(g, bool) and 0 <= g <= 35 else ""
+
+
+def text(device, s, slot=0, gain=""):
+    # rigctld's port is oasis-cat's pty: oasis-cat sets the serial framing on the real port.
+    args = f"--set-conf=civaddr={int(s['civ'], 16)}" if s["civ"] else ""
+    if s["line_by"]:
+        args += f" --ptt-type={s['ptt'].upper()} --ptt-file={s['tty']}"
+    return (f"# Written by cat-configure (the cat plugin) before each start of oasis-rigctld@{slot} and oasis-cat@{slot}.\n"
+            f"DEVICE_ID={device}\nRIG_MODEL={s['rig']}\nRIG_DEVICE={s['tty']}\nRIG_BAUD={s['baud']}\n"
+            f"RIG_SERIAL={s['serial']}\nRIG_HANDSHAKE={s['handshake']}\nRIG_CIV={s['civ']}\nRIG_PTT={s['ptt']}\n"
+            f"RIG_ARGS={args.strip()}\nCARD_GAIN={gain}\nSLOT={slot}\nRIGCTLD_PORT={RIGCTLD_PORT + slot}\n")
+
+
+def main(argv=None, env=None, exists=os.path.exists):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", required=True)
+    ap.add_argument("--identity", default="")
+    ap.add_argument("--port", default="cat")
+    ap.add_argument("--cat", default="{}")
+    ap.add_argument("--slot", default="0")
+    ap.add_argument("--params", default="{}")
+    ap.add_argument("--print", dest="dry", action="store_true")     # DIAG: say what it would write, write nothing
+    a, _unknown = ap.parse_known_args(argv)
+    try:
+        s = settings(a.device, a.identity, a.port, json.loads(a.cat))
+        slot = int(a.slot)
+        if not 0 <= slot < SLOTS:
+            raise ValueError(f"slot {slot}")
+    except (ValueError, TypeError, AttributeError) as exc:
+        print(f"{a.device}: refusing {exc}", file=sys.stderr)
+        return 2
+    env = env or ENV.format(slot=slot)
+    try:
+        gain = card_gain(json.loads(a.params))
+    except (ValueError, TypeError, AttributeError):
+        gain = ""
+    body = text(a.device, s, slot, gain)
+    if a.dry:
+        print(json.dumps({"files": {env: body}}))
+        return 0
+    if not exists(s["tty"]):
+        print(f"{s['tty']} is not there: the radio is unplugged, or the cat plugin's udev rule has not named it yet",
+              file=sys.stderr)
+        return 3
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(env), prefix=".oasis-cat.")
+    with os.fdopen(fd, "w") as f:
+        f.write(body)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, env)
+    print(f"oasis-cat: Hamlib {s['rig']} on {s['tty']} at {s['baud']}, PTT {s['ptt']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

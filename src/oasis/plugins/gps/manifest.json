@@ -1,0 +1,39 @@
+{
+  "id": "gps",
+  "kind": "platform",
+  "group": "boards",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.gps.install:install",
+  "remove": "oasis.plugins.gps.install:remove",
+  "apt": [
+    "gpsd",
+    "chrony"
+  ],
+  "refresh": "oasis.plugins.gps.install:refresh",
+  "capabilities": [
+    "gps"
+  ],
+  "provides": {
+    "handler": "oasis.plugins.gps.reader:Reader",
+    "calls": [],
+    "activity": [
+      "gps.fix"
+    ],
+    "retained": [],
+    "logged": [
+      "gps.fix_changed",
+      "gps.clock_changed"
+    ]
+  },
+  "services": {
+    "gpsd": {
+      "units": [
+        "gpsd",
+        "chrony"
+      ],
+      "files": ["/etc/default/gpsd", "/etc/chrony/conf.d/oasis-gps.conf"],
+      "journal": ["oasis-clock-floor.service", "oasis-clock-floor.timer"]
+    }
+  }
+}

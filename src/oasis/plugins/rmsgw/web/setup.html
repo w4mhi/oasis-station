@@ -1,0 +1,44 @@
+<!-- The RMS gateway in Setup: its own callsign and password, the channel,
+     and the sysop record ACI sends to Winlink. -->
+<p class="gw-set-note" data-text="rmsgw.setup.note"></p>
+<div class="gw-set-grid">
+  <span data-text="rmsgw.setup.station"></span><b id="gw-set-station">—</b>
+  <label for="gw-set-callsign" data-text="rmsgw.setup.callsign"></label>
+  <input id="gw-set-callsign" data-field="callsign" maxlength="9" required autocomplete="off" spellcheck="false" data-placeholder="rmsgw.setup.callsign_hint">
+  <label for="gw-set-password" data-text="rmsgw.setup.password"></label>
+  <input id="gw-set-password" type="password" autocomplete="off" maxlength="128">
+  <label for="gw-set-frequency_mhz" data-text="rmsgw.setup.frequency"></label>
+  <input id="gw-set-frequency_mhz" data-field="frequency_mhz" data-kind="decimal" inputmode="decimal" maxlength="12">
+  <label for="gw-set-power" data-text="rmsgw.setup.power"></label>
+  <input id="gw-set-power" data-field="power" data-kind="int" inputmode="numeric" maxlength="4">
+  <label for="gw-set-height" data-text="rmsgw.setup.height"></label>
+  <input id="gw-set-height" data-field="height" data-kind="int" inputmode="numeric" maxlength="4">
+  <label for="gw-set-gain" data-text="rmsgw.setup.gain"></label>
+  <input id="gw-set-gain" data-field="gain" data-kind="int" inputmode="numeric" maxlength="2">
+  <label for="gw-set-direction" data-text="rmsgw.setup.direction"></label>
+  <input id="gw-set-direction" data-field="direction" data-kind="int" inputmode="numeric" maxlength="3">
+  <label for="gw-set-hours" data-text="rmsgw.setup.hours"></label>
+  <input id="gw-set-hours" data-field="hours" maxlength="40">
+  <label for="gw-set-service_code" data-text="rmsgw.setup.service_code"></label>
+  <select id="gw-set-service_code" data-field="service_code"></select>
+</div>
+<details class="gw-set-sysop">
+  <summary data-text="rmsgw.setup.sysop"></summary>
+  <div class="gw-set-grid">
+    <label for="gw-set-sysop_name" data-text="rmsgw.setup.sysop_name"></label><input id="gw-set-sysop_name" data-field="sysop_name" maxlength="128">
+    <label for="gw-set-street1" data-text="rmsgw.setup.street1"></label><input id="gw-set-street1" data-field="street1" maxlength="128">
+    <label for="gw-set-street2" data-text="rmsgw.setup.street2"></label><input id="gw-set-street2" data-field="street2" maxlength="128">
+    <label for="gw-set-city" data-text="rmsgw.setup.city"></label><input id="gw-set-city" data-field="city" maxlength="128">
+    <label for="gw-set-state" data-text="rmsgw.setup.state"></label><input id="gw-set-state" data-field="state" maxlength="128">
+    <label for="gw-set-country" data-text="rmsgw.setup.country"></label><input id="gw-set-country" data-field="country" maxlength="128">
+    <label for="gw-set-postal_code" data-text="rmsgw.setup.postal_code"></label><input id="gw-set-postal_code" data-field="postal_code" maxlength="128">
+    <label for="gw-set-email" data-text="rmsgw.setup.email"></label><input id="gw-set-email" data-field="email" type="email" maxlength="128">
+    <label for="gw-set-phones" data-text="rmsgw.setup.phones"></label><input id="gw-set-phones" data-field="phones" maxlength="128">
+    <label for="gw-set-website" data-text="rmsgw.setup.website"></label><input id="gw-set-website" data-field="website" maxlength="128">
+    <label for="gw-set-comments" data-text="rmsgw.setup.comments"></label><input id="gw-set-comments" data-field="comments" maxlength="128">
+  </div>
+</details>
+<div class="gw-set-actions">
+  <button type="button" class="sbtn ok" id="gw-set-save" data-text="rmsgw.setup.save"></button>
+  <span class="gw-set-msg" id="gw-set-msg"></span>
+</div>

@@ -1,0 +1,280 @@
+/* RADIO: one console for every radio, the frozen mock-up's look (specs/2026-10-16-rig-console-mockup/),
+   station tokens and con-* parts; this sheet adds only what is the console's own. */
+@layer plugin {
+  #sigint-panel .cs-bar .con-cell-v small { color: var(--text-dim); font-size: var(--fs-small); margin-left: .5em; font-weight: 400; }
+  #sigint-panel .cs-body { flex: 1 1 auto; min-height: 0; display: flex; padding: .4rem; background: var(--bg); }
+  #sigint-panel .cs-main { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: .4rem; }
+  #sigint-panel .cs-row { display: flex; gap: .4rem; min-height: 0; }
+  #sigint-panel .cs-col { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+  #sigint-panel .cs-fill { flex: 1 1 0; min-height: 0; }
+  #sigint-panel .con-card-h { min-height: 1.5rem; gap: .2rem .6rem; padding: .1rem .6rem; }
+  #sigint-panel .cs-sp { flex: 1 1 0; }
+  #sigint-panel .cs-hint { font-size: var(--fs-micro); color: var(--text-dim); letter-spacing: .06em; }
+  #sigint-panel .cs-read { font-size: var(--fs-small); color: var(--text); font-variant-numeric: tabular-nums; }
+  #sigint-panel .cs-dim { color: var(--text-dim); }
+  /* The scope's lower edge is typed: a read-out until it is focused. */
+  #sigint-panel .cs-edge { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px dashed var(--text-dim);
+                           width: 8ch; padding: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  #sigint-panel .cs-edge:focus { color: var(--text); border-bottom-color: var(--blue); outline: none; }
+  /* A bulb: lit (blue) draws the AUDIO lamps or the waterfall; dark leaves them, and their cost, out. */
+  #sigint-panel .cs-bulb { display: inline-flex; align-items: center; background: none; border: 0; padding: 0 .2rem;
+    color: var(--text-dim); cursor: pointer; }
+  #sigint-panel .cs-bulb[aria-pressed="true"] { color: var(--blue); }
+  #sigint-panel .cs-dark { opacity: .25; }
+  #sigint-panel .cs-mid { flex: 1 1 auto; text-align: center; }
+  #sigint-panel .cs-b { padding: .5rem .6rem; display: flex; flex-direction: column; gap: .45rem; min-height: 0; }
+  #sigint-panel .cs-lbl { font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim); text-transform: uppercase; }
+  #sigint-panel .cs-line { display: flex; align-items: center; gap: .5rem; }
+  #sigint-panel .cs-grp { display: flex; flex-direction: column; gap: .3rem; }
+  #sigint-panel .cs-state { justify-content: center; }              /* width: its widest word's (panel.js) */
+  #sigint-panel #cs-power { width: 100%; }                          /* STOP / START as wide as SERVICE over it */
+  #sigint-panel .cs-dash { color: var(--text-dim); opacity: .6; font-size: var(--fs-small); }
+
+  /* The top row: TUNE 35 %, SIGNAL · 5 MIN the rest, the meters, MODE. */
+  #sigint-panel .cs-top { min-height: 13rem; }                     /* TUNE and MONITOR 32 px taller: MONITOR's lamps 7 px a row */
+  #sigint-panel .cs-top > .cs-tune { flex: 0 0 32%; min-width: 0; }      /* 35 % before MONITOR's header needed the room */
+  #sigint-panel .cs-top > .cs-band { flex: 1 1 0; min-width: 0; }
+
+  #sigint-panel .cs-freq { display: flex; align-items: center; justify-content: center; user-select: none;
+    font-size: clamp(2.2rem, 3.1vw, var(--fs-7)); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); }
+  #sigint-panel .cs-freq .d { position: relative; cursor: ns-resize; padding: .26em .03em; border-radius: 4px; }
+  #sigint-panel .cs-freq .d::before, #sigint-panel .cs-freq .d::after { position: absolute; left: 0; right: 0; text-align: center;
+    font-size: .22em; opacity: 0; color: var(--text-dim); }
+  #sigint-panel .cs-freq .d::before { content: "\25B2"; top: .2em; }
+  #sigint-panel .cs-freq .d::after { content: "\25BC"; bottom: .2em; }
+  #sigint-panel .cs-freq .d:hover { background: var(--panel-2); }
+  #sigint-panel .cs-freq .d:hover::before, #sigint-panel .cs-freq .d:hover::after { opacity: 1; }
+  #sigint-panel .cs-freq .d.last { color: var(--accent); }
+  #sigint-panel .cs-freq .d.lead { color: var(--text-dim); opacity: .35; }
+  #sigint-panel .cs-freq .pt { color: var(--text-dim); }
+  /* No receiver running (RADIO's NO CAT look): the cards stay, dimmed, the state's word in
+     their corner, the dial at 000.000.000; VOLUME is this screen's and stays. */
+  #sigint-panel .cs-idle-word { display: none; }
+  #sigint-panel .cs-off .cs-idle-word { display: inline; }
+  #sigint-panel .cs-off .con-card-h .cs-hint:not(.cs-idle-word) { display: none; }
+  #sigint-panel .cs-off > .con-card-h b, #sigint-panel .cs-off .cs-read, #sigint-panel .cs-off .cs-freq .d { color: var(--text-dim); }
+  #sigint-panel .cs-off .cs-freq .d { cursor: default; }
+  #sigint-panel .cs-off .cs-freq .d::before, #sigint-panel .cs-off .cs-freq .d::after { display: none; }
+  #sigint-panel .cs-off .cs-freq .d:hover { background: none; }
+  #sigint-panel .cs-off .cs-lamps, #sigint-panel .cs-off .cs-scale { opacity: .35; }
+  #sigint-panel .cs-off .con-seg, #sigint-panel .cs-off .con-seg button { border-color: var(--border); }
+  #sigint-panel .cs-off .con-seg button:disabled { color: var(--text-dim); opacity: .35; cursor: default; background: none; }
+  #sigint-panel .cs-freq .u { font-size: var(--fs-small); color: var(--text-dim); margin-left: .5rem; letter-spacing: .1em; }
+  #sigint-panel .cs-tape { position: relative; height: 54px; cursor: ew-resize; border: 1px solid var(--border); border-radius: 4px;
+    background: var(--bg); overflow: hidden; touch-action: none; }
+  #sigint-panel .cs-tape canvas { display: block; width: 100%; height: 100%; }
+  /* RDS under the dial (rds.js; its mechanics rds.css): MONITOR's sizes and colours. */
+  #sigint-panel .cs-rds { padding-top: .25rem; font-size: var(--fs-small); color: var(--text); }
+  #sigint-panel .cs-rds-pty { color: var(--accent); letter-spacing: .04em; }
+  #sigint-panel .cs-rds.cs-rds-dim { font-size: var(--fs-micro); }
+  /* An alarm is never cut and never resizes the page: it keeps its one line in the card and
+     wraps upward over the dial, on the card's own background. */
+  #sigint-panel .cs-rds.cs-rds-alert { position: relative; height: 1lh; overflow: visible; white-space: normal; }
+  #sigint-panel .cs-rds-alert .cs-rds-run { position: absolute; left: 0; right: 0; bottom: 0; display: block; background: var(--panel); }
+  #sigint-panel .cs-rds-tag { font-size: var(--fs-micro); }
+  #sigint-panel .cs-band .cs-hist { flex: 1 1 auto; min-height: 60px; margin: .4rem .6rem 0; position: relative; }
+  #sigint-panel .cs-hist canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #sigint-panel .cs-scale { display: flex; justify-content: space-between; font-size: var(--fs-micro); color: var(--text-dim);
+    font-variant-numeric: tabular-nums; }
+  #sigint-panel .cs-hscale { padding: .1rem calc(.6rem + 22px) .35rem .6rem; }   /* draw.js HIST_GUTTER: under the columns, not the dB scale */
+  #sigint-panel .cs-hscale[hidden] { display: none; }
+  /* MONITOR's legend: a swatch before each level (monitor-model.js strength). */
+  #sigint-panel .cs-mon-legend { display: inline-flex; align-items: center; gap: .2rem; letter-spacing: 0; white-space: nowrap;
+                                min-width: 0; overflow: hidden; }
+  #sigint-panel .cs-mon-legend i { width: 8px; height: 8px; border-radius: 1px; margin-left: .25rem; }
+  #sigint-panel .cs-band .con-card-h .seg { flex: none; }
+  #sigint-panel #cs-mon-slot button { text-transform: none; }       /* 3s, the unit's own case (the maintainer) */          /* the filters keep their size; the legend gives way */
+  /* LAST: its name changes, so a steady width by its digits, not keepWidest; 42s in the unit's case. */
+  #sigint-panel .cs-mon-last { flex: none; min-width: 16ch; text-transform: none; font-variant-numeric: tabular-nums; }
+  #sigint-panel .cs-mon-last[hidden] { display: none; }
+  #sigint-panel .cs-mon-legend i.b { background: var(--blue); }
+  #sigint-panel .cs-mon-legend i.g { background: var(--green); }
+  #sigint-panel .cs-mon-legend i.a { background: var(--amber); }            /* MAIN's minutes; MONITOR's columns draw their own */
+
+  /* Lamps: every meter. */
+  #sigint-panel .cs-lamps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; height: 16px; }
+  #sigint-panel .cs-lamps i { background: var(--panel-2); border-radius: 1px; min-width: 4px; }
+  #sigint-panel .cs-lamps i.on.g { background: var(--green); }
+  #sigint-panel .cs-lamps i.on.a { background: var(--amber); }
+  #sigint-panel .cs-lamps i.on.r { background: var(--red); }
+  #sigint-panel .cs-lamps i.on.b { background: var(--blue); }
+  #sigint-panel .cs-lamps i.pk { outline: 1px solid var(--text); outline-offset: -1px; }
+  /* The squelch: one solid blue lamp, lit or not (blue is what the operator sets: the knob is blue),
+     4 px taller each side, a thumb that breaks the row's outline whatever the lamps beside it. */
+  #sigint-panel .cs-lamps i.mk, #sigint-panel .cs-lamps i.on.mk { background: var(--blue); margin: -4px 0; border-radius: 2px; }
+  #sigint-panel .cs-lamps.cs-tall { height: 1.4rem; }
+  #sigint-panel #cs-input.cs-over { color: var(--red); font-weight: 700; }       /* GAIN: the SDR clips */             /* SIGNAL's lamps as tall as the knobs' - and + (the maintainer) */
+  /* SIGNAL's lamps are the squelch's coarse control: an invisible range over them. */
+  #sigint-panel .cs-grab { position: relative; }
+  #sigint-panel .cs-grab-in { position: absolute; inset: -4px 0; width: 100%; height: calc(100% + 8px); margin: 0; opacity: 0; cursor: ew-resize; }
+  #sigint-panel .cs-knob { display: flex; align-items: center; gap: .4rem; }
+  #sigint-panel .cs-knob .cs-lamps { flex: 1 1 auto; cursor: pointer; }          /* a lamp clicked goes there */
+  #sigint-panel .cs-knob .cs-read { min-width: 4.2em; text-align: right; }
+  #sigint-panel .nudge { width: 1.6rem; height: 1.4rem; font-size: var(--fs-small); color: var(--blue); border-color: var(--blue); border-radius: 3px; }
+  #sigint-panel .nudge:hover:not(:disabled) { background: color-mix(in srgb, var(--blue) 14%, transparent); color: var(--blue); border-color: var(--blue); }
+  #sigint-panel .nudge:disabled { color: var(--text-dim); border-color: var(--border); opacity: .4; }
+
+  /* The choices: blue segments; stacked, two columns, or equal. */
+  #sigint-panel .con-seg.cs-stack { display: flex; flex-direction: column; width: 100%; }
+  #sigint-panel .con-seg.cs-stack button { border-left: 0; border-top: 1px solid var(--blue); text-align: left; padding: .18rem .45rem; text-transform: none; }
+  #sigint-panel .con-seg.cs-stack button:first-child { border-top: 0; }
+  #sigint-panel .con-seg.cs-cols2 { display: inline-grid; grid-template-columns: 1fr 1fr; }
+  #sigint-panel .con-seg.cs-cols2 button { border-top: 1px solid var(--blue); }
+  #sigint-panel .con-seg.cs-cols2 button:nth-child(-n+2) { border-top: 0; }
+  #sigint-panel .con-seg.cs-cols2 button:nth-child(odd) { border-left: 0; }
+  /* DMR alone on the last row: the empty cell gets its two lines */
+  #sigint-panel #cs-modes button[data-v="DMR"] { border-right: 1px solid var(--blue); }
+  #sigint-panel #cs-modes:has(button[data-v="DMR"]:not([hidden])) button[data-v="WFM"] { border-bottom: 1px solid var(--blue); }
+  #sigint-panel .con-seg button:disabled { color: var(--text-dim); opacity: .35; cursor: default; background: none; }
+
+  /* The scope: the flags, the trace (RADIO's 36 %), the waterfall the rest, always. */
+  #sigint-panel .cs-scope-card { min-height: 0; }
+  #sigint-panel .cs-scope { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative; }
+  #sigint-panel .cs-flags { flex: none; position: relative; height: 18px; border-bottom: 1px solid var(--border); }
+  #sigint-panel .cs-flag { position: absolute; top: 2px; transform: translateX(-50%); white-space: nowrap; cursor: pointer;
+    font-size: var(--fs-micro); letter-spacing: .06em; color: var(--blue); border-bottom: 1px solid var(--blue); padding: 0 .3rem; }
+  #sigint-panel .cs-flag.on { color: var(--amber); border-color: var(--amber); }
+  #sigint-panel #cs-trace { flex: 0 0 36%; min-height: 0; width: 100%; display: block; cursor: crosshair; }
+  #sigint-panel #cs-fall { flex: 1 1 auto; min-height: 0; width: 100%; display: block; cursor: crosshair; background: var(--bg); }
+  #sigint-panel #cs-fall-axis { position: absolute; left: 0; width: 100%; pointer-events: none; }
+  #sigint-panel .cs-msg { position: absolute; inset: 18px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .4rem; background: color-mix(in srgb, var(--bg) 82%, transparent); text-align: center; padding: 1rem; }
+  #sigint-panel .cs-msg[hidden] { display: none; }
+  #sigint-panel .cs-msg b { color: var(--amber); letter-spacing: .1em; }
+  #sigint-panel .cs-msg span { color: var(--text-dim); font-size: var(--fs-small); max-width: 40rem; }
+
+  /* The bottom row: frozen widths, one height, every last control on one line. */
+  #sigint-panel .cs-bottom { flex: none; }                          /* as tall as SIGNAL, SQUELCH and GAIN stacked */
+  /* The meters under the scope, two columns (the maintainer, 2026-10-18): SIGNAL over SQUELCH, GAIN over VOLUME. */
+  #sigint-panel .cs-bottom > .cs-meters { flex: 1 1 36rem; min-width: 0; display: grid; grid-template-columns: 1fr 1fr;
+                                          grid-template-rows: var(--con-ctl-h) var(--con-ctl-h); grid-auto-flow: column; gap: .4rem; }
+  #sigint-panel .cs-meters .cs-lamps { flex-shrink: 0; height: var(--con-lamp-h); }   /* every control card's lamps one height (common.css); a knob's still grow wide */
+  #sigint-panel .cs-bottom .con-card > .cs-b { flex: 1 1 auto; justify-content: space-between; }
+  #sigint-panel .cs-bottom > .cs-half { flex: 0 0 28rem; min-width: 0; }   /* AUDIO 28 rem; the meters take the rest */
+  #sigint-panel .cs-bottom > .cs-half > .con-card { height: 100%; box-sizing: border-box; }
+  #sigint-panel .cs-filters { flex: 0 0 117px; }
+  #sigint-panel .cs-mode { flex: none; }                           /* MODE left of FILTERS (the maintainer, 2026-10-18) */
+  #sigint-panel .cs-eq-lamps { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; height: 89px; }   /* 12 lamps as tall as the 10 were */
+  #sigint-panel .cs-half .cs-eq-lamps { flex: 1 1 auto; height: auto; min-height: 89px; }   /* AUDIO two control rows tall: its lamps fill it */
+  #sigint-panel .cs-eq-scale { margin-top: -.25rem; }
+  #sigint-panel .cs-eq-lamps > span { display: flex; flex-direction: column-reverse; gap: 2px; }
+  #sigint-panel .cs-eq-lamps i { flex: 1; background: var(--panel-2); border-radius: 1px; }
+  #sigint-panel .cs-eq-lamps i.on.g { background: var(--green); }
+  #sigint-panel .cs-eq-lamps i.on.a { background: var(--amber); }
+  #sigint-panel .cs-eq-lamps i.on.r { background: var(--red); }
+  #sigint-panel .cs-eq-lamps i.pk { outline: 1px solid var(--text); outline-offset: -1px; }
+
+  /* The side column: con-side, con-mem, con-facts (css/common.css, RADIO's too); here only MONITOR's own. */
+  #sigint-panel .cs-mem-tools { flex: none; }
+  #sigint-panel .cs-here { color: var(--blue); }
+  #sigint-panel .cs-tabs { display: flex; }
+  #sigint-panel .cs-tabs button { flex: 1; }
+  #sigint-panel .cs-it .cs-lamps { height: 8px; grid-column: 1 / -1; }
+  #sigint-panel .cs-mem-edit { width: 1.6rem; height: 1.4rem; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; background: none; border: 1px solid transparent; border-radius: 3px; color: var(--text-dim); cursor: pointer; }
+  #sigint-panel .cs-mem-edit:hover { color: var(--blue); border-color: var(--blue); }
+  #sigint-panel .cs-rename { font: inherit; font-size: var(--fs-small); background: var(--bg); color: var(--text); border: 1px solid var(--blue);
+    border-radius: 3px; padding: .1rem .35rem; min-width: 0; }
+  #sigint-panel .cs-it .cs-lamps.cs-out { opacity: .3; }
+
+  #sigint-panel .cs-tune > .cs-b { position: relative; }                  /* RDS's alarm sits over the dial */
+
+  /* SCAN (heard.js), the memories' third tab: their lines' look, the ring and × (▲ when set aside). */
+  #sigint-panel .cs-mem.cs-scan-on .cs-keep, #sigint-panel .cs-mem.cs-scan-on .cs-foot:not(.cs-scan-foot),
+  #sigint-panel .cs-mem:not(.cs-scan-on) .cs-scan-foot { display: none; }
+  #sigint-panel .cs-scan-it .cs-it-tools { grid-row: auto; align-items: center; }
+  #sigint-panel .cs-scan-it.cs-air { box-shadow: inset 3px 0 0 var(--green); }
+  #sigint-panel .cs-scan-it.cs-aside { opacity: .5; }
+  #sigint-panel .cs-scan-l2 { grid-column: 1 / -1; display: flex; gap: .5rem; align-items: center; min-width: 0; }
+  #sigint-panel .cs-scan-l2 .nm { flex: 1 1 auto; min-width: 0; }
+  #sigint-panel .cs-scan-ago { color: var(--text-dim); font-size: var(--fs-micro); font-variant-numeric: tabular-nums; }
+  #sigint-panel .cs-air .cs-scan-ago { color: var(--green); }
+  #sigint-panel .cs-scan-ignore, #sigint-panel .cs-scan-back { width: 1.4rem; height: 1.3rem; padding: 0; font: inherit; line-height: 1; cursor: pointer;
+    background: none; border: 1px solid var(--border); border-radius: 2px; color: var(--text-dim); }
+  #sigint-panel .cs-scan-ignore:hover { color: var(--red); border-color: var(--red); }
+  #sigint-panel .cs-scan-back { color: var(--blue); border-color: var(--blue); }
+  #sigint-panel .cs-scan-back:hover { background: var(--blue); color: var(--bg); }
+  #sigint-panel .cs-chip { font-size: var(--fs-micro); letter-spacing: .06em; padding: 0 .3rem; border: 1px solid var(--amber); color: var(--amber); border-radius: 2px; }
+  #sigint-panel .cs-scan-rule { padding: .4rem .6rem .1rem; color: var(--text-dim); font-size: var(--fs-micro); letter-spacing: .1em;
+    border-bottom: 1px solid var(--border); }
+  #sigint-panel .cs-scan-none { padding: .6rem; color: var(--text-dim); font-size: var(--fs-micro); }
+
+  /* DMR (dmr.js): the left half of the scope's row while the mode is DMR; the scope keeps the rest. */
+  #sigint-panel .cs-drow > .con-card { flex: 1 1 0; min-width: 0; }
+  #sigint-panel .cs-dmr { display: flex; flex-direction: column; min-height: 0; }
+
+  /* SCRIBE (scribe.js): a line a transmission, its words clickable, the pencil for the whole line. */
+  #sigint-panel .cs-scribe { display: flex; flex-direction: column; min-height: 0; }
+  #sigint-panel .cs-scribe[hidden] { display: none; }                  /* the display above would otherwise win over hidden */
+  #sigint-panel .cs-scribe .con-card-h .sbtn { margin-left: .3rem; }
+  #sigint-panel .cs-scr-state { margin-left: .6rem; }
+  #sigint-panel .cs-scr-state.a { color: var(--amber); } #sigint-panel .cs-scr-state.g { color: var(--green); }
+  #sigint-panel .cs-scribe-list { flex: 1 1 auto; min-height: 0; overflow: auto; padding: .2rem .5rem; font-size: var(--fs-small); }
+  #sigint-panel .cs-scr-row { display: grid; grid-template-columns: auto auto auto 1fr auto; gap: .1rem .6rem; align-items: baseline;
+    padding: .3rem 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  #sigint-panel .cs-scr-row[hidden] { display: none; }
+  #sigint-panel .cs-scr-txt, #sigint-panel .cs-scr-ed { grid-column: 1 / -1; }
+  #sigint-panel .cs-scr-tools { grid-column: 5; grid-row: 1; justify-self: end; display: flex; gap: .2rem; align-items: center; }
+  #sigint-panel .cs-scr-del[data-armed] { width: auto; padding: 0 .4rem; color: var(--red); border-color: var(--red); }
+  #sigint-panel .cs-scr-m { color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #sigint-panel .cs-scr-db.g { color: var(--green); } #sigint-panel .cs-scr-db.a { color: var(--amber); }
+  #sigint-panel .cs-scr-txt { color: var(--text); line-height: 1.45; }
+  #sigint-panel .cs-scr-w { cursor: pointer; }
+  #sigint-panel .cs-scr-w:hover { color: var(--blue); }
+  #sigint-panel .cs-scr-u { color: var(--text-dim); text-decoration: underline dotted; text-underline-offset: 3px; }
+  #sigint-panel .cs-scr-fix { text-decoration: underline solid var(--green-dim); text-underline-offset: 3px; }
+  #sigint-panel .cs-scr-gl { color: var(--blue); text-decoration: underline dotted; text-underline-offset: 3px; }
+  #sigint-panel .cs-scr-call { display: inline-block; margin-right: .4rem; padding: 0 .35rem; border: 1px solid var(--blue);
+    border-radius: 3px; color: var(--blue); font-weight: 600; letter-spacing: .04em; }
+  #sigint-panel .cs-scr-call.cs-scr-de { background: var(--blue); color: var(--bg); }
+  #sigint-panel .cs-scr-tag { display: inline-block; margin-right: .4rem; padding: 0 .35rem; border: 1px solid var(--amber);
+    border-radius: 3px; color: var(--amber); font-size: var(--fs-micro); letter-spacing: .08em; }
+  #sigint-panel .cs-scr-tag.cs-scr-edited { border-color: var(--green); color: var(--green); }
+  #sigint-panel .cs-scr-ed { display: flex; flex-direction: column; gap: .3rem; }
+  #sigint-panel .cs-scr-ed textarea { font: inherit; font-size: var(--fs-small); line-height: 1.45;
+    border: 1px solid var(--blue); border-radius: 3px; padding: .3rem .4rem; overflow: hidden; }     /* height: its text's (scribe.js fit) */
+  #sigint-panel .cs-scr-btns { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end; }
+  #sigint-panel .cs-scr-empty { color: var(--text-dim); padding: .6rem 0; }
+  .cs-scr-pop { position: fixed; z-index: 50; display: flex; flex-direction: column; gap: .35rem; padding: .45rem; min-width: 15rem;
+    background: var(--panel); border: 1px solid var(--blue); border-radius: 4px; font-family: var(--mono); font-size: var(--fs-small); }
+  .cs-scr-pop[hidden] { display: none; }
+  .cs-scr-pop .cs-scr-pl { font-size: var(--fs-micro); color: var(--text-dim); letter-spacing: .1em; }
+  .cs-scr-pop input { font: inherit; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 3px; padding: .2rem .35rem; }
+  .cs-scr-pop .cs-scr-btns { display: flex; flex-wrap: wrap; gap: .3rem; }
+  #sigint-panel .cs-dmr[hidden] { display: none; }
+  #sigint-panel .cs-dmr-state.g { color: var(--green); }
+  #sigint-panel .cs-dmr-state.a { color: var(--amber); }
+  #sigint-panel .cs-dmr-state.r { color: var(--red); }
+  #sigint-panel .cs-dmr-slots { flex: none; display: flex; flex-direction: column; gap: .3rem; padding: .4rem .5rem; border-bottom: 1px solid var(--border); }
+  #sigint-panel .cs-dmr-slot { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) auto; gap: .1rem .7rem; align-items: center;
+    padding: .3rem .5rem; border: 1px solid var(--border); border-left: 3px solid var(--border); border-radius: 3px; min-height: 2.6rem; }
+  #sigint-panel .cs-dmr-slot.on { border-left-color: var(--green); background: color-mix(in srgb, var(--green) 7%, transparent); }
+  #sigint-panel .cs-dmr-slot.warn { border-left-color: var(--amber); }
+  #sigint-panel .cs-dmr-slot.mute { opacity: .45; }
+  #sigint-panel .cs-dmr-ts { font-size: var(--fs-micro); letter-spacing: .12em; color: var(--text-dim); }
+  #sigint-panel .cs-dmr-who { min-width: 0; display: flex; flex-direction: column; }
+  #sigint-panel .cs-dmr-call { font-size: var(--fs-clock); font-weight: 600; letter-spacing: .04em; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #sigint-panel .cs-dmr-name { font-size: var(--fs-small); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #sigint-panel .cs-dmr-idle, #sigint-panel .cs-dmr-empty { color: var(--text-dim); font-size: var(--fs-small); }
+  #sigint-panel .cs-dmr-empty { padding: .6rem 0; }
+  #sigint-panel .cs-dmr-r { text-align: right; font-size: var(--fs-small); color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #sigint-panel .cs-dmr-tg { color: var(--blue); font-weight: 600; white-space: nowrap; }
+  #sigint-panel .cs-dmr-tgname { color: var(--text-dim); font-weight: 400; }
+  #sigint-panel .cs-dmr-tag { display: inline-block; margin: 0 .35rem; padding: 0 .35rem; border: 1px solid var(--amber); border-radius: 3px;
+    color: var(--amber); font-size: var(--fs-micro); font-weight: 400; letter-spacing: .08em; vertical-align: middle; }
+  #sigint-panel .cs-dmr-lh { flex: none; padding: .25rem .5rem 0; font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim); }
+  #sigint-panel .cs-dmr-list { flex: 1 1 auto; min-height: 0; overflow: auto; padding: .1rem .5rem; font-size: var(--fs-small); }
+  #sigint-panel .cs-dmr-row { display: grid; grid-template-columns: 5.4em 2.4em 6.2em minmax(0, 1fr) 3.4em; gap: .6rem; align-items: baseline;
+    padding: .22rem 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  #sigint-panel .cs-dmr-m { color: var(--text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #sigint-panel .cs-dmr-c { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #sigint-panel .cs-dmr-c .cs-dmr-call { font-size: inherit; display: inline; margin-right: .4rem; }
+  #sigint-panel .cs-dmr-c .cs-dmr-name { display: inline; }
+  #sigint-panel .cs-dmr-new { animation: cs-dmr-in 1.2s ease-out 1; }
+  @keyframes cs-dmr-in { from { background: color-mix(in srgb, var(--blue) 18%, transparent); } to { background: transparent; } }
+  #sigint-panel .cs-dmr-dial { padding-top: .25rem; font-size: var(--fs-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #sigint-panel .cs-dmr-dial[hidden] { display: none; }
+  #sigint-panel .cs-dmr-dial .cs-dmr-ts { margin-right: .4rem; }
+
+}

@@ -1,0 +1,10 @@
+/* Card 7's own parts: the next pass, name and when in one colour: its kind's
+   (kinds.css) not yet, amber within 10 min, green overhead. */
+@layer plugin {
+  .k-sat { --ac-name: 12ch; }                     /* VIZARD-meteo */
+  .k-sat .last[class*="k-"] { color: var(--k, var(--text)); }
+  .k-sat .last.a { color: var(--amber); }
+  .k-sat .last.g { color: var(--green); }
+  .k-sat .ac .c { color: var(--k, var(--text)); }   /* a row's name in its kind's colour */
+  .k-sat .last .when { margin-left: auto; color: inherit; font-weight: 700; }
+}

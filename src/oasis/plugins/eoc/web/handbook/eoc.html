@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EOC · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>EOC</h1>
+  <p class="lede">Run one incident across screens on the station network. LAN posts stay on the station network. Optional APRS direct messages can go over the air or through APRS-IS.</p>
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>The station keeps a shared journal. Anyone on its network can read it. Use an approved device to enter reports. Each screen can change its view independently. WALL hides editing controls. Choosing a position never grants extra permissions.</p>
+  <h2 id="howto"><span class="n">2</span>How to use it</h2>
+  <ol>
+    <li>Install EOC from Setup. Press EOC on the dashboard rail. Choose a position in the EOC drawer. Press EOC again to switch positions. For a dedicated screen, open /eoc directly. Name the incident and press START.</li>
+    <li>Add each team once. Change its stage as reports arrive. Heard by voice records the time of a contact.</li>
+    <li>On the map, choose a type, enter the name and click a point or type a grid or latitude and longitude. PLACE with the same name updates a marker. Team names and object names are separate.</li>
+    <li>Choose an installed GeoJSON overlay for the incident. Selecting a team highlights it. Press Assign for that team, then click a zone. A zone can have several teams. Set the assignment to route, site or free. Free releases the team from the zone.</li>
+    <li>Team trails show records for the current assignment or APRS link, up to 72 hours, from the newest 5000 Traffic records. The map keeps a team's last known position when no newer fix is available.</li>
+    <li>Local map objects can have no end, expire after 1 or 4 hours, or end at a UTC deadline. Moving an object keeps its deadline. Remove an object manually when needed; its history remains in the journal.</li>
+    <li>Release team assignments before changing the incident's overlay. To remove a local map object, press Remove twice within four seconds. Removed objects remain in the journal history.</li>
+    <li>In EOC Channels, press LISTEN on up to two channels to hear them together. Press STOP to stop playback. Use mute and volume controls as needed. Live activity and last heard UTC from the last three minutes show channel status. Each screen controls its own listening.</li>
+    <li>Station-wide, EOC audio supports up to three distinct frequency and mode pairs and twelve listener streams. Only full, in-span NFM and WFM channels are available. In-span means the full channel bandwidth fits in the current SDR window. Monitor squelch applies. Listening does not change primary tuning.</li>
+    <li>Playback stops when you leave the EOC panel. It also stops if its source restarts, the channel is removed, the screen disconnects or becomes hidden, or the screen enters WALL or Tracking. Press LISTEN again to resume.</li>
+    <li>For tracking, install EOC APRS in Setup. Select a team, enter its exact callsign with SSID (for example N0CALL-7) and press Link. Use Tracks to toggle recorded trails. RF and IS identify the latest APRS position source. The age is measured from station time. A fix older than 15 minutes is marked stale. A newer voice placement takes precedence. Unlink returns the team to manual placement.</li>
+    <li>Store the GrayWolf login in APRS Setup and check the Messages channel in GrayWolf. Press APRS TX on a linked team, check its destination and enter up to 67 printable ASCII characters or choose a quick text. Press SEND APRS and confirm within four seconds. Only an approved device can send. GrayWolf handles retries. Keep private information out of all messages.</li>
+    <li>Keep GrayWolf tactical labels distinct from linked team callsigns. Avoid changing labels during a send. GrayWolf checks the destination again when it processes the request.</li>
+    <li>APRS RX shows direct replies received during the link. Only Acknowledged confirms receipt. For an unconfirmed submission, check GrayWolf and contact the team by voice before considering another send. Choose LAN to post locally.</li>
+    <li>In the log, choose Watch for a report needing attention. ACK removes the item from every screen's queue and records the acknowledgment. Check the journal before acting on a request.</li>
+    <li>EXPORT saves the current incident as JSON. Starting a new incident takes two presses and keeps older entries in the station database. Only the active incident appears on screen.</li>
+  </ol>
+  <h2 id="trouble"><span class="n">3</span>If something goes wrong</h2>
+  <p>When the live feed is disconnected, use REFRESH to read the journal from the station. If another screen made a change, check the latest entry before submitting again. An unconfirmed save may already have arrived. The channel list reports service state only.</p>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

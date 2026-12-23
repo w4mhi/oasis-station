@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIOSK · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>KIOSK</h1>
+  <p class="lede">The station at a glance on its own small touch screen: a board of cards, and a tap opens one of them in full.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>The kiosk is for a screen fixed to the station, 800 × 480 or larger, with nobody sitting at it. It shows the time,
+    the GPS, the network, the computer's health and what every radio service hears, without a keyboard or a mouse. A tap
+    on a card opens it over the right of the board, large enough to read and work with a finger: the stations heard,
+    the passes, the mail, the weather alerts, the receiver.</p>
+  <p>The kiosk takes the place of the <a href="/static/handbook/dashboard.html">dashboard</a> on that screen: install
+    one or the other in <a href="/static/handbook/setup.html">SETUP</a>. Chromium starts full screen with the desktop.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-board">
+    <div class="frame">
+      <img src="img/kiosk-board.jpg" alt="The kiosk's board: TIME and GPS, NETWORK, CPU and SYSTEM HEALTH on the left; APRS, MONITOR, ADS-B, SATELLITES, WEATHER, WINLINK and DATA" data-taken="2.319.2" data-screen="plugins/kiosk/web">
+      <a class="mk" data-n="1" href="#b1" style="left:14.6%;top:2.5%">1</a>
+      <a class="mk" data-n="2" href="#b2" style="left:96%;top:2.5%">2</a>
+      <a class="mk" data-n="19" href="#b19" style="left:84.5%;top:2.5%">19</a>
+      <a class="mk" data-n="3" href="#b3" style="left:9.8%;top:8.8%">3</a>
+      <a class="mk" data-n="4" href="#b4" style="left:9.8%;top:38.7%">4</a>
+      <a class="mk" data-n="5" href="#b5" style="left:12.7%;top:55.7%">5</a>
+      <a class="mk" data-n="6" href="#b6" style="left:9.6%;top:71.5%">6</a>
+      <a class="mk" data-n="7" href="#b7" style="left:18.1%;top:86.8%">7</a>
+      <a class="mk" data-n="8" href="#b8" style="left:34.7%;top:9.2%">8</a>
+      <a class="mk" data-n="9" href="#b9" style="left:62.5%;top:9.2%">9</a>
+      <a class="mk" data-n="10" href="#b10" style="left:85%;top:13.5%">10</a>
+      <a class="mk" data-n="11" href="#b11" style="left:52.7%;top:25%">11</a>
+      <a class="mk" data-n="12" href="#b12" style="left:70.3%;top:33.2%">12</a>
+      <a class="mk" data-n="13" href="#b13" style="left:87.9%;top:45.3%">13</a>
+      <a class="mk" data-n="14" href="#b14" style="left:35.6%;top:56%">14</a>
+      <a class="mk" data-n="15" href="#b15" style="left:64.9%;top:56%">15</a>
+      <a class="mk" data-n="16" href="#b16" style="left:86.9%;top:55.7%">16</a>
+      <a class="mk" data-n="17" href="#b17" style="left:86.9%;top:71.3%">17</a>
+      <a class="mk" data-n="18" href="#b18" style="left:83.8%;top:87%">18</a>
+    </div>
+    <figcaption>The board at 1024 × 600. <a href="img/kiosk-board.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-board">
+    <li data-n="1" id="b1"><span class="num">1</span><span><b class="ui" data-key="kiosk.name">OASIS</b> and the station's version.</span></li>
+    <li data-n="2" id="b2"><span class="num">2</span><span><b class="ui ok" data-key="kiosk.live">LIVE</b> while the screen hears the station; <b class="ui down" data-key="kiosk.offlink">OFF LINK</b> when it does not. After an upgrade it reads <b class="ui info" data-key="version.new">NEW VERSION</b>: tap it to load the new one. The small speaker before it says whether this screen speaks.</span></li>
+    <li data-n="3" id="b3"><span class="num">3</span><span><b class="ui" data-key="kiosk.time.title">TIME</b>: UTC at the top right, the station's own time large, each with its date. The seconds moving say the screen is alive. Tap a clock to change its colour. The square in its bottom-right corner opens the controls (green; amber while open): <b class="ui" data-key="kiosk.layout.open">LAYOUT</b> and <b class="ui" data-key="kiosk.control.screen">SCREEN</b> take GPS's card, <b class="ui" data-key="kiosk.control.sound">SOUND</b> the three under NETWORK, until you tap it again or leave it 15 seconds. While the station speaks, Jenny covers this card, her words along its foot.</span></li>
+    <li data-n="4" id="b4"><span class="num">4</span><span>GPS: the fix, the satellites used and seen, the receiver, what sets the clock, and the station's grid square.</span></li>
+    <li data-n="5" id="b5"><span class="num">5</span><span>NETWORK: the Wi-Fi network and its signal, the station's address and name. Tap it to choose a Wi-Fi network.</span></li>
+    <li data-n="6" id="b6"><span class="num">6</span><span>CPU: load, temperature and memory, as the dashboard's tile.</span></li>
+    <li data-n="7" id="b7"><span class="num">7</span><span>SYSTEM HEALTH: the station's word on itself, and the battery when one is watched.</span></li>
+    <li data-n="8" id="b8"><span class="num">8</span><span><b class="ui" data-key="kiosk.aprs.title">APRS</b>: what the station hears on the air (with no RTL-SDR, the internet's: <a href="#see-is">APRS with no radio of its own</a>): the last one, how far and its comment, then the ones before it, each once, and the packets per minute. Tap it for the TRAFFIC list.</span></li>
+    <li data-n="9" id="b9"><span class="num">9</span><span>MONITOR: the frequency the receiver is on, its mode and the station's RDS (a broadcast station's programme and text). Tap the card for MONITOR in full.</span></li>
+    <li data-n="10" id="b10"><span class="num">10</span><span><b class="ui ok" data-key="kiosk.mon.listen">LISTEN</b>: hear the receiver on this screen; filled green while you listen. Tap again to stop.</span></li>
+    <li data-n="11" id="b11"><span class="num">11</span><span>Activity: the last two minutes, a column a second, newest at the right. A gap is a pause between overs.</span></li>
+    <li data-n="12" id="b12"><span class="num">12</span><span><b class="ui" data-key="kiosk.mon.sig_sql">SIGNAL · SQUELCH</b>: the signal over the noise as lamps, the squelch the blue line. Tap a lamp to set the squelch there.</span></li>
+    <li data-n="13" id="b13"><span class="num">13</span><span><b class="ui" data-key="kiosk.mon.volume">VOL</b>: tap a lamp to set this screen's volume there.</span></li>
+    <li data-n="14" id="b14"><span class="num">14</span><span><b class="ui" data-key="kiosk.adsb.title">ADS-B</b>: the aircraft heard now, the newest with its height and speed, the farthest, the messages per minute. Tap it for the TRAFFIC map.</span></li>
+    <li data-n="15" id="b15"><span class="num">15</span><span><b class="ui" data-key="kiosk.sat.title">SATELLITES</b>: the next pass of a satellite you monitor and the ones after it. Tap it for the passes in full.</span></li>
+    <li data-n="16" id="b16"><span class="num">16</span><span>WEATHER: the channel the watch follows and whether an alert is in force. Tap it for the channels and the alerts.</span></li>
+    <li data-n="17" id="b17"><span class="num">17</span><span>WINLINK: how the station reaches Winlink and its last session. Tap it to read the mail.</span></li>
+    <li data-n="18" id="b18"><span class="num">18</span><span>DATA: whether the station's downloaded data is up to date, the oldest named with its age.</span></li>
+    <li data-n="19" id="b19"><span class="num">19</span><span><b class="ui" data-key="kiosk.layout.open">LAYOUT</b>, in the controls: which windows the board shows (<a href="#howto-layout">Choose what the kiosk shows</a>).</span></li>
+  </ol>
+
+  <h3 id="see-area">A card in full</h3>
+  <p>A tap on APRS, MONITOR, ADS-B, SATELLITES, WEATHER or WINLINK opens it over the right of the board; TIME and
+    NETWORK stay. Its bar names it, and <b class="ui info" data-key="layout.panel.close">CLOSE</b> gives the cards back.
+    Each one opens fresh, as described below.</p>
+
+  <h3 id="see-traffic">TRAFFIC</h3>
+  <figure class="shot" data-legend="legend-traffic">
+    <div class="frame">
+      <img src="img/kiosk-traffic.jpg" alt="TRAFFIC's list on the kiosk: the filters, then a row per station or aircraft" data-taken="2.319.2" data-screen="plugins/kiosk/web/views/traffic">
+      <a class="mk" data-n="1" href="#t1" style="left:52.2%;top:9.5%">1</a>
+      <a class="mk" data-n="2" href="#t2" style="left:31.4%;top:14.3%">2</a>
+      <a class="mk" data-n="3" href="#t3" style="left:53.2%;top:14.3%">3</a>
+      <a class="mk" data-n="4" href="#t4" style="left:85.9%;top:14.3%">4</a>
+      <a class="mk" data-n="5" href="#t5" style="left:35.9%;top:20.3%">5</a>
+      <a class="mk" data-n="6" href="#t6" style="left:35.2%;top:25%">6</a>
+    </div>
+    <figcaption>APRS tapped: the list. <a href="img/kiosk-traffic.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-traffic">
+    <li data-n="1" id="t1"><span class="num">1</span><span><b class="ui" data-key="kiosk.traffic.title">TRAFFIC</b>, its link, and how many stations the filters let through.</span></li>
+    <li data-n="2" id="t2"><span class="num">2</span><span>The time window: <b class="ui" data-key="kiosk.win.24h">≤24h</b>; each tap the next one (15, 30, 60 minutes, all).</span></li>
+    <li data-n="3" id="t3"><span class="num">3</span><span>The ways a station is heard: RF (on the air), IS (the APRS internet) and ADS-B, each with its count. Tap one to show it or hide it.</span></li>
+    <li data-n="4" id="t4"><span class="num">4</span><span>Emergencies and hazards heard. Tap one to list only those; tap again for all.</span></li>
+    <li data-n="5" id="t5"><span class="num">5</span><span>The columns, as TRAFFIC's: callsign, symbol, age, speed and course, altitude, distance and direction, grid, comment.</span></li>
+    <li data-n="6" id="t6"><span class="num">6</span><span>A station or an aircraft, the newest at the top. Aircraft in purple, the altitude coloured by height. The list scrolls.</span></li>
+  </ol>
+  <p>A tap on ADS-B opens the TRAFFIC map instead, under the same bar and filters, with no other controls. Both open
+    with RF and ADS-B shown, the internet's stations hidden, over the last 24 hours.</p>
+
+  <h3 id="see-satellites">SATELLITES</h3>
+  <figure class="shot" data-legend="legend-sats">
+    <div class="frame">
+      <img src="img/kiosk-satellites.jpg" alt="SATELLITES on the kiosk: the monitored passes on the left, the pass under way and its track on the sky on the right" data-taken="2.303.0" data-screen="plugins/kiosk/web/views/satellites">
+      <a class="mk" data-n="1" href="#s1" style="left:60.5%;top:9.5%">1</a>
+      <a class="mk" data-n="2" href="#s2" style="left:41%;top:14.3%">2</a>
+      <a class="mk" data-n="3" href="#s3" style="left:52.7%;top:22%">3</a>
+      <a class="mk" data-n="4" href="#s4" style="left:78.1%;top:22%">4</a>
+      <a class="mk" data-n="5" href="#s5" style="left:66.4%;top:45%">5</a>
+    </div>
+    <figcaption>A pass under way. <a href="img/kiosk-satellites.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-sats">
+    <li data-n="1" id="s1"><span class="num">1</span><span>How many satellites you monitor, and how many pass in the next hour.</span></li>
+    <li data-n="2" id="s2"><span class="num">2</span><span><b class="ui info" data-key="kiosk.sats.mon">MON</b>: the ones you monitor, in time order. <b class="ui info" data-key="kiosk.sats.all">ALL</b>: every satellite with a pass today, A to Z.</span></li>
+    <li data-n="3" id="s3"><span class="num">3</span><span>A pass: the name in its kind's colour, the time it rises or <b class="ui ok" data-key="kiosk.sats.now">NOW</b>, its modes, where it rises, how high and how long until.</span></li>
+    <li data-n="4" id="s4"><span class="num">4</span><span>The pass beside the list: its countdown, rise → highest → set, its height through the pass, downlink and length.</span></li>
+    <li data-n="5" id="s5"><span class="num">5</span><span>While it is up or due in 10 minutes, its track on the sky, north up, your horizon shaded: where to point. Otherwise <b class="ui" data-key="kiosk.sats.next6h">NEXT 6 H</b>, a line per satellite with its passes and how high each goes, the green line now.</span></li>
+  </ol>
+
+  <h3 id="see-winlink">WINLINK</h3>
+  <figure class="shot" data-legend="legend-wl">
+    <div class="frame">
+      <img src="img/kiosk-winlink.jpg" alt="WINLINK on the kiosk: every message on the left, the one chosen on the right, READ in the bar" data-taken="2.303.0" data-screen="plugins/kiosk/web/views/winlink">
+      <a class="mk" data-n="1" href="#w1" style="left:58.6%;top:9.5%">1</a>
+      <a class="mk" data-n="2" href="#w2" style="left:84.2%;top:9.5%">2</a>
+      <a class="mk" data-n="3" href="#w3" style="left:32.2%;top:14.2%">3</a>
+      <a class="mk" data-n="4" href="#w4" style="left:43.9%;top:18.7%">4</a>
+      <a class="mk" data-n="5" href="#w5" style="left:92.8%;top:15.5%">5</a>
+      <a class="mk" data-n="6" href="#w6" style="left:93.8%;top:40%">6</a>
+    </div>
+    <figcaption>One new message. <a href="img/kiosk-winlink.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-wl">
+    <li data-n="1" id="w1"><span class="num">1</span><span>How many messages, and how many unread.</span></li>
+    <li data-n="2" id="w2"><span class="num">2</span><span><b class="ui ok" data-key="kiosk.wl.read">READ</b>: marks the message open as read. Only while it is unread.</span></li>
+    <li data-n="3" id="w3"><span class="num">3</span><span><b class="ui warn" data-key="kiosk.wl.new_head">NEW</b>: the unread first, then the rest by day, newest first.</span></li>
+    <li data-n="4" id="w4"><span class="num">4</span><span>A message: its folder (<b class="ui" data-key="kiosk.wl.box.in">IN</b>, <b class="ui" data-key="kiosk.wl.box.sent">SENT</b>, <b class="ui" data-key="kiosk.wl.box.out">OUT</b>, <b class="ui" data-key="kiosk.wl.box.archive">ARCHIVE</b>), who, when, the subject. Unread: a dot, and bold. Tap one to open it.</span></li>
+    <li data-n="5" id="w5"><span class="num">5</span><span>The message open: subject, from → to, the date, its attachments by name.</span></li>
+    <li data-n="6" id="w6"><span class="num">6</span><span>Its text.</span></li>
+  </ol>
+  <p>The kiosk only reads: write, send and connect from WINLINK on the dashboard or a phone.</p>
+
+  <h3 id="see-weather">WEATHER</h3>
+  <figure class="shot" data-legend="legend-wx">
+    <div class="frame">
+      <img src="img/kiosk-weather.jpg" alt="WEATHER on the kiosk: the seven channels, the volume, one alert acknowledged" data-taken="2.303.0" data-screen="plugins/kiosk/web/views/weather">
+      <a class="mk" data-n="1" href="#x1" style="left:35.2%;top:13.3%">1</a>
+      <a class="mk" data-n="2" href="#x2" style="left:28.8%;top:27.2%">2</a>
+      <a class="mk" data-n="3" href="#x3" style="left:59.6%;top:35.5%">3</a>
+      <a class="mk" data-n="4" href="#x4" style="left:77.1%;top:35.5%">4</a>
+    </div>
+    <figcaption>A weekly test, over and acknowledged. <a href="img/kiosk-weather.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-wx">
+    <li data-n="1" id="x1"><span class="num">1</span><span>The seven channels, WX1 to WX7, each with its signal. Green: the one the watch follows. Tap one to listen, tap again to stop.</span></li>
+    <li data-n="2" id="x2"><span class="num">2</span><span>The volume of what you listen to, on this screen.</span></li>
+    <li data-n="3" id="x3"><span class="num">3</span><span>An alert: its name and code, in force or over, the counties, when it was issued, until when, who sent it. In force first.</span></li>
+    <li data-n="4" id="x4"><span class="num">4</span><span><b class="ui ok" data-key="nwr.ack">ACK</b> on a new alert; once pressed, when it was acknowledged.</span></li>
+  </ol>
+
+  <h3 id="see-monitor">MONITOR</h3>
+  <figure class="shot" data-legend="legend-mon">
+    <div class="frame">
+      <img src="img/kiosk-monitor.jpg" alt="MONITOR on the kiosk: the frequency, MEMORY and MODE, the scope, the signal lamps, the tuning keys, LISTEN and two sliders" data-taken="2.319.2" data-screen="plugins/kiosk/web/views/monitor">
+      <a class="mk" data-n="1" href="#m1" style="left:50.8%;top:15.7%">1</a>
+      <a class="mk" data-n="2" href="#m2" style="left:60%;top:15.7%">2</a>
+      <a class="mk" data-n="3" href="#m3" style="left:80.8%;top:11%">3</a>
+      <a class="mk" data-n="4" href="#m4" style="left:83%;top:22%">4</a>
+      <a class="mk" data-n="5" href="#m5" style="left:54.7%;top:33.3%">5</a>
+      <a class="mk" data-n="6" href="#m6" style="left:60.5%;top:88.2%">6</a>
+      <a class="mk" data-n="7" href="#m7" style="left:29.6%;top:90.8%">7</a>
+      <a class="mk" data-n="8" href="#m8" style="left:85.9%;top:18.3%">8</a>
+      <a class="mk" data-n="9" href="#m9" style="left:89.6%;top:50%">9</a>
+      <a class="mk" data-n="10" href="#m10" style="left:94.9%;top:30%">10</a>
+    </div>
+    <figcaption>A broadcast station, 100 kHz steps. <a href="img/kiosk-monitor.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-mon">
+    <li data-n="1" id="m1"><span class="num">1</span><span>The frequency the receiver is on, and its mode.</span></li>
+    <li data-n="2" id="m2"><span class="num">2</span><span><b class="ui info" data-key="kiosk.mon.memory">MEMORY</b>: the memories stored in MONITOR, and its presets. Tap one to tune there.</span></li>
+    <li data-n="3" id="m3"><span class="num">3</span><span><b class="ui info" data-key="kiosk.mon.mode">MODE</b>: WFM, NFM, AM, USB, LSB or CW, as large keys.</span></li>
+    <li data-n="4" id="m4"><span class="num">4</span><span>RDS: a broadcast station's programme type and its text.</span></li>
+    <li data-n="5" id="m5"><span class="num">5</span><span>The scope: the band around the frequency, in dB over the noise, the squelch dashed. <b class="ui" data-key="kiosk.mon.tap_tune">TAP TO TUNE</b>: a tap tunes there, to the step chosen.</span></li>
+    <li data-n="6" id="m6"><span class="num">6</span><span><b class="ui" data-key="kiosk.mon.sig_sql">SIGNAL · SQUELCH</b>, as on the card: tap a lamp to set the squelch.</span></li>
+    <li data-n="7" id="m7"><span class="num">7</span><span>TUNE: − and + move by the step lit beside them (1M to 1k); tap a step to choose it.</span></li>
+    <li data-n="8" id="m8"><span class="num">8</span><span><b class="ui ok" data-key="kiosk.mon.listen">LISTEN</b>, as on the card.</span></li>
+    <li data-n="9" id="m9"><span class="num">9</span><span><b class="ui" data-key="kiosk.mon.sql">SQL</b>: drag for the squelch, in dB over the noise.</span></li>
+    <li data-n="10" id="m10"><span class="num">10</span><span><b class="ui" data-key="kiosk.mon.volume">VOL</b>: drag for this screen's volume.</span></li>
+  </ol>
+
+  <h3 id="see-install">A feature not installed</h3>
+  <p>A window whose feature is not installed normally leaves the board (<a href="#see-layout">The board follows the
+    station</a>). The face below shows where a window stays all the same: MONITOR and WINLINK, which are always there,
+    or a window ticked in LAYOUT for a feature this station does not have.</p>
+  <figure class="shot" data-legend="legend-install">
+    <div class="frame">
+      <img src="img/kiosk-install.jpg" alt="A board where MONITOR and WEATHER are not installed, with every window ticked in LAYOUT" data-taken="2.319.4" data-screen="plugins/kiosk/web">
+      <a class="mk" data-n="1" href="#i1" style="left:84%;top:28%">1</a>
+      <a class="mk" data-n="2" href="#i2" style="left:79%;top:61%">2</a>
+    </div>
+    <figcaption>Another station, without MONITOR and WEATHER, with every window ticked in LAYOUT. <a href="img/kiosk-install.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-install">
+    <li data-n="1" id="i1"><span class="num">1</span><span><b class="ui" data-key="kiosk.name">OASIS</b> in a dim blue and <b class="ui" data-key="kiosk.install.monitor">Install MONITOR</b>: the feature is not on this station. SETUP installs it.</span></li>
+    <li data-n="2" id="i2"><span class="num">2</span><span>The same on a small card: <b class="ui" data-key="kiosk.install.weather">Install WEATHER</b>, shown because WEATHER is ticked in LAYOUT.</span></li>
+  </ol>
+  <p>A card dashed and empty is installed, but without its device, or its service does not answer. Just after the
+    screen starts, a card waits for its first answer without a colour.</p>
+
+  <h3 id="see-layout">The board follows the station</h3>
+  <p>The board is drawn from what the station has. A window whose feature is not shown gives its place to its
+    neighbour:</p>
+  <ul>
+    <li>No ADS-B: APRS takes the whole column, and shows more (below).</li>
+    <li>No APRS: the board has three columns and everything else is wider. ADS-B then is not on the kiosk either.</li>
+    <li>No SATELLITES: WEATHER, WINLINK and DATA spread over its place, two columns wide.</li>
+    <li>No WEATHER, or DATA left out: WINLINK takes their thirds.</li>
+  </ul>
+  <p>TIME, NETWORK, MONITOR and WINLINK are always there. Which windows are shown is a station setting
+    (<a href="#howto-layout">Choose what the kiosk shows</a>).</p>
+  <div class="shot-pair">
+    <figure class="shot" data-legend="legend-l1">
+      <div class="frame">
+        <img src="img/kiosk-layout-10111.jpg" alt="A board without ADS-B: APRS takes the whole column, with the way the last station came, the last weather station and the digipeaters" data-taken="2.319.2" data-screen="plugins/kiosk/web">
+        <a class="mk" data-n="1" href="#l1" style="left:46%;top:27%">1</a>
+        <a class="mk" data-n="2" href="#l2" style="left:42%;top:77%">2</a>
+      </div>
+      <figcaption>No ADS-B. <a href="img/kiosk-layout-10111.jpg">Full size</a></figcaption>
+    </figure>
+    <figure class="shot" data-legend="legend-l2">
+      <div class="frame">
+        <img src="img/kiosk-layout-10000.jpg" alt="A board without ADS-B, WEATHER, SATELLITES and DATA: WINLINK takes the whole stack, its outbox beside its inbox" data-taken="2.319.2" data-screen="plugins/kiosk/web">
+        <a class="mk" data-n="3" href="#l3" style="left:61%;top:69%">3</a>
+        <a class="mk" data-n="4" href="#l4" style="left:80%;top:60%">4</a>
+      </div>
+      <figcaption>No ADS-B, WEATHER, SATELLITES or DATA. <a href="img/kiosk-layout-10000.jpg">Full size</a></figcaption>
+    </figure>
+  </div>
+  <ol class="legend" id="legend-l1">
+    <li data-n="1" id="l1"><span class="num">1</span><span>How the last station came (direct, or through which digipeaters), then the last weather station heard and its values.</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span><b class="ui" data-key="kiosk.aprs.digis">DIGIPEATERS · 1 H</b>: who carried the last hour's stations.</span></li>
+  </ol>
+  <ol class="legend" id="legend-l2">
+    <li data-n="3" id="l3"><span class="num">3</span><span><b class="ui" data-key="kiosk.wl.outbox">OUTBOX</b>: what leaves at the next session.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span><b class="ui" data-key="kiosk.wl.inbox">INBOX</b>: the newest first, the sender over the subject.</span></li>
+  </ol>
+  <h3 id="see-grown">A card with more room</h3>
+  <ul>
+    <li><b>APRS, full height:</b> under the last station, the way it came (direct, or the digipeaters that relayed it),
+      its speed and height while it moves, and the last weather station heard; under the list,
+      <b class="ui" data-key="kiosk.aprs.digis">DIGIPEATERS · 1 H</b>, the digipeaters that carried the last hour's
+      stations.</li>
+    <li><b>WINLINK, taller or wider:</b> the inbox, each message on two lines: the sender in white (amber while unread),
+      then the subject; what waits in the outbox; on the whole stack, the outbox beside the inbox.</li>
+    <li><b>WEATHER, wide:</b> the alert to look at, how long it lasts and how many counties it names.</li>
+    <li><b>DATA, wide:</b> the next oldest datasets.</li>
+  </ul>
+  <h3 id="see-is">APRS with no radio of its own</h3>
+  <p>APRS shows what the station's own antenna hears. When the APRS feed has no RTL-SDR (none plugged in, or none
+    installed), the card shows the stations that came over the internet instead (APRS-IS): its badge says IS instead of
+    RF and its foot <b class="ui" data-key="kiosk.aprs.is_source">APRS-IS · no RF device</b>. Plug the RTL-SDR back in and it
+    shows RF again, by itself.</p>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw g"></span>Green</td><td>Running and well; on GPS a fix.</td></tr>
+    <tr><td><span class="sw b"></span>Blue</td><td>A service with a screen of its own, running (APRS, MONITOR, ADS-B, WEATHER, WINLINK).</td></tr>
+    <tr><td><span class="sw a"></span>Amber</td><td>Needs a look: a weather alert or new mail (<b class="ui warn" data-key="kiosk.wl.new.other">NEW</b> in the badge), a satellite due in 10 minutes, a warning.</td></tr>
+    <tr><td><span class="sw r"></span>Red</td><td>Wrong: stopped by a fault, a value out of bounds.</td></tr>
+    <tr><td>Dashed</td><td>Not installed, or installed without its device.</td></tr>
+    <tr><td>Grey</td><td>Stopped by the operator; or, over a whole card, a value older than it should be.</td></tr>
+    <tr><td><b class="ui down" data-key="kiosk.nolink">NO LINK</b></td><td>The screen lost the station: every value is old, the banner says for how long.</td></tr>
+    <tr><td><b class="ui" data-key="kiosk.sats.ready">get ready</b>, <b class="ui ok" data-key="kiosk.sat.overhead">overhead</b></td><td>A pass within 10 minutes (amber), a pass under way (green).</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-monitor">Monitor a satellite</h3>
+  <ol class="steps">
+    <li>Tap SATELLITES, then <b class="ui info" data-key="kiosk.sats.all">ALL</b>.</li>
+    <li>Tap the satellite. <span class="see">it lights up: monitored, on every screen of the station.</span></li>
+    <li>Tap it again to stop monitoring it. If the station has a PIN, a keypad asks for it first.</li>
+  </ol>
+  <h3 id="howto-read">Read new mail</h3>
+  <ol class="steps">
+    <li>Tap WINLINK. <span class="see">the newest unread message open, under NEW.</span></li>
+    <li>Read it, then tap <b class="ui ok" data-key="kiosk.wl.read">READ</b>. <span class="see">it leaves NEW; the WINLINK card counts one fewer.</span></li>
+  </ol>
+  <h3 id="howto-ack">Acknowledge a weather alert</h3>
+  <ol class="steps">
+    <li>Tap WEATHER. <span class="see">the alert at the top, with ACK.</span></li>
+    <li>Tap <b class="ui ok" data-key="nwr.ack">ACK</b>. <span class="see">"acknowledged" and the time; on every screen, the card no longer counts it.</span></li>
+  </ol>
+  <h3 id="howto-listen">Listen to the receiver</h3>
+  <ol class="steps">
+    <li>Tap <b class="ui ok" data-key="kiosk.mon.listen">LISTEN</b> on MONITOR. <span class="see">the receiver on this screen's speaker.</span></li>
+    <li>Tap a VOL lamp for the volume, a SIGNAL lamp to close the squelch over the noise.</li>
+    <li>To tune, tap the card: tap the scope where a signal stands, or use − and + by the step you choose.</li>
+  </ol>
+  <h3 id="howto-speak">Let the kiosk speak</h3>
+  <ol class="steps">
+    <li>Tap the controls, the square in TIME's corner. <span class="see"><b class="ui" data-key="kiosk.control.sound">SOUND</b> over NETWORK, CPU and HEALTH: on or off, the hour bell, what it says, Jenny.</span></li>
+    <li>Tap <b class="ui ok" data-key="speech.drawer.turn_on">TURN ON</b>. <span class="see">the speaker green: the monitored satellites' passes, weather alerts and tracked stations are said here, outside the quiet hours.</span></li>
+    <li>Tap <b class="ui ok" data-key="speech.setup.test">TEST</b> beside it. <span class="see">Jenny over TIME, saying her greeting: the speaker works.</span></li>
+  </ol>
+  <h3 id="howto-layout">Choose what the kiosk shows</h3>
+  <ol>
+    <li>Tap the controls, the square in TIME's corner, then <b class="ui" data-key="kiosk.layout.open">LAYOUT</b>; or open SETUP › KIOSK on any other screen.</li>
+    <li>Under <b class="ui" data-key="kiosk.layout.title">SHOW ON THE KIOSK</b>, tick the windows you want: APRS, ADS-B,
+      WEATHER, SATELLITES, DATA. The board beside the boxes shows how it will look.</li>
+    <li>The kiosk changes at once. If the station has a PIN, the keypad asks for it first.</li>
+  </ol>
+  <p>The boxes start as <b class="ui" data-key="kiosk.layout.recommended">RECOMMENDED</b>: what is installed. After a
+    change, a feature installed later shows only once you tick it; <b class="ui" data-key="kiosk.layout.reset">RESET TO AUTO</b>
+    goes back to what is installed.</p>
+  <h3 id="howto-screen">Show the dashboard on a second monitor</h3>
+  <ol class="steps">
+    <li>Plug a monitor into the station's other HDMI port.</li>
+    <li>Tap the controls, the square in TIME's corner. <span class="see"><b class="ui" data-key="kiosk.control.screen">SCREEN</b> lit; dimmed, the station sees no second monitor.</span></li>
+    <li>Tap <b class="ui" data-key="kiosk.control.screen">SCREEN</b>. <span class="see">the dashboard full screen on the monitor within a few seconds; it never speaks, the kiosk keeps the voice.</span></li>
+    <li>Tap <b class="ui" data-key="kiosk.control.close">CLOSE</b>, or unplug the monitor, to take it away.</li>
+  </ol>
+  <p>The dashboard there costs about a core and a half at 1920 × 1080 (measured on a Pi 4 and a Pi 5): on a
+    small board, watch System Health.</p>
+  <h3 id="howto-countdown">Stop a safety countdown</h3>
+  <ol class="steps">
+    <li>When the station is too hot, overloaded or its disk full, a red card covers the board with a countdown: at 0 the
+      services stop.</li>
+    <li>Tap <b class="ui cancel" data-key="kiosk.cancel">CANCEL</b> to keep them running, then deal with the cause (see
+      <a href="/static/handbook/diag.html">DIAG</a>). A countdown that cannot be cancelled says so.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">OFF LINK in the bar, NO LINK across the board</div>
+    <p>The screen cannot reach the station's services. It comes back by itself when they answer; if it stays, look at
+      the station from another screen, or in <a href="/static/handbook/diag.html">DIAG</a>.</p></div>
+  <div class="trouble"><div class="sym">One card grey, the rest fine</div>
+    <p>Its value stopped coming: the service behind it is stopped or stuck. Look at it in
+      <a href="/static/handbook/station.html">STATION</a>.</p></div>
+  <div class="trouble"><div class="sym">"Install …" on a card</div>
+    <p>That feature is not on this station. Install it in <a href="/static/handbook/setup.html">SETUP</a>, from a phone or
+      a computer.</p></div>
+  <div class="trouble"><div class="sym">A satellite will not change, or "Not saved: the station refused it."</div>
+    <p>The station has a PIN: type it on the keypad that opens. Without it, nothing is changed.</p></div>
+  <div class="trouble"><div class="sym">LISTEN shows filled, but nothing is heard</div>
+    <p>The squelch is shut over a quiet frequency, or the volume is low. Tap a lower SIGNAL lamp, and a VOL lamp further
+      right.</p></div>
+  <div class="trouble"><div class="sym">The screen started again by itself</div>
+    <p>A window was taken off the board (a feature removed, or unticked in LAYOUT): the kiosk loads again to drop it.
+      Adding one needs no reload.</p></div>
+  <div class="trouble"><div class="sym">NEW VERSION in the bar</div>
+    <p>The station was upgraded. Tap it: the screen loads the new version once the station answers.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p><b class="ui" data-key="kiosk.layout.title">SHOW ON THE KIOSK</b> (LAYOUT, or SETUP › KIOSK): which windows the board
+    shows, for the whole station. Everything else follows the station (features, monitored satellites, the language).
+    The volume, the clocks' colours, MONITOR's step and the speaker's choices are kept on this screen.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>On an 800 × 480 screen TRAFFIC's list leaves out COMMENT, so the other columns stay readable.</li>
+    <li>Everything the kiosk changes (a satellite monitored, an alert acknowledged, mail read, MONITOR tuned) is the
+      station's: every other screen shows it at once.</li>
+    <li>MONITOR's spectrum and the TRAFFIC map stream only while open: close them when you are done, to spare the
+      station.</li>
+    <li>Where a word must be typed (a PIN, a Wi-Fi password), the kiosk's own keyboard opens on the screen.</li>
+    <li>A window not shown costs the station nothing: its card is not started.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

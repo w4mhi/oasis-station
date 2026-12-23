@@ -1,0 +1,57 @@
+<div class="panel-hdr" data-settings="aprs speech:traffic">
+  <span class="panel-title" data-text="layout.panel.traffic"></span>
+  <!-- The list's bar goes after the title (../list/list.js): what it holds and its filters. -->
+</div>
+<!-- What is heard on the air, newest first: every source in one list, under
+     time sections, the same list as the map's drawer. -->
+<div class="tr-field" id="tr-field"></div>
+<div id="tr-map" hidden></div>
+<div class="panel-table" id="tr-list"></div>
+<!-- One station's records, detection to last contact (the recorder's), over
+     the list. An aircraft's track is drawn beside them (track.js): the scope,
+     the readout and the vertical profile. Anything else is the table alone. -->
+<div class="tr-overlay" id="tr-overlay" hidden>
+  <div class="tr-ov-head">
+    <span class="tr-ov-title" id="tr-ov-title"></span>
+    <span class="tr-ov-meta" id="tr-ov-meta"></span>
+    <!-- An aircraft heard on several flights (the same airframe across days): one at a time. -->
+    <select class="tr-ov-flight" id="tr-ov-flight" data-aria-label="traffic.flight.pick" hidden></select>
+    <span class="tk-ctl">
+      <button type="button" class="sbtn nav" id="tr-tk-labels" aria-pressed="true" data-text="traffic.scope.labels"></button>
+      <button type="button" class="sbtn nav" id="tr-tk-vector" aria-pressed="true" data-text="traffic.scope.vector"></button>
+      <button type="button" class="sbtn ok" id="tr-tk-replay" data-text="traffic.scope.replay"></button>
+    </span>
+    <button type="button" class="sbtn nav" id="tr-ov-map" data-text="traffic.field.map"></button>
+    <button type="button" class="sbtn close" id="tr-ov-close" data-text="traffic.close"></button>
+  </div>
+  <!-- Who the callsign is (who.js), by the station's callsign lookup; never for an aircraft. -->
+  <div class="tr-ov-who" id="tr-ov-who" hidden></div>
+  <div class="tk-body tk-none" id="tr-tk-body">
+    <div class="tk-scope-col">
+      <div class="tk-scope"><canvas id="tr-scope"></canvas></div>
+      <div class="tk-legend" id="tr-tk-legend">
+        <span data-text="traffic.scope.alt"></span>
+        <div class="tk-ramp-wrap">
+          <div class="tk-ramp" id="tr-tk-ramp"></div>
+          <div class="tk-ramp-ticks"><span data-text="traffic.scope.ground"></span><span>030</span><span>100</span>
+            <span>180</span><span>280</span><span>380</span><span>430+</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tk-side">
+      <dl class="tk-read" id="tr-tk-read"></dl>
+      <div class="tk-prof"><canvas id="tr-prof"></canvas></div>
+      <div class="tr-ov-body">
+        <table class="tr-table">
+          <thead><tr><th data-text="traffic.rec.time"></th><th data-text="traffic.col.via"></th><th class="tr-num" data-text="traffic.col.alt"></th>
+            <th class="tr-num tr-vs" data-text="traffic.rec.vrate"></th>
+            <th class="tr-num" data-text="traffic.col.speed"></th><th class="tr-num" data-text="traffic.rec.course"></th>
+            <th data-text="traffic.col.grid"></th><th class="tr-num" data-text="traffic.col.dist"></th>
+            <th class="tr-num" data-text="traffic.rec.lat"></th><th class="tr-num" data-text="traffic.rec.lon"></th>
+            <th data-text="traffic.col.comment"></th></tr></thead>
+          <tbody id="tr-ov-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

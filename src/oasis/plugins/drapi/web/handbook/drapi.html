@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRA-Pi HAT · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>DRA-Pi HAT</h1>
+  <p class="lede">MastersComm's DRA-Pi on the Pi's header: a sound card and a PTT line, so one radio can carry APRS or Winlink packet.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>The DRA-Pi (DRA-Pi-Zero) wires one radio to the Pi: the radio's audio in, audio out to its microphone, and a line
+    that keys it. This feature brings the board up as a sound card. Then, in STATION, you connect its one port to the
+    service that should use the radio: APRS, Winlink, or the RMS gateway. The station runs a 1200-baud packet modem
+    (Direwolf) on it for that service.</p>
+  <p>It uses GPIO 12 (PTT), 16 (the green carrier LED), 5 (the blue LED), 18 to 21 (the audio) and 2 and 3 (I²C, the
+    codec's controls).</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <p>In <a href="/static/handbook/setup.html">SETUP</a>, under <b class="ui" data-key="setup.group.boards">Boards and radios</b>:
+    it has no settings (<b class="ui" data-key="setup.feature.nothing_to_set">Nothing to set: it works as installed.</b>).
+    It shows in STATION once the board is up after the reboot.</p>
+  <figure class="shot" data-legend="legend-station">
+    <div class="frame">
+      <img src="img/drapi-station.jpg" alt="STATION with the DRA-Pi's port chosen: dotted wires to APRS, Winlink and the RMS gateway" data-taken="2.303.4" data-screen="web/panels/station">
+      <a class="mk" data-n="1" href="#t1" style="left:11%;top:26.3%">1</a>
+      <a class="mk" data-n="2" href="#t2" style="left:30.5%;top:26.3%">2</a>
+      <a class="mk" data-n="3" href="#t3" style="left:48%;top:3%">3</a>
+      <a class="mk" data-n="4" href="#t4" style="left:67.3%;top:58%">4</a>
+      <a class="mk" data-n="5" href="#t5" style="left:67.3%;top:65.6%">5</a>
+      <a class="mk" data-n="6" href="#t6" style="left:67.3%;top:73.4%">6</a>
+      <a class="mk" data-n="7" href="#t7" style="left:13.3%;top:6.8%">7</a>
+    </div>
+    <figcaption>STATION, the DRA-Pi clicked while it feeds nothing. <a href="img/drapi-station.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-station">
+    <li data-n="1" id="t1"><span class="num">1</span><span><b class="ui" data-key="hardware.dra-pi">DRA-Pi</b> in <b class="ui" data-key="station.view.lane.tnc">RADIO INTERFACES</b>, green dot: the sound card is there.</span></li>
+    <li data-n="2" id="t2"><span class="num">2</span><span>Its one port: <b class="ui" data-key="station.view.port.free">free</b>, or the service it feeds.</span></li>
+    <li data-n="3" id="t3"><span class="num">3</span><span>The strip, once the port is clicked: DRA-Pi <b class="ui" data-key="station.view.port.free_hint">is free. Click a service at the end of a dotted wire.</b></span></li>
+    <li data-n="4" id="t4"><span class="num">4</span><span><b class="ui" data-key="hardware.service.aprs">APRS</b>: the radio as the APRS station's own RF port.</span></li>
+    <li data-n="5" id="t5"><span class="num">5</span><span><b class="ui" data-key="hardware.service.winlink">Winlink</b>: mail over the radio, packet at 1200 baud.</span></li>
+    <li data-n="6" id="t6"><span class="num">6</span><span><b class="ui" data-key="hardware.service.winlink-gw">RMS gateway</b>, dotted and dim: its feature is not installed here. Winlink and the RMS gateway can also share the port.</span></li>
+    <li data-n="7" id="t7"><span class="num">7</span><span><b class="ui info" data-key="station.view.btn.close">CLOSE</b> leaves the port without a change.</span></li>
+  </ol>
+  <p>On the board itself, the green LED lights while the modem hears a carrier. OASIS does not drive the blue LED.</p>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><b class="ui" data-key="station.view.port.free">free</b></td><td>The port feeds no service: the radio is idle.</td></tr>
+    <tr><td><b class="ui warn" data-key="station.view.tx">TX</b> on a wire</td><td>That route keys the radio.</td></tr>
+    <tr><td><b class="ui warn" data-key="station.view.state.paused">PAUSED</b></td><td>A service that transmits, after a reboot: it waits for an operator to start it.</td></tr>
+    <tr><td><b class="ui warn" data-key="setup.row.reboot">NEEDS REBOOT</b></td><td>The sound card only appears at boot.</td></tr>
+  </table>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-install">Install it</h3>
+  <ol class="steps">
+    <li>Fit the board with the Pi off and cable the radio.</li>
+    <li>In <a href="/static/handbook/setup.html#howto-install">SETUP</a>, tick DRA-Pi HAT (MastersComm) and press
+      <b class="ui ok" data-key="setup.queue.run">INSTALL</b>.
+      <span class="see">the log adds the board's lines to the boot configuration and asks for a reboot.</span></li>
+    <li>Press <b class="ui bad" data-key="setup.reboot">REBOOT</b>, then <b class="ui" data-key="setup.reboot.confirm">CONFIRM</b>.
+      <span class="see">after the reboot, the DRA-Pi in STATION's <b class="ui" data-key="station.view.lane.tnc">RADIO INTERFACES</b>.</span></li>
+  </ol>
+  <h3 id="howto-connect">Give the radio to a service</h3>
+  <ol class="steps">
+    <li>Install the service's feature first (APRS, Winlink, the RMS gateway).</li>
+    <li>In <a href="/static/handbook/station.html#howto-connect">STATION</a>, click the DRA-Pi.
+      <span class="see">amber dotted wires to the services it can feed.</span></li>
+    <li>Click the service, then <b class="ui ok" data-key="station.view.btn.connect">CONNECT</b>.
+      <span class="see">the wire solid; the modem starts on the board.</span></li>
+  </ol>
+  <h3 id="howto-level">Set the receive level</h3>
+  <ol class="steps">
+    <li>Set the radio's own volume to a middle position and leave it there.</li>
+    <li>With the port on Winlink, WINLINK's audio card shows the modem's level and trims the board's capture level.
+      The modem's aim is about 50.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">Installed and rebooted, no DRA-Pi in STATION</div>
+    <p>The sound card did not come up: seat the board again with the Pi off. DIAG's
+      <a href="/static/handbook/diag.html#host">HOST</a> view lists the sound cards the system has.</p></div>
+  <div class="trouble"><div class="sym">The install stops at "DRAWS", "EP-0152" or "overlay"</div>
+    <p>The DRAWS board is set up on this card (one HAT at a time), or a fan runs on GPIO 14 (the 52Pi EP-0152, whose
+      LEDs share GPIO 5), or the system is too old to know the board: update it and install again.</p></div>
+  <div class="trouble"><div class="sym">The service runs but hears nothing</div>
+    <p>Look at the green LED: dark on a busy channel means no audio reaches the board (cable, radio volume, squelch).
+      Then the service in <a href="/static/handbook/diag.html#services">DIAG</a>: its journal is the modem's log.</p></div>
+  <div class="trouble"><div class="sym">A service reads PAUSED</div>
+    <p>It transmits, and the station never starts a transmitter on its own after a reboot. Start it in
+      <a href="/static/handbook/station.html#howto-stop">STATION</a>.</p></div>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>One port, one service: a second service gets the radio only when you move the wire.</li>
+    <li>OASIS never transmits on its own: the radio keys only for what an operator started, or for a service that sends by
+      its own settings (APRS in GrayWolf, the RMS gateway).</li>
+    <li>The board's mixer is set once, the first time the card appears, to a known-good start. After that the levels
+      you set are the ones restored at each boot; removing the feature keeps them.</li>
+    <li>The desktop's sound settings leave the board alone, and several programs can hear the radio at once.</li>
+    <li>Not with a DRAWS board, nor with the 52Pi Fan HAT (EP-0152). SETUP greys out the one you cannot add.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!-- Bluetooth in Setup, a section of its own: what is paired, what is near,
+     and the pairing in progress. The heading is the plugin's title, drawn by Setup. -->
+<div class="bt-head">
+  <p class="bt-note" data-text="bluetooth.nearby.note"></p>
+  <span class="bt-badge con-badge" id="bt-badge"></span>
+</div>
+<!-- The pairing in progress, and what the radio is asking. Hidden when
+     nothing is being paired. -->
+<div class="bt-pairing" id="bt-pairing" hidden></div>
+<!-- Two cards on one line: what is paired, and what is near. -->
+<div class="bt-cards">
+  <div class="sec bt-card">
+    <h3 class="bt-h" data-text="bluetooth.paired"></h3>
+    <div id="bt-bonds"></div>
+  </div>
+  <div class="sec bt-card">
+    <h3 class="bt-h" data-text="bluetooth.nearby"></h3>
+    <div class="bt-actions">
+      <button type="button" class="sbtn ok" id="bt-scan" data-text="bluetooth.scan"></button>
+      <span class="bt-msg" id="bt-scan-msg"></span>
+    </div>
+    <div id="bt-nearby"></div>
+  </div>
+</div>
+<p class="bt-msg err" id="bt-error" hidden></p>

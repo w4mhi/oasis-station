@@ -1,0 +1,4 @@
+{
+  "radio.summary": "Ce au în comun MONITOR și NOAA Weather Radio: sursele radio și DSP-ul (numpy pe Python-ul sistemului). Are nevoie de un SDR: suport RTL-SDR, Pluto, sau amândouă.",
+  "radio.title": "Suport radio SDR"
+}

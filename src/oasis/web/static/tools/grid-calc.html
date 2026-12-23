@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="tools.grid.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<style>
+/* Station input panels */
+.stations{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem;}
+@media(max-width:580px){.stations{grid-template-columns:1fr;}}
+.station-panel{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:1rem 1.25rem;}
+.station-label{font-size:var(--fs-small);text-transform:uppercase;letter-spacing:.1em;color:var(--amber);margin-bottom:.7rem;display:flex;justify-content:space-between;align-items:center;}
+.station-label .role{color:var(--text-dim);font-size:var(--fs-label);text-transform:none;letter-spacing:0;}
+
+.field:last-child{margin-bottom:0;}
+.field-row{display:flex;gap:.4rem;align-items:center;}
+
+input[type=text]:focus{outline:none;border-color:var(--accent);}
+input[type=text].filled{border-color:var(--green-dim);}
+input[type=text].error{border-color:var(--red);}
+
+/* Lookup is .sbtn.ok now -- it was .sbtn.primary written out by hand, and
+   filled at rest for the same reason grayline's Calculate was, which the house
+   does the other way round. Its :disabled rule is gone too: css/common.css now
+   carries `button[disabled], button:disabled` for every button in the suite, and
+   this one asked for .4/not-allowed where the house says .45/not-allowed.
+   WHAT STAYS IS WHAT IS GENUINELY LOCAL: this button sits in a flex row beside
+   the callsign input, so it must not wrap its label or be squeezed. */
+.sbtn.lookup{white-space:nowrap;flex-shrink:0;}
+
+.status-line{font-size:var(--fs-small);min-height:1rem;margin-top:2px;}
+.status-line.ok{color:var(--accent);}
+.status-line.err{color:var(--red);}
+.status-line.loading{color:var(--text-dim);}
+
+.grid-display{
+  margin-top:.5rem;padding:.5rem .75rem;border-radius:6px;
+  background:var(--panel-2);border:1px solid var(--border);
+  font-size:var(--fs-label);color:var(--text-dim);min-height:2.2rem;
+  display:flex;flex-direction:column;gap:2px;
+}
+.grid-display .gd-call{color:var(--accent);font-weight:700;font-size:var(--fs-base);}
+.grid-display .gd-loc{color:var(--text);}
+
+/* Swap button row — the button itself is .sbtn; see the note under "My station
+   preset" below for why this page stopped writing its own. */
+.swap-row{display:flex;justify-content:center;margin-bottom:.9rem;}
+
+/* Results */
+.results{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:1rem 1.25rem;margin-bottom:.9rem;}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem;margin-bottom:.75rem;}
+.stat{border:1px solid var(--border);border-radius:8px;background:var(--panel-2);padding:.65rem .9rem;}
+.stat-label{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:.2rem;}
+.stat-val{font-size:var(--fs-title);font-weight:700;color:var(--accent);}
+.stat-sub{font-size:var(--fs-small);color:var(--text-dim);margin-top:.1rem;}
+
+/* Bearing compass row */
+.compass-row{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap;margin-top:.5rem;}
+.compass-wrap{display:flex;flex-direction:column;align-items:center;gap:.35rem;}
+.compass-label{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);}
+canvas.compass{border-radius:50%;background:var(--panel-2);}
+
+.propagation-note{
+  margin-top:.7rem;padding:.6rem .9rem;border-radius:7px;
+  border:1px solid var(--border);background:var(--panel-2);
+  font-size:var(--fs-label);color:var(--text-dim);line-height:1.5;
+}
+.propagation-note .hl{color:var(--accent);}
+.propagation-note .hl-amber{color:var(--amber);}
+
+/* My station preset */
+.preset-row{display:flex;gap:.4rem;align-items:center;margin-bottom:.55rem;flex-wrap:wrap;}
+/* .swap-btn and .preset-btn were both .sbtn as well -- the third and fourth
+   hand-copies on this page, at 6px 20px and 4px 10px against .sbtn's 4px 14px.
+   All four are the plain shape; none of them is the primary action, because on
+   this page the answer appears as you type and no button produces it. */
+.preset-saved{font-size:var(--fs-small);color:var(--accent);display:none;}
+
+@media print{
+  body{background:#fff;color:#000;}
+  .station-panel,.results{border-color:#ccc;background:#fff;}
+  .stat{background:#f5f5f5;border-color:#ccc;}
+  .stat-val{color:#000;}
+  input,.sbtn{display:none!important;}
+  .grid-display{background:#f5f5f5;}
+}
+</style>
+</head>
+<!-- page-bar, not page-frame: the suite's header bar over the 1280px layout. -->
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js (loaded at the bottom of this file). It resolves the
+         section from location.pathname, so this page declares nothing and
+         cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" data-text="tools.grid.heading"></h1>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <p class="page-lede" data-text="tools.grid.lede"></p>
+
+
+<!-- Station A -->
+<div class="stations">
+  <div class="station-panel">
+    <div class="station-label"><span data-text="tools.grid.station_a"></span> <span class="role" data-text="tools.grid.origin"></span></div>
+
+    <div class="preset-row" id="presetRowA">
+      <button class="sbtn nav" id="loadPresetA" data-text="tools.grid.load_mine"></button>
+      <button class="sbtn ok" id="savePresetA" data-text="tools.grid.save_mine"></button>
+      <span class="preset-saved" id="presetSavedA" data-text="tools.grid.saved"></span>
+    </div>
+
+    <div class="field">
+      <label for="callA" data-text="tools.grid.callsign"></label>
+      <div class="field-row">
+        <input type="text" id="callA" data-placeholder="tools.call.placeholder" maxlength="12" autocorrect="off" autocapitalize="characters">
+        <button class="sbtn ok lookup" id="lookupA" data-text="tools.grid.lookup"></button>
+      </div>
+      <div class="status-line" id="statusA"></div>
+    </div>
+
+    <div class="field">
+      <label for="gridA" data-text="tools.grid.grid_square"></label>
+      <input type="text" id="gridA" data-placeholder="tools.grid.placeholder" maxlength="6">
+    </div>
+
+    <div class="grid-display" id="infoA"><span style="color:var(--text-dim);font-size:var(--fs-label)" data-text="tools.grid.station_empty"></span></div>
+  </div>
+
+  <!-- Station B -->
+  <div class="station-panel">
+    <div class="station-label"><span data-text="tools.grid.station_b"></span> <span class="role" data-text="tools.grid.destination"></span></div>
+
+    <div class="preset-row" id="presetRowB">
+      <button class="sbtn nav" id="loadPresetB" data-text="tools.grid.load_mine"></button>
+      <button class="sbtn ok" id="savePresetB" data-text="tools.grid.save_mine"></button>
+      <span class="preset-saved" id="presetSavedB" data-text="tools.grid.saved"></span>
+    </div>
+
+    <div class="field">
+      <label for="callB" data-text="tools.grid.callsign"></label>
+      <div class="field-row">
+        <input type="text" id="callB" data-placeholder="tools.call.placeholder" maxlength="12" autocorrect="off" autocapitalize="characters">
+        <button class="sbtn ok lookup" id="lookupB" data-text="tools.grid.lookup"></button>
+      </div>
+      <div class="status-line" id="statusB"></div>
+    </div>
+
+    <div class="field">
+      <label for="gridB" data-text="tools.grid.grid_square"></label>
+      <input type="text" id="gridB" data-placeholder="tools.grid.placeholder" maxlength="6">
+    </div>
+
+    <div class="grid-display" id="infoB"><span style="color:var(--text-dim);font-size:var(--fs-label)" data-text="tools.grid.station_empty"></span></div>
+  </div>
+</div>
+
+<div class="swap-row">
+  <button class="sbtn nav" id="swapBtn" data-text="tools.grid.swap"></button>
+</div>
+
+<!-- Results -->
+<div id="resultsWrap">
+  <div class="empty" data-text="tools.grid.empty"></div>
+</div>
+
+</div>
+<script type="module" src="grid-calc.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepeaterBook</title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/countries/us/repeaterbook/repeaterbook.css">
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js. It resolves the section from location.pathname, so
+         this page declares nothing and cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title">RepeaterBook</h1>
+      <span class="ph-sub">Local repeater directory</span>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span>HOME</span></a>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <!-- The operator's own CHIRP export from repeaterbook.com, uploaded in Setup
+       (RepeaterBook's terms do not allow shipping it). Read through the files
+       API from the repeaterbook root; a 404 means none has been uploaded. -->
+  <section class="sec rb-sec" id="rb-controls" hidden>
+    <div class="rb-row">
+      <input type="search" id="rb-search" placeholder="Search name, callsign, frequency, place" autocomplete="off" spellcheck="false">
+      <span class="rb-count" id="rb-count"></span>
+      <span class="rb-actions">
+        <button type="button" class="sbtn cancel" id="rb-clear">Clear filters</button>
+        <button type="button" class="sbtn nav" id="rb-reload">Reload</button>
+        <button type="button" class="sbtn nav" id="rb-print">Print</button>
+        <button type="button" class="sbtn ok" id="rb-export">Export to Frequency Plan</button>
+      </span>
+    </div>
+    <!-- Filter pills: additive within a group, empty means everything, and
+         the groups combine (a row must pass every group that has a pick). -->
+    <div class="rb-row rb-filters">
+      <span class="rb-group"><span class="rb-label">Band</span><span class="src-pills" id="rb-bands"></span></span>
+      <span class="rb-group"><span class="rb-label">Mode</span><span class="src-pills" id="rb-modes"></span></span>
+      <span class="rb-group"><span class="rb-label">Status</span><span class="src-pills" id="rb-status"></span></span>
+      <span class="rb-group"><span class="src-pills" id="rb-emcomm"></span></span>
+    </div>
+    <p class="rb-msg" id="rb-msg"></p>
+  </section>
+  <section class="sec rb-sec" id="rb-state"></section>
+  <section class="sec rb-sec" id="rb-table" hidden>
+    <div class="panel-table">
+      <table>
+        <thead><tr>
+          <th data-col="name">Name</th>
+          <th data-col="callsign">Callsign</th>
+          <th data-col="freq">Frequency</th>
+          <th data-col="duplex">Duplex</th>
+          <th data-col="tone">Tone</th>
+          <th data-col="mode">Mode</th>
+          <th data-col="power">Power</th>
+          <th data-col="status">Status</th>
+          <th data-col="comment">Location / Comment</th>
+        </tr></thead>
+        <tbody id="rb-rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="rb-foot">Offline reference &middot; data from RepeaterBook, exported by the operator &middot; no network required</p>
+</div>
+<script type="module" src="/js/page-nav.js"></script>
+<script type="module" src="/countries/us/repeaterbook/repeaterbook.js"></script>
+</body>
+</html>

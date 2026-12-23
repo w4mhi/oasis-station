@@ -1,0 +1,36 @@
+<!-- The battery in Setup: the Victron sensor (heard, not typed), its Instant Readout key, the battery's
+     chemistry and the thresholds the safety service acts on; and the battery clock, once it runs. -->
+<p class="vic-note" data-text="victron.setup.note"></p>
+<div class="vic-grid">
+  <span class="vic-lbl" data-text="victron.setup.sensor"></span>
+  <span class="vic-sensor"><span id="vic-sensor-val"></span>
+    <button type="button" class="sbtn nav" id="vic-discover" data-text="victron.setup.discover" data-title="victron.setup.discover_tip"></button></span>
+  <span></span><div class="vic-found" id="vic-found" hidden></div>
+  <label class="vic-lbl" for="vic-key" data-text="victron.setup.key"></label>
+  <input type="password" id="vic-key" autocomplete="off" maxlength="40" spellcheck="false" data-placeholder="victron.setup.key_hint">
+  <span class="vic-lbl" data-text="victron.setup.chemistry"></span>
+  <span class="vic-chem" id="vic-chem"></span>
+  <label class="vic-lbl" for="vic-low" data-text="victron.setup.low"></label>
+  <span class="vic-volts"><input type="number" id="vic-low" step="0.1" min="9" max="16"> V</span>
+  <label class="vic-lbl" for="vic-critical" data-text="victron.setup.critical"></label>
+  <span class="vic-volts"><input type="number" id="vic-critical" step="0.1" min="9" max="16"> V <span class="vic-hint" data-text="victron.setup.critical_hint"></span></span>
+  <label class="vic-lbl" for="vic-floor" data-text="victron.setup.floor"></label>
+  <span class="vic-volts"><input type="number" id="vic-floor" step="0.1" min="9" max="16"> V <span class="vic-hint" data-text="victron.setup.floor_hint"></span></span>
+</div>
+<div class="vic-row">
+  <button type="button" class="sbtn ok" id="vic-save" data-text="victron.setup.save"></button>
+  <button type="button" class="sbtn nav" id="vic-test" data-text="victron.setup.test" data-title="victron.setup.test_tip"></button>
+  <button type="button" class="sbtn nav" id="vic-reset" data-text="victron.setup.reset" data-title="victron.setup.reset_tip"></button>
+  <span class="vic-msg" id="vic-msg" aria-live="polite"></span>
+</div>
+<div class="vic-clock" id="vic-clock" hidden>
+  <p class="vic-note" data-text="victron.setup.clock_note"></p>
+  <div class="vic-grid">
+    <span class="vic-lbl" data-text="victron.setup.clock_on"></span>
+    <span class="vic-volts" id="vic-clock-on"></span>
+    <span class="vic-lbl" data-text="victron.setup.clock_started"></span>
+    <span class="vic-volts"><input type="date" id="vic-clock-date"><input type="time" id="vic-clock-time">
+      <button type="button" class="sbtn ok" id="vic-clock-set" data-text="victron.setup.clock_set"></button>
+      <button type="button" class="sbtn nav" id="vic-clock-now" data-text="victron.setup.clock_now" data-title="victron.setup.clock_now_tip"></button></span>
+  </div>
+</div>

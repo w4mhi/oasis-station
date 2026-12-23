@@ -1,0 +1,223 @@
+/* DIAG panel, in the consoles' look. @layer plugin. The bar, the cells, the
+   cards and the section lines are the consoles' parts (css/common.css, con-*);
+   here only what is DIAG's own. A state is one class (up, warn, down, none,
+   plain) that sets --k; edges, words and lamps read it. */
+@layer plugin {
+  :is(.dg-head, .dg-con) .up { --k: var(--green); }
+  :is(.dg-head, .dg-con) .warn { --k: var(--amber); }
+  :is(.dg-head, .dg-con) .down { --k: var(--red); }
+  :is(.dg-head, .dg-con) .none { --k: var(--text-dim); }
+  :is(.dg-head, .dg-con) .plain { --k: var(--text); }
+  .dg-k { color: var(--k); }
+  .dg-head small { font-size: var(--fs-small); font-weight: 600; letter-spacing: .08em; }
+  .dg-head .dg-st small { font-weight: 400; letter-spacing: 0; color: var(--text-dim); }
+
+  /* The console: the services | the chosen one | its settings. */
+  .dg-con { --dg-off: color-mix(in srgb, var(--text-dim) 22%, var(--bg));
+            flex: 1 1 0; min-height: 0; display: grid; gap: .4rem; padding: .4rem; font-size: var(--fs-small);
+            grid-template-columns: clamp(14rem, 18%, 17.5rem) minmax(0, 1fr) var(--right-w); }
+  .dg-col { display: grid; gap: .4rem; min-height: 0; min-width: 0; }
+  .dg-main { grid-template-rows: auto auto minmax(0, 1fr); }
+  .dg-side { grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .dg-pnl { min-width: 0; }
+  .dg-con[hidden], .dg-con [hidden] { display: none; }        /* a .seg is inline-flex: the attribute alone would not hide it */
+  .dg-pnl-h { min-height: 1.75rem; gap: .6rem; padding: .1rem .6rem; }
+  .dg-sp { flex: 1 1 0; }
+  .dg-pnl-h > span:not(.dg-sp, .dg-ctl, .seg, .dg-k) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .dg-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+  .dg-note { padding: .5rem .6rem; color: var(--text-dim); }
+  .dg-lab { font-size: var(--fs-micro); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .dg-lamp { height: .6rem; border-radius: 1px; background: var(--dg-off); }
+  .dg-ctl { display: flex; align-items: center; gap: .6rem; }
+  .dg-view-h { text-transform: none; letter-spacing: .04em; overflow: hidden; text-overflow: ellipsis; }
+
+  /* SERVICES: a line each, its edge in its state's colour, under who holds it. */
+  .dg-sec { top: 0; padding: 1px .6rem; text-transform: uppercase; color: var(--text); }
+  .dg-sec.dg-dim { color: var(--text-dim); }
+  /* Inside a section, by kind: a quieter line than the section's. */
+  .dg-kind { padding: .15rem .6rem 1px; font-size: var(--fs-micro); letter-spacing: .14em; color: var(--blue);
+             border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  .dg-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; align-items: baseline;
+            padding: .2rem .6rem .2rem .5rem; cursor: pointer; border-left: 4px solid var(--k);
+            border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  .dg-row:hover { background: var(--panel-2); }
+  .dg-row[aria-selected="true"], :is(.dg-unit, .dg-hf)[aria-pressed="true"] { background: color-mix(in srgb, var(--blue) 14%, var(--panel)); }
+  .dg-row:focus-visible { outline: 1px solid var(--text); outline-offset: -1px; }
+  .dg-row b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg-row i { font-style: normal; font-size: var(--fs-micro); letter-spacing: .1em; color: var(--k); white-space: nowrap; }
+  .dg-row span { grid-column: 1 / -1; font-size: var(--fs-micro); color: var(--text-dim); white-space: nowrap;
+                 overflow: hidden; text-overflow: ellipsis; }
+  .dg-row.none b { font-weight: 400; color: var(--text-dim); }
+
+  /* WHY: a lamp per question in the reconciler's order (nine), a group over each; the first no is lit in the
+     row's colour. A column per question, however many; a long name takes two lines, never an ellipsis. */
+  .dg-gates { display: grid; grid-auto-columns: minmax(0, 1fr); gap: 0 .25rem; padding: .4rem .6rem .1rem; }
+  .dg-grp { grid-row: 1; margin-bottom: .3rem; padding-bottom: 2px; border-bottom: 1px solid var(--border);
+            font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim); white-space: nowrap; }
+  .dg-grp.hit { color: var(--k); border-color: var(--k); font-weight: 600; }
+  .dg-gate { grid-row: 2; min-width: 0; }
+  .dg-gate.yes .dg-lamp { background: var(--green); }
+  .dg-gate.no .dg-lamp { background: var(--k); box-shadow: 0 0 8px color-mix(in srgb, var(--k) 60%, transparent); }
+  .dg-gate.wait .dg-lamp { background: repeating-linear-gradient(90deg, var(--amber-dim) 0 .4rem, var(--dg-off) .4rem .8rem); }
+  .dg-gate .dg-lab { margin-top: .25rem; white-space: normal; overflow-wrap: break-word; line-height: 1.2; }
+  .dg-gate.off .dg-lab, .dg-ans { color: var(--text-dim); }
+  .dg-gate.no .dg-lab { color: var(--k); font-weight: 600; }
+  .dg-ans { font-size: var(--fs-micro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg-verdict { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center;
+                margin-top: .4rem; padding: .4rem .6rem .5rem; border-top: 1px solid var(--border); }
+  .dg-verdict p { margin: 0; }
+  .dg-verdict p b { color: var(--k); font-weight: 600; }
+  .dg-first { margin-top: .2rem; font-size: var(--fs-micro); color: var(--text-dim); white-space: nowrap; overflow: hidden;
+              text-overflow: ellipsis; }
+  .dg-first em { font-style: normal; color: var(--text); }
+  .dg-ladder { display: grid; grid-template-columns: repeat(5, 3.4rem); gap: 3px; text-align: center; }
+  .dg-ladder .dg-lab { grid-column: 1 / -1; margin-bottom: 3px; text-align: left; color: var(--text-dim); }
+  .dg-ladder .dg-lab b { color: var(--amber); font-weight: 600; }
+  .dg-ladder .on { background: var(--amber); }
+  .dg-ladder small { font-size: var(--fs-micro); color: var(--text-dim); }
+
+  /* CHAIN: the device, then the units in the order they start. */
+  .dg-chain { display: flex; align-items: stretch; padding: .5rem .6rem; overflow-x: auto; }
+  .dg-unit { flex: 1 1 0; min-width: 0; padding: .2rem .5rem .25rem; text-align: left; font: inherit; color: var(--text);
+             background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--k); cursor: pointer; }
+  .dg-unit:hover { border-color: var(--k); }
+  .dg-unit[aria-pressed="true"] { border-color: var(--blue); border-left-color: var(--k); }
+  .dg-unit :is(b, i, span) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg-unit b { font-weight: 600; }
+  .dg-unit i { font-style: normal; font-size: var(--fs-micro); letter-spacing: .1em; text-transform: uppercase; color: var(--k); }
+  .dg-unit span { font-size: var(--fs-micro); color: var(--text-dim); }
+  .dg-unit.dg-dev { flex: 0 1 11rem; border-style: dashed; border-left-style: solid; cursor: default; }
+  .dg-link { flex: none; width: 1.4rem; height: 2px; align-self: center; background: var(--border); }
+  .dg-link.live { background: var(--green-dim); }
+
+  /* JOURNAL: the units' own words; what OASIS did is written between them in blue. */
+  .dg-jr { display: grid; grid-template-columns: 5.2em 11.5em minmax(0, 1fr); column-gap: .6rem; padding: 0 .6rem;
+           line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .dg-jr > :nth-child(-n+2) { color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg-jr > :last-child { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .dg-jr.dg-error > :last-child { color: var(--red); }
+  .dg-jr:is(.dg-warning, .dg-suspect) > :last-child { color: var(--amber); }
+  .dg-jr.dg-firstline { background: color-mix(in srgb, var(--red) 12%, transparent); box-shadow: inset 3px 0 0 var(--red); }
+  .dg-jr.dg-oasis { margin: 2px 0; background: color-mix(in srgb, var(--blue) 8%, transparent);
+                    border-block: 1px solid color-mix(in srgb, var(--blue) 30%, transparent); }
+  .dg-jr.dg-oasis > * { color: var(--blue); }
+  .dg-jr.dg-fl { grid-template-columns: 2.5em minmax(0, 1fr); }
+  /* Against what OASIS would write: amber is here now, green is what the next start writes. */
+  .dg-jr.dg-minus { background: color-mix(in srgb, var(--amber) 12%, transparent); box-shadow: inset 3px 0 0 var(--amber); }
+  .dg-jr.dg-plus { background: color-mix(in srgb, var(--accent) 10%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+  .dg-jr.dg-plus > :first-child { color: var(--accent); }
+  .dg-fhead { display: flex; flex-wrap: wrap; gap: .9rem; padding: .25rem .6rem; border-bottom: 1px solid var(--border);
+              font-size: var(--fs-micro); color: var(--text-dim); }
+  .dg-fhead b { color: var(--k); font-weight: 600; letter-spacing: .1em; }
+
+  /* SETTINGS: what OASIS handed over, above what is on the host. */
+  .dg-kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px .6rem; align-content: start; margin: 0; padding: .4rem .6rem; }
+  .dg-kv dt { align-self: baseline; font-size: var(--fs-micro); letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim);
+              white-space: nowrap; }
+  .dg-kv dd { margin: 0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg-kv-h { grid-column: 1 / -1; margin-top: .25rem; padding-top: .25rem; border-top: 1px solid var(--border);
+             font-size: var(--fs-micro); letter-spacing: .1em; color: var(--blue); overflow: hidden; text-overflow: ellipsis; }
+  .dg-kv-h:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .dg-kv-none { grid-column: 1 / -1; padding: 0; }
+  .dg-hf { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; width: 100%; padding: .25rem .6rem .25rem .5rem;
+           text-align: left; font: inherit; color: var(--text); background: none; border: 0; border-left: 4px solid var(--k);
+           border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); cursor: pointer; }
+  .dg-hf:hover { background: var(--panel-2); }
+  /* The end of a path is what tells files apart: cut at its start. */
+  .dg-hf b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+  .dg-hf i { font-style: normal; font-size: var(--fs-micro); letter-spacing: .1em; color: var(--k); }
+  .dg-hf span { grid-column: 1 / -1; font-size: var(--fs-micro); color: var(--text-dim); white-space: nowrap; overflow: hidden;
+                text-overflow: ellipsis; }
+
+  /* STATION: verify | storage | report. What is not about one service. */
+  .dg-station { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) var(--right-w); }
+  .dg-two { grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr); }
+  /* The report's card is as tall as its choices, so SAVE REPORT is never cut off; a short screen scrolls the choices. */
+  .dg-rep { grid-template-rows: minmax(9rem, auto) minmax(7rem, 1fr); }
+  .dg-con .seg.dg-ok { border-color: var(--green); }
+  .dg-con .seg.dg-ok button { color: var(--green); }
+  .dg-con .seg.dg-ok button:hover { background: color-mix(in srgb, var(--green) 14%, transparent); }
+  /* Counts as lamps: one per word, lit in its colour when it counts something. */
+  .dg-tally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 .25rem; padding: .4rem .6rem; border-bottom: 1px solid var(--border); }
+  .dg-tally:empty { display: none; }
+  .dg-tally .on .dg-lamp { background: var(--k); box-shadow: 0 0 8px color-mix(in srgb, var(--k) 50%, transparent); }
+  .dg-tally .dg-lab { margin-top: .25rem; overflow: hidden; text-overflow: ellipsis; }
+  .dg-tn { font-size: var(--fs-clock); font-weight: 500; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .dg-tally .on .dg-tn { color: var(--k); }
+  /* A finding, or a saved report: one line, its edge in its colour, what to do under it. */
+  .dg-find { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: .5rem; align-items: baseline; padding: .2rem .6rem .2rem .5rem;
+             border-left: 4px solid var(--k); border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+             color: var(--text); text-decoration: none; }
+  a.dg-find:hover { background: var(--panel-2); }
+  .dg-find b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+  .dg-find.dg-ltr b { direction: ltr; }
+  .dg-find i { font-style: normal; font-size: var(--fs-micro); letter-spacing: .1em; color: var(--k); white-space: nowrap; }
+  .dg-find span { grid-column: 1 / -1; font-size: var(--fs-micro); color: var(--text-dim); white-space: nowrap; overflow: hidden;
+                  text-overflow: ellipsis; }
+  /* The disk as lamps on safety's own scale; the lamp a limit falls in is outlined. */
+  .dg-disk { padding: .5rem .6rem .4rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .dg-dbig { display: flex; align-items: baseline; gap: .6rem; }
+  .dg-dbig b { font-size: 1.6rem; font-weight: 500; color: var(--k); }
+  .dg-dlamps { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 2px; margin: .4rem 0 .2rem; }
+  .dg-dlamps i { height: .85rem; border-radius: 1px; background: var(--dg-off); }
+  .dg-dlamps i.g { background: var(--green); }
+  .dg-dlamps i.a { background: var(--amber); }
+  .dg-dlamps i.r { background: var(--red); }
+  .dg-dlamps i.dg-warn { outline: 1px solid var(--amber); outline-offset: 1px; }
+  .dg-dlamps i.dg-stop { outline: 1px solid var(--red); outline-offset: 1px; }
+  .dg-dscale { display: flex; justify-content: space-between; font-size: var(--fs-micro); color: var(--text-dim); }
+  .dg-use { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem 5.2rem; column-gap: .6rem; align-items: center; padding: .2rem .6rem;
+            border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); font-variant-numeric: tabular-nums; }
+  .dg-use b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg-use small { display: block; font-size: var(--fs-micro); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg-ubar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
+  .dg-ubar i { height: .55rem; border-radius: 1px; background: var(--dg-off); }
+  .dg-use .dg-ubar i.on { background: var(--blue); }
+  .dg-use:is(.up, .warn, .none) .dg-ubar i.on { background: var(--k); }
+  .dg-usz { text-align: right; white-space: nowrap; }
+  /* REPORT: what goes in, stacked; then the saved ones. */
+  .dg-pick { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: .2rem; padding: .5rem .6rem; }
+  .dg-pick button { display: block; text-align: left; font: 600 var(--fs-micro) var(--mono); letter-spacing: .04em; padding: .25rem .55rem;
+                    background: none; color: var(--blue); border: 1px solid var(--blue); border-radius: 3px; cursor: pointer; }
+  .dg-pick button small { display: block; font-weight: 400; opacity: .8; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg-pick button:hover { background: color-mix(in srgb, var(--blue) 14%, transparent); }
+  .dg-pick button[aria-pressed="true"] { background: var(--blue); color: var(--bg); }
+  .dg-act { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; padding: 0 .6rem .5rem; }
+  .dg-act small { font-size: var(--fs-micro); color: var(--text-dim); }
+
+  /* HOST: the machine. Machine and power | USB and boards | disks and the network. */
+  .dg-host { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) var(--right-w); }
+  .dg-installs { grid-template-columns: minmax(16rem, 30%) minmax(0, 1fr); }   /* the jobs | the chosen one's log */
+  .dg-hl { grid-template-rows: minmax(0, 1fr) auto; }
+  .dg-hm { grid-template-rows: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .dg-hr { grid-template-rows: auto minmax(0, 1fr); }
+  .dg-host .dg-kv dd { text-align: left; }
+  .dg-find small { font-weight: 400; font-size: var(--fs-micro); color: var(--text-dim); }
+  .dg-find.dg-sub { padding-left: 1.4rem; }
+  .dg-help { padding: .1rem .6rem .4rem; font-size: var(--fs-micro); color: var(--text-dim); }
+  /* The cores: ten lamps each, lit to its clock against the top one. */
+  .dg-cores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 .5rem; padding: .3rem .6rem .4rem;
+              font-variant-numeric: tabular-nums; }
+  .dg-cl { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
+  .dg-cl i { height: .55rem; border-radius: 1px; background: var(--dg-off); }
+  .dg-cl i.on { background: var(--green); }
+  .dg-cores .dg-lab { margin-top: .2rem; color: var(--text-dim); }
+  .dg-tally .dg-say { font-size: var(--fs-micro); letter-spacing: .1em; color: var(--k); }
+  /* USB: what the devices declare against what the ports may give. */
+  .dg-budget { padding: .4rem .6rem .1rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .dg-bt { display: flex; align-items: baseline; gap: .6rem; }
+  .dg-bt b { font-size: 1.25rem; font-weight: 500; color: var(--k); }
+  .dg-bt span { font-size: var(--fs-micro); color: var(--text-dim); }
+  .dg-bl { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 2px; margin: .3rem 0 .1rem; }
+  .dg-bl i { height: .7rem; border-radius: 1px; background: var(--dg-off); }
+  .dg-bl i.on { background: var(--k); }
+  .dg-budget .dg-help { padding: 0 0 .3rem; }
+  .dg-chips { display: flex; flex-wrap: wrap; gap: .25rem; padding: .35rem .6rem; }
+  .dg-chips span { padding: 0 .4rem; border: 1px solid var(--border); border-radius: 3px; font-size: var(--fs-micro); }
+  /* A disk's partitions, under it. */
+  .dg-part { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .5rem; padding: .1rem .6rem .1rem 1.4rem;
+             font-size: var(--fs-micro); color: var(--text-dim); border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  .dg-part b { font-weight: 500; color: var(--text); }
+  .dg-part span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg-part span:last-child { text-align: right; color: var(--text); }
+}

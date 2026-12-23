@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="tools.power.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<style>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+@media(max-width:640px){.grid{grid-template-columns:1fr;}}
+.col-left{display:flex;flex-direction:column;gap:1rem;}
+.col-right{display:flex;flex-direction:column;gap:1rem;}
+
+.panel{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:1rem 1.25rem;}
+.sec-label .opt{color:var(--text-dim);font-size:var(--fs-label);letter-spacing:.05em;text-transform:none;}
+
+.field:last-child{margin-bottom:0;}
+.field-row{display:flex;gap:.4rem;align-items:center;}
+.field-row input{flex:1;}
+.unit{font-size:var(--fs-label);color:var(--text-dim);white-space:nowrap;min-width:28px;}
+
+input[type=number]:focus{outline:none;border-color:var(--accent);}
+input[type=number].has-val{border-color:var(--green-dim);}
+
+input[type=range]{accent-color:var(--accent);width:100%;cursor:pointer;}
+.range-row{display:flex;gap:.5rem;align-items:center;}
+.range-row input[type=range]{flex:1;}
+.range-val{font-size:var(--fs-base);color:var(--accent);min-width:42px;text-align:right;}
+
+select:focus{outline:none;border-color:var(--accent);}
+
+.hint{font-size:var(--fs-small);color:var(--text-dim);margin-top:2px;}
+
+/* Misc items */
+.misc-list{display:flex;flex-direction:column;gap:.4rem;}
+.misc-item{display:flex;gap:.4rem;align-items:center;}
+.misc-item input[type=text]{flex:1;}
+.misc-item input[type=text]:focus{outline:none;border-color:var(--accent);}
+.misc-item .misc-rm{background:transparent;border:1px solid var(--border);color:var(--red);
+  font-family:var(--mono);font-size:var(--fs-control);padding:4px 9px;border-radius:4px;cursor:pointer;}
+.misc-rm:hover{background:var(--red);color:#000;}
+.add-btn{margin-top:.3rem;width:100%;}
+/* Results */
+.results{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:1rem 1.25rem;margin-bottom:.9rem;}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.6rem;margin-bottom:.9rem;}
+.stat{border:1px solid var(--border);border-radius:8px;background:var(--panel-2);padding:.7rem .9rem;}
+.stat-label{font-size:var(--fs-label);text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:.25rem;}
+.stat-val{font-size:var(--fs-title);font-weight:700;color:var(--accent);}
+.stat-val.warn{color:var(--amber);}
+.stat-val.bad{color:var(--red);}
+.stat-sub{font-size:var(--fs-small);color:var(--text-dim);margin-top:.15rem;}
+
+/* Load breakdown table */
+.breakdown{width:100%;border-collapse:collapse;font-size:var(--fs-base);margin-top:.5rem;}
+.breakdown .val{text-align:right;font-weight:600;}
+.breakdown .pct{text-align:right;color:var(--text-dim);}
+.breakdown .total td{border-top:1px solid var(--border);color:var(--accent);font-weight:700;}
+.breakdown .solar-row td{color:var(--accent);}
+.breakdown .net-row td{border-top:1px solid var(--border);font-weight:700;}
+.bar-cell{width:80px;}
+.bar-bg{background:var(--panel);border-radius:3px;height:6px;overflow:hidden;}
+.bar-fill{height:6px;border-radius:3px;background:var(--accent);transition:width .2s;}
+
+/* Runtime bar */
+.runtime-bar-wrap{margin-top:.75rem;}
+.runtime-bar-label{font-size:var(--fs-small);color:var(--text-dim);margin-bottom:.3rem;}
+.runtime-bar-track{background:var(--panel-2);border-radius:5px;height:18px;overflow:hidden;border:1px solid var(--border);}
+.runtime-bar-fill{height:100%;border-radius:5px;transition:width .3s;display:flex;align-items:center;padding-left:8px;font-size:var(--fs-small);font-weight:700;color:#000;white-space:nowrap;overflow:hidden;}
+
+.empty-result{color:var(--text-dim);font-size:var(--fs-base);text-align:center;padding:1.5rem 0;}
+
+@media print{
+  body{background:#fff;color:#000;}
+  .panel,.results{border-color:#ccc;background:#fff;}
+  .stat{background:#f5f5f5;border-color:#ccc;}
+  .stat-val{color:#000;}
+  .stat-label,.stat-sub,.hint,.sec-label .opt,.breakdown th,.breakdown .pct,.unit,.range-val{color:#555;}
+  input[type=number],input[type=text]{
+    display:block!important;border:none!important;background:transparent!important;
+    color:#000!important;padding:0!important;font-family:var(--mono)!important;
+    font-size:var(--fs-base)!important;width:auto!important;
+  }
+  select{
+    display:block!important;border:none!important;background:transparent!important;
+    color:#000!important;padding:0!important;font-family:var(--mono)!important;
+    font-size:var(--fs-base)!important;-webkit-appearance:none;appearance:none;
+  }
+  input[type=range]{display:none!important;}
+  .range-row .range-val{display:block!important;}
+  .add-btn,.misc-rm,.actions{display:none!important;}
+  .bar-fill{background:#555!important;}
+}
+</style>
+</head>
+<!-- page-bar, not page-frame: the suite's header bar over the 1280px layout. -->
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <!-- The section crumb and the sibling menu are inserted here by
+         /js/page-nav.js (loaded at the bottom of this file). It resolves the
+         section from location.pathname, so this page declares nothing and
+         cannot declare itself into the wrong one. -->
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" data-text="tools.power.heading"></h1>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+  <div class="actions">
+  <button class="sbtn nav" id="printBtn" data-title="tools.power.print.title" data-text="tools.print"></button>
+</div>
+</div>
+
+<div class="wrap">
+
+
+
+<div class="grid">
+
+  <!-- ── LEFT: Sources (Battery + Solar) ────────────────────────── -->
+  <div class="col-left">
+
+    <!-- Battery -->
+    <div class="panel">
+      <div class="sec-label" data-text="tools.power.battery"></div>
+
+      <div class="field">
+        <label for="batCap" data-text="tools.power.capacity"></label>
+        <div class="field-row">
+          <input type="number" id="batCap" min="1" step="any" data-placeholder="tools.power.capacity.placeholder">
+          <select id="batUnit" style="width:80px">
+            <option value="Ah">Ah</option>
+            <option value="Wh">Wh</option>
+          </select>
+        </div>
+        <div class="hint" data-text="tools.power.capacity.hint"></div>
+      </div>
+
+      <div class="field">
+        <label for="batV" data-text="tools.power.voltage"></label>
+        <div class="field-row">
+          <input type="number" id="batV" min="1" step="any" data-placeholder="tools.power.voltage.placeholder">
+          <span class="unit">V</span>
+        </div>
+        <div class="hint" data-text="tools.power.voltage.hint"></div>
+      </div>
+
+      <div class="field">
+        <label data-text="tools.power.dod"></label>
+        <div class="range-row">
+          <input type="range" id="dod" min="10" max="100" step="5" value="80">
+          <span class="range-val" id="dodVal">80%</span>
+        </div>
+        <div class="hint" data-text="tools.power.dod.hint"></div>
+      </div>
+
+      <div class="field">
+        <label for="batChem" data-text="tools.power.chemistry"></label>
+        <select id="batChem">
+          <option value="lead" data-text="tools.power.chem.lead"></option>
+          <option value="lifepo4" selected data-text="tools.power.chem.lifepo4"></option>
+          <option value="liion" data-text="tools.power.chem.liion"></option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="tempC" data-text="tools.power.temp"></label>
+        <div class="field-row">
+          <input type="number" id="tempC" step="1" data-placeholder="tools.power.temp.placeholder">
+          <select id="tempUnit" style="width:60px">
+            <option value="C">&deg;C</option>
+            <option value="F">&deg;F</option>
+          </select>
+        </div>
+        <div class="hint" data-text="tools.power.temp.hint"></div>
+      </div>
+    </div>
+
+    <!-- Solar -->
+    <div class="panel">
+      <div class="sec-label"><span data-text="tools.power.solar"></span> <span class="opt" data-text="tools.grayline.optional"></span></div>
+
+      <div class="field">
+        <label for="solW" data-text="tools.power.solar_w"></label>
+        <div class="field-row">
+          <input type="number" id="solW" min="0" step="any" data-placeholder="tools.power.solar_w.placeholder">
+          <span class="unit">W</span>
+        </div>
+        <div class="hint" data-text="tools.power.solar_w.hint"></div>
+      </div>
+
+      <div class="field">
+        <label data-text="tools.power.derate"></label>
+        <div class="range-row">
+          <input type="range" id="solDerate" min="10" max="90" step="5" value="70">
+          <span class="range-val" id="solDerateVal">70%</span>
+        </div>
+        <div class="hint" data-text="tools.power.derate.hint"></div>
+      </div>
+
+      <div class="field">
+        <label for="solHours" data-text="tools.power.solar_hours"></label>
+        <div class="field-row">
+          <input type="number" id="solHours" min="0" max="12" step="0.5" data-placeholder="tools.power.solar_hours.placeholder">
+          <span class="unit" data-text="tools.power.hrs"></span>
+        </div>
+        <div class="hint" data-text="tools.power.solar_hours.hint"></div>
+      </div>
+    </div>
+
+  </div><!-- /col-left -->
+
+  <!-- ── RIGHT: Loads (Radio + Laptop + Misc) ───────────────────── -->
+  <div class="col-right">
+
+    <!-- Radio -->
+    <div class="panel">
+      <div class="sec-label" data-text="tools.power.radio"></div>
+
+      <div class="field">
+        <label for="radioTx" data-text="tools.power.tx"></label>
+        <div class="field-row">
+          <input type="number" id="radioTx" min="0" step="any" data-placeholder="tools.power.tx.placeholder">
+          <span class="unit">A</span>
+        </div>
+        <div class="hint" data-text="tools.power.tx.hint"></div>
+      </div>
+
+      <div class="field">
+        <label for="radioRx" data-text="tools.power.rx"></label>
+        <div class="field-row">
+          <input type="number" id="radioRx" min="0" step="any" data-placeholder="tools.power.rx.placeholder">
+          <span class="unit">A</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label data-text="tools.power.duty"></label>
+        <div class="range-row">
+          <input type="range" id="txDuty" min="0" max="100" step="5" value="20">
+          <span class="range-val" id="txDutyVal">20%</span>
+        </div>
+        <div class="hint" data-text="tools.power.duty.hint"></div>
+      </div>
+
+      <div class="field">
+        <label data-text="tools.power.active_hours"></label>
+        <div class="range-row">
+          <input type="range" id="radioHrs" min="0" max="24" step="0.5" value="8">
+          <span class="range-val" id="radioHrsVal">8 h</span>
+        </div>
+        <div class="hint" data-text="tools.power.radio_hours.hint"></div>
+      </div>
+
+      <div class="field">
+        <label for="radioV" data-text="tools.power.radio_v"></label>
+        <div class="field-row">
+          <input type="number" id="radioV" min="1" step="any" data-placeholder="tools.power.radio_v.placeholder">
+          <span class="unit">V</span>
+        </div>
+        <div class="hint" data-text="tools.power.radio_v.hint"></div>
+      </div>
+    </div>
+
+    <!-- Laptop -->
+    <div class="panel">
+      <div class="sec-label"><span data-text="tools.power.laptop"></span> <span class="opt" data-text="tools.grayline.optional"></span></div>
+
+      <div class="field">
+        <label for="laptopW" data-text="tools.power.laptop_w"></label>
+        <div class="field-row">
+          <input type="number" id="laptopW" min="0" step="any" data-placeholder="tools.power.laptop.placeholder">
+          <span class="unit">W</span>
+        </div>
+        <div class="hint" data-text="tools.power.laptop_w.hint"></div>
+      </div>
+
+      <div class="field">
+        <label data-text="tools.power.active_hours"></label>
+        <div class="range-row">
+          <input type="range" id="laptopHrs" min="0" max="24" step="0.5" value="8">
+          <span class="range-val" id="laptopHrsVal">8 h</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Misc -->
+    <div class="panel">
+      <div class="sec-label"><span data-text="tools.power.misc"></span> <span class="opt" data-text="tools.grayline.optional"></span></div>
+      <div class="misc-list" id="miscList"></div>
+      <button class="sbtn ok add-btn" id="addMiscBtn" data-text="tools.power.add_item"></button>
+    </div>
+
+  </div><!-- /col-right -->
+
+</div><!-- /grid -->
+
+<!-- ── Results ───────────────────────────────────────────────────────── -->
+<div class="results" id="resultsPanel">
+  <div class="sec-label" data-text="tools.grid.results"></div>
+  <div id="resultsBody"><div class="empty-result" data-text="tools.power.fill_in"></div></div>
+</div>
+
+<footer data-text="tools.power.footer"></footer>
+
+</div><!-- /wrap -->
+<script type="module" src="power-calc.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+</body>
+</html>

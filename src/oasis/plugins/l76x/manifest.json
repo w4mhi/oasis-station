@@ -1,0 +1,38 @@
+{
+  "id": "l76x",
+  "kind": "platform",
+  "group": "boards",
+  "countries": "*",
+  "linux_only": true,
+  "needs": [
+    "gps"
+  ],
+  "install": "oasis.plugins.l76x.install:install",
+  "remove": "oasis.plugins.l76x.install:remove",
+  "refresh": "oasis.plugins.l76x.install:refresh",
+  "routes": "oasis.plugins.l76x.routes:bp",
+  "access": {
+    "PUT /api/l76x/settings": "master"
+  },
+  "setup": true,
+  "detect": {
+    "gpsd": "oasis.plugins.l76x.detect:Watcher"
+  },
+  "conflicts": [
+    "draws",
+    "ep0152"
+  ],
+  "reboot": true,
+  "gpio": [
+    4,
+    14,
+    15
+  ],
+  "handbook": [
+    {
+      "page": "l76x.html",
+      "group": "sysop",
+      "order": 110
+    }
+  ]
+}

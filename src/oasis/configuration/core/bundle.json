@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "_comment": "What the offline bundle carries, per supported platform. src/scripts/create-oasis-offline builds bundle/ from this; install reads it to find the right wheels and binaries. Python versions are the ones the reference distributions ship: Debian 13 / Raspberry Pi OS Trixie 3.13, Ubuntu 24.04 3.12. apt: the distributions that the Debian packages every feature installs (its manifest's \"apt\") are fetched for, with their dependencies, and written to bundle/apt/<id>-<suite>-<arch>/ as a flat repository (common/debs.py). Raspberry Pi OS reports itself as Debian; install tells it apart by its raspi source and takes raspios-<suite>-<arch>, Debian with Raspberry Pi's archive over it, newer build wins (its -dev packages need its own libraries). Every distribution has its -updates and -security suites as \"overlays\" (newer build wins): a station that took its updates has newer libraries, and a -dev package needs its library's exact version.",
+  "targets": [
+    {
+      "arch": "aarch64",
+      "python": "3.13",
+      "pip_platform": "manylinux2014_aarch64"
+    },
+    {
+      "arch": "x86_64",
+      "python": "3.13",
+      "pip_platform": "manylinux2014_x86_64"
+    },
+    {
+      "arch": "x86_64",
+      "python": "3.12",
+      "pip_platform": "manylinux2014_x86_64"
+    }
+  ],
+  "binaries": {
+    "ttyd": {
+      "version": "1.7.7",
+      "url": "https://github.com/tsl0922/ttyd/releases/download/{version}/ttyd.{arch}",
+      "arches": [
+        "aarch64",
+        "x86_64"
+      ]
+    }
+  },
+  "apt": {
+    "distributions": [
+      {
+        "id": "debian",
+        "suite": "trixie",
+        "arch": "arm64",
+        "base": "https://deb.debian.org/debian",
+        "components": [
+          "main"
+        ],
+        "overlays": [
+          {
+            "base": "https://deb.debian.org/debian",
+            "suite": "trixie-updates",
+            "components": [
+              "main"
+            ]
+          },
+          {
+            "base": "https://deb.debian.org/debian-security",
+            "suite": "trixie-security",
+            "components": [
+              "main"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "raspios",
+        "suite": "trixie",
+        "arch": "arm64",
+        "base": "https://deb.debian.org/debian",
+        "components": [
+          "main"
+        ],
+        "overlays": [
+          {
+            "base": "https://deb.debian.org/debian",
+            "suite": "trixie-updates",
+            "components": [
+              "main"
+            ]
+          },
+          {
+            "base": "https://deb.debian.org/debian-security",
+            "suite": "trixie-security",
+            "components": [
+              "main"
+            ]
+          },
+          {
+            "base": "http://archive.raspberrypi.com/debian",
+            "suite": "trixie",
+            "components": [
+              "main"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "debian",
+        "suite": "trixie",
+        "arch": "amd64",
+        "base": "https://deb.debian.org/debian",
+        "components": [
+          "main"
+        ],
+        "overlays": [
+          {
+            "base": "https://deb.debian.org/debian",
+            "suite": "trixie-updates",
+            "components": [
+              "main"
+            ]
+          },
+          {
+            "base": "https://deb.debian.org/debian-security",
+            "suite": "trixie-security",
+            "components": [
+              "main"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ubuntu",
+        "suite": "noble",
+        "arch": "amd64",
+        "base": "http://archive.ubuntu.com/ubuntu",
+        "components": [
+          "main",
+          "universe"
+        ],
+        "overlays": [
+          {
+            "base": "http://archive.ubuntu.com/ubuntu",
+            "suite": "noble-updates",
+            "components": [
+              "main",
+              "universe"
+            ]
+          },
+          {
+            "base": "http://security.ubuntu.com/ubuntu",
+            "suite": "noble-security",
+            "components": [
+              "main",
+              "universe"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "portable": {
+    "_comment": "run-portable: a standalone CPython per system (python-build-standalone, pinned by release and sha256), unpacked by the launcher into a temporary folder and removed when it closes; Flask and waitress unpacked once into bundle/portable/site/, pure Python, for every system (MarkupSafe's compiled speedups are dropped: it falls back to its Python code).",
+    "python": {
+      "version": "3.12.15",
+      "release": "20261003",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/{release}/cpython-{version}%2B{release}-{target}-install_only.tar.gz",
+      "targets": {
+        "aarch64-apple-darwin": "316a463172740e71d8dca1f2730784e325f3f720941137b5d674d5801a632213",
+        "aarch64-pc-windows-msvc": "2de96a340fecdabe215094345ed3aea1b473e858bd098360f2253299e18f24d2",
+        "aarch64-unknown-linux-gnu": "95c01982c9fcb9d95b0acfdb5eb8a6e0099dd11edf062314a474228d93f2b765",
+        "x86_64-apple-darwin": "a8fd7a91852f19b6d959793ef41fad048631ccb2a334a9ecdf573255298f7978",
+        "x86_64-pc-windows-msvc": "4b6f0beebbb695a0f3ea237b8c3eaa5bd424f47a7bc25b2fbe3a43390c770f08",
+        "x86_64-unknown-linux-gnu": "f937814031eab4698ca6d07ec606ede1825768f3f3e99af76d9db3900bee03c5"
+      }
+    },
+    "deps": [
+      "Flask>=3.1,<4",
+      "waitress>=3,<4"
+    ],
+    "pip_platform": "manylinux2014_x86_64"
+  }
+}

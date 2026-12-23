@@ -1,0 +1,12 @@
+{
+  "gps.summary": "Reads a GPS receiver (gpsd, any USB receiver it knows) and keeps the station clock from it with chrony, so an offline station keeps the right date and time. Replaces systemd-timesyncd with chrony, and keeps the boot-time clock floor moving so a Pi with no clock battery never boots into the past.",
+  "gps.syslog.clock_gps": "Clock: kept by GPS",
+  "gps.syslog.clock_holdover": "Clock: no time source now, running on its own (holdover)",
+  "gps.syslog.clock_none": "Clock: never set by any time source since boot",
+  "gps.syslog.clock_ntp": "Clock: kept by internet time (NTP)",
+  "gps.syslog.clock_pps": "Clock: kept by GPS with its PPS (the second's edge)",
+  "gps.syslog.fix_2d": "GPS: 2D fix only, {sats} satellites in use: no altitude",
+  "gps.syslog.fix_3d": "GPS: 3D fix, {sats} satellites in use",
+  "gps.syslog.no_fix": "GPS: no fix",
+  "gps.title": "GPS and the clock"
+}

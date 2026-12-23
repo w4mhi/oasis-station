@@ -1,0 +1,102 @@
+<div class="panel-hdr con-head wl-head" data-settings="winlink rmsgw">
+  <div class="con-bar">
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="layout.panel.winlink"></div>
+      <!-- Pat's state, the masthead card's word. -->
+      <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box" id="wl-pat"></span></div>
+    </div>
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="winlink.cell.mail"></div>
+      <div class="con-cell-v con-cell-ctl" id="wl-meta">&mdash;</div>
+    </div>
+    <!-- INFO BY MAIL (requests.js): the drawer of requests; what was sent, what came back. -->
+    <div class="con-cell">
+      <div class="con-cell-l" data-text="winlink.cell.bymail"></div>
+      <div class="con-cell-v con-cell-ctl"><button type="button" class="sbtn ok" id="wl-rq-open" aria-pressed="false"
+        data-text="winlink.req.open" data-title="winlink.req.open_tip"></button><span class="wl-rq-counts" id="wl-rq-counts"></span></div>
+    </div>
+    <!-- Anything in Pat's outbox, a warning: CONNECT sends it. -->
+    <div class="con-cell" id="wl-outbox-cell" hidden data-title="winlink.req.outbox_tip">
+      <div class="con-cell-l" data-text="winlink.cell.outbox"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box warn" id="wl-outbox"></span>
+        <span class="wl-rq-connect" data-text="winlink.req.connect"></span></div>
+    </div>
+    <!-- The path a session would go out on. -->
+    <div class="con-cell wl-path-cell">
+      <div class="con-cell-l" data-text="winlink.cell.path"></div>
+      <div class="con-cell-v con-cell-ctl wl-path" id="wl-path"></div>
+    </div>
+    <!-- The RMS gateway beside Pat on a CAT radio (gateway.js): listening, or in a session. -->
+    <div class="con-cell" id="wl-gw-cell" hidden>
+      <div class="con-cell-l" data-text="winlink.cell.gateway"></div>
+      <div class="con-cell-v con-cell-ctl"><span class="con-badge con-box" id="wl-gw"></span></div>
+    </div>
+  </div>
+</div>
+<!-- 26rem: the station-wide left rail (RADIO's), so the panels line up. -->
+<div class="wl-wrap">
+  <div class="wl-rail">
+    <!-- The radio port's audio (audio.js): Direwolf's level, trim, the meter, a test frame. -->
+    <div class="sub-card wl-audio" id="wl-audio" hidden>
+      <div class="sub-card-hdr"><span class="sub-card-title" data-text="winlink.audio.title"></span>
+        <span class="wl-audio-port" id="wl-audio-port"></span></div>
+      <p class="wl-audio-note" id="wl-audio-note" hidden></p>
+      <div class="wl-audio-body" id="wl-audio-body">
+        <div class="wl-audio-row"><span class="wl-audio-lbl" data-text="winlink.audio.rx"></span>
+          <div class="wl-bar"><div class="wl-bar-fill" id="wl-rx-fill"></div><div class="wl-bar-mark"></div></div>
+          <span class="wl-audio-val" id="wl-rx-val">—</span></div>
+        <div class="wl-audio-sub" id="wl-rx-sub"></div>
+        <div class="wl-audio-row" id="wl-trim-row"><span class="wl-audio-lbl" data-text="winlink.audio.trim"></span>
+          <button type="button" class="sbtn ok keep-case" id="wl-trim-down" data-text="winlink.audio.down" data-title="winlink.audio.down_tip"></button>
+          <span class="wl-audio-val" id="wl-trim-val">—</span>
+          <button type="button" class="sbtn ok keep-case" id="wl-trim-up" data-text="winlink.audio.up" data-title="winlink.audio.up_tip"></button></div>
+        <div class="wl-audio-row" id="wl-trim-station" hidden><span class="wl-audio-lbl" data-text="winlink.audio.trim"></span>
+          <span class="wl-audio-val" data-text="winlink.audio.gain_in_station"></span></div>
+        <div class="wl-audio-row" id="wl-tx-row" hidden><span class="wl-audio-lbl" data-text="winlink.audio.tx"></span>
+          <button type="button" class="sbtn ok keep-case" id="wl-tx-down" data-text="winlink.audio.down_pct" data-title="winlink.audio.tx_down_tip"></button>
+          <span class="wl-audio-val" id="wl-tx-val">—</span>
+          <button type="button" class="sbtn ok keep-case" id="wl-tx-up" data-text="winlink.audio.up_pct" data-title="winlink.audio.tx_up_tip"></button></div>
+        <div class="wl-audio-meter" id="wl-meter"></div>
+        <div class="wl-audio-row"><span class="wl-audio-lbl" data-text="winlink.audio.test"></span>
+          <button type="button" class="sbtn ok" id="wl-test" data-text="winlink.audio.test_arm"></button>
+          <span class="wl-audio-msg" id="wl-test-msg"></span></div>
+      </div>
+    </div>
+    <!-- Pat's flashes ("No new messages.") and its connection status, sent across by
+         the overlay in Pat's page: kept here, where Pat fades them after 5 s. -->
+    <div class="sub-card wl-status" id="wl-status">
+      <div class="sub-card-hdr"><span class="sub-card-title" data-text="winlink.status.title"></span>
+        <span class="wl-status-state" id="wl-state">—</span></div>
+      <div class="wl-status-body" id="wl-flash"></div>
+    </div>
+    <!-- Pat's console, sent across by the overlay in Pat's page (postMessage, text only). -->
+    <div class="sub-card wl-log">
+      <div class="sub-card-hdr"><span class="sub-card-title" data-text="winlink.log.title"></span>
+        <span class="wl-log-n" id="wl-log-n">—</span></div>
+      <div class="wl-log-body" id="wl-log"></div>
+    </div>
+  </div>
+  <!-- Pat's own UI, framed from Pat's port: its WebSocket answers only its own origin. -->
+  <div class="wl-mail">
+    <p class="wl-note" id="wl-note" hidden></p>
+    <iframe class="wl-frame" id="wl-frame" hidden data-title="winlink.panel.frame"></iframe>
+    <div class="drawer wl-rq-drawer" id="wl-rq-drawer" hidden>
+      <div class="drawer-h" data-text="winlink.req.open"></div>
+      <div class="wl-rq-help" data-text="winlink.req.help"></div>
+      <div class="wl-rq-rows" id="wl-rq-rows"></div>
+      <div class="wl-rq-foot"><span id="wl-rq-cat"></span>
+        <button type="button" class="sbtn nav" id="wl-rq-choose" data-text="winlink.req.choose" data-title="winlink.req.choose_tip"></button></div>
+      <p class="wl-rq-msg" id="wl-rq-msg"></p>
+    </div>
+    <!-- CHOOSE (choose.js): the catalog over Pat's page. -->
+    <div class="con-card wl-cs" id="wl-cs-sheet" hidden>
+      <div class="con-card-h wl-cs-head"><span><b data-text="winlink.choose.title"></b> · <span id="wl-cs-meta"></span></span>
+        <input type="search" class="wl-cs-find" id="wl-cs-find" data-placeholder="winlink.choose.find">
+        <button type="button" class="sbtn close" id="wl-cs-close" data-text="winlink.choose.close"></button></div>
+      <div class="wl-cs-body"><div class="wl-cs-cats" id="wl-cs-cats"></div><div class="wl-cs-items" id="wl-cs-items"></div></div>
+      <div class="wl-cs-foot"><span class="wl-cs-total" id="wl-cs-total"></span><span class="wl-cs-msg" id="wl-cs-msg"></span>
+        <button type="button" class="sbtn cancel" id="wl-cs-clear" data-text="winlink.choose.clear"></button>
+        <button type="button" class="sbtn ok" id="wl-cs-queue" data-text="winlink.choose.queue"></button></div>
+    </div>
+  </div>
+</div>

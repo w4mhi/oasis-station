@@ -1,0 +1,22 @@
+{
+  "ep0152.error.leds": "alege din listă ce arată LED-urile.",
+  "ep0152.error.preset": "alege un profil din listă.",
+  "ep0152.error.settings": "setările trebuie să fie un set de câmpuri.",
+  "ep0152.handbook.ep0152": "Placa de ventilator 52Pi (EP-0152)",
+  "ep0152.preset.cool": "Răcire: pornit de la 35 °C",
+  "ep0152.preset.max": "Maxim: mai devreme și mai repede",
+  "ep0152.preset.quiet": "Silențios: curba proprie a firmware-ului Pi 5",
+  "ep0152.setup.leds": "LED-uri",
+  "ep0152.setup.leds.fan": "Toate aprinse cât merge ventilatorul",
+  "ep0152.setup.leds.off": "Stinse",
+  "ep0152.setup.leds.thermal": "După temperatură: câte unul pentru fiecare treaptă atinsă a curbei ventilatorului",
+  "ep0152.setup.note": "Kernelul comandă ventilatorul în patru trepte după temperatura procesorului, fiecare revenind cu 5 °C mai jos, așa că Pi-ul rămâne răcit și când OASIS e oprit. Un profil nou intră în vigoare după repornire. Ecranul mic arată CPU, temperatura și RAM, apoi adresa stației; LED-urile se schimbă în câteva secunde.",
+  "ep0152.setup.preset": "Profilul ventilatorului",
+  "ep0152.setup.save": "SALVEAZĂ",
+  "ep0152.setup.saved": "Salvat: LED-urile urmează în câteva secunde.",
+  "ep0152.setup.saved_reboot": "Salvat: noul profil al ventilatorului intră în vigoare după repornire (REPORNEȘTE mai jos).",
+  "ep0152.setup.step": "{c} °C: {pct} %",
+  "ep0152.summary": "Placa de ventilator 52Pi EP-0152: viteza ventilatorului dată de kernel pe GPIO 14 după temperatura procesorului, pe un profil, cele patru LED-uri și ecranul mic cu CPU, temperatura, RAM și adresa stației. Pornește I²C. Nu împreună cu GPS-ul L76X (GPIO 14 e al portului serial) sau cu DRA-Pi (GPIO 5).",
+  "ep0152.title": "Placa de ventilator 52Pi (EP-0152)",
+  "error.ep0152.bad_setting": "Nesalvat: {field_text}"
+}

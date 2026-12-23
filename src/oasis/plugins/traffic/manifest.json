@@ -1,0 +1,56 @@
+{
+  "id": "traffic",
+  "kind": "radio",
+  "group": "shared",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.traffic.install:install",
+  "remove": "oasis.plugins.traffic.install:remove",
+  "refresh": "oasis.plugins.traffic.install:refresh",
+  "routes": "oasis.plugins.traffic.routes:bp",
+  "access": {
+    "POST /api/traffic/alerts": "open",
+    "PATCH /api/traffic/alerts/<aid>": "open",
+    "DELETE /api/traffic/alerts/<aid>": "open",
+    "POST /api/traffic/cleared": "open",
+    "DELETE /api/traffic/cleared": "open",
+    "POST /api/traffic/tracked": "open",
+    "DELETE /api/traffic/tracked": "open",
+    "PUT /api/traffic/tracked/announce": "open"
+  },
+  "panels": [
+    "traffic"
+  ],
+  "connect_ports": [
+    8088
+  ],
+  "keep_running": [
+    "oasis-traffic",
+    "oasis-traffic-sources"
+  ],
+  "capabilities": [
+    "traffic"
+  ],
+  "traffic": {
+    "source": "oasis.plugins.traffic.alerts:Source"
+  },
+  "speaks": [
+    {
+      "kind": "tracked",
+      "module": "/plugins/traffic/speak.js",
+      "kiosk_text": true
+    }
+  ],
+  "handbook": [
+    {
+      "page": "traffic.html",
+      "group": "on_air",
+      "order": 10
+    },
+    {
+      "page": "traffic-map.html",
+      "group": "maps",
+      "order": 10
+    }
+  ]
+}

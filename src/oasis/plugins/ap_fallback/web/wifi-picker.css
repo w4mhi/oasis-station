@@ -1,0 +1,107 @@
+/* The Wi-Fi picker: the pill (the network tile's first line, at the tiles' name size) and its network list. */
+@layer plugin {
+  /* The pill is the masthead's text button (css/cards.css .mast-pill). */
+  .core-wifi {
+    font-size: var(--fs-base);
+    font-weight: 700;
+    min-width: 0;
+  }
+  .core-wifi[hidden] { display: none; }
+  .core-wifi-txt {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+  /* The bars lead: on the network tile they stand where its glyph was. */
+  .core-wifi .sig-bars { flex: 0 0 auto; order: -1; }
+  .core-wifi { color: var(--text-dim); }
+  .core-wifi.wtone-ap { color: var(--blue); }
+  .core-wifi.wtone-strong { color: var(--accent); }
+  .core-wifi.wtone-med { color: var(--amber); }
+  .core-wifi.wtone-weak,
+  .core-wifi.wtone-none { color: var(--red); }
+  .core-wifi.wtone-unknown { color: var(--text-dim); }
+  .sig-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: .7em; }
+  .sig-bars i { width: 3px; background: currentColor; border-radius: 1px; }
+  .sig-bars i:nth-child(1) { height: .25em; }
+  .sig-bars i:nth-child(2) { height: .4em; }
+  .sig-bars i:nth-child(3) { height: .55em; }
+  .sig-bars i:nth-child(4) { height: .7em; }
+  .sig-bars i.off { opacity: .22; }
+  .wifi-modal-backdrop {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0, 0, 0, .55);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  /* The on-screen keyboard up (js/osk.js, the kiosk): the list above it, scrolled to the field. */
+  body.osk-open .wifi-modal-backdrop { align-items: flex-start; padding-bottom: 14rem; }
+  body.osk-open .wifi-modal { max-height: 100%; }
+  .wifi-modal {
+    width: min(440px, 100%);
+    max-height: 82vh; overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem 1.15rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+  }
+  .wifi-modal-hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: .5rem;
+  }
+  .wifi-modal-title {
+    font-size: var(--fs-title); font-weight: 700; color: var(--accent);
+    letter-spacing: .1em; text-transform: uppercase;
+  }
+  .wifi-x {
+    background: none; border: none; color: var(--text-dim);
+    font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0 .2rem;
+  }
+  .wifi-x:hover { color: var(--text); }
+  .wifi-modal-status {
+    font-size: var(--fs-label); color: var(--text-dim);
+    font-family: var(--mono); margin-bottom: .6rem;
+  }
+  .wifi-modal-status .ok { color: var(--accent); }
+  .wifi-modal-status .ap { color: var(--amber); }
+  .wifi-list { display: flex; flex-direction: column; gap: .3rem; }
+  .wifi-row {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .4rem .55rem;
+    border: 1px solid var(--border); border-radius: 7px;
+    background: var(--panel-2); cursor: pointer;
+  }
+  .wifi-row:hover { border-color: var(--accent); }
+  .wifi-row.current { border-color: var(--accent); }
+  .wifi-row-name { flex: 1; font-weight: 600; letter-spacing: .02em;
+                   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wifi-row-meta { font-size: var(--fs-small); color: var(--text-dim);
+                   font-family: var(--mono); display: flex; align-items: center; gap: .45rem; }
+  .wifi-lock { color: var(--text-dim); }
+  .wifi-cur-tag { color: var(--accent); font-size: var(--fs-small); }
+  .wifi-connect-form {
+    display: flex; flex-direction: column; gap: .45rem;
+    padding: .55rem; margin-top: .25rem;
+    border: 1px solid var(--accent-dim); border-radius: 7px; background: var(--panel-2);
+  }
+  .wifi-connect-form input {
+    padding: .4rem .55rem; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--bg); color: var(--text); font-family: var(--mono);
+    font-size: var(--fs-label);
+  }
+  .wifi-connect-row { display: flex; gap: .4rem; }
+  .wifi-connect-row .sbtn { flex: 1; }
+  .wifi-modal-note {
+    font-size: var(--fs-small); color: var(--text-dim);
+    line-height: 1.4; margin: .7rem 0 .5rem;
+  }
+  .wifi-modal-actions { display: flex; justify-content: flex-end; gap: .5rem; }
+  /* The picker's buttons are the common .sbtn with a role (css/common.css). */
+  .wifi-msg { font-size: var(--fs-small); font-family: var(--mono); }
+  .wifi-msg.err { color: var(--red); }
+  .wifi-msg.ok { color: var(--accent); }
+  .wifi-lock svg { vertical-align: -1px; }
+}

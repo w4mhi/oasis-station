@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WINLINK · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>WINLINK</h1>
+  <p class="lede">Email with no internet: Pat, the Winlink client, over a radio or over telnet, and information asked for by mail.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>Winlink carries email over radio to the Winlink servers, and from them to any address. When the internet is
+    there, the same mail goes over telnet instead. OASIS runs <b>Pat</b> for it and shows Pat's own mail screen in
+    the middle of WINLINK, with the radio's audio, Pat's status and its connection log at the left.</p>
+  <p>WINLINK also asks for information by mail: satellite orbits, the solar report for propagation, who is near you,
+    and anything from the Winlink catalog (weather texts, ice reports, bulletins). The replies come back on the next
+    connection and OASIS puts them where they are used.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-winlink">
+    <div class="frame">
+      <img src="img/winlink-main.jpg" alt="WINLINK: the bar, audio, status and log at the left, Pat's mail screen" data-taken="2.278.12" data-screen="plugins/winlink/web/panel">
+      <a class="mk" data-n="1" href="#l1" style="left:5.4%;top:9.7%">1</a>
+      <a class="mk" data-n="2" href="#l2" style="left:14%;top:10.4%">2</a>
+      <a class="mk" data-n="3" href="#l3" style="left:28.7%;top:2.4%">3</a>
+      <a class="mk" data-n="4" href="#l4" style="left:74%;top:2.4%">4</a>
+      <a class="mk" data-n="5" href="#l5" style="left:91.8%;top:2%">5</a>
+      <a class="mk" data-n="6" href="#l6" style="left:27%;top:13.2%">6</a>
+      <a class="mk" data-n="7" href="#l7" style="left:23%;top:36.6%">7</a>
+      <a class="mk" data-n="8" href="#l8" style="left:23%;top:48.8%">8</a>
+      <a class="mk" data-n="9" href="#l9" style="left:69%;top:15.3%">9</a>
+    </div>
+    <figcaption>WINLINK on telnet. <a href="img/winlink-main.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-winlink">
+    <li data-n="1" id="l1"><span class="num">1</span><span><b class="ui" data-key="layout.panel.winlink">WINLINK</b> over Pat's state: <b class="ui ok">ACTIVE</b> when Pat runs.</span></li>
+    <li data-n="2" id="l2"><span class="num">2</span><span><b class="ui" data-key="winlink.cell.mail">Mail</b>: how many messages Pat holds, and how many are unread.</span></li>
+    <li data-n="3" id="l3"><span class="num">3</span><span><b class="ui" data-key="winlink.cell.bymail">By mail</b>: <b class="ui ok" data-key="winlink.req.open">INFO BY MAIL</b> opens the requests, with the count of those sent and of replies waiting.</span></li>
+    <li data-n="4" id="l4"><span class="num">4</span><span><b class="ui" data-key="winlink.cell.path">Path</b>: how a connection would go out: <b class="ui" data-key="winlink.path.telnet">telnet · TCP to a CMS</b> over the internet, or the radio and its AX.25 port.</span></li>
+    <li data-n="5" id="l5"><span class="num">5</span><span>SETTINGS: the Winlink password, and the RMS gateway's settings when it is installed.</span></li>
+    <li data-n="6" id="l6"><span class="num">6</span><span><b class="ui" data-key="winlink.audio.title">Audio</b>: the radio port's levels, for a radio interface whose audio OASIS measures. See <a href="#howto-audio">set the audio levels</a>.</span></li>
+    <li data-n="7" id="l7"><span class="num">7</span><span><b class="ui" data-key="winlink.status.title">Status</b>: Pat's last words ("No new messages."), kept here after Pat's screen fades them.</span></li>
+    <li data-n="8" id="l8"><span class="num">8</span><span><b class="ui" data-key="winlink.log.title">Connection log</b>: what Pat and the other end said during the last sessions, line by line.</span></li>
+    <li data-n="9" id="l9"><span class="num">9</span><span>Pat's own screen: Inbox, Outbox, Sent, Archive, and Action for a new message or a connection. Pat's words are Pat's, in English.</span></li>
+  </ol>
+  <p>Three cells appear in the bar only when they have something to say: <b class="ui" data-key="winlink.cell.outbox">Outbox</b>
+    (<b class="ui warn">IN OUTBOX · CONNECT TO SEND</b>) while messages wait to go, <b class="ui" data-key="winlink.cell.gateway">Gateway</b>
+    when the RMS gateway shares the radio (<b class="ui ok">ON</b> its frequency, or <b class="ui warn" data-key="winlink.gw.busy">IN SESSION</b>),
+    and <b class="ui" data-key="access.cell">This device</b> with <b class="ui ok" data-key="access.cell.ask">REQUEST ACCESS</b>
+    on a screen the station has not approved yet.</p>
+
+  <h3 id="bymail">INFO BY MAIL</h3>
+  <figure class="shot" data-legend="legend-bymail">
+    <div class="frame">
+      <img src="img/winlink-bymail.jpg" alt="INFO BY MAIL open: CATALOG, KEPS, SOLAR and NEARBY, each with GET" data-taken="2.278.12" data-screen="plugins/winlink/web/panel">
+      <a class="mk" data-n="1" href="#b1" style="left:41.4%;top:13.9%">1</a>
+      <a class="mk" data-n="2" href="#b2" style="left:36%;top:30.3%">2</a>
+      <a class="mk" data-n="3" href="#b3" style="left:54.7%;top:32.7%">3</a>
+      <a class="mk" data-n="4" href="#b4" style="left:49.5%;top:26.5%">4</a>
+      <a class="mk" data-n="5" href="#b5" style="left:49.8%;top:65.5%">5</a>
+    </div>
+    <figcaption>INFO BY MAIL open. <a href="img/winlink-bymail.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-bymail">
+    <li data-n="1" id="b1"><span class="num">1</span><span>How a request goes: <b class="ui" data-key="winlink.req.help">GET queues it · CONNECT sends it · the next CONNECT brings the reply</b>.</span></li>
+    <li data-n="2" id="b2"><span class="num">2</span><span>The lamp: how old what OASIS holds is, green fresh, amber old; or where a request is: <b class="ui warn" data-key="winlink.req.lamp.queued">QUEUED</b>, <b class="ui" data-key="winlink.req.lamp.sent">SENT</b>, <b class="ui ok" data-key="winlink.req.lamp.reply">REPLY IN</b>, <b class="ui bad" data-key="winlink.req.lamp.failed">FAILED</b>.</span></li>
+    <li data-n="3" id="b3"><span class="num">3</span><span>The button follows the request: <b class="ui ok" data-key="winlink.req.btn.get">GET</b>, then <b class="ui bad" data-key="winlink.req.btn.cancel">CANCEL</b> while it is queued, <b class="ui" data-key="winlink.req.btn.waiting">WAITING</b> once sent, <b class="ui ok" data-key="winlink.req.btn.apply">APPLY</b> when the reply is in.</span></li>
+    <li data-n="4" id="b4"><span class="num">4</span><span>The size of the reply, its minutes on the air over a radio, and how long before its source has anything newer. GET stays grey until then.</span></li>
+    <li data-n="5" id="b5"><span class="num">5</span><span>The catalog OASIS holds, and <b class="ui info" data-key="winlink.req.choose">CHOOSE</b> to ask for any of its items.</span></li>
+  </ol>
+
+  <h3 id="choose">CHOOSE</h3>
+  <figure class="shot" data-legend="legend-choose">
+    <div class="frame">
+      <img src="img/winlink-choose.jpg" alt="CHOOSE: the Winlink catalog by category, items to tick, QUEUE" data-taken="2.278.12" data-screen="plugins/winlink/web/panel">
+      <a class="mk" data-n="1" href="#c1" style="left:42.8%;top:27.5%">1</a>
+      <a class="mk" data-n="2" href="#c2" style="left:67.7%;top:15.5%">2</a>
+      <a class="mk" data-n="3" href="#c3" style="left:58.7%;top:53.3%">3</a>
+      <a class="mk" data-n="4" href="#c4" style="left:41.4%;top:93.1%">4</a>
+      <a class="mk" data-n="5" href="#c5" style="left:88%;top:93.1%">5</a>
+    </div>
+    <figcaption>CHOOSE, over Pat's screen. <a href="img/winlink-choose.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-choose">
+    <li data-n="1" id="c1"><span class="num">1</span><span>The catalog's categories, each with how many items it holds.</span></li>
+    <li data-n="2" id="c2"><span class="num">2</span><span>Find an item by its name or its subject, across every category.</span></li>
+    <li data-n="3" id="c3"><span class="num">3</span><span>The items: tick what you want; each shows its size.</span></li>
+    <li data-n="4" id="c4"><span class="num">4</span><span>How many are ticked and their size together.</span></li>
+    <li data-n="5" id="c5"><span class="num">5</span><span><b class="ui bad" data-key="winlink.choose.clear">CLEAR</b> unticks them; <b class="ui ok" data-key="winlink.choose.queue">QUEUE</b> puts them in one request in Pat's outbox.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw g"></span><b class="ui ok">ACTIVE</b></td><td>Pat runs: you can read, write and connect.</td></tr>
+    <tr><td><span class="sw a"></span><b class="ui warn">WAITING</b></td><td>Winlink keys the radio through CAT, and CAT is not running: Pat starts when CAT does.</td></tr>
+    <tr><td><span class="sw r"></span><b class="ui bad">STOPPED</b>, <b class="ui bad">RETRYING</b></td><td>Pat is not running. A stopped Pat starts again from <a href="/static/handbook/station.html#howto-stop">STATION</a>.</td></tr>
+    <tr><td><span class="sw a"></span><b class="ui warn" data-key="winlink.cell.outbox">Outbox</b></td><td>Messages or requests wait in Pat's outbox: the next connection sends them.</td></tr>
+    <tr><td>A request's lamp</td><td>Green, what OASIS holds is fresh; amber, it is old; <b class="ui bad" data-key="winlink.req.lamp.failed">FAILED</b>, Winlink answered with an error (hover for its words).</td></tr>
+    <tr><td><b class="ui" data-key="winlink.patui.no_cat">no CAT: tune the radio by hand</b></td><td>In Pat's connect screen: OASIS cannot tune this radio, so set its frequency on the radio itself.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-check">Check and send mail</h3>
+  <ol class="steps">
+    <li>Write a message in Pat (Action, then the new message) and post it.
+      <span class="see">it waits in the Outbox, and the bar shows <b class="ui" data-key="winlink.cell.outbox">Outbox</b>.</span></li>
+    <li>In Pat, Action, then Connect: choose telnet, or the radio and a gateway, and connect.
+      <span class="see">the connection log fills; Status says how it ended.</span></li>
+    <li>New mail lands in the Inbox; <b class="ui" data-key="winlink.cell.mail">Mail</b> counts it as unread.</li>
+  </ol>
+  <h3 id="howto-info">Ask for information by mail</h3>
+  <ol class="steps">
+    <li>Press <b class="ui ok" data-key="winlink.req.open">INFO BY MAIL</b>, then <b class="ui ok" data-key="winlink.req.btn.get">GET</b> on what you want.
+      <span class="see"><b class="ui warn" data-key="winlink.req.lamp.queued">QUEUED</b>; nothing is sent yet.</span></li>
+    <li>Connect in Pat.
+      <span class="see"><b class="ui" data-key="winlink.req.lamp.sent">SENT</b> and <b class="ui" data-key="winlink.req.btn.waiting">WAITING</b>: the server answers a minute or more later.</span></li>
+    <li>Connect again a few minutes later.
+      <span class="see"><b class="ui ok" data-key="winlink.req.lamp.reply">REPLY IN</b> and <b class="ui ok" data-key="winlink.req.btn.apply">APPLY</b>.</span></li>
+    <li>Press <b class="ui ok" data-key="winlink.req.btn.apply">APPLY</b>. The mail stays in Pat either way.
+      <span class="see">KEPS: the satellites have the newer orbits. NEARBY: the users reported in the last 24 hours are on the traffic map (WINLINK NEARBY). CATALOG: CHOOSE lists it. SOLAR: below.</span></li>
+  </ol>
+  <h3 id="howto-solar">Get the solar report with no internet</h3>
+  <ol class="steps">
+    <li>GET <b class="ui" data-key="winlink.req.solar.name">SOLAR</b> and connect twice, as above. It comes from HAMQSL, by SailDocs.</li>
+    <li>Press <b class="ui ok" data-key="winlink.req.btn.apply">APPLY</b> on SOLAR.
+      <span class="see">the solar tool opens in a new tab with the report, as if it had read it from the internet. Nothing to save or import by hand.</span></li>
+  </ol>
+  <p class="note">The solar tool keeps its reports in the browser, so APPLY on the screen you will read it on. The tool is
+    among the <a href="/static/handbook/tools.html">tools</a>.</p>
+  <h3 id="howto-choose">Ask for anything in the catalog</h3>
+  <ol class="steps">
+    <li>GET <b class="ui" data-key="winlink.req.catalog.name">CATALOG</b> once and APPLY it: CHOOSE needs the list.</li>
+    <li>Press <b class="ui info" data-key="winlink.req.choose">CHOOSE</b>, tick the items, press <b class="ui ok" data-key="winlink.choose.queue">QUEUE</b>.
+      <span class="see">the request in Pat's outbox; connect to send it. The replies are mail, read in Pat.</span></li>
+  </ol>
+  <h3 id="howto-audio">Set the audio levels</h3>
+  <ol class="steps">
+    <li>Listen to a busy packet frequency. <b class="ui" data-key="winlink.audio.rx">RX level</b> moves for each frame Direwolf decodes: its aim is about 50.</li>
+    <li>Use <b class="ui ok" data-key="winlink.audio.down">-3 dB</b> and <b class="ui ok" data-key="winlink.audio.up">+3 dB</b> in <b class="ui" data-key="winlink.audio.trim">Capture</b> until it sits near the mark. On a DigiRig, Capture is its RX gain: the same value as STATION's and RADIO's LEVELS, kept at once. A radio with its own audio level shows <b class="ui" data-key="winlink.audio.tx">TX level</b> in percent too.</li>
+    <li>To check the transmit side, press <b class="ui ok" data-key="winlink.audio.test_arm">TEST</b>, then <b class="ui ok" data-key="winlink.audio.test_confirm">SEND</b>: about 3 seconds of test packets, under your callsign. Use a dummy load or a clear frequency.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">REQUEST ACCESS in the bar</div>
+    <p>This screen may not connect or send ICS forms yet. Press it, and the station's operator approves it in SETUP, under DEVICES. Pat's own screen cannot ask.</p></div>
+  <div class="trouble"><div class="sym">Connecting fails at once</div>
+    <p>Look at <b class="ui" data-key="winlink.cell.path">Path</b>: <b class="ui" data-key="winlink.path.none">no path: no internet, no radio</b> means there is no way out. On telnet, check the internet; on a radio, that its port feeds Winlink in <a href="/static/handbook/station.html">STATION</a>. A wrong password is in the connection log: set it in SETTINGS.</p></div>
+  <div class="trouble"><div class="sym">GET is grey</div>
+    <p>Asked for already, and its source has nothing newer yet: the row says when GET comes back.</p></div>
+  <div class="trouble"><div class="sym">SENT, but the reply never comes</div>
+    <p>A reply is mail, and mail only arrives when you connect. Connect again a few minutes after the request went out.</p></div>
+  <div class="trouble"><div class="sym">Direwolf says input too high, or CLIPPING</div>
+    <p>Lower <b class="ui" data-key="winlink.audio.trim">Capture</b> by 3 dB at a time until it stops.</p></div>
+  <div class="trouble"><div class="sym">Pat's settings page says "Winlink is set up in OASIS"</div>
+    <p>Pat's callsign, grid, password and port are written from OASIS each time Pat starts, so they are changed in SETTINGS and SETUP, not in Pat.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>SETTINGS in WINLINK's bar, also in <a href="/static/handbook/setup.html">SETUP</a>: the Winlink password. The callsign and the grid are the station's own,
+    shown there because Pat's configuration is written from them.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>Pat keys the radio only when someone connects: after a reboot Winlink may start by itself, but it never transmits alone.</li>
+    <li>Every session is a line in <a href="/static/handbook/syslog.html">SYSLOG</a>: who it was with, over what, how long, messages sent and received.</li>
+    <li>Other screens queue mail too: the net log and the ICS forms send through Winlink's outbox, and CONNECT here sends them.</li>
+    <li>With the RMS gateway on the same radio, Pat cannot retune while someone is in a session with the gateway.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

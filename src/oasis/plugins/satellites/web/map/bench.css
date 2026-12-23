@@ -1,0 +1,122 @@
+/* The satellites bench (bench.js), in the centre in place of the map. @layer
+   plugin, over common: the consoles' parts (con-bar, con-cell, con-card,
+   con-seg, con-box) are common's; this adds only the bench's own. */
+@layer plugin {
+  /* In BENCH the timeline's room is the bench's; under 1700 px wide the right column's too. */
+  body.sm-benching .sm-tline { display: none; }
+  body.sm-benching .sm-mapbox { grid-row: 1 / 3; }
+  @media (max-width: 1700px) {
+    body.sm-benching .sm-console { grid-template-columns: minmax(260px, 300px) minmax(0, 1fr); }
+    body.sm-benching .sm-right { display: none; }
+  }
+  #sm-centre { margin-left: 4px; }
+  body.sm-benching .sm-zoom { display: none; }
+
+  .sb-bench { position: relative; flex: 1; min-height: 0; display: grid; gap: 6px; padding: 6px;
+              grid-template-rows: auto 150px minmax(0, 1fr) minmax(170px, 32%); }
+  .sb-bench[hidden] { display: none; }
+  .sb-dim { color: var(--text-dim); }
+  .sb-k { font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim); text-transform: uppercase; }
+  .sb-v { color: var(--text); letter-spacing: .04em; font-size: var(--fs-small); text-transform: none; }
+  .sb-up { color: var(--accent); }
+  .sb-note { margin: 0; padding: 10px; color: var(--text-dim); font-size: var(--fs-small); }
+
+  /* The bar: the radio's state, the tuning, the lamps, REC, HERE, STOP. */
+  .sb-bar { flex: none; flex-wrap: nowrap; overflow: hidden; border: 1px solid var(--border);
+            background: linear-gradient(var(--panel-2), var(--panel)); }
+  .sb-bar > .con-cell { flex: none; }
+  .sb-bar > .sb-stop { flex: 1 1 auto; }
+  .sb-bar .con-cell-v { display: flex; align-items: center; gap: 6px; min-height: 26px; }
+  .sb-trim b { color: var(--accent); font-weight: 600; }
+  .sb-mini { width: 22px; height: 20px; padding: 0; border: 1px solid var(--blue); border-radius: 3px; background: transparent;
+             color: var(--blue); cursor: pointer; font: inherit; line-height: 1; }
+  .sb-mini:disabled { color: var(--text-dim); border-color: var(--border); cursor: default; }
+  .sb-stop { display: flex; justify-content: flex-end; align-items: center; }
+  .sb-stop .con-cell-l { display: none; }
+  .sb-stop .con-cell-v { min-width: 0; }
+  .sb-err { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--red); font-size: var(--fs-small); }
+
+  /* Lamps: the signal, the volume (a lamp sets it), direwolf's level. */
+  .sb-lamps { display: inline-flex; align-items: center; gap: 2px; }
+  .sb-lamps i { width: 5px; height: 14px; border-radius: 1px; background: color-mix(in srgb, var(--green) 14%, var(--panel-2)); }
+  .sb-lamps i.on { background: var(--green); }
+  .sb-lamps i.a.on { background: var(--amber); }
+  .sb-lamps i.r.on { background: var(--red); }
+  .sb-vol i { width: 4px; cursor: pointer; }
+
+  /* The cards. */
+  .sb-card { min-height: 0; overflow: hidden; }
+  .sb-card.off::before, .sb-card.off::after { border-color: var(--border); }
+  .sb-card.off .con-card-h b { color: var(--text-dim); }
+  .sb-card-h { gap: 10px; padding: 3px 10px; min-height: 28px; }
+  .sb-live button:disabled { opacity: .35; cursor: default; }
+
+  /* AUDIO: the waterfall. */
+  .sb-audio > div:last-child { flex: 1; min-height: 0; }
+  /* The canvas in a box the grid sizes: sized from itself, every resize would clear it. */
+  .sb-wf { position: relative; }
+  .sb-wf canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 18px); display: block; }
+  .sb-wf-marks { position: absolute; left: 0; right: 0; top: 0; bottom: 18px; pointer-events: none; }
+  .sb-wf-mk { position: absolute; top: 0; bottom: 0; border-left: 1px dashed currentColor; padding-left: 3px;
+              font-size: var(--fs-micro); letter-spacing: .06em; white-space: nowrap; }
+  .sb-wf-axis { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; display: flex; justify-content: space-between; padding: 0 6px;
+                font-size: var(--fs-micro); color: var(--text-dim); border-top: 1px solid var(--border); }
+
+  /* DECODER: the filter over the one card shown. */
+  .sb-decoders { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; }
+  .sb-decoders > div:not(.sb-tabs) { min-height: 0; display: flex; }
+  .sb-decoders > div[hidden] { display: none; }
+  .sb-decoders .sb-card { flex: 1; }
+  .sb-tabs { display: flex; align-items: center; gap: 10px; }
+  .sb-tabs button:disabled { color: var(--text-dim); cursor: default; }
+
+  /* PACKETS. */
+  .sb-pk { display: grid; grid-template-columns: 74px 110px 92px 72px 130px minmax(0, 1fr); gap: 8px; align-items: center;
+           padding: 2px 10px; font-size: var(--fs-small); white-space: nowrap; font-variant-numeric: tabular-nums;
+           border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  .sb-pk > * { overflow: hidden; text-overflow: ellipsis; }
+  .sb-pk-head { flex: none; background: var(--panel-2); font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim);
+                text-transform: uppercase; }
+  .sb-pk-list { flex: 1; min-height: 0; overflow-y: auto; }
+  .sb-call { color: var(--accent); font-weight: 600; }
+  .sb-via { justify-self: start; font-size: var(--fs-micro); color: var(--green); border: 1px solid var(--green-dim); border-radius: 3px; padding: 0 4px; }
+  .sb-via.no { color: var(--text-dim); border-color: var(--border); }
+  .sb-pk-foot { flex: none; display: flex; gap: 18px; padding: 4px 10px; border-top: 1px solid var(--border);
+                font-size: var(--fs-micro); letter-spacing: .1em; color: var(--text-dim); text-transform: uppercase; }
+  .sb-pk-foot span { white-space: nowrap; }
+  .sb-pk-foot b { color: var(--text); font-weight: 600; letter-spacing: 0; }
+  .sb-card > [hidden] { display: none; }
+
+  /* SSTV: the picture alone, its facts in the bar. */
+  .sb-pic { position: relative; flex: 1; min-height: 0; }
+  .sb-pic img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; }
+  .sb-pic img[hidden] { display: none; }
+  .sb-pic-note { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 10px 20%; }
+  .sb-pic-note[hidden] { display: none; }
+
+  /* RECORDINGS. */
+  .sb-recs { display: flex; flex-direction: column; }
+  .sb-player { flex: none; width: 100%; height: 32px; }
+  .sb-rec { display: grid; grid-template-columns: 112px 110px 150px 66px 74px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+            padding: 3px 10px; font-size: var(--fs-small); white-space: nowrap;
+            border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  .sb-rec > * { overflow: hidden; text-overflow: ellipsis; }
+  .sb-rec-head { flex: none; background: var(--panel-2); font-size: var(--fs-micro); letter-spacing: .14em; color: var(--text-dim);
+                 text-transform: uppercase; }
+  .sb-rec.live { background: color-mix(in srgb, var(--green) 7%, transparent); }
+  .sb-rec-list { flex: 1; min-height: 0; overflow-y: auto; }
+  .sb-got { display: flex; gap: 6px; align-items: center; }
+  .sb-chip { font-size: var(--fs-micro); border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; }
+  .sb-chip.up { color: var(--green); }
+  .sb-chip.bl { color: var(--blue); }
+  .sb-thumb { width: 40px; height: 31px; object-fit: cover; border: 1px solid var(--border); cursor: zoom-in; }
+  .sb-btns { display: flex; gap: 6px; }
+
+  /* The pictures of a recording, over the bench. */
+  .sb-viewer { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; background: var(--panel);
+               border: 1px solid var(--border); }
+  .sb-viewer[hidden] { display: none; }
+  .sb-viewer img { flex: 1; min-height: 0; object-fit: contain; padding: 8px; }
+  .sb-viewer .sb-dim { text-transform: none; letter-spacing: .04em; }
+  .sb-viewer a.sbtn { text-decoration: none; }
+}

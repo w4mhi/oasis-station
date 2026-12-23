@@ -1,0 +1,1290 @@
+{
+  "_comment": "The voluntary amateur band plan for the United States: sub-band uses, calling frequencies and the Band Plan page's hints. Hand-maintained. Frequencies in MHz, read as exact decimals. Band EDGES and licence PRIVILEGES are not here: they come from 47 CFR 97.301/97.305 (tools/band-plan/sources/ecfr), and scripts/build-band-plan.py refuses a use or spot that falls outside the FCC's edges. Migrated 2026-09-16 from the legacy tools/band-plan/data/*.json; notes, card summaries and segment details that restated privileges were stripped (ten of the segment sentences were wrong or misleading under 47 CFR 97.301), since privileges are now generated from it. Keep it that way: tests/test_band_plan_build.py refuses a licence class in any text here.",
+  "unit": "MHz",
+  "source": {
+    "id": "arrl-plan",
+    "title": "ARRL band plan (voluntary)",
+    "license": "Facts after the ARRL band plan; provenance UNVERIFIED, see THIRD-PARTY-NOTICES.md"
+  },
+  "bands": [
+    {
+      "id": "2200m",
+      "label": "2200 m",
+      "title": "2200 Meters",
+      "status": "secondary",
+      "summary": "LF · CW · Digital",
+      "notes": [
+        "Secondary allocation",
+        "Power and siting limits, and notice to the Utilities Technology Council before operating: 47 CFR 97.303(g)"
+      ],
+      "uses": [
+        {
+          "lo": 0.1357,
+          "hi": 0.1378,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW and narrow digital (WSPR, FST4W) 135.7–137.8 kHz."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "630m",
+      "label": "630 m",
+      "title": "630 Meters",
+      "status": "secondary",
+      "summary": "MF · CW · Digital",
+      "notes": [
+        "Secondary allocation",
+        "Power and siting limits, and notice to the Utilities Technology Council before operating: 47 CFR 97.303(g)"
+      ],
+      "uses": [
+        {
+          "lo": 0.472,
+          "hi": 0.479,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW and narrow digital (WSPR, FST4W, FT8) 472–479 kHz."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "160m",
+      "label": "160 m",
+      "title": "160 Meters",
+      "status": "secondary",
+      "summary": "Topband · CW · SSB",
+      "notes": [
+        "Secondary allocation — shared with fixed services",
+        "1.810 MHz: CW QRP calling",
+        "1.910 MHz: SSB QRP calling"
+      ],
+      "extra_ticks": [
+        1.91
+      ],
+      "uses": [
+        {
+          "lo": 1.8,
+          "hi": 1.843,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 1.800–2.000 MHz (full band). Digital modes 1.800–1.810. CW QRP 1.810 MHz."
+        },
+        {
+          "lo": 1.843,
+          "hi": 2.0,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "SSB, SSTV and other wideband modes 1.843–2.000 MHz. SSB QRP 1.910. Experimental 1.995–2.000. Beacons 1.999–2.000."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 1.91,
+          "kind": "calling",
+          "label": "1.910",
+          "detail": "SSB QRP"
+        }
+      ]
+    },
+    {
+      "id": "80m",
+      "label": "80 m",
+      "title": "80/75 Meters",
+      "status": "primary",
+      "summary": "Local/regional · SSB · CW",
+      "notes": [
+        "3.885 MHz: AM calling frequency"
+      ],
+      "uses": [
+        {
+          "lo": 3.5,
+          "hi": 3.525,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 3.500–3.525 MHz."
+        },
+        {
+          "lo": 3.525,
+          "hi": 3.6,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 3.525–3.600. RTTY/Data 3.570–3.600. RTTY DX 3.590 MHz."
+        },
+        {
+          "lo": 3.6,
+          "hi": 3.7,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 3.600–3.700 MHz. DX window 3.790–3.800."
+        },
+        {
+          "lo": 3.7,
+          "hi": 3.8,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 3.700–3.800 MHz. DX window 3.790–3.800."
+        },
+        {
+          "lo": 3.8,
+          "hi": 4.0,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 3.800–4.000 MHz. SSTV 3.845. AM calling 3.885."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 3.885,
+          "kind": "calling",
+          "label": "3.885",
+          "detail": "AM Calling"
+        }
+      ]
+    },
+    {
+      "id": "60m",
+      "label": "60 m",
+      "title": "60 Meters",
+      "status": "secondary",
+      "summary": "EmComm interoperability · USB · CW · Digital",
+      "notes": [
+        "Secondary allocation — must not interfere with the primary government users",
+        "Also four single channels outside this segment, centred on 5.332, 5.348, 5.373 and 5.405 MHz (USB dial 1.5 kHz lower)",
+        "Power and emission limits: 47 CFR 97.303(h)"
+      ],
+      "uses": [
+        {
+          "lo": 5.3515,
+          "hi": 5.3665,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "USB phone, CW and data 5.3515–5.3665 MHz: the whole signal must stay inside the segment."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "40m",
+      "label": "40 m",
+      "title": "40 Meters",
+      "status": "primary",
+      "summary": "EmComm workhorse · SSB · CW",
+      "notes": [],
+      "uses": [
+        {
+          "lo": 7.0,
+          "hi": 7.025,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 7.000–7.025 MHz."
+        },
+        {
+          "lo": 7.025,
+          "hi": 7.08,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 7.025–7.080 MHz."
+        },
+        {
+          "lo": 7.08,
+          "hi": 7.125,
+          "kind": "digital",
+          "label": "Digital / Data",
+          "detail": "RTTY/Data DX 7.040. RTTY/Data 7.080–7.125 MHz."
+        },
+        {
+          "lo": 7.125,
+          "hi": 7.175,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 7.125–7.175 MHz."
+        },
+        {
+          "lo": 7.175,
+          "hi": 7.3,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 7.175–7.300 MHz. SSTV 7.171. AM calling 7.290."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 7.29,
+          "kind": "calling",
+          "label": "7.290",
+          "detail": "AM Calling"
+        }
+      ]
+    },
+    {
+      "id": "30m",
+      "label": "30 m",
+      "title": "30 Meters",
+      "status": "secondary",
+      "summary": "CW · Digital only",
+      "notes": [
+        "CW and data only — no phone or image",
+        "Maximum 200W PEP output",
+        "Secondary allocation — must not interfere with fixed services"
+      ],
+      "uses": [
+        {
+          "lo": 10.1,
+          "hi": 10.13,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 10.100–10.130 MHz."
+        },
+        {
+          "lo": 10.13,
+          "hi": 10.15,
+          "kind": "digital",
+          "label": "Digital / Data",
+          "detail": "RTTY 10.130–10.140. Packet 10.140–10.150 MHz."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "20m",
+      "label": "20 m",
+      "title": "20 Meters",
+      "status": "primary",
+      "summary": "DX workhorse · SSB · CW",
+      "notes": [
+        "Most popular DX band"
+      ],
+      "uses": [
+        {
+          "lo": 14.0,
+          "hi": 14.025,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 14.000–14.025 MHz."
+        },
+        {
+          "lo": 14.025,
+          "hi": 14.112,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 14.025–14.070. RTTY 14.070–14.095. Packet 14.095–14.0995. NCDXF beacons 14.100. Packet 14.1005–14.112 MHz."
+        },
+        {
+          "lo": 14.112,
+          "hi": 14.225,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 14.112–14.225 MHz."
+        },
+        {
+          "lo": 14.225,
+          "hi": 14.35,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 14.225–14.350 MHz. SSTV 14.230. AM calling 14.286."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 14.1,
+          "kind": "beacon",
+          "label": "14.100",
+          "detail": "NCDXF Beacons"
+        },
+        {
+          "freq": 14.225,
+          "kind": "calling",
+          "label": "14.225",
+          "detail": "General SSB"
+        }
+      ]
+    },
+    {
+      "id": "17m",
+      "label": "17 m",
+      "title": "17 Meters",
+      "status": "primary",
+      "summary": "SSB · CW · Digital",
+      "notes": [
+        "No channelized repeaters; contest-free by gentlemen's agreement"
+      ],
+      "uses": [
+        {
+          "lo": 18.068,
+          "hi": 18.1,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 18.068–18.100 MHz."
+        },
+        {
+          "lo": 18.1,
+          "hi": 18.11,
+          "kind": "digital",
+          "label": "Digital / Data",
+          "detail": "RTTY 18.100–18.105. Packet 18.105–18.110 MHz."
+        },
+        {
+          "lo": 18.11,
+          "hi": 18.168,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 18.110–18.168 MHz."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "15m",
+      "label": "15 m",
+      "title": "15 Meters",
+      "status": "primary",
+      "summary": "SSB · CW · Digital",
+      "notes": [],
+      "uses": [
+        {
+          "lo": 21.0,
+          "hi": 21.025,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 21.000–21.025 MHz."
+        },
+        {
+          "lo": 21.025,
+          "hi": 21.15,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 21.025–21.150 MHz. RTTY/Data 21.070–21.110."
+        },
+        {
+          "lo": 21.15,
+          "hi": 21.275,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 21.150–21.450 MHz."
+        },
+        {
+          "lo": 21.275,
+          "hi": 21.45,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 21.275–21.450 MHz. SSTV 21.340 MHz."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 21.34,
+          "kind": "calling",
+          "label": "21.340",
+          "detail": "SSTV"
+        }
+      ]
+    },
+    {
+      "id": "12m",
+      "label": "12 m",
+      "title": "12 Meters",
+      "status": "primary",
+      "summary": "SSB · CW",
+      "notes": [],
+      "uses": [
+        {
+          "lo": 24.89,
+          "hi": 24.92,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 24.890–24.920 MHz."
+        },
+        {
+          "lo": 24.92,
+          "hi": 24.93,
+          "kind": "digital",
+          "label": "Digital / Data",
+          "detail": "RTTY 24.920–24.925. Packet 24.925–24.930 MHz."
+        },
+        {
+          "lo": 24.93,
+          "hi": 24.99,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone/SSB 24.930–24.990 MHz."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "10m",
+      "label": "10 m",
+      "title": "10 Meters",
+      "status": "primary",
+      "summary": "SSB · CW · FM",
+      "notes": [
+        "29.6 MHz: FM simplex calling"
+      ],
+      "row_breaks": [
+        29.3
+      ],
+      "uses": [
+        {
+          "lo": 28.0,
+          "hi": 28.07,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW 28.000–28.070 MHz."
+        },
+        {
+          "lo": 28.07,
+          "hi": 28.2,
+          "kind": "digital",
+          "label": "Digital / Data",
+          "detail": "RTTY 28.070–28.150. CW 28.150–28.190 MHz."
+        },
+        {
+          "lo": 28.2,
+          "hi": 28.3,
+          "kind": "beacon",
+          "label": "Beacons",
+          "detail": "Propagation beacons 28.200–28.300 MHz."
+        },
+        {
+          "lo": 28.3,
+          "hi": 29.0,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Phone 28.300–29.300 MHz. SSTV 28.680."
+        },
+        {
+          "lo": 29.0,
+          "hi": 29.3,
+          "kind": "am",
+          "label": "AM / Phone",
+          "detail": "AM operations 29.000–29.200 MHz."
+        },
+        {
+          "lo": 29.3,
+          "hi": 29.52,
+          "kind": "satellite",
+          "label": "Satellite",
+          "detail": "Satellite uplinks or downlinks 29.300–29.510 MHz."
+        },
+        {
+          "lo": 29.52,
+          "hi": 29.6,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater inputs 29.520–29.590 MHz."
+        },
+        {
+          "lo": 29.6,
+          "hi": 29.61,
+          "kind": "fm-simplex",
+          "label": "FM Simplex",
+          "detail": "FM simplex 29.600 MHz."
+        },
+        {
+          "lo": 29.61,
+          "hi": 29.7,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater outputs 29.610–29.700 MHz."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 29.6,
+          "kind": "calling",
+          "label": "29.6",
+          "detail": "FM Simplex"
+        }
+      ]
+    },
+    {
+      "id": "6m",
+      "label": "6 m",
+      "title": "6 Meters",
+      "status": "primary",
+      "summary": "Magic Band · CW/SSB · FM",
+      "notes": [
+        "50.125 MHz: national SSB calling frequency",
+        "52.525 MHz: primary FM simplex calling frequency"
+      ],
+      "row_breaks": [
+        52.0
+      ],
+      "uses": [
+        {
+          "lo": 50.0,
+          "hi": 50.1,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW and beacons 50.0–50.1 MHz. Beacon subband 50.060–50.080 MHz."
+        },
+        {
+          "lo": 50.1,
+          "hi": 50.6,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "SSB and CW 50.1–50.3. DX window 50.10–50.125. SSB calling 50.125. All modes 50.3–50.6."
+        },
+        {
+          "lo": 50.6,
+          "hi": 51.0,
+          "kind": "digital",
+          "label": "Digital / Data",
+          "detail": "Non-voice communications 50.6–50.8. Digital/packet calling 50.62. Radio remote control 50.8–51.0 (20 kHz channels)."
+        },
+        {
+          "lo": 51.0,
+          "hi": 51.62,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Pacific DX window 51.0–51.1 (SSB). Repeater inputs 51.12–51.48 (19 channels). Digital repeater inputs 51.12–51.18. FM simplex 51.5–51.6 (6 channels)."
+        },
+        {
+          "lo": 51.62,
+          "hi": 52.0,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater outputs 51.62–51.98 MHz (19 channels). Digital repeater outputs 51.62–51.68."
+        },
+        {
+          "lo": 52.0,
+          "hi": 52.5,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater inputs 52.0–52.48 MHz (23 channels). FM simplex 52.02, 52.04. Test pair input 52.2."
+        },
+        {
+          "lo": 52.5,
+          "hi": 53.0,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater outputs 52.5–52.98 MHz (23 channels). Primary FM simplex 52.525. Secondary FM simplex 52.54. Test pair output 52.7."
+        },
+        {
+          "lo": 53.0,
+          "hi": 53.5,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater inputs 53.0–53.48 MHz (19 channels). Remote base FM simplex 53.0. Simplex 53.02. Radio remote control 53.1, 53.2, 53.3, 53.4."
+        },
+        {
+          "lo": 53.5,
+          "hi": 54.0,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater outputs 53.5–53.98 MHz (19 channels). Radio remote control 53.5, 53.6, 53.7, 53.8. Simplex 53.52, 53.9."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 50.125,
+          "kind": "calling",
+          "label": "50.125",
+          "detail": "SSB Calling"
+        },
+        {
+          "freq": 52.525,
+          "kind": "calling",
+          "label": "52.525",
+          "detail": "FM Calling"
+        }
+      ]
+    },
+    {
+      "id": "2m",
+      "label": "2 m",
+      "title": "2 Meters",
+      "status": "primary",
+      "summary": "FM · Repeaters · SSB · APRS 144.390",
+      "notes": [
+        "144.200 MHz: national SSB/CW calling frequency",
+        "146.52 MHz: national FM simplex calling frequency"
+      ],
+      "row_breaks": [
+        146.0
+      ],
+      "uses": [
+        {
+          "lo": 144.0,
+          "hi": 144.3,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "EME 144.00–144.05. General CW/weak signal 144.05–144.10. EME and weak-signal SSB 144.10–144.20. SSB calling 144.200. General SSB 144.200–144.275. Propagation beacons 144.275–144.300 MHz."
+        },
+        {
+          "lo": 144.3,
+          "hi": 144.5,
+          "kind": "satellite",
+          "label": "Satellite",
+          "detail": "New OSCAR subband 144.30–144.50 MHz."
+        },
+        {
+          "lo": 144.5,
+          "hi": 144.6,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Linear translator inputs 144.50–144.60 MHz."
+        },
+        {
+          "lo": 144.6,
+          "hi": 144.9,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "FM repeater inputs 144.60–144.90 MHz."
+        },
+        {
+          "lo": 144.9,
+          "hi": 145.1,
+          "kind": "fm-simplex",
+          "label": "FM Simplex",
+          "detail": "Weak signal and FM simplex 144.90–145.10. 145.01, 03, 05, 07, 09 widely used for packet."
+        },
+        {
+          "lo": 145.1,
+          "hi": 145.2,
+          "kind": "ssb",
+          "label": "SSB / Phone",
+          "detail": "Linear translator outputs 145.10–145.20 MHz."
+        },
+        {
+          "lo": 145.2,
+          "hi": 145.5,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "FM repeater outputs 145.20–145.50 MHz."
+        },
+        {
+          "lo": 145.5,
+          "hi": 146.0,
+          "kind": "mixed",
+          "label": "Mixed / Control",
+          "detail": "Miscellaneous and experimental modes 145.50–145.80. OSCAR satellite subband 145.80–146.00 MHz."
+        },
+        {
+          "lo": 146.0,
+          "hi": 146.4,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater inputs 146.01–146.37 MHz."
+        },
+        {
+          "lo": 146.4,
+          "hi": 146.6,
+          "kind": "fm-simplex",
+          "label": "FM Simplex",
+          "detail": "FM simplex 146.40–146.58 MHz. 146.52: national simplex calling frequency."
+        },
+        {
+          "lo": 146.6,
+          "hi": 147.4,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater outputs 146.61–146.97 and 147.00–147.39 MHz."
+        },
+        {
+          "lo": 147.4,
+          "hi": 147.6,
+          "kind": "fm-simplex",
+          "label": "FM Simplex",
+          "detail": "FM simplex 147.42–147.57 MHz."
+        },
+        {
+          "lo": 147.6,
+          "hi": 148.0,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater inputs 147.60–147.99 MHz."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 144.2,
+          "kind": "calling",
+          "label": "144.200",
+          "detail": "SSB/CW Calling"
+        },
+        {
+          "freq": 146.52,
+          "kind": "calling",
+          "label": "146.52",
+          "detail": "FM Calling"
+        }
+      ]
+    },
+    {
+      "id": "1.25m",
+      "label": "1.25 m",
+      "title": "1.25 Meters",
+      "status": "primary",
+      "summary": "FM · CW/SSB · Secondary",
+      "notes": [
+        "222.1 MHz: SSB/CW national calling frequency",
+        "223.5 MHz: FM national simplex calling frequency"
+      ],
+      "uses": [
+        {
+          "lo": 222.0,
+          "hi": 222.25,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "Weak-signal modes: EME (222.0–222.025), propagation beacons (222.05–222.06), SSB/CW calling 222.1 MHz, weak-signal CW/SSB to 222.15. Local coordinator option 222.15–222.25 (weak signal, ACSB, repeater inputs, control)."
+        },
+        {
+          "lo": 222.25,
+          "hi": 223.38,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "FM repeater inputs only, 222.25–223.38 MHz."
+        },
+        {
+          "lo": 223.38,
+          "hi": 223.52,
+          "kind": "fm-simplex",
+          "label": "FM Simplex",
+          "detail": "FM simplex channels, 223.38–223.52 MHz. National FM simplex calling: 223.5 MHz."
+        },
+        {
+          "lo": 223.52,
+          "hi": 223.64,
+          "kind": "digital",
+          "label": "Digital / Data",
+          "detail": "Digital and packet operations, 223.52–223.64 MHz."
+        },
+        {
+          "lo": 223.64,
+          "hi": 223.85,
+          "kind": "mixed",
+          "label": "Links / Control / Local",
+          "detail": "223.64–223.70: links and control. 223.71–223.85: local coordinator's option (FM simplex, packet, repeater outputs)."
+        },
+        {
+          "lo": 223.85,
+          "hi": 225.0,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "FM repeater outputs only, 223.85–224.98 MHz."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 222.1,
+          "kind": "calling",
+          "label": "222.1",
+          "detail": "SSB/CW Calling"
+        },
+        {
+          "freq": 223.5,
+          "kind": "calling",
+          "label": "223.5",
+          "detail": "FM Calling"
+        }
+      ]
+    },
+    {
+      "id": "70cm",
+      "label": "70 cm",
+      "title": "70 Centimeters",
+      "status": "secondary",
+      "summary": "FM · Repeaters · Satellites · ATV",
+      "notes": [
+        "432.1 MHz: national weak-signal calling frequency",
+        "446.0 MHz: national FM simplex calling frequency",
+        "Secondary to Federal radiolocation"
+      ],
+      "row_breaks": [
+        440.0
+      ],
+      "extra_ticks": [
+        426.0
+      ],
+      "uses": [
+        {
+          "lo": 420.0,
+          "hi": 432.0,
+          "kind": "atv",
+          "label": "ATV / Broadband",
+          "detail": "ATV repeater or simplex 420–426 MHz (421.25 MHz video carrier, control links, experimental). ATV simplex 426–432 MHz (427.250 MHz video carrier)."
+        },
+        {
+          "lo": 432.0,
+          "hi": 432.1,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "EME 432.00–432.07 MHz. Weak-signal CW 432.07–432.10. 432.1: national 70cm calling frequency."
+        },
+        {
+          "lo": 432.1,
+          "hi": 433.0,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "Mixed-mode and weak-signal work 432.10–433.00 MHz. Propagation beacons 432.30–432.40."
+        },
+        {
+          "lo": 433.0,
+          "hi": 435.0,
+          "kind": "mixed",
+          "label": "Mixed / Control",
+          "detail": "Auxiliary/repeater links 433.00–435.00 MHz."
+        },
+        {
+          "lo": 435.0,
+          "hi": 438.0,
+          "kind": "satellite",
+          "label": "Satellite",
+          "detail": "Satellite only (internationally) 435.00–438.00 MHz."
+        },
+        {
+          "lo": 438.0,
+          "hi": 440.0,
+          "kind": "atv",
+          "label": "ATV / Broadband",
+          "detail": "ATV repeater inputs 438–444 MHz (439.250 MHz video carrier) and repeater links."
+        },
+        {
+          "lo": 440.0,
+          "hi": 442.0,
+          "kind": "atv",
+          "label": "ATV / Broadband",
+          "detail": "ATV repeater inputs 438–444 MHz (439.250 MHz video carrier)."
+        },
+        {
+          "lo": 442.0,
+          "hi": 445.0,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater inputs and outputs (local option) 442.00–445.00 MHz."
+        },
+        {
+          "lo": 445.0,
+          "hi": 447.0,
+          "kind": "mixed",
+          "label": "Mixed / Control",
+          "detail": "Shared by auxiliary/control links, repeaters, and simplex (local option) 445–447 MHz. 446.0: national FM simplex calling."
+        },
+        {
+          "lo": 447.0,
+          "hi": 450.0,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater inputs and outputs (local option) 447.00–450.00 MHz."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 432.1,
+          "kind": "calling",
+          "label": "432.1",
+          "detail": "CW/SSB Calling"
+        },
+        {
+          "freq": 446.0,
+          "kind": "calling",
+          "label": "446.0",
+          "detail": "FM Calling"
+        }
+      ]
+    },
+    {
+      "id": "33cm",
+      "label": "33 cm",
+      "title": "33 Centimeters",
+      "status": "secondary",
+      "summary": "All-mode · Secondary allocation",
+      "notes": [
+        "Secondary allocation — shared with ISM / Part 15 devices",
+        "Locally coordinated plans take precedence over national plan"
+      ],
+      "row_breaks": [
+        903.4,
+        921.0
+      ],
+      "uses": [
+        {
+          "lo": 902.0,
+          "hi": 902.075,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Dual use: FM repeater inputs (25 MHz split, paired with 927.000–927.075) or CW/SSB weak signal. 12.5 kHz channel spacing."
+        },
+        {
+          "lo": 902.075,
+          "hi": 902.125,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "CW and SSB weak-signal operations."
+        },
+        {
+          "lo": 902.125,
+          "hi": 903.0,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "FM repeater inputs, 25 MHz split paired with outputs at 927.125–928.0 MHz. 12.5 kHz channel spacing."
+        },
+        {
+          "lo": 903.0,
+          "hi": 903.4,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "Beacons and weak-signal CW/SSB. 903.1 MHz is the regional SSB/CW calling frequency."
+        },
+        {
+          "lo": 903.4,
+          "hi": 909.0,
+          "kind": "mixed",
+          "label": "Mixed / Control",
+          "detail": "Mixed-mode operations including control links. Regional coordination applies."
+        },
+        {
+          "lo": 909.0,
+          "hi": 915.0,
+          "kind": "atv",
+          "label": "Broadband / ATV / SS",
+          "detail": "Broadband multimedia: ATV, DATV, spread spectrum. 915 MHz is an ISM band — expect Part 15 device interference."
+        },
+        {
+          "lo": 915.0,
+          "hi": 921.0,
+          "kind": "atv",
+          "label": "Broadband / ATV / SS",
+          "detail": "Broadband multimedia: ATV, DATV, spread spectrum. Regional frequency coordination applies."
+        },
+        {
+          "lo": 921.0,
+          "hi": 927.0,
+          "kind": "atv",
+          "label": "Broadband / ATV / SS",
+          "detail": "Broadband multimedia: ATV, DATV, spread spectrum. Regional FM repeater pairings may apply."
+        },
+        {
+          "lo": 927.0,
+          "hi": 927.075,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "FM repeater outputs, 25 MHz split paired with inputs at 902.000–902.075 MHz. 12.5 kHz channel spacing."
+        },
+        {
+          "lo": 927.075,
+          "hi": 927.125,
+          "kind": "fm-simplex",
+          "label": "FM Simplex",
+          "detail": "FM simplex. 927.5 MHz is the national FM simplex calling frequency (or regionally selected alternative)."
+        },
+        {
+          "lo": 927.125,
+          "hi": 928.0,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "FM repeater outputs, 25 MHz split paired with inputs at 902.125–903.0 MHz. 12.5 kHz channel spacing. Additional FM simplex may be designated regionally."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 902.1,
+          "kind": "calling",
+          "label": "902.1",
+          "detail": "CW/SSB Calling (regional)"
+        },
+        {
+          "freq": 903.1,
+          "kind": "calling",
+          "label": "903.1",
+          "detail": "CW/SSB Calling (regional)"
+        },
+        {
+          "freq": 927.5,
+          "kind": "calling",
+          "label": "927.5",
+          "detail": "FM Calling (regional)"
+        }
+      ]
+    },
+    {
+      "id": "23cm",
+      "label": "23 cm",
+      "title": "23 Centimeters",
+      "status": "secondary",
+      "summary": "All-mode · ATV · EME",
+      "notes": [
+        "1296.1 MHz: national CW/SSB calling frequency",
+        "1294.5 MHz: national FM simplex calling frequency",
+        "May be limited near FAA radar sites"
+      ],
+      "row_breaks": [
+        1270
+      ],
+      "extra_ticks": [
+        1246
+      ],
+      "uses": [
+        {
+          "lo": 1240,
+          "hi": 1252,
+          "kind": "atv",
+          "label": "ATV / Broadband",
+          "detail": "ATV Channel #1 1240–1246 MHz. FM/digital point-to-point links 1246–1248 (paired with 1258–1260). Digital 1248–1252 MHz."
+        },
+        {
+          "lo": 1252,
+          "hi": 1260,
+          "kind": "atv",
+          "label": "ATV / Broadband",
+          "detail": "ATV Channel #2 1252–1258 MHz. FM/digital links 1258–1260 (paired with 1246–1248). Regional option: 1240–1260 FM ATV."
+        },
+        {
+          "lo": 1260,
+          "hi": 1270,
+          "kind": "satellite",
+          "label": "Satellite",
+          "detail": "Satellite uplinks, experimental, simplex ATV 1260–1270 MHz."
+        },
+        {
+          "lo": 1270,
+          "hi": 1276,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater inputs 1270–1276 MHz (25 kHz spacing, paired with 1282–1288). Regional option 1270–1274 paired with 1290–1294."
+        },
+        {
+          "lo": 1276,
+          "hi": 1282,
+          "kind": "atv",
+          "label": "ATV / Broadband",
+          "detail": "ATV Channel #3 1276–1282 MHz."
+        },
+        {
+          "lo": 1282,
+          "hi": 1288,
+          "kind": "fm-repeater",
+          "label": "FM Repeater",
+          "detail": "Repeater outputs 1282–1288 MHz (25 kHz spacing, paired with 1270–1276)."
+        },
+        {
+          "lo": 1288,
+          "hi": 1294,
+          "kind": "atv",
+          "label": "ATV / Broadband",
+          "detail": "Broadband experimental, simplex ATV 1288–1294 MHz. Regional option repeater outputs 1290–1294 (paired with 1270–1274)."
+        },
+        {
+          "lo": 1294,
+          "hi": 1295,
+          "kind": "fm-simplex",
+          "label": "FM Simplex",
+          "detail": "FM simplex 1294–1295 MHz. National calling frequency 1294.500 MHz."
+        },
+        {
+          "lo": 1295,
+          "hi": 1297,
+          "kind": "cw",
+          "label": "CW / Weak Signal",
+          "detail": "Narrow band segment. Experimental 1295–1295.8. EME 1295.8–1296.08. CW/SSB calling 1296.1. Weak signal 1296.08–1296.2. Beacons 1296.2–1296.4. General narrow band 1296.4–1297."
+        },
+        {
+          "lo": 1297,
+          "hi": 1300,
+          "kind": "digital",
+          "label": "Digital / Data",
+          "detail": "Digital modes 1297–1300 MHz."
+        }
+      ],
+      "spots": [
+        {
+          "freq": 1294.5,
+          "kind": "calling",
+          "label": "1294.5",
+          "detail": "FM Calling"
+        },
+        {
+          "freq": 1296.1,
+          "kind": "calling",
+          "label": "1296.1",
+          "detail": "CW/SSB Calling"
+        }
+      ]
+    },
+    {
+      "id": "13cm",
+      "label": "13 cm",
+      "title": "13 Centimeters",
+      "summary": "All-mode · Weak signal · Satellite",
+      "notes": [
+        "2304.1 MHz: national weak-signal calling frequency",
+        "Shared with other services: check 47 CFR 97.303 before operating"
+      ],
+      "uses": [
+        {
+          "lo": 2300,
+          "hi": 2310,
+          "kind": "mixed",
+          "label": "Mixed / Weak Signal",
+          "detail": "Weak signal (2304.1 calling), EME and links 2300–2310 MHz."
+        },
+        {
+          "lo": 2390,
+          "hi": 2450,
+          "kind": "mixed",
+          "label": "Mixed / Wideband",
+          "detail": "Satellite (2400–2450), ATV, mesh networking and links 2390–2450 MHz."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "5cm",
+      "label": "5 cm",
+      "title": "5 Centimeters",
+      "summary": "All-mode · Weak signal · Satellite",
+      "notes": [
+        "5760.1 MHz: national weak-signal calling frequency",
+        "Shared with other services: check 47 CFR 97.303 before operating"
+      ],
+      "uses": [
+        {
+          "lo": 5650,
+          "hi": 5925,
+          "kind": "mixed",
+          "label": "Mixed / Wideband",
+          "detail": "Satellite uplinks 5650–5670, weak signal (5760.1 calling), ATV and mesh networking."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "3cm",
+      "label": "3 cm",
+      "title": "3 Centimeters",
+      "summary": "All-mode · Weak signal · EME",
+      "notes": [
+        "10368.1 MHz: national weak-signal calling frequency",
+        "Shared with other services: check 47 CFR 97.303 before operating"
+      ],
+      "uses": [
+        {
+          "lo": 10000,
+          "hi": 10500,
+          "kind": "mixed",
+          "label": "Mixed / Wideband",
+          "detail": "Weak signal (10368.1 calling), EME, satellite downlinks 10450–10500 MHz."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "1.2cm",
+      "label": "1.2 cm",
+      "title": "1.2 Centimeters",
+      "summary": "All-mode · Weak signal",
+      "notes": [
+        "24192.1 MHz: national weak-signal calling frequency",
+        "Shared with other services: check 47 CFR 97.303 before operating"
+      ],
+      "uses": [
+        {
+          "lo": 24000,
+          "hi": 24250,
+          "kind": "mixed",
+          "label": "Mixed / Wideband",
+          "detail": "Weak signal (24192.1 calling), EME and satellite."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "6mm",
+      "label": "6 mm",
+      "title": "6 Millimeters",
+      "summary": "Experimental · Weak signal",
+      "notes": [
+        "Shared with other services: check 47 CFR 97.303 before operating"
+      ],
+      "uses": [
+        {
+          "lo": 47000,
+          "hi": 47200,
+          "kind": "mixed",
+          "label": "Mixed / Wideband",
+          "detail": "Experimental, weak signal and links."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "4mm",
+      "label": "4 mm",
+      "title": "4 Millimeters",
+      "summary": "Experimental · Weak signal",
+      "notes": [
+        "Shared with other services: check 47 CFR 97.303 before operating"
+      ],
+      "uses": [
+        {
+          "lo": 76000,
+          "hi": 81000,
+          "kind": "mixed",
+          "label": "Mixed / Wideband",
+          "detail": "Experimental, weak signal and links."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "2.5mm",
+      "label": "2.5 mm",
+      "title": "2.5 Millimeters",
+      "summary": "Experimental · Weak signal",
+      "notes": [
+        "Shared with other services: check 47 CFR 97.303 before operating"
+      ],
+      "uses": [
+        {
+          "lo": 122250,
+          "hi": 123000,
+          "kind": "mixed",
+          "label": "Mixed / Wideband",
+          "detail": "Experimental, weak signal and links."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "2mm",
+      "label": "2 mm",
+      "title": "2 Millimeters",
+      "summary": "Experimental · Weak signal",
+      "notes": [
+        "Shared with other services: check 47 CFR 97.303 before operating"
+      ],
+      "uses": [
+        {
+          "lo": 134000,
+          "hi": 141000,
+          "kind": "mixed",
+          "label": "Mixed / Wideband",
+          "detail": "Experimental, weak signal and links."
+        }
+      ],
+      "spots": []
+    },
+    {
+      "id": "1mm",
+      "label": "1 mm",
+      "title": "1 Millimeter",
+      "summary": "Experimental · Weak signal",
+      "notes": [
+        "Shared with other services: check 47 CFR 97.303 before operating"
+      ],
+      "uses": [
+        {
+          "lo": 241000,
+          "hi": 250000,
+          "kind": "mixed",
+          "label": "Mixed / Wideband",
+          "detail": "Experimental, weak signal and links."
+        }
+      ],
+      "spots": []
+    }
+  ]
+}

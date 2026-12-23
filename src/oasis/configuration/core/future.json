@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "_comment": "Hardware old oasis supported that no plugin brings yet: Setup lists each in its group, dim, FUTURE RELEASE, with no switch, so an operator knows it is planned. Texts: setup.future.<id>.title and .summary. `reboot`: its change takes effect after a reboot. `hidden`: planned, but Setup does not list it (the maintainer, 2026-10-28: the Witty Pi 3 and the Pi 5 clock charging). `conflicts` names what it cannot share the station with (old oasis's rules: one add-on battery clock; the L76X and the DRAWS GPS), for its plugin's manifest when it ships. The commit that ships a plugin for one removes its entry here (a test fails while an id is also a feature). Taken from old oasis's Setup on .31 (2026-10-09).",
+  "features": [
+    {"id": "rtc_witty_pi", "group": "station", "hidden": true, "conflicts": ["rtc_pi5_charging"]},
+    {"id": "rtc_pi5_charging", "group": "station", "hidden": true, "reboot": true, "conflicts": ["rtc_witty_pi"]}
+  ]
+}

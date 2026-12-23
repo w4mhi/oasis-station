@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "_comment": "The safety service's default thresholds (decided 2026-09-30, values 2026-10-02). install copies them into state.db (safety_threshold), which is where oasis-safety reads them; a value already there is kept. Editing them is root-only for now; the interface comes later.",
+  "soft": {
+    "_why": "Cancellable: held for confirm_ticks readings, then a countdown_s countdown, then every service stops. Old oasis's guardian values; 80 C is where the Pi's firmware starts to throttle.",
+    "temp_c": 80,
+    "cpu_pct": 95,
+    "mem_pct": 92,
+    "disk_pct": 97
+  },
+  "hard": {
+    "_why": "Never cancellable: every service stops at once. 85 C is where the Pi's firmware throttles hard.",
+    "temp_c": 85
+  },
+  "warn": {
+    "_why": "A warning only, never a stop.",
+    "disk_pct": 90
+  },
+  "tick_s": 3,
+  "confirm_ticks": 3,
+  "countdown_s": 30,
+  "rewarn_s": 10
+}

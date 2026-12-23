@@ -1,0 +1,4 @@
+{
+  "ax25.summary": "Lanțul radio pentru Winlink pe un port radio: direwolf ca modem pe placa de sunet (ambele porturi DRAWS), portul său KISS legat de stiva AX.25 a nucleului (kissattach), portul numit în /etc/ax25/axports cu indicativul stației. Pornește cu serviciul conectat la port; nimic nu transmite decât dacă un operator se conectează.",
+  "ax25.title": "AX.25 prin radio"
+}

@@ -1,0 +1,12 @@
+/* Winlink's section of the Setup page. */
+@layer plugin {
+  .wl-set-note { color: var(--text-dim); font-size: var(--fs-small); margin: 0 0 .6rem; }
+  .wl-set-grid { display: grid; grid-template-columns: max-content minmax(0, 18rem); gap: .4rem 1rem; align-items: center;
+                 font-size: var(--fs-small); }
+  .wl-set-grid input { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--border);
+                       border-radius: 4px; padding: .25rem .4rem; }
+  .wl-set-actions { display: flex; gap: .8rem; align-items: center; margin-top: .7rem; }
+  .wl-set-msg { font-size: var(--fs-small); color: var(--text-dim); }
+  .wl-set-msg.ok { color: var(--accent); }
+  .wl-set-msg.err { color: var(--red); }
+}

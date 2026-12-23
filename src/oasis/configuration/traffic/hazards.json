@@ -1,0 +1,12 @@
+{
+  "_comment": "The APRS hazard pills over TRAFFIC (old oasis's configuration/hazards.json, ported 2026-10-06). A station is a hazard only by its APRS symbol [table, code]: a comment never creates a match; name_exclude (whole words, any case, in the comment or call) can only veto one. Labels are text keys (traffic.hazard.<key>); a key the language files lack shows its label. Served by /api/traffic/hazards. Icons by key (plugins/traffic/web/list/hazard-icons.js); an unknown key draws a warning triangle. An incident whose comment says 'Containment: 100%' is over: neither counted nor listed. Static, shipped, read-only.",
+  "hazards": [
+    { "key": "fire",      "label": "Fire",      "color": "#ff5c33", "symbols": [["/", ":"]],  "name_exclude": [] },
+    { "key": "hurricane", "label": "Hurricane", "color": "#b478ff", "symbols": [["\\", "@"]], "name_exclude": [] },
+    { "key": "tornado",   "label": "Tornado",   "color": "#e34aff", "symbols": [["\\", "t"]], "name_exclude": [] },
+    { "key": "flood",     "label": "Flood",     "color": "#4aa8ff", "symbols": [["\\", "w"]], "name_exclude": [] },
+    { "key": "smoke",     "label": "Smoke",     "color": "#c9a227", "symbols": [["\\", "E"]], "name_exclude": [] },
+    { "key": "skywarn",   "label": "Skywarn",   "color": "#2ec4b6", "symbols": [["\\", "y"]], "name_exclude": [] },
+    { "key": "emergency", "label": "Emergency", "color": "#ff3b3b", "symbols": [["\\", "!"]], "name_exclude": [] }
+  ]
+}

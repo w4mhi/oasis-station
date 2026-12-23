@@ -1,0 +1,10 @@
+#!/usr/bin/python3
+"""winlink-audio-store: the sound cards' levels stored now (`alsactl store`),
+so a trim from the WINLINK card survives a power cut, not only a clean
+shutdown (alsa-restore stores then; Pi OS's state daemon is off). Root, no
+arguments; what alsa-restore would store at shutdown anyway. A root-owned
+copy: it imports nothing from the operator's tree."""
+import subprocess
+import sys
+
+sys.exit(subprocess.run(["/usr/sbin/alsactl", "store"], timeout=30).returncode)

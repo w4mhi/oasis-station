@@ -1,0 +1,61 @@
+/* Shared by radio.html and index.html only. A new manufacturer: one --brand-* token in each block
+   below, named from the CSV's Brand cell; without one the card takes --accent. */
+
+/* Dark theme (the default). */
+:root {
+  --brand-yaesu:      #58a6ff;
+  --brand-icom:       #00d98b;
+  --brand-kenwood:    #ffb454;
+  --brand-baofeng:    #ff8000;
+  --brand-wouxun:     #c58cff;
+  --brand-radioddity: #a3e635;
+  --brand-alinco:     #4fd6d2;
+}
+
+/* ─── The reference table ──────────────────────────────────────────────────
+ * Shared by radio.html (rendered live from the CSV) and by the standalone
+ * pages build.py writes. Kept here so the two cannot drift: build.py's copy
+ * was already a version behind and greyed nothing.
+ */
+.op    { color: var(--amber); font-size: .82rem; white-space: nowrap;
+         width: 220px; vertical-align: top; padding-top: 7px; }
+.steps { color: var(--text); font-size: .82rem; vertical-align: top;
+         white-space: pre-wrap; line-height: 1.55; }
+tr.row-section td {
+  background: var(--panel-2);
+  color: var(--text-dim);
+  font-size: .6rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  padding: 6px 8px 5px;
+  border-bottom: 1px solid var(--border);
+}
+tr.empty-steps .op { color: var(--text-dim); }
+.na { color: var(--border); }
+/* An N/A cell is a claim ("this radio cannot do it"), so it stays readable -
+   var(--border) is near-invisible on the dark ground and is kept for the
+   em-dash of a cell nobody has filled in yet. TBD is a gap in OUR research,
+   not a limit of the radio, so it reads amber rather than grey. */
+.na-text  { color: var(--text-dim);  font-size: .78rem; letter-spacing: .04em; }
+.tbd-text { color: var(--amber-dim); font-size: .78rem; letter-spacing: .04em; }
+
+/* The page header is hidden in print: the sheet names its radio here. */
+.rc-print-head { display: none; }
+
+@media print {
+  .rc-print-head { display: block; margin-bottom: .6rem; }
+  .rc-print-head h1 { font-size: 1.3rem; color: #000 !important; }
+  .rc-print-head p { color: #444; }
+  body { background: #fff; color: #000; }
+  header { background: #fff !important; border-color: #ccc !important; }
+  header h1, header p { color: #000 !important; }
+  .actions { display: none !important; }
+  .tbl-wrap { overflow: visible; }
+  th, td { border: 1px solid #ccc !important; }
+  tr.row-section td { background: #eee !important; color: #444 !important; }
+  .op { color: #555 !important; }
+  .steps { color: #000 !important; }
+  .na { color: #aaa !important; }
+  .na-text  { color: #999 !important; }
+  .tbd-text { color: #a67c1a !important; }
+}

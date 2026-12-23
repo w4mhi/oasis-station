@@ -1,0 +1,161 @@
+/* TRAFFIC's list (list.js): the panel's and the map drawer's, in the satellites
+   console's look. @layer plugin. One list, every source: a bar over it, alerts
+   on top, then lines under time sections, each with its left edge in its
+   source's colour; emergencies in red; a station not heard for a while is dimmed. */
+@layer plugin {
+  /* The bar, its cells, the section lines and the LIVE badge are the consoles' parts
+     (css/common.css, con-*); here only what is the list's own. It wraps when narrow. */
+  .panel-hdr.tr-head { flex-wrap: wrap; }
+  .panel-hdr.tr-head > :not(.tr-bar) { align-self: center; margin: 0 .6rem; }
+  .tr-cell.tr-grow { flex: 1 1 7rem; }
+  .tr-bar .tr-badge:not(.con-box) { font-size: inherit; }
+  .tr-bar .src-pills { margin-left: 0; }
+  .tr-pills .src-pill { text-transform: uppercase; }
+  .tr-pills .src-pill:disabled { opacity: .5; cursor: default; }
+  .tr-call-in { flex: 1 1 5rem; min-width: 4rem; max-width: 14rem; font: inherit; font-size: var(--fs-small); font-weight: 400;
+                color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
+  .tr-call-in::placeholder { color: var(--text-dim); }
+  /* The kiosk's window button wears this. */
+  .tr-age { display: inline-flex; align-items: center; gap: .35rem; font-size: var(--fs-small); color: var(--text-dim); }
+  .tr-age :is(select, button) { font: inherit; font-size: var(--fs-small); background: var(--panel-2); color: var(--text);
+                   border: 1px solid var(--border); border-radius: 4px; padding: 1px 4px; }
+  /* The emergency chip (old oasis's): dim and inert with none, amber with some, filled while it filters. */
+  .tr-emerg { flex-shrink: 0; font: 700 var(--fs-small) var(--mono); letter-spacing: .03em;
+              padding: .12rem .5rem; border-radius: 4px; border: 1px solid transparent; background: none;
+              color: var(--text-dim); white-space: nowrap; cursor: default; }
+  .tr-emerg.has { color: var(--amber); border-color: var(--amber-dim); cursor: pointer;
+                  background: color-mix(in srgb, var(--amber) 8%, transparent); }
+  .tr-emerg.has:hover { background: color-mix(in srgb, var(--amber) 16%, transparent); }
+  .tr-emerg.has.active { color: var(--bg); background: var(--amber); border-color: var(--amber); }
+  /* In the bar the chip's cell shows only when there is one to show. */
+  .tr-cell-safety:has(.tr-emerg:not(.has)) { display: none; }
+
+  /* The list's box: no side padding (the source's colour is the line's edge); every
+     column the same gap from the next, COMMENT taking what is left; the
+     columns leave from the right as it narrows (the container's own width, in
+     its own em: the dashboard reads at 12 px, the map page at 14). */
+  .panel-table.tr-body { position: relative; padding: 0; overflow-x: hidden; container: trlist / inline-size; font-size: var(--fs-small);
+                         --tr-cols: 14em 7em 8em 4.5em 11em 6em 7.2em 4em 3em minmax(0, 1fr); }
+  .tr-cols, .tr-row { display: grid; grid-template-columns: var(--tr-cols); column-gap: 1rem; align-items: center;
+                      padding: 0 .6rem 0 .5rem; border-left: 4px solid transparent; }
+  .tr-row > *, .tr-cols > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* The column heads: the list's own, under the alerts, kept in view as it scrolls. */
+  .tr-cols { position: sticky; top: 0; z-index: 2; height: 1.6rem; background: var(--panel); border-bottom: 1px solid var(--border);
+             text-transform: uppercase; letter-spacing: .09em; color: var(--blue); }
+  .tr-cols .tr-h { overflow: visible; }
+  .tr-num { text-align: right; }
+  .tr-sec { top: 1.6rem; padding: 1px .6rem; }
+  .tr-sec-alert { position: static; color: var(--amber); }
+  .tr-sec-bad { color: var(--red); font-weight: 600; }
+  /* White, not a status colour: a section says when, not how things are. EARLIER stays dim. */
+  .tr-sec-tracked, .tr-sec-now, .tr-sec-hour { color: var(--text); }
+  .tr-row { min-height: 1.75rem; cursor: pointer; font-variant-numeric: tabular-nums;
+            border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  .tr-row:hover { background: var(--panel-2); }
+  .tr-row:focus-visible, .tr-tile:focus-visible, .tr-hz:focus-visible { outline: 1px solid var(--text); outline-offset: -1px; }
+  .tr-row { border-left-color: var(--src); }
+  .tr-row .tr-c-call { display: flex; align-items: center; gap: .4em; }
+  .tr-row .tr-c-call > * { flex: none; }
+  .tr-row .tr-sym { margin-right: 0; }
+  /* TRACK: the ring box (css/common.css .ring-box), the ring that marks a tracked
+     station on the scope and the map; dashed when a pattern holds it (locked).
+     Here only that the whole line lights it. */
+  .tr-row:hover .tr-track { border-color: var(--blue); }
+  .tr-unheard { cursor: default; border-left-color: var(--border); }
+  .tr-unheard .tr-call { color: var(--text-dim); }
+  .tr-rest { grid-column: 2 / -1; color: var(--text-dim); }
+
+  .tr-row.tr-stale { border-left-color: color-mix(in srgb, var(--src) 45%, var(--bg)); }
+  .tr-c-type, .tr-c-heard, .tr-c-grid, .tr-c-rec, .tr-c-cmt { color: var(--text-dim); }
+  .tr-cols > * { color: var(--blue); }
+  .tr-age-now { color: var(--accent); }
+  .tr-age-hour { color: var(--amber); }
+  .tr-age-old { color: var(--text-dim); }
+  .tr-row.tr-emergency > * { color: var(--red); }
+  .tr-row.tr-stale > * { color: var(--text-dim); }
+  .tr-row.tr-unlocated > * { opacity: .55; }
+  .tr-empty { color: var(--text-dim); padding: .8rem .6rem; }
+  /* On the lines, not on the box: a container cannot restyle itself from its own query. */
+  @container trlist (max-width: 83em) {
+    .tr-cols, .tr-row { grid-template-columns: minmax(12.5em, 1fr) 7em 8em 4.5em 11em 6em 7.2em; }
+    .tr-c-grid, .tr-c-rec, .tr-c-cmt { display: none; }
+  }
+  @container trlist (max-width: 68em) {
+    .tr-cols, .tr-row { grid-template-columns: minmax(0, 1fr) 4.5em 6em 7.2em; }
+    .tr-c-type, .tr-c-heard, .tr-c-speed { display: none; }
+  }
+
+  /* ALERTS. A tile: what is live or new, in red or its hazard's colour. */
+  .tr-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .4rem; padding: .4rem .6rem;
+              border-bottom: 1px solid var(--border); }
+  .tr-tile { min-width: 0; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--a); cursor: pointer;
+             font-variant-numeric: tabular-nums; }
+  .tr-tile:hover { border-color: var(--a); }
+  .tr-tile-h { display: flex; align-items: baseline; gap: .4rem; padding: 3px .5rem 0; }
+  .tr-tile-name { color: var(--a); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tr-tile-st { margin-left: auto; font-size: var(--fs-micro); letter-spacing: .12em; white-space: nowrap; color: var(--a); }
+  .tr-tile-st b { color: var(--src); font-weight: 600; }
+  .tr-tile-m { display: flex; align-items: baseline; gap: .5rem; padding: 0 .5rem 2px; }
+  .tr-tile-big { font-size: var(--fs-clock); font-weight: 500; line-height: 1.3; white-space: nowrap; color: var(--a); }
+  .tr-tile-geo { margin-left: auto; min-width: 0; font-size: var(--fs-micro); color: var(--text-dim); white-space: nowrap;
+                 overflow: hidden; text-overflow: ellipsis; }
+  /* A hazard's size and containment, beside its distance: two lines before they are cut. */
+  .tr-tile-cmt { flex: 1 1 0; min-width: 0; text-align: right; font-size: var(--fs-micro); line-height: 1.3; color: var(--text);
+                 display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .tr-tile-f { display: flex; justify-content: space-between; gap: .5rem; padding: 1px .5rem 2px; border-top: 1px solid var(--border);
+               font-size: var(--fs-micro); color: var(--text-dim); white-space: nowrap; }
+  .tr-tile-f span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tr-tile-f b { color: var(--src); font-weight: 600; }
+  .tr-tile-f i { flex: none; font-style: normal; }
+  .tr-more { grid-column: 1 / -1; min-height: 1.4rem; background: none; border: 1px dashed var(--border); cursor: pointer;
+             font: 600 var(--fs-micro) var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  .tr-more:hover { background: var(--panel-2); }
+  /* A hazard type's standing incidents: one line; filled while it lists them alone. */
+  .tr-hz { display: flex; align-items: center; gap: .8rem; min-height: 1.75rem; padding-right: .6rem; cursor: pointer;
+           white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums;
+           border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); }
+  .tr-hz:hover { background: var(--panel-2); }
+  .tr-hz[aria-pressed="true"] { background: color-mix(in srgb, var(--a) 14%, var(--panel)); }
+  .tr-hz-bar { flex: none; width: 4px; align-self: stretch; background: var(--a); }
+  .tr-hz-name { display: inline-flex; align-items: center; gap: .35rem; min-width: 7rem; color: var(--a); font-weight: 700; }
+  .tr-hz-n { min-width: 1.5rem; text-align: right; font-weight: 600; }
+  .tr-hz-d { min-width: 0; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; }
+  .tr-hz-act { margin-left: auto; font-size: var(--fs-micro); letter-spacing: .12em; color: var(--blue); }
+
+  /* A station's parts, shared with its records and the map's popups: old oasis's
+     aircraft styling (the call in its source's colour, the airline dimmed after
+     it, the altitude in the flight-level ramp), the APRS symbol (20 px from its
+     24 px sheets) with its overlay character, an arrow on the course. */
+  .tr-call { color: var(--src); font-weight: 700; }
+  .tr-call.tr-hex { color: var(--text-dim); font-weight: 400; }
+  .tr-op { color: var(--text-dim); font-size: var(--fs-small); }
+  .tr-alt { color: var(--alt); }
+  .tr-row.tr-stale .tr-call { color: color-mix(in srgb, var(--src) 55%, var(--bg)); }
+  .tr-row.tr-stale .tr-alt { color: color-mix(in srgb, var(--alt) 55%, var(--bg)); }
+  .tr-row.tr-emergency .tr-call, .tr-row.tr-emergency .tr-alt { color: var(--red); }
+  .tr-sym { position: relative; display: inline-block; width: 20px; height: 20px; margin-right: 5px; vertical-align: middle;
+            background-size: 320px 120px; background-repeat: no-repeat; image-rendering: pixelated; }
+  .tr-ovl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            font: 700 11px/1 var(--mono); color: var(--text); text-shadow: 0 0 2px var(--bg), 0 0 2px var(--bg); }
+  .tr-type { white-space: nowrap; color: var(--text-dim); }
+  .tr-obj { color: var(--amber); font-size: var(--fs-small); }
+  .tr-local, .tr-dir { color: var(--text-dim); }
+  .tr-dir { white-space: nowrap; }
+  .tr-dir i { display: inline-block; font-style: normal; }
+  /* The records' table (the panel's overlay). */
+  .tr-table td.tr-num, .tr-table th.tr-num { text-align: right; }
+  .tr-table td { font-variant-numeric: tabular-nums; }
+  .tr-table .tr-call.tr-hex { color: var(--text-dim); font-weight: 400; }
+  .tr-table td.tr-age-ok { color: var(--accent); }
+  .tr-table td.tr-age-warn { color: var(--amber); }
+  .tr-table td.tr-age-old { color: var(--text-dim); }
+  /* A column's filter: its ▼ in the head (amber while set), the popover under it. */
+  .tr-flt { background: none; border: 0; padding: 0 0 0 .3rem; color: var(--text-dim); font-size: var(--fs-micro); cursor: pointer; }
+  .tr-flt.on { color: var(--amber); }
+  .tr-flt:disabled { opacity: .35; cursor: default; }
+  .tr-flt-pop { position: absolute; z-index: 15; padding: .4rem; background: var(--panel); border: 1px solid var(--border);
+                border-radius: 6px; box-shadow: 0 6px 18px color-mix(in srgb, var(--bg) 70%, transparent); }
+  .tr-flt-pop[hidden] { display: none; }
+  .tr-flt-in { font: inherit; font-size: var(--fs-small); min-width: 10rem; background: var(--panel-2); color: var(--text);
+               border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; }
+}

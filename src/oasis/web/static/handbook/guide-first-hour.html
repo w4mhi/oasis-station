@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first hour · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>Your first hour</h1>
+  <p class="lede">From a station with OASIS just installed to one that hears the air: your callsign in, the features you want installed, your radios connected.</p>
+  <div class="guide-meta"><span>TIME <b>about an hour</b></span><span>YOU NEED <b>the station on your network, its address, the station PIN, your callsign and grid</b></span><span>SCREENS <b>SETUP, STATION, the dashboard</b></span></div>
+  <div class="note">OASIS is installed already, from the offline USB stick or from the repository: the README's Install section is the step before this one. Install asked you for a station PIN: keep it at hand.</div>
+
+  <h2 id="open">1 · Open the station</h2>
+  <ol class="steps">
+    <li>On any phone, tablet or computer on the same network, open a browser and go to <code>http://&lt;the station's address&gt;:8083</code>. On the station's own screen, OASIS is already open.
+      <span class="see">OASIS, opened on <b class="ui" data-key="layout.panel.setup">SETUP</b>: a fresh station always opens there.</span></li>
+    <li>No network nearby? The station raises its own Wi-Fi: see <a href="wifi-offline.html">Wi-Fi and offline access</a>.</li>
+    <li>SETUP reads <b class="ui" data-key="access.box.locked">LOCKED</b>: type the station PIN and press <b class="ui ok" data-key="access.pin.ok">UNLOCK</b>.
+      <span class="see"><b class="ui" data-key="access.unlocked">UNLOCKED</b>. It locks again after 15 minutes unused, or with <b class="ui" data-key="access.lock">LOCK</b>.</span></li>
+  </ol>
+
+  <h2 id="station">2 · Tell OASIS who you are</h2>
+  <ol class="steps">
+    <li>In the station's settings, enter your callsign and your grid (for example <code>FN31</code>). The position follows the grid; type your exact latitude and longitude if you know them.</li>
+    <li>Choose your country, language and units, then press <b class="ui ok" data-key="setup.station.save">SAVE</b>.
+      <span class="see"><b class="ui" data-key="setup.station.saved">Saved.</b>, and your callsign and grid in the TIME card, top left.</span></li>
+    <li>Choosing a country installs its pack: for the US, the FCC lookup, RepeaterBook, the ICS forms and the band plan.</li>
+  </ol>
+
+  <h2 id="features">3 · Choose your features</h2>
+  <ol class="steps">
+    <li>Tick what this station should do: first the boards and radios you have, then the services you want (APRS, Winlink, Weather radio…).
+      <span class="see">each tick added to the <b class="ui" data-key="setup.queue.install">Install queue</b>. Anything a feature needs is added with it.</span></li>
+    <li>When a feature could use more than one kind of hardware, the queue asks which. Choose what you have.</li>
+    <li>Press <b class="ui ok" data-key="setup.queue.run">INSTALL</b>.
+      <span class="see">the queue's lines turning green one by one, the log writing as it goes. Red means it failed, and the log says why.</span></li>
+    <li>If SETUP reads <b class="ui warn" data-key="setup.box.reboot">REBOOT</b> (some boards need one), press it, then <b class="ui" data-key="setup.reboot.confirm">CONFIRM</b>. Open the page again after a minute.</li>
+    <li>A feature with <b class="ui" data-key="setup.row.settings_btn">SETTINGS</b> after its name has something to fill in, such as Winlink's password. Open it and fill it in.</li>
+  </ol>
+
+  <h2 id="connect">4 · Connect your hardware</h2>
+  <ol class="steps">
+    <li>Plug in your SDRs, sound cards and radios, then open <a href="station.html">STATION</a> from SYSOP on the rail.
+      <span class="see">each device found by itself, in its lane.</span></li>
+    <li>Click a device's port, then the service at the end of a dotted wire, and press <b class="ui ok" data-key="station.view.btn.connect">CONNECT</b>: an RTL-SDR to ADS-B, the DRAWS's channel to Winlink.
+      <span class="see">a solid wire, and the service starting by itself.</span></li>
+    <li>One port feeds one service. Connecting it elsewhere moves it.</li>
+  </ol>
+
+  <h2 id="check">5 · Check it is all well</h2>
+  <ol class="steps">
+    <li>Go back to the dashboard and look at the service tiles along the top.
+      <span class="see">green for what runs, dim for what has no device. Nothing red.</span></li>
+    <li>A red tile: open <a href="syslog.html">SYSLOG</a> for what happened, then <a href="diag.html">DIAG</a> for why. DIAG names the first thing holding the service.</li>
+    <li>Approve the phones and tablets that will be used to transmit or send forms: see <a href="setup.html">SETUP</a>, DEVICES.</li>
+    <li>Make a first backup now: <a href="guide-backup-restore.html">Backup and restore</a>. It takes five minutes and saves an evening.</li>
+  </ol>
+
+  <h2 id="know">Good to know</h2>
+  <ul>
+    <li>Apart from APRS (GrayWolf's beacon and digipeating, as you set them), OASIS never transmits on its own. Winlink may start after a reboot, but it keys the radio only when someone connects.</li>
+    <li>Listening, the maps and the net log are open to every screen on the network. Setup needs the PIN; transmitting and sending forms need an approved device.</li>
+    <li>What you choose in Setup survives a reboot. A service you stopped stays stopped until you start it.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

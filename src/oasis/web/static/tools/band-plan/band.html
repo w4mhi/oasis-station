@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-text="bandplan.title"></title>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="band-plan.css">
+</head>
+<body class="page-bar">
+<div class="page-head">
+  <div class="page-head-in">
+    <div class="ph-crumb" id="ph-crumb">
+      <h1 class="ph-title" id="pg-title" data-text="bandplan.heading"></h1>
+      <span class="ph-sub" id="pg-sub"></span>
+    </div>
+    <div class="ph-actions">
+      <a class="ph-home" href="/"><span>&#8962;</span><span data-text="page.home"></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- One band (?band=2m) or every amateur band of the selected plan, highest first. -->
+<div class="wrap">
+  <div class="sec">
+    <span class="sec-lbl" data-text="bandplan.lookup"></span>
+    <div class="search-row">
+      <input type="number" id="fi" data-placeholder="bandplan.lookup.placeholder" step="any" min="0">
+      <select id="fu">
+        <option value="MHz">MHz</option>
+        <option value="kHz">kHz</option>
+        <option value="GHz">GHz</option>
+      </select>
+      <button class="sbtn ok" id="find" type="button" data-text="bandplan.find"></button>
+      <span class="sr-box" id="sr"></span>
+    </div>
+  </div>
+  <div class="sec">
+    <span class="sec-lbl" data-text="bandplan.legend"></span>
+    <div class="legend" id="leg"></div>
+  </div>
+  <div class="sec">
+    <span class="sec-lbl" id="bands-lbl" data-text="bandplan.bands"></span>
+    <div class="bands" id="bands"><p class="bp-loading" data-text="bandplan.loading"></p></div>
+  </div>
+</div>
+<div class="bp-seg-tip" id="tip"></div>
+<script type="module" src="/js/band-plan.js"></script>
+<script type="module" src="view.js"></script>
+<script type="module" src="band.js"></script>
+<script type="module" src="/js/page-nav.js"></script>
+</body>
+</html>

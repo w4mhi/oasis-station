@@ -1,0 +1,4 @@
+{
+  "draws.summary": "Brings up the DRAWS board: its overlay in config.txt (a reboot finishes it), the codec's mixer set once to a known-good baseline with both power-on mutes cleared, shared capture so several programs can hear the radios, and the board's GPS handed to gpsd. One HAT at a time: not with a DRA-Pi.",
+  "draws.title": "DRAWS HAT (NW Digital Radio)"
+}

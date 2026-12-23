@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SETUP · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>SETUP</h1>
+  <p class="lede">What the station is and what it runs: your callsign and country, the features installed, Wi-Fi, and the devices allowed to transmit.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>SETUP is where the station's operator decides what this station does. Tick a feature and press INSTALL: OASIS fetches
+    what it needs (from the offline stick first) and sets it up. Untick it to remove it. The station's own settings, its Wi-Fi
+    and the approved devices live here too.</p>
+  <p>SETUP needs the station PIN. Without it you see <b class="ui" data-key="access.box.locked">LOCKED</b> and
+    <b class="ui ok" data-key="access.pin.ok">UNLOCK</b>. Everything else on the station stays open.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-setup">
+    <div class="frame">
+      <img src="img/setup-main.jpg" alt="SETUP unlocked: the features, the station's settings, Wi-Fi and the log" data-taken="2.278.45" data-screen="web/panels/setup">
+      <a class="mk" data-n="1" href="#s1" style="left:5.4%;top:10.5%">1</a>
+      <a class="mk" data-n="2" href="#s2" style="left:10.2%;top:3%">2</a>
+      <a class="mk" data-n="3" href="#s3" style="left:23.9%;top:3%">3</a>
+      <a class="mk" data-n="4" href="#s4" style="left:38.6%;top:3%">4</a>
+      <a class="mk" data-n="5" href="#s5" style="left:49.4%;top:3%">5</a>
+      <a class="mk" data-n="6" href="#s6" style="left:57.1%;top:3%">6</a>
+      <a class="mk" data-n="7" href="#s7" style="left:62.8%;top:3%">7</a>
+      <a class="mk" data-n="8" href="#s8" style="left:77.8%;top:3%">8</a>
+      <a class="mk" data-n="9" href="#s9" style="left:88%;top:3%">9</a>
+      <a class="mk" data-n="10" href="#s10" style="left:14%;top:15%">10</a>
+      <a class="mk" data-n="11" href="#s11" style="left:21%;top:41.6%">11</a>
+      <a class="mk" data-n="12" href="#s12" style="left:21%;top:86.9%">12</a>
+      <a class="mk" data-n="13" href="#s13" style="left:50%;top:15%">13</a>
+      <a class="mk" data-n="14" href="#s14" style="left:82.9%;top:15%">14</a>
+      <a class="mk" data-n="15" href="#s15" style="left:82.9%;top:36.4%">15</a>
+      <a class="mk" data-n="16" href="#s16" style="left:80%;top:67.7%">16</a>
+    </div>
+    <figcaption>SETUP, unlocked. <a href="img/setup-main.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-setup">
+    <li data-n="1" id="s1"><span class="num">1</span><span><b class="ui" data-key="layout.panel.setup">SETUP</b> over the installer's state: <b class="ui ok" data-key="setup.box.ready">READY</b>, a number <b>QUEUED</b>, <b class="ui" data-key="setup.box.running">RUNNING</b>, <b class="ui warn" data-key="setup.box.reboot">REBOOT</b> or <b class="ui warn" data-key="setup.box.sync">SYNC NEEDED</b>.</span></li>
+    <li data-n="2" id="s2"><span class="num">2</span><span><b class="ui" data-key="setup.cell.station">Station</b>: the callsign and grid. Click to open the station's settings in the middle.</span></li>
+    <li data-n="3" id="s3"><span class="num">3</span><span><b class="ui" data-key="setup.cell.region">Region</b>: country, language and units.</span></li>
+    <li data-n="4" id="s4"><span class="num">4</span><span><b class="ui" data-key="setup.cell.wifi">Wi-Fi</b>: the network the station is on, and its signal.</span></li>
+    <li data-n="5" id="s5"><span class="num">5</span><span><b class="ui" data-key="setup.cell.offline">Offline access</b>: whether the station will raise its own Wi-Fi when no known network is in range.</span></li>
+    <li data-n="6" id="s6"><span class="num">6</span><span><b class="ui" data-key="setup.cell.features">Features</b>: how many are installed, of those this station could have.</span></li>
+    <li data-n="7" id="s7"><span class="num">7</span><span><b class="ui" data-key="access.devices.title">Devices</b>: how many devices may transmit, and how many are asking now. Click to approve or refuse them.</span></li>
+    <li data-n="8" id="s8"><span class="num">8</span><span><b class="ui" data-key="access.unlocked">UNLOCKED</b>: <b class="ui" data-key="access.lock">LOCK</b> ends the PIN's session on this screen. It locks by itself after 15 minutes unused.</span></li>
+    <li data-n="9" id="s9"><span class="num">9</span><span><b class="ui" data-key="setup.cell.queue">Queue</b>: how many features wait to be installed and removed.</span></li>
+    <li data-n="10" id="s10"><span class="num">10</span><span><b class="ui" data-key="setup.features">Features</b>, in groups: the country pack, the boards and radios, the services, then the pages. A tick means installed, or queued to be; each line says its state at the right. Click a line's name to read what it needs and what uses it.</span></li>
+    <li data-n="11" id="s11"><span class="num">11</span><span>A feature that cannot share the station with one installed, greyed with the reason (here, boards that cannot work beside the DRAWS). The amber triangle marks a feature that needs a reboot.</span></li>
+    <li data-n="12" id="s12"><span class="num">12</span><span><b class="ui info" data-key="setup.row.settings_btn">SETTINGS</b> after a feature's name: it has settings of its own (a password, a frequency). They open in the middle.</span></li>
+    <li data-n="13" id="s13"><span class="num">13</span><span><b class="ui" data-key="setup.cell.station">Station</b> <b class="ui" data-key="setup.station.scope">used by every feature</b>: callsign, grid, latitude and longitude, country, language, units, the APRS frequency and the maps' starting zoom. <b class="ui ok" data-key="setup.station.save">SAVE</b> keeps them. Under it, out of the picture, <b class="ui" data-key="setup.canrun">What this station can run</b>.</span></li>
+    <li data-n="14" id="s14"><span class="num">14</span><span><b class="ui" data-key="setup.wifi">Wi-Fi</b>: the network, its signal and the station's address. <b class="ui info" data-key="setup.wifi.scan">SCAN</b> lists the networks in range to join; <b class="ui bad" data-key="setup.wifi.forget">FORGET</b> leaves this one.</span></li>
+    <li data-n="15" id="s15"><span class="num">15</span><span><b class="ui" data-key="setup.cell.offline">Offline access</b>: the station's own hotspot, its name and password, and the addresses to open on it. See <a href="wifi-offline.html">Wi-Fi and offline access</a>.</span></li>
+    <li data-n="16" id="s16"><span class="num">16</span><span><b class="ui" data-key="setup.log">Log</b>: the queue, then each step's output as it runs. <b class="ui ok" data-key="setup.queue.run">INSTALL</b> runs the queue, <b class="ui bad" data-key="setup.queue.clear">CLEAR</b> empties it, <b class="ui bad" data-key="setup.reboot">REBOOT</b> restarts the station (pressed twice).</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><b class="ui ok" data-key="setup.state.installed">Installed</b></td><td>Installed and set up.</td></tr>
+    <tr><td><b class="ui warn" data-key="setup.state.needs_setup">Needs setup</b></td><td>Installed, but its SETTINGS need filling in (a password, a key) before it can work.</td></tr>
+    <tr><td><b class="ui" data-key="setup.state.to_install">To install</b> · <b class="ui" data-key="setup.state.to_remove">To remove</b></td><td>In the queue: INSTALL does it.</td></tr>
+    <tr><td><b class="ui" data-key="setup.state.installing">Installing</b> · <b class="ui" data-key="setup.state.removing">Removing</b></td><td>Being done now: the log shows each step.</td></tr>
+    <tr><td><b class="ui bad" data-key="setup.state.failed">Failed</b></td><td>The last try went wrong: the log says why.</td></tr>
+    <tr><td><b class="ui ok" data-key="setup.update">UPDATE</b></td><td>Installed, and a newer version of what it uses is waiting. Choose the feature to see what would change.</td></tr>
+    <tr><td><b class="ui warn" data-key="setup.row.reboot">NEEDS REBOOT</b></td><td>Installed, but a board only shows up after a reboot. OASIS never reboots on its own: press REBOOT when it suits you.</td></tr>
+    <tr><td><b class="ui" data-key="setup.state.unavailable">Not available</b> · <b class="ui" data-key="setup.state.future">Future release</b></td><td>Not for this computer (another kind of board, an older system), or not ready yet.</td></tr>
+    <tr><td><b class="ui warn" data-key="setup.box.sync">SYNC NEEDED</b></td><td>OASIS was updated: until the update is finished on the station itself, SETUP installs nothing.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-install">Install or remove a feature</h3>
+  <ol class="steps">
+    <li>Tick it (or untick it).
+      <span class="see">it in the queue, with what it brings along. When a need can be met by more than one feature, the queue asks you to choose.</span></li>
+    <li>Press <b class="ui ok" data-key="setup.queue.run">INSTALL</b>.
+      <span class="see">the queue's lines done one by one, the log writing as it goes, then <b class="ui" data-key="setup.log.finished">All done.</b></span></li>
+    <li>If it asks for a reboot, press <b class="ui bad" data-key="setup.reboot">REBOOT</b>, then <b class="ui" data-key="setup.reboot.confirm">CONFIRM</b>. The page comes back by itself when the station is up.</li>
+    <li>A new feature with SETTINGS: open them and fill them in.</li>
+  </ol>
+  <h3 id="howto-update">Update a feature</h3>
+  <ol class="steps">
+    <li>When installed features have an update, every page shows <b class="ui" data-key="updates.mark">UPDATES</b> and a number in its bar, beside NEW VERSION. Press it to open SETUP.
+      <span class="see"><b class="ui ok" data-key="setup.update">UPDATE</b> at the right of each such feature's line, in green.</span></li>
+    <li>Choose the feature to read what would change: a program's old and new version, or a Debian package's. A program whose installed version was never recorded reads "installed version not recorded"; one update settles it.
+      <span class="see">the middle card, with the <b class="ui ok" data-key="setup.update">UPDATE</b> button. If another feature shares a package with it, the card says that one is updated too.</span></li>
+    <li>Before you press: an update stops that feature's services while it runs and starts them again afterwards. A service you had stopped stays stopped. Winlink comes back only if it had been started since the last boot; otherwise it waits for START, as after a reboot. Updating AX.25 or CAT also stops the services on their radio chain (Winlink, the RMS gateway); a CAT update also stops what needs CAT on the same radio (APRS on a DigiRig with a radio chosen; SATELLITES listening on a DigiRig or an IC-705); updating Winlink or the RMS gateway restarts the other when it ends. Finish what is in progress first (a Winlink session, a pass being recorded, a net being transcribed), or update later. Nothing updates by itself.
+      <span class="see">the amber lines beside the <b class="ui ok" data-key="setup.update">UPDATE</b> button say so in short, and name the other features it interrupts.</span></li>
+    <li>Press <b class="ui ok" data-key="setup.update">UPDATE</b>, then <b class="ui bad" data-key="setup.update.confirm">CONFIRM</b> within 4 seconds. To update every feature that has one, press <b class="ui ok" data-key="setup.update.all">UPDATE ALL</b> (with its count) in the FEATURES card's header, then <b class="ui bad" data-key="setup.update.confirm">CONFIRM</b>.
+      <span class="see">the progress and each step's output in the log at the right, as in an install.</span></li>
+    <li>If an update needs a reboot, the line reads <b class="ui warn" data-key="setup.row.reboot">NEEDS REBOOT</b>. Press <b class="ui bad" data-key="setup.reboot">REBOOT</b> when it suits you. It also reads so when something else on the station still runs a program the update replaced; reboot when convenient.</li>
+  </ol>
+  <p>The station only tells you; it installs nothing unasked. The programs OASIS installs at a fixed version (Pat, GrayWolf, the voices) get a newer version with a newer OASIS, never by themselves. For the Debian packages a feature uses, the station looks once a day, when the internet is up and the link is not metered (a phone hotspot is metered). SYSLOG records when updates become available and when every installed feature is up to date. The rest of the operating system is not covered: that is still <code>sudo apt update &amp;&amp; sudo apt upgrade</code> in a terminal.</p>
+  <h3 id="howto-station">Set the callsign, the grid and the country</h3>
+  <ol class="steps">
+    <li>Click <b class="ui" data-key="setup.cell.station">Station</b> in the bar, change what you need, press <b class="ui ok" data-key="setup.station.save">SAVE</b>.
+      <span class="see"><b class="ui" data-key="setup.station.saved">Saved.</b></span></li>
+    <li>The position follows the grid unless you type a latitude and longitude. A new country installs its pack; a new language reloads the page.</li>
+  </ol>
+  <h3 id="howto-devices">Approve a device</h3>
+  <ol class="steps">
+    <li>On the phone or tablet, press <b class="ui ok" data-key="access.cell.ask">REQUEST ACCESS</b>, name it and send. It shows a four-digit code.</li>
+    <li>Here, click <b class="ui" data-key="access.devices.title">Devices</b>. Check the code on the request matches the one on the device, then <b class="ui ok" data-key="access.devices.approve">APPROVE</b> (or <b class="ui bad" data-key="access.devices.refuse">REFUSE</b>).
+      <span class="see">the device in the list, with when it was approved and last used.</span></li>
+    <li>After a drill, <b class="ui bad" data-key="access.devices.delete_all">DELETE ALL</b>: every device asks again next time.</li>
+  </ol>
+  <h3 id="howto-wifi">Join a Wi-Fi network</h3>
+  <ol class="steps">
+    <li>In <b class="ui" data-key="setup.wifi">Wi-Fi</b>, press <b class="ui info" data-key="setup.wifi.scan">SCAN</b>, pick the network, type its password and join.</li>
+    <li>The station leaves its current network: this page may need the station's new address. See <a href="wifi-offline.html">Wi-Fi and offline access</a>.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym"><b class="ui warn" data-key="setup.box.sync">SYNC NEEDED</b></div>
+    <p>OASIS's code was updated but not the copy the installer runs. Whoever updated the station finishes it at the station (<code>bash install.sh --sync</code>).</p></div>
+  <div class="trouble"><div class="sym">A feature reads Failed</div>
+    <p>Read the log's last lines: usually a download that needed the internet or the offline stick. Plug the stick in, or connect, and try again.</p></div>
+  <div class="trouble"><div class="sym">A board is installed but nothing shows in STATION</div>
+    <p>It needs the reboot it asked for: press REBOOT.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>A feature's SETTINGS open in the middle when you click them; each feature's page here says what they change.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>Installing reads the offline stick first, so a station with no internet can still install what the stick carries.</li>
+    <li>What this station can run lights up from the hardware detected now: plug something in and what it serves lights up.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

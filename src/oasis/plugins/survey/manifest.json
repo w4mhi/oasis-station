@@ -1,0 +1,36 @@
+{
+  "id": "survey",
+  "kind": "platform",
+  "group": "services",
+  "countries": "*",
+  "install": "oasis.plugins.survey.install:install",
+  "remove": "oasis.plugins.survey.install:remove",
+  "routes": "oasis.plugins.survey.routes:bp",
+  "access": {
+    "POST /api/survey/event": "open",
+    "POST /api/survey/new": "open",
+    "POST /api/survey/templates": "open",
+    "POST /api/survey/templates/load": "open"
+  },
+  "panels": [
+    "survey"
+  ],
+  "publishes": {
+    "retained": [
+      "survey.changed"
+    ]
+  },
+  "speaks": [
+    {
+      "kind": "survey",
+      "module": "/plugins/survey/speak.js"
+    }
+  ],
+  "handbook": [
+    {
+      "page": "survey.html",
+      "group": "on_air",
+      "order": 45
+    }
+  ]
+}

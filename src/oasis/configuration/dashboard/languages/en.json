@@ -1,0 +1,5 @@
+{
+  "dashboard.handbook.web-dashboard": "Web Dashboard",
+  "dashboard.summary": "The whole dashboard on the station's own screen: Chromium opens http://localhost:8083/ full screen with the desktop, sound allowed (Jenny speaks). F11 leaves full screen. Not with the kiosk: the screen shows one page.",
+  "dashboard.title": "Web Dashboard"
+}

@@ -1,0 +1,741 @@
+{
+ "schema": 1,
+ "id": "ro-ancom",
+ "name": "Rom\u00e2nia (ANCOM)",
+ "itu_region": 1,
+ "sources": [
+  {
+   "id": "ancom-tnabf",
+   "title": "Decizia ANCOM nr. 111/2024 privind aprobarea Tabelului na\u021bional de atribuire a benzilor de frecven\u021be radio (TNABF)",
+   "as_of": "2024-02-23",
+   "license": "Act oficial, exclus de la protec\u021bia dreptului de autor (Legea nr. 8/1996, art. 9)"
+  }
+ ],
+ "entries": [
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "2200m",
+   "label": "2200 m",
+   "lo": 135700,
+   "hi": 137800,
+   "source": "ancom-tnabf",
+   "title": "2200 metri",
+   "status": "secondary",
+   "summary": "Amator",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: FIX, MOBIL MARITIM"
+   ],
+   "cite": "TNABF 135,70\u2013137,80 kHz; nota 5.67A"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "630m",
+   "label": "630 m",
+   "lo": 472000,
+   "hi": 479000,
+   "source": "ancom-tnabf",
+   "title": "630 metri",
+   "status": "secondary",
+   "summary": "Amator",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: MOBIL MARITIM, Radionaviga\u021bie aeronautic\u0103"
+   ],
+   "cite": "TNABF 472,00\u2013479,00 kHz; nota 5.80A"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "160m",
+   "label": "160 m",
+   "lo": 1810000,
+   "hi": 2000000,
+   "source": "ancom-tnabf",
+   "title": "160 metri",
+   "status": "primary",
+   "summary": "Amator",
+   "notes": [
+    "1,810\u20131,850 MHz: AMATOR, atribuire cu statut primar",
+    "1,850\u20132,000 MHz: utilizare Amator, f\u0103r\u0103 atribuire pentru serviciul de amator; banda este atribuit\u0103 serviciilor FIX \u0219i MOBIL cu excep\u021bia mobil aeronautic"
+   ],
+   "cite": "TNABF 1810,00\u20131830,00, 1830,00\u20131850,00, 1850,00\u20132000,00 kHz",
+   "extra_ticks": [
+    1850000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "80m",
+   "label": "80 m",
+   "lo": 3500000,
+   "hi": 3800000,
+   "source": "ancom-tnabf",
+   "title": "80 metri",
+   "status": "primary",
+   "summary": "Amator",
+   "notes": [
+    "AMATOR, \u00een partaj cu FIX \u0219i MOBIL cu excep\u021bia mobil aeronautic"
+   ],
+   "cite": "TNABF 3500,00\u20133800,00 kHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "60m",
+   "label": "60 m",
+   "lo": 5351500,
+   "hi": 5366500,
+   "source": "ancom-tnabf",
+   "title": "60 metri",
+   "status": "secondary",
+   "summary": "Amator",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: FIX, MOBIL cu excep\u021bia mobil aeronautic"
+   ],
+   "cite": "TNABF 5351,50\u20135366,50 kHz; nota 5.133B"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "40m",
+   "label": "40 m",
+   "lo": 7000000,
+   "hi": 7200000,
+   "source": "ancom-tnabf",
+   "title": "40 metri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [
+    "7,000\u20137,100 MHz: AMATOR \u0219i AMATOR PRIN SATELIT"
+   ],
+   "cite": "TNABF 7000,00\u20137100,00, 7100,00\u20137200,00 kHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "30m",
+   "label": "30 m",
+   "lo": 10100000,
+   "hi": 10150000,
+   "source": "ancom-tnabf",
+   "title": "30 metri",
+   "status": "secondary",
+   "summary": "Amator",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: FIX"
+   ],
+   "cite": "TNABF 10100,00\u201310150,00 kHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "20m",
+   "label": "20 m",
+   "lo": 14000000,
+   "hi": 14350000,
+   "source": "ancom-tnabf",
+   "title": "20 metri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [
+    "14,000\u201314,250 MHz: AMATOR \u0219i AMATOR PRIN SATELIT"
+   ],
+   "cite": "TNABF 14000,00\u201314250,00, 14250,00\u201314350,00 kHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "17m",
+   "label": "17 m",
+   "lo": 18068000,
+   "hi": 18168000,
+   "source": "ancom-tnabf",
+   "title": "17 metri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [],
+   "cite": "TNABF 18068,00\u201318168,00 kHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "15m",
+   "label": "15 m",
+   "lo": 21000000,
+   "hi": 21450000,
+   "source": "ancom-tnabf",
+   "title": "15 metri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [],
+   "cite": "TNABF 21000,00\u201321450,00 kHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "12m",
+   "label": "12 m",
+   "lo": 24890000,
+   "hi": 24990000,
+   "source": "ancom-tnabf",
+   "title": "12 metri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [],
+   "cite": "TNABF 24890,00\u201324990,00 kHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "10m",
+   "label": "10 m",
+   "lo": 28000000,
+   "hi": 29700000,
+   "source": "ancom-tnabf",
+   "title": "10 metri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [],
+   "cite": "TNABF 28000,00\u201329700,00 kHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "6m",
+   "label": "6 m",
+   "lo": 50000000,
+   "hi": 52000000,
+   "source": "ancom-tnabf",
+   "title": "6 metri",
+   "status": "secondary",
+   "summary": "Amator",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: MOBIL TERESTRU"
+   ],
+   "cite": "TNABF 50,0000\u201352,0000 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "4m",
+   "label": "4 m",
+   "lo": 70000000,
+   "hi": 70300000,
+   "source": "ancom-tnabf",
+   "title": "4 metri",
+   "status": "secondary",
+   "summary": "Amator",
+   "notes": [
+    "Amator \u00een banda 70\u201370,3 MHz, \u00een baza ob\u021binerii acordului prealabil individual",
+    "Atribuire cu statut secundar, \u00een partaj cu: MOBIL"
+   ],
+   "cite": "TNABF 68,0000\u201370,4500 MHz; ECA9"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "2m",
+   "label": "2 m",
+   "lo": 144000000,
+   "hi": 146000000,
+   "source": "ancom-tnabf",
+   "title": "2 metri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [],
+   "cite": "TNABF 144,0000\u2013146,0000 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "70cm",
+   "label": "70 cm",
+   "lo": 430000000,
+   "hi": 440000000,
+   "source": "ancom-tnabf",
+   "title": "70 centimetri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit 435\u2013438 MHz",
+   "notes": [
+    "430,000\u2013431,200 MHz: PMR de band\u0103 \u00eengust\u0103; Amator \u00een banda 431,200\u2013432,000 MHz",
+    "Serviciul amator prin satelit restric\u021bionat la 435\u2013438 MHz",
+    "\u00cen partaj cu RADIOLOCA\u021aIE; 433,05\u2013434,79 MHz: \u0219i ISM \u0219i SRD nespecifice"
+   ],
+   "cite": "TNABF 430,0000\u2013432,0000, 432,0000\u2013433,0500, 433,0500\u2013434,7900, 434,7900\u2013438,0000, 438,0000\u2013440,0000 MHz",
+   "extra_ticks": [
+    431200000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "23cm",
+   "label": "23 cm",
+   "lo": 1240000000,
+   "hi": 1300000000,
+   "source": "ancom-tnabf",
+   "title": "23 centimetri",
+   "status": "secondary",
+   "summary": "Amator \u00b7 Amator prin satelit 1260\u20131270 MHz",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: EXPLORAREA P\u0102M\u00c2NTULUI PRIN SATELIT (activ), RADIOLOCA\u021aIE, RADIONAVIGA\u021aIE PRIN SATELIT",
+    "Amator prin satelit \u00een banda 1260\u20131270 MHz"
+   ],
+   "cite": "TNABF 1240,00\u20131300,00 MHz; nota 5.282"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "13cm",
+   "label": "13 cm",
+   "lo": 2300000000,
+   "hi": 2450000000,
+   "source": "ancom-tnabf",
+   "title": "13 centimetri",
+   "status": "secondary",
+   "summary": "Amator \u00b7 Amator prin satelit 2400\u20132450 MHz",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: FIX, MOBIL, Radioloca\u021bie",
+    "Amator prin satelit \u00een banda 2400\u20132450 MHz; 2400,0\u20132483,5 MHz: \u0219i ISM"
+   ],
+   "cite": "TNABF 2300,00\u20132335,00, 2335,00\u20132400,00, 2400,00\u20132450,00 MHz; nota 5.282"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "6cm",
+   "label": "6 cm",
+   "lo": 5650000000,
+   "hi": 5850000000,
+   "source": "ancom-tnabf",
+   "title": "6 centimetri",
+   "status": "secondary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: RADIOLOCA\u021aIE, FIX",
+    "Amator prin satelit \u00een banda 5650\u20135670 MHz (P\u0103m\u00e2nt-spa\u021biu) \u0219i 5830\u20135850 MHz (spa\u021biu-P\u0103m\u00e2nt)"
+   ],
+   "cite": "TNABF 5650,00\u20135725,00, 5725,00\u20135830,00, 5830,00\u20135850,00 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "3cm",
+   "label": "3 cm",
+   "lo": 10000000000,
+   "hi": 10500000000,
+   "source": "ancom-tnabf",
+   "title": "3 centimetri",
+   "status": "secondary",
+   "summary": "Amator \u00b7 Amator prin satelit 10,45\u201310,5 GHz",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: RADIOLOCA\u021aIE, FIX, Mobil",
+    "Amator prin satelit \u00een banda 10,45\u201310,50 GHz"
+   ],
+   "cite": "TNABF 10,00\u201310,50 GHz; ECA17, ECA23"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "1.2cm",
+   "label": "1.2 cm",
+   "lo": 24000000000,
+   "hi": 24250000000,
+   "source": "ancom-tnabf",
+   "title": "1,2 centimetri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [
+    "24,00\u201324,05 GHz: AMATOR \u0219i AMATOR PRIN SATELIT, atribuire cu statut primar",
+    "24,05\u201324,25 GHz: Amator, atribuire cu statut secundar fa\u021b\u0103 de RADIOLOCA\u021aIE; \u0219i ISM"
+   ],
+   "cite": "TNABF 24,00\u201324,05, 24,05\u201324,25 GHz",
+   "extra_ticks": [
+    24050000000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "6mm",
+   "label": "6 mm",
+   "lo": 47000000000,
+   "hi": 47200000000,
+   "source": "ancom-tnabf",
+   "title": "6 milimetri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [],
+   "cite": "TNABF 47,00\u201347,20 GHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "4mm",
+   "label": "4 mm",
+   "lo": 75500000000,
+   "hi": 81500000000,
+   "source": "ancom-tnabf",
+   "title": "4 milimetri",
+   "status": "secondary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [
+    "77,5\u201378,0 GHz: AMATOR \u0219i AMATOR PRIN SATELIT, atribuire cu statut primar",
+    "\u00cen rest, atribuire cu statut secundar, \u00een partaj cu RADIOLOCA\u021aIE \u0219i RADIOASTRONOMIE"
+   ],
+   "cite": "TNABF 75,50\u201376,00, 76,00\u201377,50, 77,50\u201378,00, 78,00\u201379,00, 79,00\u201381,00, 81,00\u201383,00 GHz",
+   "extra_ticks": [
+    77500000000,
+    78000000000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "2.5mm",
+   "label": "2.5 mm",
+   "lo": 122250000000,
+   "hi": 123000000000,
+   "source": "ancom-tnabf",
+   "title": "2,5 milimetri",
+   "status": "secondary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [
+    "Atribuire cu statut secundar, \u00een partaj cu: FIX, INTERSATELI\u021aI, MOBIL"
+   ],
+   "cite": "TNABF 122,25\u2013123,00 GHz"
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "2mm",
+   "label": "2 mm",
+   "lo": 134000000000,
+   "hi": 141000000000,
+   "source": "ancom-tnabf",
+   "title": "2 milimetri",
+   "status": "primary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [
+    "134\u2013136 GHz: AMATOR \u0219i AMATOR PRIN SATELIT, atribuire cu statut primar",
+    "136\u2013141 GHz: atribuire cu statut secundar, \u00een partaj cu RADIOASTRONOMIE \u0219i RADIOLOCA\u021aIE"
+   ],
+   "cite": "TNABF 134,00\u2013136,00, 136,00\u2013141,00 GHz",
+   "extra_ticks": [
+    136000000000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "amateur",
+   "id": "1mm",
+   "label": "1 mm",
+   "lo": 241000000000,
+   "hi": 250000000000,
+   "source": "ancom-tnabf",
+   "title": "1 milimetru",
+   "status": "secondary",
+   "summary": "Amator \u00b7 Amator prin satelit",
+   "notes": [
+    "248\u2013250 GHz: AMATOR \u0219i AMATOR PRIN SATELIT, atribuire cu statut primar",
+    "241\u2013248 GHz: atribuire cu statut secundar, \u00een partaj cu RADIOASTRONOMIE \u0219i RADIOLOCA\u021aIE"
+   ],
+   "cite": "TNABF 241,00\u2013248,00, 248,00\u2013250,00 GHz",
+   "extra_ticks": [
+    248000000000
+   ]
+  },
+  {
+   "layer": "band",
+   "kind": "personal",
+   "id": "cb",
+   "label": "CB",
+   "lo": 26960000,
+   "hi": 27410000,
+   "source": "ancom-tnabf",
+   "title": "Radiocomunica\u021bii \u00een \u201ebanda civic\u0103\u201d CB (CEPT PR 27)",
+   "detail": "Banda civic\u0103 CB, 26,960\u201327,410 MHz.",
+   "cite": "TNABF 26350,00\u201327500,00 kHz; ECC/DEC (11)03; RO-IR CB"
+  },
+  {
+   "layer": "band",
+   "kind": "ism",
+   "id": "ism-27",
+   "label": "ISM 27.12",
+   "lo": 26957000,
+   "hi": 27283000,
+   "source": "ancom-tnabf",
+   "title": "ISM (26,957\u201327,283 MHz)",
+   "detail": "ISM; \u0219i SRD nespecifice \u0219i dispozitive pentru controlul mi\u0219c\u0103rii modelelor.",
+   "cite": "TNABF 26350,00\u201327500,00 kHz"
+  },
+  {
+   "layer": "band",
+   "kind": "ism",
+   "id": "ism-40",
+   "label": "ISM 40.68",
+   "lo": 40660000,
+   "hi": 40700000,
+   "source": "ancom-tnabf",
+   "title": "ISM (40,66\u201340,70 MHz)",
+   "detail": "ISM; \u0219i SRD nespecifice \u0219i dispozitive pentru controlul mi\u0219c\u0103rii modelelor.",
+   "cite": "TNABF 40,6600\u201340,7000 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "broadcast",
+   "id": "fm-broadcast",
+   "label": "Radiodifuziune FM",
+   "lo": 87500000,
+   "hi": 108000000,
+   "source": "ancom-tnabf",
+   "title": "Radiodifuziune sonor\u0103 FM",
+   "detail": "Radiodifuziune sonor\u0103 FM, 87,5\u2013108 MHz (Acordul Geneva 1984).",
+   "cite": "TNABF 87,5000\u2013100,0000, 100,0000\u2013108,0000 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "navigation",
+   "id": "air-nav",
+   "label": "Radionaviga\u021bie aeronautic\u0103",
+   "lo": 108000000,
+   "hi": 117975000,
+   "source": "ancom-tnabf",
+   "title": "Radionaviga\u021bie aeronautic\u0103, 108\u2013117,975 MHz",
+   "detail": "ILS / radiofar de direc\u021bie (108\u2013112 MHz), VOR (108\u2013117,975 MHz), GBAS (112\u2013117,975 MHz).",
+   "cite": "TNABF 108,0000\u2013117,9750 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "aviation",
+   "id": "air-voice",
+   "label": "Mobil aeronautic",
+   "lo": 117975000,
+   "hi": 137000000,
+   "source": "ancom-tnabf",
+   "title": "Mobil aeronautic (R), 117,975\u2013137 MHz",
+   "detail": "Comunica\u021bii aeronautice (siguran\u021b\u0103 \u0219i regularizarea zborurilor).",
+   "cite": "TNABF 117,9750\u2013121,4500, 121,4500\u2013121,5500, 121,5500\u2013136,0000, 136,0000\u2013137,0000 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "satellite-service",
+   "id": "wx-sat",
+   "label": "Meteorologic prin satelit",
+   "lo": 137000000,
+   "hi": 138000000,
+   "source": "ancom-tnabf",
+   "title": "Meteorologic prin satelit (spa\u021biu-P\u0103m\u00e2nt), 137\u2013138 MHz",
+   "detail": "Aplica\u021bii prin satelit pentru meteorologie; \u00een partaj cu MOBIL PRIN SATELIT \u0219i opera\u021biuni spa\u021biale.",
+   "cite": "TNABF 137,0000\u2013137,0250, 137,0250\u2013137,1750, 137,1750\u2013137,8250, 137,8250\u2013138,0000 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "marine",
+   "id": "marine-vhf",
+   "label": "Comunica\u021bii maritime",
+   "lo": 156000000,
+   "hi": 162037500,
+   "source": "ancom-tnabf",
+   "title": "Comunica\u021bii maritime (Apendicele 18 al Regulamentului Radio UIT)",
+   "detail": "Comunica\u021bii maritime \u00een benzile 156,0\u2013157,45, 160,6\u2013160,975 \u0219i 161,475\u2013162,0375 MHz; \u00eentre ele, aplica\u021bii guvernamentale \u0219i PMR/PAMR.",
+   "cite": "TNABF 156,0000\u2013162,0375 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "broadcast",
+   "id": "dab-tv-iii",
+   "label": "T-DAB",
+   "lo": 174000000,
+   "hi": 230000000,
+   "source": "ancom-tnabf",
+   "title": "Radiodifuziune, 174\u2013230 MHz",
+   "detail": "Radiodifuziune digital\u0103 terestr\u0103 (T-DAB) \u0219i televiziune digital\u0103 terestr\u0103 (Acordul Geneva 2006).",
+   "cite": "TNABF 174,0000\u2013216,0000, 216,0000\u2013223,0000, 223,0000\u2013225,0000, 225,0000\u2013230,0000 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "navigation",
+   "id": "ils-glide",
+   "label": "ILS / radiofar de pant\u0103",
+   "lo": 328600000,
+   "hi": 335400000,
+   "source": "ancom-tnabf",
+   "title": "Radionaviga\u021bie aeronautic\u0103, 328,6\u2013335,4 MHz",
+   "detail": "ILS / radiofar de pant\u0103.",
+   "cite": "TNABF 328,6000\u2013335,4000 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "public-safety",
+   "id": "ppdr-380",
+   "label": "PPDR 380",
+   "lo": 380000000,
+   "hi": 385000000,
+   "source": "ancom-tnabf",
+   "title": "PPDR, 380\u2013385 MHz",
+   "detail": "380,0\u2013385,0 MHz pentru emisia sta\u021biei mobile, pereche cu 390,0\u2013395,0 MHz; DMO \u00een banda 380,0\u2013380,15 MHz.",
+   "cite": "TNABF 380,0000\u2013385,0000 MHz; ECC/DEC/(08)05"
+  },
+  {
+   "layer": "band",
+   "kind": "public-safety",
+   "id": "ppdr-390",
+   "label": "PPDR 390",
+   "lo": 390000000,
+   "hi": 395000000,
+   "source": "ancom-tnabf",
+   "title": "PPDR, 390\u2013395 MHz",
+   "detail": "390\u2013395 MHz pentru emisia sta\u021biei de baz\u0103, pereche cu 380\u2013385 MHz; DMO \u00een banda 390,0\u2013390,15 MHz.",
+   "cite": "TNABF 390,0000\u2013395,0000 MHz; ECC/DEC/(08)05"
+  },
+  {
+   "layer": "band",
+   "kind": "ism",
+   "id": "ism-433",
+   "label": "ISM 433",
+   "lo": 433050000,
+   "hi": 434790000,
+   "source": "ancom-tnabf",
+   "title": "ISM (433,05\u2013434,79 MHz)",
+   "detail": "ISM \u0219i SRD nespecifice, \u00een banda de amator de 70 cm.",
+   "cite": "TNABF 433,0500\u2013434,7900 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "personal",
+   "id": "pmr446",
+   "label": "PMR 446",
+   "lo": 446000000,
+   "hi": 446200000,
+   "source": "ancom-tnabf",
+   "title": "PMR 446",
+   "detail": "PMR 446 \u00een banda 446,0\u2013446,2 MHz.",
+   "cite": "TNABF 446,0000\u2013447,5000 MHz; ECC/DEC/(15)05; RO-IR SRD-12"
+  },
+  {
+   "layer": "band",
+   "kind": "broadcast",
+   "id": "tv-uhf",
+   "label": "Televiziune digital\u0103",
+   "lo": 470000000,
+   "hi": 694000000,
+   "source": "ancom-tnabf",
+   "title": "Televiziune digital\u0103 terestr\u0103, 470\u2013694 MHz",
+   "detail": "Televiziune digital\u0103 terestr\u0103 (Acordul Geneva 2006).",
+   "cite": "TNABF 470,0000\u2013608,0000, 608,0000\u2013614,0000, 614,0000\u2013694,0000 MHz"
+  },
+  {
+   "layer": "band",
+   "kind": "navigation",
+   "id": "air-navaids",
+   "label": "Sisteme aeronautice",
+   "lo": 960000000,
+   "hi": 1215000000,
+   "source": "ancom-tnabf",
+   "title": "Radionaviga\u021bie aeronautic\u0103, 960\u20131215 MHz",
+   "detail": "Sisteme aeronautice (inclusiv DME \u0219i SSR); GALILEO \u0219i GLONASS de la 1164 MHz.",
+   "cite": "TNABF 960,00\u20131164,00, 1164,00\u20131215,00 MHz"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "121.500",
+   "detail": "EPIRB (primejdie \u0219i siguran\u021b\u0103)",
+   "lo": 121500000,
+   "hi": 121500000,
+   "source": "ancom-tnabf",
+   "band": "air-voice",
+   "cite": "TNABF 121,4500\u2013121,5500 MHz"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "123.100",
+   "detail": "Comunica\u021bii mobile aeronautice \u00een caz de primejdie",
+   "lo": 123100000,
+   "hi": 123100000,
+   "source": "ancom-tnabf",
+   "band": "air-voice",
+   "cite": "TNABF 121,5500\u2013136,0000 MHz"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "243.000",
+   "detail": "EPIRB (primejdie \u0219i siguran\u021b\u0103)",
+   "lo": 243000000,
+   "hi": 243000000,
+   "source": "ancom-tnabf",
+   "cite": "TNABF 242,9500\u2013243,0500 MHz"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "Canal 70",
+   "detail": "Apel selectiv numeric (DSC) pentru primejdie, siguran\u021b\u0103 \u0219i apel",
+   "lo": 156525000,
+   "hi": 156525000,
+   "source": "ancom-tnabf",
+   "band": "marine-vhf",
+   "cite": "TNABF 156,5125\u2013156,5375 MHz"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "AIS 3",
+   "detail": "AIS prin satelit (P\u0103m\u00e2nt-spa\u021biu)",
+   "lo": 156775000,
+   "hi": 156775000,
+   "source": "ancom-tnabf",
+   "band": "marine-vhf",
+   "cite": "TNABF 156,7625\u2013156,7875 MHz"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "Canal 16",
+   "detail": "Primejdie, siguran\u021b\u0103 \u0219i apel",
+   "lo": 156800000,
+   "hi": 156800000,
+   "source": "ancom-tnabf",
+   "band": "marine-vhf",
+   "cite": "TNABF 156,7875\u2013156,8125 MHz"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "AIS 4",
+   "detail": "AIS prin satelit (P\u0103m\u00e2nt-spa\u021biu)",
+   "lo": 156825000,
+   "hi": 156825000,
+   "source": "ancom-tnabf",
+   "band": "marine-vhf",
+   "cite": "TNABF 156,8125\u2013156,8375 MHz"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "AIS 1",
+   "detail": "Sistem de identificare automat\u0103 la bordul navelor (AIS)",
+   "lo": 161975000,
+   "hi": 161975000,
+   "source": "ancom-tnabf",
+   "band": "marine-vhf",
+   "cite": "TNABF 161,9625\u2013161,9875 MHz"
+  },
+  {
+   "layer": "spot",
+   "kind": "channel",
+   "label": "AIS 2",
+   "detail": "Sistem de identificare automat\u0103 la bordul navelor (AIS)",
+   "lo": 162025000,
+   "hi": 162025000,
+   "source": "ancom-tnabf",
+   "band": "marine-vhf",
+   "cite": "TNABF 162,0125\u2013162,0375 MHz"
+  }
+ ]
+}

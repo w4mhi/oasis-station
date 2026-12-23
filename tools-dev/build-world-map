@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Build the satellites page's world map (configuration/satellites/world.json, served at /api/satellites/world)
+from Natural Earth's 110m admin-0 countries (public domain), pinned by version
+and sha256. Run at development time; the result is committed.
+
+    tools-dev/build-world-map [path/to/ne_110m_admin_0_countries.geojson]
+
+Every country's outer and inner rings, longitude and latitude to 0.01 degree
+(about a kilometre, below a pixel at whole-world scale).
+"""
+import hashlib
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_admin_0_countries.geojson"
+SHA256 = "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+OUT = Path(__file__).resolve().parent.parent / "src/oasis/configuration/satellites/world.json"
+
+
+def rings(geometry):
+    polys = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
+    for poly in polys:
+        for ring in poly:
+            yield [[round(x, 2), round(y, 2)] for x, y in ring]
+
+
+def main(argv):
+    data = Path(argv[1]).read_bytes() if len(argv) > 1 else urllib.request.urlopen(URL, timeout=60).read()
+    got = hashlib.sha256(data).hexdigest()
+    if got != SHA256:
+        sys.exit(f"sha256 {got} is not Natural Earth v5.1.2's {SHA256}")
+    doc = json.loads(data)
+    polys = [r for f in doc["features"] for r in rings(f["geometry"])]
+    OUT.write_text(json.dumps({"source": "Natural Earth 110m admin-0 countries v5.1.2 (public domain)", "polys": polys},
+                              separators=(",", ":")) + "\n")
+    print(f"{OUT}: {len(polys)} rings, {OUT.stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    main(sys.argv)

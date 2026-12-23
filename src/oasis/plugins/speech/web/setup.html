@@ -1,0 +1,19 @@
+<!-- Speech in Setup: the station's voice, TEST (in this browser), the quiet hours. -->
+<p class="sp-set-note" data-text="speech.setup.note"></p>
+<div class="sp-set-state"><label><span data-text="speech.setup.voice"></span>
+  <select id="sp-set-pick" data-title="speech.setup.voice_tip" hidden></select></label> <b id="sp-set-voice"></b></div>
+<div class="sp-set-actions">
+  <button type="button" class="sbtn ok" id="sp-set-test" data-text="speech.setup.test" data-title="speech.setup.test_tip"></button>
+</div>
+<div class="sp-set-quiet">
+  <span data-text="speech.setup.quiet"></span>
+  <label><span data-text="speech.setup.quiet_from"></span> <select id="sp-set-from"></select></label>
+  <label><span data-text="speech.setup.quiet_to"></span> <select id="sp-set-to"></select></label>
+  <button type="button" class="sbtn ok" id="sp-set-save" data-text="speech.setup.save"></button>
+</div>
+<span class="sp-set-msg" id="sp-set-msg" aria-live="polite"></span>
+<!-- What the station says, when, and in which words (announce-setup.js). -->
+<h3 class="sp-ann-h" data-text="speech.setup.announce"></h3>
+<p class="sp-set-note" data-html="speech.setup.announce_note.html"></p>
+<div class="sp-ann" id="sp-set-ann"></div>
+<p class="sp-set-credit" data-text="speech.setup.credit"></p>

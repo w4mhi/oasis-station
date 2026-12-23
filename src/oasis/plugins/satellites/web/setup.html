@@ -1,0 +1,17 @@
+<!-- The horizon mask (setup.js): what it says, its skyline drawn against the minimum elevation, BUILD. -->
+<div class="sa-set-sub" data-text="satellites.map.horizon.title"></div>
+<p class="sa-set-mask" id="sa-set-mask"></p>
+<svg class="sa-set-sky" id="sa-set-sky" viewBox="0 0 360 60" preserveAspectRatio="none" role="img" data-aria-label="satellites.setup.skyline" hidden></svg>
+<div class="sa-set-axis" id="sa-set-axis" hidden><span>N</span><span>E</span><span>S</span><span>W</span><span>N</span></div>
+<p class="sa-set-note" data-text="satellites.map.horizon.source"></p>
+<div class="sa-set-actions">
+  <button type="button" class="sbtn ok" id="sa-set-build" data-title="satellites.map.horizon.build_tip"></button>
+</div>
+<!-- The roster: its age, and REFRESH (SatNOGS and CelesTrak again). -->
+<div class="sa-set-sub" data-text="satellites.setup.roster_h"></div>
+<p class="sa-set-note" data-text="satellites.setup.note"></p>
+<div class="sa-set-state"><span data-text="satellites.setup.roster"></span> <b id="sa-set-state"></b></div>
+<div class="sa-set-actions">
+  <button type="button" class="sbtn ok" id="sa-set-refresh" data-text="satellites.setup.refresh" data-title="satellites.setup.refresh_tip"></button>
+  <span class="sa-set-msg" id="sa-set-msg" aria-live="polite"></span>
+</div>

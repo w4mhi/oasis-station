@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "_comment": "Every hardware kind oasis supports, and every service a kind can feed. The single source of truth: read by Setup, by STATION (the catalogue it draws), by detection and by the assignment engine. Read-only at runtime; a station's devices (instances), their parameter values and their assignments are rows in state.db. A kind says how it is recognised (detect: usb ids, usb_tree for a device that is several chips behind its own hub, alsa, nmea, hat (the HAT's ID EEPROM: fitted even before its overlay loads; with no driver up too, it is present but not enabled and its parts are absent); or a method its plugin brings: network for the Pluto, bluetooth for a Bluetooth TNC). plugin names the plugin that supports the kind: its own detection method, installer and pages; STATION offers to install it (never by itself) when the kind is drawn and it is not installed. A method a plugin brings sees nothing until that plugin is installed. A kind says what tells two of it apart (identity), what the operator can set (params) and, per port, the routes it may take. A route names one service, or two co-tenant services that share one port and count as one route. A service may be offered alone and in a shared route on the same port: Winlink (Pat) and the RMS gateway each on its own port, or both on one (tested on a DRAWS); the same route twice on one port is an error. One device takes exactly one route. A board kind is a composite: it is detected once and becomes its parts. Names are text in the language files: hardware.<kind>, hardware.<kind>.<param>. AX.25 is the kernel's (ax25 only). A kind whose chain runs OASIS's own modem (Direwolf) on its sound card says so in audio: the card, the capture PCM that can be shared while the modem listens, its channels, the mixer control that sets each channel's capture level (\"param:<name>\": the device's own live setting is that level, a DigiRig's rx_gain), and the modem's unit (Winlink's RX level, trim, meter and test transmit read it). A service may name services it excludes (one or the other is fed, never both: APRS from an SDR through feed, or APRS from a radio interface), a service it flows into (feed into aprs: GrayWolf takes the SDR feed), and connect_inside: the connection is finished inside the service by the operator (GrayWolf's own radio settings), which STATION draws blue. runs, page and panel say what a service runs (its systemd units, in order), whether it has a page, and the panel tab its data shows in (ADS-B: TRAFFIC): what STATION draws after the service until the plugin that runs it is installed, whose manifest then says it instead. automatic: every fitted device that can feed the service does, many at once, with nothing to connect (gpsd takes every GPS by hotplug, and chrony keeps a source for each); STATION draws those wires and offers no connect, drop, start or stop for it. runs_alone: it runs with nothing connected too (GrayWolf: the APRS-IS client and the web UI it is configured in). inside_note: a text key telling the operator what to add inside the service once, shown when connecting (the feed: GrayWolf's SDR UDP device). unattended on a transmitting service: it runs after a reboot with no operator (GrayWolf transmits by its own rules, decided 2026-10-02; the RMS gateway). A param may say its dB (db: [dB at 0, dB per step], STATION shows it) and that it is live (live: its plugin applies a change at once, nothing restarts for it: a DigiRig's RX gain). A kind with a cat port carries the CAT settings (rig = Hamlib's model, baud, serial, handshake, civ, ptt), edited by the cat plugin's RADIO SETUP (editor: radio, the panel that edits them); STATION only shows them. usb_interface on a port: the USB interface (two hex digits) whose tty that port is, for a device with several (the IC-705: CAT on 00, GPS on 02); its plugin names it /dev/oasis-<serial>-<port> (a kind keyed by its socket: /dev/oasis-usb-<socket>-cat), never by ttyACMn.",
+  "families": {
+    "sdr":   { "owes": ["antenna"] },
+    "tnc":   { "owes": ["radio", "antenna"] },
+    "radio": { "owes": [] },
+    "gps":   { "owes": [] },
+    "board": { "owes": [] }
+  },
+  "kinds": {
+    "rtl-sdr": {
+      "family": "sdr",
+      "detect": { "usb": [["0bda", "2832"], ["0bda", "2838"]] },
+      "plugin": "rtl_sdr",
+      "identity": "usb.serial",
+      "rename": true,
+      "id": "rtl-sdr-{serial}",
+      "params": {
+        "ppm":  { "type": "int", "default": 0, "min": -200, "max": 200 },
+        "gain": { "type": "string", "default": "auto", "pattern": "^(auto|[0-9]{1,2}(\\.[0-9])?)$",
+                  "choices": ["auto", "0.0", "0.9", "1.4", "2.7", "3.7", "7.7", "8.7", "12.5", "14.4", "15.7", "16.6", "19.7", "20.7", "22.9", "25.4", "28.0", "29.7", "32.8", "33.8", "36.4", "37.2", "38.6", "40.2", "42.1", "43.4", "43.9", "44.5", "48.0", "49.6"] },
+        "fir":  { "type": "choice", "default": "0", "choices": ["off", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] },
+        "vol":  { "type": "number", "default": 1.0, "min": 0.05, "max": 8.0 }
+      },
+      "ports": [
+        { "id": "rx", "routes": [
+          { "service": "adsb" },
+          { "service": "feed" },
+          { "service": "nwr" },
+          { "service": "receiver" },
+          { "service": "satellites" }
+        ] }
+      ]
+    },
+    "pluto": {
+      "family": "sdr",
+      "detect": {
+        "usb": [["0456", "b673"]],
+        "network": { "host": "pluto.local", "port": 30431 }
+      },
+      "identity": "fixed",
+      "plugin": "pluto",
+      "params": {
+        "ppm":  { "type": "int", "default": 0, "min": -200, "max": 200 },
+        "rx":   { "type": "choice", "default": "1", "choices": ["1", "2"] },
+        "gain": { "type": "string", "default": "auto", "pattern": "^(auto|[0-9]{1,2}(\\.[0-9])?)$",
+                  "choices": ["auto", "0", "5", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55", "60", "65", "70"] }
+      },
+      "ports": [
+        { "id": "rx", "routes": [
+          { "service": "feed" },
+          { "service": "nwr" },
+          { "service": "receiver" },
+          { "service": "satellites" }
+        ] }
+      ]
+    },
+    "draws": {
+      "family": "board",
+      "plugin": "draws",
+      "detect": { "alsa": { "ids": ["draws", "udrc"] },
+                  "hat": { "vendor": "NW Digital Radio", "product": "Digital Radio Amateur Work Station" } },
+      "identity": "fixed",
+      "conflicts": ["dra-pi"],
+      "parts": ["draws-audio", "gps-draws"]
+    },
+    "draws-audio": {
+      "family": "tnc",
+      "part_of": "draws",
+      "identity": "fixed",
+      "chain": { "plugin": "ax25", "units": ["oasis-tnc-draws", "oasis-kissbridge@{channel}", "oasis-kissattach@{channel}"],
+                 "ax25_port": "drw{channel}",
+                 "files": { "~/.config/direwolf/oasis-draws.conf": "oasis-tnc-draws", "/etc/ax25/axports": "oasis-kissattach@{channel}",
+                            "/run/oasis-ax25/{ax25_port}.device": "oasis-kissattach@{channel}" } },
+      "audio": { "card": "draws", "pcm": "draws_shared_in", "channels": 2, "control": "ADC Level", "tnc_unit": "oasis-tnc-draws",
+                 "raw_max": 64, "raw_step": 6, "kiss": 8001 },
+      "ports": [
+        { "id": "left", "channel": 0, "ptt": "gpio12", "routes": [
+          { "service": "aprs" },
+          { "service": "winlink" },
+          { "service": "winlink-gw" },
+          { "service": ["winlink", "winlink-gw"] }
+        ] },
+        { "id": "right", "channel": 1, "ptt": "gpio23", "routes": [
+          { "service": "aprs" },
+          { "service": "winlink" },
+          { "service": "winlink-gw" },
+          { "service": ["winlink", "winlink-gw"] },
+          { "service": "satellites" }
+        ] }
+      ]
+    },
+    "gps-draws": {
+      "family": "gps",
+      "part_of": "draws",
+      "identity": "fixed",
+      "tty": "/dev/ttySC0",
+      "conflicts": ["gps-l76x"],
+      "params": {
+        "baud": { "type": "int", "default": 9600, "choices": [4800, 9600, 38400, 115200] }
+      },
+      "ports": [ { "id": "nmea", "routes": [ { "service": "gpsd" } ] } ]
+    },
+    "dra-pi": {
+      "family": "tnc",
+      "detect": { "alsa": { "contains": "audioinjector" } },
+      "identity": "fixed",
+      "plugin": "drapi",
+      "conflicts": ["draws"],
+      "chain": { "plugin": "ax25", "units": ["oasis-tnc-drapi", "oasis-drapi-bridge", "oasis-drapi-attach"], "ax25_port": "dra0",
+                 "files": { "~/.config/direwolf/oasis-drapi.conf": "oasis-tnc-drapi", "/etc/ax25/axports": "oasis-drapi-attach",
+                            "/run/oasis-ax25/{ax25_port}.device": "oasis-drapi-attach" } },
+      "audio": { "card": "audioinjectorpi", "pcm": "drapi_shared_in", "channels": 1, "control": "Capture", "tnc_unit": "oasis-tnc-drapi",
+                 "raw_max": 31, "raw_step": 2, "kiss": 8011 },
+      "ports": [
+        { "id": "audio", "channel": 0, "ptt": "gpio12", "dcd": "gpio16", "routes": [
+          { "service": "aprs" },
+          { "service": "winlink" },
+          { "service": "winlink-gw" },
+          { "service": ["winlink", "winlink-gw"] }
+        ] }
+      ]
+    },
+    "digirig": {
+      "family": "tnc",
+      "detect": { "usb_tree": { "hub": ["0424", "2412"], "children": { "audio": [["0d8c", "013c"], ["0d8c", "0012"]], "serial": ["10c4", "ea60"] } } },
+      "identity": "usb.serial",
+      "identity_from": "serial",
+      "id": "digirig-{serial}",
+      "params": {
+        "rx_gain": { "type": "int", "default": 12, "min": 0, "max": 35, "db": [-12, 1], "live": true },
+        "tx_level": { "type": "int", "default": 44, "min": 0, "max": 151 },
+        "rig": { "type": "int", "default": 0, "min": 0, "max": 99999, "editor": "radio" },
+        "baud": { "type": "int", "default": 9600, "choices": [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200], "editor": "radio" },
+        "serial": { "type": "choice", "default": "8N1", "choices": ["8N1", "8N2", "7E1", "7E2", "7O1", "7O2", "8E1", "8O1"], "editor": "radio" },
+        "handshake": { "type": "choice", "default": "none", "choices": ["none", "hardware"], "editor": "radio" },
+        "civ": { "type": "string", "default": "", "pattern": "(0x[0-9A-Fa-f]{2})?", "editor": "radio" },
+        "ptt": { "type": "choice", "default": "rts", "choices": ["rts", "dtr", "cat", "vox"], "editor": "radio" },
+        "rig_name": { "type": "string", "default": "", "pattern": "[^\\u0000-\\u001f]{0,60}", "named": true, "editor": "radio" }
+      },
+      "chain": { "plugin": "cat", "units": ["oasis-tnc-cat@{slot}", "oasis-cat-kiss@{slot}", "oasis-cat-attach@{slot}"], "ax25_port": "cat{slot}",
+                 "files": { "~/.config/direwolf/oasis-cat-{slot}.conf": "oasis-tnc-cat@{slot}", "/etc/ax25/axports": "oasis-cat-attach@{slot}",
+                            "/run/oasis-ax25/{ax25_port}.device": "oasis-cat-attach@{slot}" } },
+      "audio": { "card": "beside:cat", "pcm": "oasis_cat_shared:{card}", "channels": 1, "control": "param:rx_gain",
+                 "tnc_unit": "oasis-tnc-cat@{slot}", "raw_max": 35, "raw_step": 3, "kiss": 8021 },
+      "ports": [
+        { "id": "cat", "usb_interface": "00", "requires": "rig", "routes": [
+          { "service": "cat" }
+        ] },
+        { "id": "audio", "with": "cat", "routes": [
+          { "service": "aprs" },
+          { "service": "winlink" },
+          { "service": "winlink-gw" },
+          { "service": ["winlink", "winlink-gw"] },
+          { "service": "satellites" }
+        ] }
+      ]
+    },
+    "digirig-lite": {
+      "family": "tnc",
+      "detect": { "usb": [["0d8c", "0012"], ["0d8c", "013c"]] },
+      "identity": "usb.port",
+      "id": "digirig-lite-{port}",
+      "params": {
+        "rx_gain": { "type": "int", "default": 12, "min": 0, "max": 35, "db": [-12, 1], "live": true },
+        "tx_level": { "type": "int", "default": 44, "min": 0, "max": 151 },
+        "ptt_gpio": { "type": "int", "default": 3, "min": 1, "max": 8 }
+      },
+      "chain": { "plugin": "cat", "units": ["oasis-tnc-cat@{slot}", "oasis-cat-kiss@{slot}", "oasis-cat-attach@{slot}"], "ax25_port": "cat{slot}",
+                 "files": { "~/.config/direwolf/oasis-cat-{slot}.conf": "oasis-tnc-cat@{slot}", "/etc/ax25/axports": "oasis-cat-attach@{slot}",
+                            "/run/oasis-ax25/{ax25_port}.device": "oasis-cat-attach@{slot}" } },
+      "audio": { "card": "self", "pcm": "oasis_cat_shared:{card}", "channels": 1, "control": "param:rx_gain",
+                 "tnc_unit": "oasis-tnc-cat@{slot}", "raw_max": 35, "raw_step": 3, "kiss": 8021 },
+      "ports": [
+        { "id": "audio", "ptt": "cm108", "routes": [
+          { "service": "aprs" },
+          { "service": "winlink" },
+          { "service": "winlink-gw" },
+          { "service": ["winlink", "winlink-gw"] },
+          { "service": "satellites" }
+        ] }
+      ]
+    },
+    "ic-705": {
+      "family": "radio",
+      "plugin": "cat",
+      "detect": { "usb_tree": { "hub": ["0451", "2046"], "children": { "radio": ["0c26", "0036"], "audio": ["08bb", "2901"] } } },
+      "identity": "usb.serial",
+      "identity_from": "radio",
+      "id": "{serial}",
+      "params": {
+        "rig": { "type": "int", "default": 3085, "min": 0, "max": 99999, "editor": "radio" },
+        "baud": { "type": "int", "default": 115200, "choices": [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200], "editor": "radio" },
+        "serial": { "type": "choice", "default": "8N1", "choices": ["8N1", "8N2", "7E1", "7E2", "7O1", "7O2", "8E1", "8O1"], "editor": "radio" },
+        "handshake": { "type": "choice", "default": "none", "choices": ["none", "hardware"], "editor": "radio" },
+        "civ": { "type": "string", "default": "", "pattern": "(0x[0-9A-Fa-f]{2})?", "editor": "radio" },
+        "ptt": { "type": "choice", "default": "cat", "choices": ["cat", "rts", "dtr", "vox"], "editor": "radio" },
+        "rig_name": { "type": "string", "default": "", "pattern": "[^\\u0000-\\u001f]{0,60}", "named": true, "editor": "radio" }
+      },
+      "chain": { "plugin": "cat", "units": ["oasis-tnc-cat@{slot}", "oasis-cat-kiss@{slot}", "oasis-cat-attach@{slot}"], "ax25_port": "cat{slot}",
+                 "files": { "~/.config/direwolf/oasis-cat-{slot}.conf": "oasis-tnc-cat@{slot}", "/etc/ax25/axports": "oasis-cat-attach@{slot}",
+                            "/run/oasis-ax25/{ax25_port}.device": "oasis-cat-attach@{slot}" } },
+      "audio": { "card": "IC705", "pcm": "ic705_shared_in", "channels": 1, "control": "cat:0110", "tx_control": "cat:0116",
+                 "tnc_unit": "oasis-tnc-cat@{slot}", "raw_max": 255, "raw_step": 13, "kiss": 8021 },
+      "ports": [
+        { "id": "cat", "usb_interface": "00", "routes": [ { "service": "cat" } ] },
+        { "id": "audio", "with": "cat", "routes": [
+          { "service": "winlink" },
+          { "service": "winlink-gw" },
+          { "service": ["winlink", "winlink-gw"] },
+          { "service": "satellites" }
+        ] },
+        { "id": "gps", "usb_interface": "02", "routes": [ { "service": "gpsd" } ] }
+      ]
+    },
+    "usb-serial": {
+      "family": "radio",
+      "plugin": "cat",
+      "detect": { "usb": [["0403", "6001"], ["0403", "6010"], ["0403", "6011"], ["0403", "6014"], ["0403", "6015"],
+                          ["10c4", "ea60"], ["10c4", "ea70"], ["067b", "2303"], ["067b", "23a3"],
+                          ["1a86", "7523"], ["1a86", "55d4"]] },
+      "identity": "usb.port",
+      "id": "usb-serial-{port}",
+      "params": {
+        "rig": { "type": "int", "default": 0, "min": 0, "max": 99999, "editor": "radio" },
+        "baud": { "type": "int", "default": 9600, "choices": [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200], "editor": "radio" },
+        "serial": { "type": "choice", "default": "8N1", "choices": ["8N1", "8N2", "7E1", "7E2", "7O1", "7O2", "8E1", "8O1"], "editor": "radio" },
+        "handshake": { "type": "choice", "default": "none", "choices": ["none", "hardware"], "editor": "radio" },
+        "civ": { "type": "string", "default": "", "pattern": "(0x[0-9A-Fa-f]{2})?", "editor": "radio" },
+        "ptt": { "type": "choice", "default": "cat", "choices": ["cat", "rts", "dtr", "vox"], "editor": "radio" },
+        "rig_name": { "type": "string", "default": "", "pattern": "[^\\u0000-\\u001f]{0,60}", "named": true, "editor": "radio" }
+      },
+      "ports": [ { "id": "cat", "requires": "rig", "routes": [ { "service": "cat" } ] } ]
+    },
+    "bt-kiss": {
+      "family": "tnc",
+      "detect": { "bluetooth": { "profile": "spp" } },
+      "identity": "bluetooth.mac",
+      "plugin": "bluetooth",
+      "chain": { "plugin": "ax25", "units": ["oasis-btkiss", "oasis-btkiss-attach"], "ax25_port": "btk",
+                 "files": { "/etc/ax25/axports": "oasis-btkiss-attach", "/run/oasis-ax25/{ax25_port}.device": "oasis-btkiss-attach" } },
+      "id": "btkiss-{mac}",
+      "models": {
+        "mobilinkd": { "match": "MOBILINKD", "family": "tnc" },
+        "th-d75":    { "match": "TH-D75", "family": "radio" }
+      },
+      "ports": [
+        { "id": "kiss", "routes": [
+          { "service": "aprs-kiss" },
+          { "service": "winlink" }
+        ] }
+      ]
+    },
+    "gps-usb": {
+      "family": "gps",
+      "detect": { "usb": [["1546", "01a7"], ["1546", "01a8"], ["1546", "01a9"]] },
+      "identity": "usb.port",
+      "id": "gps-usb-{port}",
+      "params": {
+        "baud": { "type": "int", "default": 9600, "choices": [4800, 9600, 38400, 115200] }
+      },
+      "ports": [ { "id": "nmea", "routes": [ { "service": "gpsd" } ] } ]
+    },
+    "gps-l76x": {
+      "family": "gps",
+      "plugin": "l76x",
+      "detect": { "gpsd": { "link": "/dev/oasis-l76x" } },
+      "identity": "fixed",
+      "conflicts": ["gps-draws"],
+      "ports": [ { "id": "nmea", "routes": [ { "service": "gpsd" } ] } ]
+    }
+  },
+  "services": {
+    "adsb":       { "transmits": false, "silent_window_s": 60, "runs": ["dump1090-fa"], "panel": "traffic" },
+    "nwr":        { "transmits": false, "silent_window_s": 60, "runs": ["oasis-nwr"], "panel": "weather" },
+    "receiver":   { "transmits": false, "silent_window_s": 60, "runs": ["oasis-receiver"], "panel": "sigint" },
+    "cat":        { "transmits": false, "silent_window_s": 60, "per_device": true, "runs": ["oasis-cat@{slot}", "oasis-rigctld@{slot}"] },
+    "satellites": { "transmits": false, "runs": ["oasis-satellites"], "page": true },
+    "feed":       { "transmits": false, "silent_window_s": 60, "into": "aprs", "excludes": ["aprs", "aprs-kiss"], "runs": ["oasis-aprs-feed"], "inside_note": "aprs.inside.feed" },
+    "aprs-kiss":  { "transmits": true, "unattended": true, "into": "aprs", "excludes": ["aprs", "feed"], "runs": ["oasis-aprs-kiss"], "inside_note": "aprs.inside.kiss" },
+    "aprs":       { "transmits": true, "unattended": true, "runs_alone": true, "silent_window_s": 60, "excludes": ["feed", "aprs-kiss"], "connect_inside": true, "runs": ["graywolf"], "panel": "traffic" },
+    "winlink":    { "transmits": true, "runs_alone": true, "runs": ["pat"], "page": true },
+    "winlink-gw": { "transmits": true, "unattended": true, "runs": ["oasis-rmsgw"] },
+    "gpsd":       { "transmits": false, "silent_window_s": 60, "automatic": true, "runs": ["gpsd", "chrony"] }
+  }
+}

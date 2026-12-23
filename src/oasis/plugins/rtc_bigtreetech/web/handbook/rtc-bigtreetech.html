@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BigTreeTech panel clock · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>BigTreeTech panel clock</h1>
+  <p class="lede">The battery clock inside the BigTreeTech 7-inch panel: the station starts with the right time after a power loss.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>A Pi has no clock of its own that runs while it is off: after a power loss it starts with the time it last saved,
+    and corrects it only once the network or a GPS fix answers. Off the grid that can take a while, and every log and
+    every message in between carries a wrong time. The BigTreeTech 7-inch panel carries a small battery clock (a
+    PCF8563). This feature makes it the station's clock at boot.</p>
+  <p>The clock is on the panel's ribbon, not on the 40-pin header, so it is there only with that panel.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <p>In SETUP, the feature's row says what the clock reads: its name, its time in UTC and how far it is from the
+    station's time; or that it is not seen yet; or, in amber, that its time is not valid (its battery ran low, or it was
+    never set).</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-install">Install it</h3>
+  <ol>
+    <li>In SETUP, install <b class="ui" data-key="rtc_bigtreetech.title">BigTreeTech 7-inch panel clock</b>.</li>
+    <li>Reboot the station when SETUP asks.</li>
+    <li>The clock takes the station's time at the first sync (network or GPS), and keeps it from then on.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">Not seen yet</div>
+    <p>Reboot after installing. If it still does not show, check the panel's ribbon: the clock talks over it.</p></div>
+  <div class="trouble"><div class="sym">Its time is not valid</div>
+    <p>The clock's battery ran low, or it was never set. It is set again at the next sync; if it keeps losing its time
+      after a power loss, change the panel's coin cell.</p></div>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>Removing the feature takes the clock away at the next reboot; the panel's screen stays as it is.</li>
+    <li>When the network or a GPS fix answers, the station's time follows them, and the clock follows the station.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>

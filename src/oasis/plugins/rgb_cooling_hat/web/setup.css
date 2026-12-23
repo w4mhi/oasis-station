@@ -1,0 +1,12 @@
+/* The RGB Cooling HAT's section of the Setup page. */
+@layer plugin {
+  .rgbh-note { color: var(--text-dim); font-size: var(--fs-small); margin: 0 0 .5rem; max-width: 72ch; }
+  .rgbh-grid { display: grid; grid-template-columns: max-content minmax(0, 10rem); gap: .4rem .8rem; align-items: center; }
+  .rgbh-grid label { font-size: var(--fs-small); color: var(--blue); }
+  .rgbh-grid input, .rgbh-grid select { background: var(--bg); border: 1px solid var(--border); color: var(--text);
+                                         font-family: var(--mono); font-size: var(--fs-small); padding: 3px 7px; border-radius: 4px; }
+  .rgbh-row { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
+  .rgbh-msg { color: var(--text-dim); font-size: var(--fs-small); }
+  .rgbh-msg.ok { color: var(--accent); }
+  .rgbh-msg.err { color: var(--red); }
+}

@@ -1,0 +1,46 @@
+/* WINLINK in the display area (view.js): the list and the message side by side, each
+   scrolling on its own; boxes sized by the screen's height (--u), words by the cards' sizes (--k-fs-*). */
+@layer plugin {
+  .k-wv { --u: calc(100vh / 30); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: minmax(0, 1fr); gap: calc(.5 * var(--u)); }
+  .k-wv .kw-list { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+  .k-wv .kw-day { position: sticky; top: 0; z-index: 1; background: var(--panel); padding: calc(.25 * var(--u)) 0 calc(.15 * var(--u));
+    font-size: var(--k-fs-name); font-weight: 600; letter-spacing: .12em; color: var(--blue);
+    border-bottom: 1px solid var(--border); }
+  .k-wv .kw-day.new { color: var(--amber); }   /* NEW, as WINLINK's tile */
+  /* A row: the folder and who, the time; the subject. */
+  .k-wv .kw-row { cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: calc(.375 * var(--u));
+    align-items: baseline; padding: calc(.25 * var(--u)) calc(.375 * var(--u)) calc(.3 * var(--u)) calc(.5 * var(--u));
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent); border-left: 3px solid transparent; }
+  .k-wv .kw-row:active { background: color-mix(in srgb, var(--blue) 14%, var(--panel)); }
+  .k-wv .kw-row.chosen { border-left-color: var(--blue); background: color-mix(in srgb, var(--blue) 9%, var(--panel)); }
+  .k-wv .kw-box { font-size: var(--k-fs-src); font-weight: 700; letter-spacing: .08em; padding: 0 calc(.2 * var(--u));
+    border: 1px solid currentColor; border-radius: calc(.15 * var(--u)); color: var(--text-dim); }
+  .k-wv .kw-in .kw-box { color: var(--green); }
+  .k-wv .kw-sent .kw-box { color: var(--blue); }
+  .k-wv .kw-out .kw-box { color: var(--amber); }
+  .k-wv .kw-who { font-size: var(--k-fs-line); font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k-wv .kw-at { font-size: var(--k-fs-src); color: var(--text-dim); }
+  .k-wv .kw-subj { grid-column: 1 / -1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .k-wv .kw-subj { font-size: var(--k-fs-line); color: var(--text); }
+  /* Unread: bold, a dot before who. */
+  .k-wv .kw-row.unread .kw-subj { font-weight: 700; }
+  .k-wv .kw-row.unread .kw-who::before { content: ""; display: inline-block; width: calc(.35 * var(--u)); height: calc(.35 * var(--u));
+    margin-right: calc(.3 * var(--u)); border-radius: 50%; background: var(--accent); vertical-align: middle; }
+  /* The message. */
+  .k-wv .kw-read { min-height: 0; overflow-y: auto; border: 1px solid var(--border); border-radius: calc(.3125 * var(--u));
+    background: var(--bg); display: flex; flex-direction: column; }
+  .k-wv .kw-read header { padding: calc(.4 * var(--u)) calc(.5 * var(--u)); border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: calc(.2 * var(--u)); }
+  .k-wv .kw-read h2 { margin: 0; font-size: var(--k-fs-val); color: var(--text); line-height: 1.25; overflow-wrap: anywhere; }
+  .k-wv .kw-meta { display: flex; align-items: baseline; gap: calc(.3 * var(--u)); flex-wrap: wrap; font-size: var(--k-fs-line); color: var(--text-dim); }
+  .k-wv .kw-meta b { color: var(--text); }
+  .k-wv .kw-arrow { color: var(--blue); }
+  .k-wv .kw-date { font-size: var(--k-fs-src); color: var(--text-dim); }
+  .k-wv .kw-files { display: flex; flex-wrap: wrap; gap: calc(.25 * var(--u)); }
+  .k-wv .k-lbl { border: 1px solid var(--border); border-radius: calc(.1875 * var(--u)); padding: 0 calc(.25 * var(--u));
+    font-size: var(--k-fs-src); color: var(--text-dim); }
+  .k-wv .kw-body { margin: 0; padding: calc(.5 * var(--u)); font: var(--k-fs-line) / 1.45 var(--mono); color: var(--text);
+    white-space: pre-wrap; overflow-wrap: anywhere; }
+  .k-wv .k-empty { font-size: var(--k-fs-line); color: var(--text-dim); padding: calc(.5 * var(--u)); }
+}

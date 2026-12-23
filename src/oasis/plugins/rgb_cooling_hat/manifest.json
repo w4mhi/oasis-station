@@ -1,0 +1,41 @@
+{
+  "id": "rgb_cooling_hat",
+  "kind": "platform",
+  "group": "station",
+  "countries": "*",
+  "linux_only": true,
+  "install": "oasis.plugins.rgb_cooling_hat.install:install",
+  "remove": "oasis.plugins.rgb_cooling_hat.install:remove",
+  "refresh": "oasis.plugins.rgb_cooling_hat.install:refresh",
+  "routes": "oasis.plugins.rgb_cooling_hat.routes:bp",
+  "access": {
+    "PUT /api/rgb_cooling_hat/settings": "master"
+  },
+  "apt": [
+    "python3-smbus",
+    "python3-pil",
+    "i2c-tools"
+  ],
+  "system_python": {
+    "smbus": "python3-smbus",
+    "PIL": "python3-pil"
+  },
+  "keep_running": [
+    "oasis-rgb-fan"
+  ],
+  "setup": true,
+  "conflicts": [
+    "ep0152"
+  ],
+  "gpio": [
+    2,
+    3
+  ],
+  "handbook": [
+    {
+      "page": "rgb-cooling-hat.html",
+      "group": "sysop",
+      "order": 100
+    }
+  ]
+}

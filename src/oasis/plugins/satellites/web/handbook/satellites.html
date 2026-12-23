@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SATELLITES · OASIS handbook</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/static/handbook/handbook.css">
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Handbook"></nav>
+<main>
+  <div class="crumb"></div>
+  <h1>SATELLITES</h1>
+  <p class="lede">When the amateur and weather satellites come over the station, how high and where, worked out on the station without the internet; and, with a radio, listening to them.</p>
+
+  <h2 id="for"><span class="n">1</span>What it's for</h2>
+  <p>A satellite is heard only while it is above your horizon, a few minutes at a time. This page tells you which one
+    comes next, when it rises, how high it climbs and where to point, from orbital elements the station keeps. Choose
+    the satellites you care about (MON) and the station watches their passes for you: the rail's MAPS button lights
+    amber ten minutes before one rises and green while it is over, and the voice can announce it.</p>
+  <p>With the LISTEN option and an SDR, its BENCH tunes to a satellite's downlink, follows the Doppler shift, records
+    the pass and decodes its packets or pictures.</p>
+
+  <h2 id="see"><span class="n">2</span>What you see</h2>
+  <figure class="shot" data-legend="legend-map">
+    <div class="frame">
+      <img src="img/satellites-map.jpg" alt="SATELLITES: the strip along the top, the roster at the left, the world map with the ground tracks, the pass timeline, the station's sky and the chosen satellite at the right" data-taken="2.303.4" data-screen="plugins/satellites/web/map">
+      <a class="mk" data-n="1" href="#p1" style="left:10.2%;top:2.1%">1</a>
+      <a class="mk" data-n="2" href="#p2" style="left:6%;top:5.3%">2</a>
+      <a class="mk" data-n="3" href="#p3" style="left:21%;top:5.3%">3</a>
+      <a class="mk" data-n="4" href="#p4" style="left:31%;top:5.3%">4</a>
+      <a class="mk" data-n="5" href="#p5" style="left:46%;top:8%">5</a>
+      <a class="mk" data-n="6" href="#p6" style="left:56%;top:5.3%">6</a>
+      <a class="mk" data-n="7" href="#p7" style="left:83.6%;top:5.3%">7</a>
+      <a class="mk" data-n="8" href="#p8" style="left:93.4%;top:5.3%">8</a>
+      <a class="mk" data-n="9" href="#p9" style="left:6.5%;top:13.1%">9</a>
+      <a class="mk" data-n="10" href="#p10" style="left:11%;top:24%">10</a>
+      <a class="mk" data-n="11" href="#p11" style="left:12%;top:36%">11</a>
+      <a class="mk" data-n="12" href="#p12" style="left:6%;top:58.6%">12</a>
+      <a class="mk" data-n="13" href="#p13" style="left:65%;top:13.1%">13</a>
+      <a class="mk" data-n="14" href="#p14" style="left:40%;top:15.8%">14</a>
+      <a class="mk" data-n="15" href="#p15" style="left:50%;top:50%">15</a>
+      <a class="mk" data-n="16" href="#p16" style="left:40.6%;top:80.8%">16</a>
+      <a class="mk" data-n="17" href="#p17" style="left:85%;top:13.1%">17</a>
+      <a class="mk" data-n="18" href="#p18" style="left:86%;top:55.4%">18</a>
+      <a class="mk" data-n="19" href="#p19" style="left:86.5%;top:69%">19</a>
+    </div>
+    <figcaption>A pass under way, the map showing the whole world. <a href="img/satellites-map.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-map">
+    <li data-n="1" id="p1"><span class="num">1</span><span>The speaker (this screen's sound) and <b class="ui info" data-key="page.settings.button">SETTINGS</b>: the horizon mask, the roster and the announcements (below).</span></li>
+    <li data-n="2" id="p2"><span class="num">2</span><span><b class="ui" data-key="satellites.map.strip.local">Local</b> and <b class="ui" data-key="satellites.map.strip.utc">UTC</b> time: passes are given in local time.</span></li>
+    <li data-n="3" id="p3"><span class="num">3</span><span><b class="ui" data-key="satellites.map.strip.station">Station</b>: the callsign and the grid the passes are worked out from.</span></li>
+    <li data-n="4" id="p4"><span class="num">4</span><span><b class="ui" data-key="satellites.map.strip.gps">GPS</b>: the grid the GPS gives and how far that is from the station's: green with a 3D fix, amber with 2D.</span></li>
+    <li data-n="5" id="p5"><span class="num">5</span><span><b class="ui" data-key="satellites.map.strip.up">In pass</b>: how many monitored satellites are over now.</span></li>
+    <li data-n="6" id="p6"><span class="num">6</span><span><b class="ui" data-key="satellites.map.strip.next">Next AOS</b>: the next monitored pass, its countdown and its path (rise → highest → set).</span></li>
+    <li data-n="7" id="p7"><span class="num">7</span><span><b class="ui" data-key="satellites.map.strip.min_el">Min el</b>: the lowest a pass must climb to count, − and + (station-wide). <b class="ui ok" data-key="satellites.map.mask.on">MASK</b>: the horizon mask in use or not.</span></li>
+    <li data-n="8" id="p8"><span class="num">8</span><span><b class="ui" data-key="satellites.map.strip.tle">TLE age</b>: how old the orbital elements are. <b class="ui" data-key="satellites.map.strip.predictor">Predictor</b>: <b class="ui ok" data-key="satellites.map.online">ONLINE</b>, or <b class="ui down" data-key="satellites.map.offline">NO ANSWER</b>.</span></li>
+    <li data-n="9" id="p9"><span class="num">9</span><span><b class="ui" data-key="satellites.map.roster">Roster</b>: <b class="ui info" data-key="satellites.map.view.all">ALL</b> the satellites by name, or <b class="ui info" data-key="satellites.map.view.mon">MON</b> the monitored ones in time order; the search; how many are shown.</span></li>
+    <li data-n="10" id="p10"><span class="num">10</span><span><b class="ui" data-key="satellites.map.sec.up">IN PASS</b>: a tile per satellite over now: its LOS countdown, where it is, its height through the pass, its downlink and the time left.</span></li>
+    <li data-n="11" id="p11"><span class="num">11</span><span><b class="ui warn" data-key="satellites.map.sec.soon">AOS ≤ 10 MIN</b>, then <b class="ui" data-key="satellites.map.sec.hour">NEXT HOUR</b> and <b class="ui" data-key="satellites.map.sec.later">LATER</b>.</span></li>
+    <li data-n="12" id="p12"><span class="num">12</span><span>A satellite: its kind's colour, the MON box (monitored, station-wide), its name, AOS, the countdown and the highest elevation. A click chooses it.</span></li>
+    <li data-n="13" id="p13"><span class="num">13</span><span>The zoom (round the station, or the whole world), and <b class="ui info" data-key="satellites.map.view.map">MAP</b> or <b class="ui info" data-key="satellites.map.view.bench">BENCH</b> in the centre.</span></li>
+    <li data-n="14" id="p14"><span class="num">14</span><span><b class="ui" data-key="satellites.map.filter.kind">Kind</b> and <b class="ui" data-key="satellites.map.filter.band">Band</b>: show only some satellites; none chosen shows them all.</span></li>
+    <li data-n="15" id="p15"><span class="num">15</span><span>The map: each satellite where it is now, its ground track, the station's house. The chosen one's footprint, the ground that can hear it, shaded.</span></li>
+    <li data-n="16" id="p16"><span class="num">16</span><span><b class="ui" data-key="satellites.map.timeline">Pass timeline</b>, the monitored satellites over the next 6 hours: a bar per pass, faint above the horizon, solid when clear; the green line is now.</span></li>
+    <li data-n="17" id="p17"><span class="num">17</span><span><b class="ui" data-key="satellites.map.sky">Station sky</b>, the next 30 minutes: north up, the horizon the rim, your skyline shaded, the floor dashed amber; each pass an arc, the chosen one thick with its AOS and LOS times.</span></li>
+    <li data-n="18" id="p18"><span class="num">18</span><span><b class="ui" data-key="satellites.map.chosen">Selected</b>: the chosen satellite, its orbit, number, labels and state.</span></li>
+    <li data-n="19" id="p19"><span class="num">19</span><span>Where it is now and its pass: azimuth, elevation, range, range rate, altitude, subpoint; AOS, LOS, the highest point, how long, when it is clear of the floor. Further down, its downlinks with the Doppler shift now, and MONITOR and ANNOUNCE.</span></li>
+  </ol>
+
+  <h3 id="see-bench">BENCH</h3>
+  <figure class="shot" data-legend="legend-bench">
+    <div class="frame">
+      <img src="img/satellites-bench.jpg" alt="SATELLITES' BENCH: the radio's bar, the audio waterfall, the decoder and the recordings" data-taken="2.303.4" data-screen="plugins/satellites/web/map">
+      <a class="mk" data-n="1" href="#b1" style="left:25%;top:16.8%">1</a>
+      <a class="mk" data-n="2" href="#b2" style="left:33.5%;top:16.8%">2</a>
+      <a class="mk" data-n="3" href="#b3" style="left:40.5%;top:21%">3</a>
+      <a class="mk" data-n="4" href="#b4" style="left:55.5%;top:16.8%">4</a>
+      <a class="mk" data-n="5" href="#b5" style="left:64.2%;top:22.5%">5</a>
+      <a class="mk" data-n="6" href="#b6" style="left:76.4%;top:19.2%">6</a>
+      <a class="mk" data-n="7" href="#b7" style="left:92.3%;top:18.3%">7</a>
+      <a class="mk" data-n="8" href="#b8" style="left:60%;top:30%">8</a>
+      <a class="mk" data-n="9" href="#b9" style="left:37%;top:41.1%">9</a>
+      <a class="mk" data-n="10" href="#b10" style="left:80.8%;top:44.8%">10</a>
+      <a class="mk" data-n="11" href="#b11" style="left:27.5%;top:73.6%">11</a>
+      <a class="mk" data-n="12" href="#b12" style="left:88.7%;top:76.5%">12</a>
+    </div>
+    <figcaption>BENCH for a packet satellite, no radio connected. <a href="img/satellites-bench.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-bench">
+    <li data-n="1" id="b1"><span class="num">1</span><span><b class="ui" data-key="satellites.bench.radio">Radio</b>: the satellites radio's state; <b class="ui down" data-key="satellites.bench.state.offline">OFFLINE</b> with no SDR connected to SATELLITES.</span></li>
+    <li data-n="2" id="b2"><span class="num">2</span><span><b class="ui" data-key="satellites.bench.downlink">Downlink</b>: the one chosen in the satellite's downlinks.</span></li>
+    <li data-n="3" id="b3"><span class="num">3</span><span><b class="ui" data-key="satellites.map.listen.tuned">Tuned</b>, <b class="ui" data-key="satellites.map.listen.doppler">Doppler</b> and <b class="ui" data-key="satellites.map.listen.trim">Trim</b>: where the radio is, the shift it follows ten times a second, and your correction (kept for this radio).</span></li>
+    <li data-n="4" id="b4"><span class="num">4</span><span><b class="ui" data-key="satellites.bench.signal">Signal</b> in the channel.</span></li>
+    <li data-n="5" id="b5"><span class="num">5</span><span><b class="ui" data-key="satellites.bench.record">Record</b>: <b class="ui" data-key="satellites.map.listen.rec">REC</b> records the pass, from 5 minutes before AOS to LOS.</span></li>
+    <li data-n="6" id="b6"><span class="num">6</span><span><b class="ui" data-key="satellites.bench.audio">Audio</b>: <b class="ui ok" data-key="satellites.bench.listen">LISTEN</b> plays it in this browser, and its volume.</span></li>
+    <li data-n="7" id="b7"><span class="num">7</span><span><b class="ui ok" data-key="satellites.bench.start">START</b>: the radio tunes to the selected satellite on the selected downlink and follows it to LOS; then STOP.</span></li>
+    <li data-n="8" id="b8"><span class="num">8</span><span>The audio as a waterfall, 0 to 3 kHz, newest on top, with the tones the decoder needs marked (the packets' mark and space, SSTV's sync, black and white).</span></li>
+    <li data-n="9" id="b9"><span class="num">9</span><span><b class="ui" data-key="satellites.bench.decoder">Decoder</b>: <b class="ui info" data-key="satellites.bench.dec.packets">PACKETS</b>, <b class="ui info" data-key="satellites.bench.dec.sstv">SSTV</b> or <b class="ui info" data-key="satellites.bench.dec.lrpt">LRPT</b> (with its option); it follows the downlink until you press another.</span></li>
+    <li data-n="10" id="b10"><span class="num">10</span><span><b class="ui" data-key="satellites.bench.live">Live</b>: <b class="ui info" data-key="satellites.bench.on">ON</b> decodes as it comes; OFF still records, and DECODE makes the same from the recording. The decoder's level.</span></li>
+    <li data-n="11" id="b11"><span class="num">11</span><span><b class="ui" data-key="satellites.map.recordings">Recordings</b>: each pass recorded, its length and size, what was decoded; PLAY, DOWNLOAD, DECODE, DELETE. Pictures are kept in the station's user files (backed up).</span></li>
+    <li data-n="12" id="b12"><span class="num">12</span><span>Decode after REC: <b class="ui info" data-key="satellites.bench.recs.auto">AUTO</b>, as soon as the pass ends, or <b class="ui info" data-key="satellites.bench.recs.hand">BY HAND</b>.</span></li>
+  </ol>
+
+  <h3 id="see-settings">SETTINGS</h3>
+  <figure class="shot" data-legend="legend-settings">
+    <div class="frame">
+      <img src="img/satellites-settings.jpg" alt="SATELLITES' SETTINGS: the horizon mask with the skyline, the roster, and the pass announcements" data-taken="2.303.4" data-screen="plugins/satellites/web/map">
+      <a class="mk" data-n="1" href="#t1" style="left:21.2%;top:11.7%">1</a>
+      <a class="mk" data-n="2" href="#t2" style="left:10%;top:28.3%">2</a>
+      <a class="mk" data-n="3" href="#t3" style="left:47%;top:44%">3</a>
+      <a class="mk" data-n="4" href="#t4" style="left:8.2%;top:64.8%">4</a>
+      <a class="mk" data-n="5" href="#t5" style="left:8%;top:92.8%">5</a>
+      <a class="mk" data-n="6" href="#t6" style="left:63.5%;top:21.7%">6</a>
+    </div>
+    <figcaption>SETTINGS open over the page. <a href="img/satellites-settings.jpg">Full size</a></figcaption>
+  </figure>
+  <ol class="legend" id="legend-settings">
+    <li data-n="1" id="t1"><span class="num">1</span><span>What changes here, changes for every screen of the station.</span></li>
+    <li data-n="2" id="t2"><span class="num">2</span><span><b class="ui" data-key="satellites.map.horizon.title">Horizon mask</b>: the skyline round the station, worked out from elevation data, and its highest point.</span></li>
+    <li data-n="3" id="t3"><span class="num">3</span><span>The skyline from north round to north, the minimum elevation dashed: a pass must clear the higher of the two.</span></li>
+    <li data-n="4" id="t4"><span class="num">4</span><span><b class="ui ok" data-key="satellites.map.horizon.rebuild">REBUILD</b> (<b class="ui ok" data-key="satellites.map.horizon.build">BUILD</b> the first time): fetches the elevation tiles once, about 5 MB, and works the skyline out.</span></li>
+    <li data-n="5" id="t5"><span class="num">5</span><span><b class="ui" data-key="satellites.setup.roster_h">Roster</b>: how many satellites, built when, how old their elements are. <b class="ui ok" data-key="satellites.setup.refresh">REFRESH</b> downloads SatNOGS and CelesTrak again (needs the internet).</span></li>
+    <li data-n="6" id="t6"><span class="num">6</span><span>The voice's sentences before a pass: when, and what it says. TEST says it, SAVE keeps it.</span></li>
+  </ol>
+
+  <h2 id="words"><span class="n">3</span>Colours and words</h2>
+  <table class="words">
+    <tr><td><span class="sw g"></span>Green</td><td>Over now (IN PASS), or a value over the floor.</td></tr>
+    <tr><td><span class="sw a"></span>Amber</td><td>Rising within 10 minutes; the AOS still to come.</td></tr>
+    <tr><td>White</td><td>Above the horizon but under the floor (your skyline or the minimum elevation).</td></tr>
+    <tr><td>Dim</td><td>Below the horizon.</td></tr>
+    <tr><td>A name's colour</td><td>Its kind: <b class="ui" data-key="satellites.map.kind.crewed">Crewed</b>, <b class="ui" data-key="satellites.map.kind.voice">Voice</b>, <b class="ui" data-key="satellites.map.kind.linear">Linear</b>, <b class="ui" data-key="satellites.map.kind.aprs">APRS</b>, <b class="ui" data-key="satellites.map.kind.sstv">SSTV</b>, <b class="ui" data-key="satellites.map.kind.weather">Weather</b>, <b class="ui" data-key="satellites.map.kind.data">Data</b>.</td></tr>
+    <tr><td>AOS, LOS</td><td>When it rises over the horizon, and when it sets.</td></tr>
+    <tr><td>Clear</td><td>The part of the pass above the floor: when you can really hear it.</td></tr>
+    <tr><td><b class="ui" data-key="satellites.map.mask.none">NO MASK</b></td><td>No horizon mask built: only the minimum elevation counts.</td></tr>
+  </table>
+  <p>The colours every screen shares are on <a href="/static/handbook/reading.html">Reading OASIS</a>.</p>
+
+  <h2 id="howto"><span class="n">4</span>How to</h2>
+  <h3 id="howto-monitor">Watch a satellite</h3>
+  <ol class="steps">
+    <li>In the roster choose <b class="ui info" data-key="satellites.map.view.all">ALL</b> and find it (type its name or number).</li>
+    <li>Tick its MON box. <span class="see">it joins MON, the timeline and the strip's Next AOS; on every screen.</span></li>
+    <li>To hear its passes announced on this screen, choose it and press ANNOUNCE.</li>
+  </ol>
+  <h3 id="howto-point">Know where to point</h3>
+  <ol class="steps">
+    <li>Choose the pass in the roster or on the timeline.</li>
+    <li>Read Station sky: it rises where the arc starts (AOS), climbs to its highest, sets at LOS. Point the antenna
+      at the AOS side a minute before and follow it.</li>
+  </ol>
+  <h3 id="howto-listen">Listen to a pass and record it</h3>
+  <ol class="steps">
+    <li>Choose the satellite, then a downlink in its card at the right.</li>
+    <li>Open <b class="ui info" data-key="satellites.map.view.bench">BENCH</b> and press <b class="ui ok" data-key="satellites.bench.start">START</b>.
+      <span class="see">Tuned and Doppler move as it passes; the waterfall shows its signal.</span></li>
+    <li><b class="ui ok" data-key="satellites.bench.listen">LISTEN</b> to hear it here; <b class="ui" data-key="satellites.map.listen.rec">REC</b> to keep it.
+      After LOS, the recording is in Recordings, decoded if AUTO.</li>
+  </ol>
+  <h3 id="howto-mask">Build the horizon mask</h3>
+  <ol class="steps">
+    <li>Open <b class="ui info" data-key="page.settings.button">SETTINGS</b> and press <b class="ui ok" data-key="satellites.map.horizon.build">BUILD</b> (once, with the internet).
+      <span class="see">the skyline drawn, its highest point named.</span></li>
+    <li>MASK in the strip turns green: passes hidden behind hills are left out.</li>
+  </ol>
+
+  <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
+  <div class="trouble"><div class="sym">"The station has no position"</div>
+    <p>Passes are worked out from where the station is. Set its grid, or latitude and longitude, in
+      <a href="/static/handbook/setup.html">SETUP</a>; with a GPS it follows the fix.</p></div>
+  <div class="trouble"><div class="sym">"No roster yet"</div>
+    <p>Open SETTINGS and press REFRESH once, with the internet.</p></div>
+  <div class="trouble"><div class="sym">TLE age over a week</div>
+    <p>Old elements put a pass minutes off. REFRESH when the station is online.</p></div>
+  <div class="trouble"><div class="sym">Predictor: NO ANSWER</div>
+    <p>The station's predictor is stopped. Look at it in <a href="/static/handbook/diag.html">DIAG</a>. Just after it starts, the
+      first day of passes takes a few seconds.</p></div>
+  <div class="trouble"><div class="sym">"No SDR on SATELLITES"</div>
+    <p>BENCH needs the LISTEN option and an RTL-SDR or the Pluto connected to SATELLITES in
+      <a href="/static/handbook/station.html#howto-connect">STATION</a>.</p></div>
+  <div class="trouble"><div class="sym">A pass listed, but nothing heard</div>
+    <p>Check the downlink (some satellites are off, or on another mode today), the antenna's direction, and whether the
+      pass clears your skyline: a low pass behind trees is not heard. Trees and buildings are not in the mask.</p></div>
+
+  <h2 id="settings"><span class="n">6</span>Settings</h2>
+  <p>SETTINGS on this page holds the horizon mask, the roster and the pass announcements; MIN EL and MASK are in the
+    strip. All of them, and the monitored satellites, are the station's: every screen follows. The filters, the zoom
+    and which satellites this screen announces are this browser's.</p>
+  <p>In <a href="/static/handbook/setup.html">SETUP</a>, SATELLITES' options add LISTEN (an SDR on the satellites, the BENCH)
+    and Meteor's LRPT pictures.</p>
+
+  <h2 id="know"><span class="n">7</span>Good to know</h2>
+  <ul>
+    <li>Passes are computed on the station, a day ahead, so they keep coming with no internet; only the roster's
+      REFRESH needs it.</li>
+    <li>The kiosk and the dashboard's MAPS button show the same monitored passes.</li>
+    <li>Times are local; LOS and AOS are where it crosses the horizon, "clear" where it crosses your floor.</li>
+    <li>SATELLITES only listens: nothing here transmits.</li>
+  </ul>
+</main>
+</div>
+<script type="module" src="/static/handbook/handbook.js"></script>
+</body>
+</html>
