@@ -21,12 +21,12 @@ def test_kind_to_service_table():
     assert hardware.kinds_for("receiver") == ["rtl-sdr", "pluto"]
     assert hardware.kinds_for("nwr") == ["rtl-sdr", "pluto"]
     assert hardware.kinds_for("satellites") == ["rtl-sdr", "pluto", "draws-audio", "digirig", "digirig-lite", "ic-705"]
-    assert hardware.kinds_for("winlink") == ["draws-audio", "dra-pi", "digirig", "digirig-lite", "ic-705", "bt-kiss"]
+    assert hardware.kinds_for("winlink") == ["draws-audio", "dra-pi", "digirig", "digirig-lite", "ic-705", "usb-serial", "bt-kiss"]
     assert hardware.kinds_for("winlink-gw") == ["draws-audio", "dra-pi", "digirig", "digirig-lite", "ic-705"]
     # APRS from an SDR is the feed into GrayWolf; APRS itself is a radio interface's.
     assert hardware.kinds_for("feed") == ["rtl-sdr", "pluto"]
     assert set(hardware.kinds_for("aprs")) == {"draws-audio", "dra-pi", "digirig", "digirig-lite"}
-    assert hardware.kinds_for("aprs-kiss") == ["bt-kiss"]       # a KISS radio: its own link into GrayWolf
+    assert hardware.kinds_for("aprs-kiss") == ["usb-serial", "bt-kiss"]       # a KISS radio: its own link into GrayWolf
     assert hardware.kinds_for("gpsd") == ["gps-draws", "ic-705", "gps-usb", "gps-l76x"]
 
 

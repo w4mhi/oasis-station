@@ -78,3 +78,9 @@ test('CONNECT, TEST and SAVE each do one job', () => {
   b = S.buttons({ form: { ...ft, ptt: 'rts', handshake: 'hardware' }, saved: ft, connected: false, passed: null });
   assert.deepEqual([b.connect.enabled, b.test, b.save], [false, false, false]);
 });
+
+test('a KISS radio\'s cable: no button of RADIO SETUP touches it', () => {
+  const f = { rig: 1022, baud: 9600, serial: '8N1', handshake: 'none', civ: '', ptt: 'cat' };
+  const b = S.buttons({ form: f, saved: null, connected: false, passed: f, kiss: true });
+  assert.deepStrictEqual([b.connect.enabled, b.test, b.save], [false, false, false]);
+});

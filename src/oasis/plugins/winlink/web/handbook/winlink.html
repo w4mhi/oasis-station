@@ -148,6 +148,44 @@
     <li>To check the transmit side, press <b class="ui ok" data-key="winlink.audio.test_arm">TEST</b>, then <b class="ui ok" data-key="winlink.audio.test_confirm">SEND</b>: about 3 seconds of test packets, under your callsign. Use a dummy load or a clear frequency.</li>
   </ol>
 
+  <h3 id="howto-rt950">Use an RT-950 Pro on its USB cable</h3>
+  <p>A Radtel RT-950 Pro running the <a href="https://ferritefw.dev/">Ferrite</a> firmware is a packet radio on its programming cable: no radio interface, no audio to set. OASIS works with Ferrite; it does not work with the radio's own firmware. There are two ways, chosen by one menu on the radio, and OASIS finds out by itself which one is on.</p>
+  <table>
+    <tr><th></th><th>KISS off: MENU 0 5 3 Off</th><th>KISS on: MENU 0 5 3 KISS</th></tr>
+    <tr><td>Ferrite</td><td>0.9.17 or newer (its Hybrid mode)</td><td>an older one works too</td></tr>
+    <tr><td>Winlink</td><td>yes</td><td>yes</td></tr>
+    <tr><td>APRS</td><td>yes, whenever Winlink is not connected</td><td>no</td></tr>
+    <tr><td>Frequency</td><td>set by OASIS</td><td>set on the radio, MENU 0 5 4</td></tr>
+    <tr><td>The checklist</td><td>reads the radio</td><td>cannot read it</td></tr>
+  </table>
+  <p>KISS off is the way to start. Set these on the radio first (press MENU, then the digits):</p>
+  <table>
+    <tr><th>MENU</th><th>Set to</th></tr>
+    <tr><td>0 9 4</td><td>your region</td></tr>
+    <tr><td>0 8 6 1</td><td>your callsign: without one the radio does not transmit</td></tr>
+    <tr><td>0 5 6 3</td><td>power: Low</td></tr>
+    <tr><td>0 7 7 2</td><td>Low Power Mode: Off</td></tr>
+    <tr><td>0 8 8 5</td><td>Dry TX: Off (on, the radio keys with no power out)</td></tr>
+    <tr><td>0 5 3</td><td>Off</td></tr>
+    <tr><td>slots A and B</td><td>off (press * twice on each), or on 70 cm. On 2 m they share the receiver with slot C, the packet one, and some packets are missed; if you keep one there, leave 0 5 9 7 on APRS first</td></tr>
+    <tr><td>slot C's squelch</td><td>just above the noise: while it is closed no packet is heard</td></tr>
+  </table>
+  <ol class="steps">
+    <li>Plug the cable into the station. In <a href="/static/handbook/station.html">STATION</a> click the USB serial port's KISS end, and set <b class="ui" data-key="hardware.usb-serial.tnc">KISS radio</b> to RT-950 Pro (Ferrite).
+      <span class="see">its checklist opens: what OASIS reads turns green or amber, and the rest is for you to check on the radio. <b class="ui nav" data-key="station.view.params.guide">CHECKLIST</b> opens it again.</span></li>
+    <li>Click the KISS end, then Winlink, and press <b class="ui ok" data-key="station.view.btn.connect">CONNECT</b>.
+      <span class="see">after a few seconds the checklist says APRS has the radio, on the station's APRS frequency (SETUP): the radio rests there even with no APRS connected.</span></li>
+    <li>For APRS too, click the KISS end again, then APRS RADIO, and <b class="ui ok" data-key="station.view.btn.connect">CONNECT</b>. It is added; Winlink stays. The SDR that fed APRS is disconnected. In GrayWolf, set Messages and your beacon to the channel OASIS KISS radio.
+      <span class="see">a wire from the KISS end to each service. From here GrayWolf may transmit through the radio by its own settings: check its beacon and digipeating.</span></li>
+    <li>In Pat, Action, Connect: choose the AX.25 transport, the gateway's call and its frequency. Without a frequency OASIS refuses: the call would go out on the APRS channel.
+      <span class="see">the radio moves to the gateway's frequency, then back to APRS some seconds after the session.</span></li>
+  </ol>
+  <p>During a session no APRS is heard or sent; packets due then are dropped, not sent late. A session silent for 3 minutes loses the radio to APRS: if WINLINK still says connected, press Disconnect in Pat.</p>
+  <p>If the frequency is changed on the radio itself, OASIS sends nothing until it is back. <b class="ui ok" data-key="ax25.guide.retune">RETUNE</b> in the checklist puts it back.</p>
+  <p>For KISS on instead, set 0 5 8 (KISS port) to Cable, 0 5 4 to the gateway's frequency, and last 0 5 3 to KISS. The frequency field in Pat is then locked. Set 0 5 3 back to Off for APRS: OASIS notices within about 3 minutes.</p>
+  <p>CAT and KISS share the one cable: connecting one disconnects the other.</p>
+  <p class="note">Tried so far with one radio, Ferrite 0.9.18, on Low power: Winlink both ways, APRS heard and sent, the two in turn, and a reboot. Not tried on the air yet: RETUNE, the cable pulled out, more power, and the radio in place of an SDR for distant APRS stations. Keep the SDR until you have compared them.</p>
+
   <h2 id="trouble"><span class="n">5</span>Troubleshooting</h2>
   <div class="trouble"><div class="sym">REQUEST ACCESS in the bar</div>
     <p>This screen may not connect or send ICS forms yet. Press it, and the station's operator approves it in SETUP, under DEVICES. Pat's own screen cannot ask.</p></div>
@@ -157,6 +195,13 @@
     <p>Asked for already, and its source has nothing newer yet: the row says when GET comes back.</p></div>
   <div class="trouble"><div class="sym">SENT, but the reply never comes</div>
     <p>A reply is mail, and mail only arrives when you connect. Connect again a few minutes after the request went out.</p></div>
+  <div class="trouble"><div class="sym"><b class="ui" data-key="error.winlink.no_cable">The radio does not answer on its USB cable: check the cable, then try again.</b></div>
+    <p>OASIS does not see the RT-950's cable, or has just found it again: nothing was sent. Wait a few seconds and connect again. If it stays so, check the plug at both ends, that the cable is in the socket it was set up in, and the next entry.</p></div>
+  <div class="trouble"><div class="sym">SYSLOG says the KISS radio's USB cable is gone when it transmits</div>
+    <p>The radio's signal gets into the cable. Stay on Low power, move the antenna away from the station and the cable (best: an outside antenna), and put chokes on the cable at both ends. OASIS opens the cable again when it returns, with nothing sent late. In another USB socket it is a new device, to be set up again in STATION.</p>
+    <p>If the cable does not come back, or other USB devices went with it, the computer's USB controller has stopped: reboot the station.</p></div>
+  <div class="trouble"><div class="sym">The RT-950 hears no APRS</div>
+    <p>Open its <b class="ui nav" data-key="station.view.params.guide">CHECKLIST</b> in STATION: KISS must be off, and Winlink not connected. Then slot C's squelch, and the antenna: noise from the station's own electronics can cover every distant station, so a near one is heard and the others are not.</p></div>
   <div class="trouble"><div class="sym">Direwolf says input too high, or CLIPPING</div>
     <p>Lower <b class="ui" data-key="winlink.audio.trim">Capture</b> by 3 dB at a time until it stops.</p></div>
   <div class="trouble"><div class="sym">Pat's settings page says "Winlink is set up in OASIS"</div>

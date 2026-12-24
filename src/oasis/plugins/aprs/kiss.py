@@ -12,8 +12,13 @@ link drops (off, out of range): the reconciler starts it again. Stopped by
 the station (STOP, disconnected): its interface in GrayWolf is switched off.
 The radio must be in KISS mode.
 
+An RT-950 on its USB cable takes the same road: LINK instead of MAC, the socket
+of the process that owns the cable (the ax25 plugin's oasis-serkiss, KISS frames
+both ways). That one restarts when Winlink's chain does, so it is dialled again
+for as long as this runs.
+
 Settings come from /etc/default/oasis-aprs-kiss, which aprs-kiss-configure
-writes before each start: MAC, PORT.
+writes before each start: MAC or LINK, and PORT.
 """
 import os
 import select
@@ -26,6 +31,7 @@ from oasis.common.rfcomm import ask_channel, connect
 from oasis.plugins.aprs import tnc
 
 RETRY_S = 20
+REDIAL_S = 1
 TOPIC = "aprs.kiss"
 SYSLOG = {"ok": ("aprs.syslog.kiss_ok", "info"), "unconfigured": ("aprs.syslog.kiss_unconfigured", "warning"),
           "unreachable": ("aprs.syslog.kiss_unreachable", "warning"), "rejected": ("aprs.syslog.kiss_rejected", "warning"),
@@ -78,6 +84,22 @@ def pump(radio, srv, wake):
             client.close()
 
 
+def cable(path, srv, wake, redial_s=REDIAL_S):
+    """The link to the process that owns the cable, dialled again whenever it ends: "stopped"."""
+    while True:
+        radio = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        try:
+            radio.connect(path)
+            if pump(radio, srv, wake) == "stopped":
+                return "stopped"
+        except OSError:
+            pass                                    # not there yet, or it went while being written to
+        finally:
+            radio.close()
+        if select.select([wake], [], [], redial_s)[0]:
+            return "stopped"
+
+
 def tell(port, stop, publish, state=tnc.state, retry_s=RETRY_S):
     """GrayWolf told of the link, tried again until it took it; SYSLOG on each change."""
     last = None
@@ -98,19 +120,20 @@ def _publish(topic, data, level):
 
 
 def main(env=os.environ, publish=_publish):
-    mac, port = env.get("MAC", ""), int(env.get("PORT", "0") or 0)
-    if not mac or not port:
-        print("oasis-aprs-kiss: no radio configured (MAC, PORT)", file=sys.stderr)
+    mac, link, port = env.get("MAC", ""), env.get("LINK", ""), int(env.get("PORT", "0") or 0)
+    if not (mac or link) or not port:
+        print("oasis-aprs-kiss: no radio configured (MAC or LINK, PORT)", file=sys.stderr)
         return 1
-    ch = ask_channel(mac)
-    if ch is None:
-        print(f"oasis-aprs-kiss: {mac} offers no Serial Port (off, out of range or not paired)", file=sys.stderr)
-        return 1
-    try:
-        radio = connect(mac, ch)
-    except OSError as exc:
-        print(f"oasis-aprs-kiss: {mac} channel {ch}: {exc}", file=sys.stderr)
-        return 1
+    if mac:
+        ch = ask_channel(mac)
+        if ch is None:
+            print(f"oasis-aprs-kiss: {mac} offers no Serial Port (off, out of range or not paired)", file=sys.stderr)
+            return 1
+        try:
+            radio = connect(mac, ch)
+        except OSError as exc:
+            print(f"oasis-aprs-kiss: {mac} channel {ch}: {exc}", file=sys.stderr)
+            return 1
     srv = listener(port)
     wake_r, wake_w = socket.socketpair()
     stop = threading.Event()
@@ -121,10 +144,10 @@ def main(env=os.environ, publish=_publish):
 
     signal.signal(signal.SIGTERM, on_term)
     signal.signal(signal.SIGINT, on_term)
-    print(f"oasis-aprs-kiss: {mac} channel {ch} on 127.0.0.1:{port}", flush=True)
+    print(f"oasis-aprs-kiss: {f'{mac} channel {ch}' if mac else link} on 127.0.0.1:{port}", flush=True)
     threading.Thread(target=tell, args=(port, stop, publish), daemon=True, name="aprs-kiss-tell").start()
     try:
-        why = pump(radio, srv, wake_r)
+        why = pump(radio, srv, wake_r) if mac else cable(link, srv, wake_r)
     except OSError as exc:
         print(f"oasis-aprs-kiss: link lost: {exc}", file=sys.stderr)
         return 1

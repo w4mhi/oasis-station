@@ -14,7 +14,8 @@
     "POST /api/bluetooth/<action>": "master"
   },
   "capabilities": [
-    "bluetooth_pairing"
+    "bluetooth_pairing",
+    "kiss_radio"
   ],
   "detect": {
     "bluetooth": "oasis.plugins.bluetooth.detect:Watcher"

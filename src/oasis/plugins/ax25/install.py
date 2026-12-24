@@ -21,6 +21,11 @@ and for a Bluetooth TNC (a TH-D75, a Mobilinkd):
   oasis-btkiss            the radio's RFCOMM Serial Port as a pty (btkiss.py, the operator)
   oasis-btkiss-attach     kissattach on that pty: the kernel AX.25 port btk
 
+and for a KISS radio on a USB serial cable (an RT-950 Pro running Ferrite):
+
+  oasis-serkiss           the cable's port as a pty (serkiss.py, the operator)
+  oasis-serkiss-attach    kissattach on that pty: the kernel AX.25 port ser
+
 axports is ax25-configure's (a root helper, before each start). The kernel's
 KISS line discipline appends a checksum whose flag rides in the channel nibble
 unless told not to (direwolf: "Invalid transmit channel 8"): the modprobe file
@@ -47,9 +52,13 @@ UNITS = {
     "oasis-kissattach@.service": "attach",
     "oasis-btkiss.service": "btkiss",
     "oasis-btkiss-attach.service": "btattach",
+    "oasis-serkiss.service": "serkiss",
+    "oasis-serkiss-attach.service": "serattach",
 }
 BT_RUN_DIR = "/run/oasis-btkiss"
 BT_PORT = "btk"
+SER_RUN_DIR = "/run/oasis-serkiss"
+SER_PORT = "ser"
 APT_ENV = {"DEBIAN_FRONTEND": "noninteractive"}
 
 
@@ -178,6 +187,35 @@ ExecStartPost=-/usr/sbin/kissparms -c 1 -p {BT_PORT}
 """
 
 
+def serkiss_unit(user, home, root):
+    return HEADER + f"""[Unit]
+Description=OASIS serial KISS radio link (its USB cable as a pty)
+
+[Service]
+Type=simple
+User={user}
+Environment=HOME={home}
+Environment=PYTHONPATH={root}/src
+WorkingDirectory={root}
+RuntimeDirectory=oasis-serkiss
+ExecStart={SYSTEM_PYTHON} -m oasis.plugins.ax25.serkiss
+"""
+
+
+def serattach_unit():
+    return HEADER + f"""[Unit]
+Description=OASIS AX.25 port {SER_PORT} (kissattach on the serial KISS radio link)
+After=oasis-serkiss.service
+BindsTo=oasis-serkiss.service
+
+[Service]
+Type=exec
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 40); do [ -e {SER_RUN_DIR}/kiss ] && exit 0; sleep 0.25; done; echo "no link {SER_RUN_DIR}/kiss" >&2; exit 1'
+ExecStart=/usr/sbin/kissattach {SER_RUN_DIR}/kiss {SER_PORT}
+ExecStartPost=-/usr/sbin/kissparms -c 1 -p {SER_PORT}
+"""
+
+
 MODPROBE_TEXT = HEADER + """# The kernel's KISS line discipline (mkiss) appends a checksum whose flag rides in
 # the KISS command byte's channel nibble; direwolf then reads channel 8 and drops
 # the frame. 1: none.
@@ -208,7 +246,8 @@ def refresh(ctx):
     texts = {"tnc": tnc_unit(user, home, root), "bridge": bridge_unit(), "attach": attach_unit(),
              "drapi_tnc": tnc_unit(user, home, root, "dra-pi"), "drapi_bridge": drapi_bridge_unit(),
              "drapi_attach": drapi_attach_unit(),
-             "btkiss": btkiss_unit(user, home, root), "btattach": btattach_unit()}
+             "btkiss": btkiss_unit(user, home, root), "btattach": btattach_unit(),
+             "serkiss": serkiss_unit(user, home, root), "serattach": serattach_unit()}
     for name, which in UNITS.items():
         ctx.write_root_file(f"/etc/systemd/system/{name}", texts[which])
     ctx.write_root_file(MODPROBE, MODPROBE_TEXT)
@@ -233,7 +272,7 @@ def _verify(ctx):
 def remove(ctx):
     for unit in ("oasis-kissattach@0", "oasis-kissattach@1", "oasis-kissbridge@0", "oasis-kissbridge@1", "oasis-tnc-draws",
                  "oasis-drapi-attach", "oasis-drapi-bridge", "oasis-tnc-drapi",
-                 "oasis-btkiss-attach", "oasis-btkiss"):
+                 "oasis-btkiss-attach", "oasis-btkiss", "oasis-serkiss-attach", "oasis-serkiss"):
         ctx.run("systemctl", "stop", f"{unit}.service", check=False)
     ctx.run("systemctl", "stop", guard.UNIT, check=False)                 # deletes the table
     for name in (*UNITS, guard.UNIT):

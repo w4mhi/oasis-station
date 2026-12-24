@@ -163,6 +163,7 @@
   "cat.setup.handshake": "Handshake",
   "cat.setup.handshake.hardware": "Hardware (RTS/CTS)",
   "cat.setup.handshake.none": "None",
+  "cat.setup.kiss": "This cable is a KISS radio's, so CAT stays off it. To use it for CAT, set KISS radio to NONE in STATION.",
   "cat.setup.less": "LESS",
   "cat.setup.load": "LOAD",
   "cat.setup.loaded": "LOADED",
@@ -213,6 +214,7 @@
   "error.cat.no_port": "That device has no CAT port, or it is gone.",
   "error.cat.no_rig": "This station's Hamlib does not know that radio.",
   "error.cat.port_absent": "The port is not plugged in.",
+  "error.cat.port_kiss": "This cable is a KISS radio's, so CAT stays off it. To use it for CAT, set KISS radio to NONE in STATION.",
   "error.cat.refused": "The radio did not take it: {detail}",
   "error.cat.test_running": "CAT runs on this port with other settings: APPLY them first, then TEST."
 }

@@ -17,6 +17,7 @@ import sys
 import tty
 
 from oasis.common.rfcomm import ask_channel, connect
+from oasis.plugins.ax25.kisspty import publish
 
 PORT = "btk"
 DEVICE_FILE = f"/run/oasis-ax25/{PORT}.device"
@@ -26,16 +27,6 @@ LINK = "/run/oasis-btkiss/kiss"
 def radio(path=DEVICE_FILE):
     with open(path, encoding="utf-8") as f:
         return str(json.load(f).get("identity") or "").upper()
-
-
-def publish(slave_name, link=LINK):
-    tmp = link + ".new"
-    try:
-        os.unlink(tmp)
-    except FileNotFoundError:
-        pass
-    os.symlink(slave_name, tmp)
-    os.replace(tmp, link)
 
 
 def pump(sock, master):
@@ -74,7 +65,7 @@ def main():
         return 1
     master, slave = os.openpty()
     tty.setraw(slave)
-    publish(os.ttyname(slave))
+    publish(os.ttyname(slave), LINK)
     print(f"oasis-btkiss: {mac} channel {ch} on {os.ttyname(slave)}", flush=True)
     try:
         pump(sock, master)

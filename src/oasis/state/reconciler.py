@@ -132,7 +132,7 @@ class Reconciler:
         dead, and the pair read as running for 20 minutes (.46, 2026-10-02)."""
         if not item["units"]:
             return None
-        if not item["base"] and not item.get("chain"):
+        if not item["base"] and not item.get("chain") and not item.get("links"):
             return states.get(item["units"][0])     # a radio chain counts too: Pat up, direwolf dead, is down
         found = [states.get(u) for u in item["units"]]
         if any(s is None for s in found):
@@ -235,7 +235,7 @@ class Reconciler:
             self.pending = False
             return events
         phases, pending, touched = {}, False, set()
-        # Units an item not updating still runs on (a co-tenant's shared chain): an update leaves them.
+        # Units an item not updating still runs on (a co-tenant's shared chain): another's stop or update leaves them.
         keep = {u for item in items if not item["updating"] and reconcile.want(item, boot_id=self.state.boot_id).run
                 for u in item["units"]}
         fresh, self.state.fresh = self.state.fresh, set()
@@ -329,7 +329,7 @@ class Reconciler:
             elif action == "restart":
                 events += await self._restart(item, ladder, why)
             elif action == "stop":
-                events += await self._stop(item, why, keep if item["updating"] else ())
+                events += await self._stop(item, why, keep)
                 if gone:
                     await asyncio.to_thread(self._units, "stop", list(reversed(gone)))
             phase = reconcile.phase(wanted, actual, ladder, now)
@@ -581,8 +581,8 @@ class Reconciler:
 
 
 def _features(item):
-    """The features an item belongs to: its plugin, its plugins, the plugin shipping its chain."""
-    found = {item.get("plugin"), (item.get("chain") or {}).get("plugin"), *(item.get("plugins") or [])}
+    """The features an item belongs to: its plugin, its plugins, the plugin shipping its chain or its link."""
+    found = {item.get("plugin"), (item.get("chain") or {}).get("plugin"), (item.get("links") or {}).get("plugin"), *(item.get("plugins") or [])}
     return found - {None}
 
 

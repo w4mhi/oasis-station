@@ -130,7 +130,7 @@ def _needing(feature):
 def interrupts(feature, installed):
     """The other installed features whose services an update of this one stops or restarts,
     as the reconciler would: chain services (manifest "chain": true) routable onto a chain
-    it ships, the chain co-tenants of its own services (restarted when it starts again), and
+    it ships, those that run with a link of its own (APRS on an RT-950), the chain co-tenants of its own services (restarted when it starts again), and
     the services whose port needs one of its services."""
     providers = features.service_providers()
     chained = {s for s, p in providers.items() if p["chain"]}
@@ -142,6 +142,8 @@ def interrupts(feature, installed):
     mates = {o for s in _runs(feature) & chained & on_chain for o in together.get(s, ())}
     owners = {providers[s]["plugin"] for s in (shipped | mates) & chained}
     owners |= {providers[s]["plugin"] for s in _needing(feature) if s in providers}
+    owners |= {providers[s]["plugin"] for k in chain_kinds for _, names, _ in hardware.routes(k) for s in names
+               if s in providers and (hardware.links(k, s) or {}).get("plugin") == feature}
     return sorted(owners & set(installed) - {feature})
 
 

@@ -229,9 +229,20 @@
         "handshake": { "type": "choice", "default": "none", "choices": ["none", "hardware"], "editor": "radio" },
         "civ": { "type": "string", "default": "", "pattern": "(0x[0-9A-Fa-f]{2})?", "editor": "radio" },
         "ptt": { "type": "choice", "default": "cat", "choices": ["cat", "rts", "dtr", "vox"], "editor": "radio" },
-        "rig_name": { "type": "string", "default": "", "pattern": "[^\\u0000-\\u001f]{0,60}", "named": true, "editor": "radio" }
+        "rig_name": { "type": "string", "default": "", "pattern": "[^\\u0000-\\u001f]{0,60}", "named": true, "editor": "radio" },
+        "tnc": { "type": "choice", "default": "none", "choices": ["none", "ferrite"], "labels": { "ferrite": "RT-950 Pro (Ferrite)" }, "guide": "/plugins/ax25/radio-guide.js" }
       },
-      "ports": [ { "id": "cat", "requires": "rig", "routes": [ { "service": "cat" } ] } ]
+      "chain": { "plugin": "ax25", "units": ["oasis-serkiss", "oasis-serkiss-attach"], "ax25_port": "ser",
+                 "links": { "aprs-kiss": ["oasis-serkiss"] }, "rig": 4540,
+                 "files": { "/etc/ax25/axports": "oasis-serkiss-attach", "/run/oasis-ax25/{ax25_port}.device": "oasis-serkiss" } },
+      "ports": [
+        { "id": "cat", "requires": "rig", "routes": [ { "service": "cat" } ] },
+        { "id": "kiss", "requires": "tnc", "shares": "cat", "routes": [
+          { "service": "winlink" },
+          { "service": "aprs-kiss" },
+          { "service": ["winlink", "aprs-kiss"] }
+        ] }
+      ]
     },
     "bt-kiss": {
       "family": "tnc",

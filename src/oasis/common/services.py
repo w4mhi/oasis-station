@@ -126,10 +126,15 @@ def _doc(conn, sid, svc, slot, spec, providers, catalogue, feeders, slots, inten
             units_run = units_run + chain["units"]
         else:
             chain = None
+    links = None
+    if prov and not chain and feeder and not via:
+        links = hardware.links(next((k for did, k in rows if did == feeder[0]), None), svc)
+        links = links if links and links["plugin"] in installed else None
+        units_run = units_run + (links["units"] if links else [])
     return {
         "id": sid, "of": svc, "slot": slot, "placeholder": placeholder,
         "state": state, "installed": is_installed, "running": running, "phase": extra, "automatic": False,
-        "chain": chain,
+        "chain": chain, "links": links,
         "needs": _needs(conn, feeder, rows, feeders, slots, providers, installed, units) if feeder and not via else None,
         "flowing": flow.get("flowing"), "mismatch": mismatch,
         "flow_topic": prov.get("flow") if prov else None,     # its meter: pages subscribe to it

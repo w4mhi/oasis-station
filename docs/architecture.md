@@ -160,7 +160,7 @@ flowchart LR
   nwr["oasis-nwr · :8089<br/>(nwr plugin) · system Python<br/>IQ → numpy → multimon-ng<br/>provides nwr.channel, nwr.test"]
   graywolf["GrayWolf · :8080<br/>(aprs plugin's service)<br/>beacons it re-sends"]
   feed["oasis-aprs-feed<br/>(aprs plugin's FEED)<br/>rtl_fm, or the Pluto's IQ"]
-  kiss["oasis-aprs-kiss<br/>(aprs plugin's RADIO)<br/>a Bluetooth KISS radio's RFCOMM"]
+  kiss["oasis-aprs-kiss<br/>(aprs plugin's RADIO)<br/>a Bluetooth KISS radio's RFCOMM,<br/>or oasis-serkiss's socket (an RT-950)"]
   tdb[("traffic.db<br/>data/ · 72 h")]
   adb[("traffic/alerts.json<br/>data/ · placed alerts,<br/>cleared hazards,<br/>tracked callsigns")]
   bdb[("aprs/broadcasts.json, graywolf.json, kiss.json<br/>data/ · what is on the air,<br/>GrayWolf's login (0600),<br/>the radio link's ids in GrayWolf")]
@@ -209,7 +209,7 @@ flowchart LR
 ### 3. Radios and Winlink: CAT and the AX.25 chains
 
 Pat, the RMS gateway, and the chain under them: the ax25 plugin's (the DRAWS,
-the DRA-Pi, a Bluetooth TNC) or the cat plugin's (a CAT radio, an HT on a
+the DRA-Pi, a Bluetooth TNC, an RT-950 Pro on its USB cable) or the cat plugin's (a CAT radio, an HT on a
 DigiRig with no CAT). RADIO is the cat plugin's console.
 
 Any radio Hamlib knows is a CAT radio (2.329): its port is any device with a
@@ -221,6 +221,30 @@ Hamlib's model, baud, serial, handshake, civ, ptt), edited by RADIO SETUP
 through `/api/hardware/params`. What a radio reads and sets is Hamlib's
 (`rigctl -u`, `plugins/cat/caps.py`); `configuration/cat/cat.json` only adds
 OASIS's own CI-V code, keyed by Hamlib number (the IC-705, the IC-7000).
+
+**An RT-950 Pro (Ferrite firmware) on its USB cable** is the `usb-serial` kind's
+other end, `kiss` (its param `tnc`; it `shares` the wire with `cat`, so a route on
+one drops the other's). `oasis-serkiss` alone opens the cable, by its USB socket,
+and opens it again when it returns; what was due meanwhile is dropped. It asks the
+radio (HELLO, `plugins/ax25/ferrite.py`) and works in one of these ways
+(`plugins/ax25/radio.py`):
+
+- **Hybrid** (KISS off in the radio, Ferrite 0.9.17 or newer): OASIS sets the
+  radio's packet frequency and passes frames by Ferrite's link protocol, to the
+  owner of the moment only, once the radio has read the frequency back. APRS owns it
+  at rest. For a CONNECT, Pat's gate (`plugins/winlink/shared.py`) checks that the
+  cable is there and a frequency is given, and holds APRS (`\oasis_hold`); Pat then
+  sets the gateway's frequency through the small rigctld on 4540, and the old one
+  after the session, which gives the radio back once the disconnect is answered (15 s
+  at most). A session silent for 3 minutes loses it.
+- **KISS** (no answer to HELLO): bytes pass as they are, for Winlink only, on the
+  frequency set on the radio; the gate takes the frequency out of the CONNECT.
+- **old** (it answers, with no Hybrid mode): nothing passes; the checklist says so.
+
+A frequency changed on the radio stops all sending until RETUNE
+(`POST /api/ax25/radio/retune`, approved devices) or until it is changed back. The
+state is retained as `ax25.radio`, which STATION's CHECKLIST reads
+(`plugins/ax25/web/radio-guide.js`); SYSLOG's lines are `ax25.serial`.
 
 ```mermaid
 flowchart LR
@@ -238,8 +262,11 @@ flowchart LR
   cat["oasis-cat@n · :8094+n, one per radio (slot n)<br/>(cat plugin) · RADIO, the console<br/>owns the CAT port: the sharer (an Icom)<br/>or a passthrough; the radio's one poller"]
   rigctld["oasis-rigctld@n · 127.0.0.1:4532+n<br/>(cat plugin) · Hamlib<br/>on its oasis-cat's pty"]
   ic705[/"a CAT radio: any Hamlib model, on the IC-705's USB,<br/>a DigiRig or a USB serial cable<br/>/dev/oasis-&lt;serial&gt;-cat or /dev/oasis-usb-&lt;socket&gt;-cat<br/>the IC-705's GPS to gpsd as /dev/oasis-cat-gps"/]
+  serkiss["oasis-serkiss → oasis-serkiss-attach<br/>(ax25 plugin) · owns the RT-950's cable<br/>/run/oasis-serkiss/kiss: a pty, the kernel AX.25 port ser<br/>127.0.0.1:4540: a small rigctld"]
+  apkiss["oasis-aprs-kiss (aprs plugin)<br/>to GrayWolf: part 2"]
+  rt950[/"an RT-950 Pro running Ferrite<br/>its USB cable, by socket, 115200"/]
   ht[/"an HT on a DigiRig, no CAT (radio none)<br/>/dev/oasis-&lt;serial&gt;-cat: its RTS or DTR keys it<br/>the operator tunes it"/]
-  class ic705,ht store
+  class ic705,ht,rt950 store
 
   browser -->|"Pat's UI, framed in WINLINK :8082"| pat
   pat -->|"its UI files (PAT_WEB_DEV_ADDR);<br/>GET /api/access: a master session? (gate.py)"| rest
@@ -249,6 +276,11 @@ flowchart LR
   pat -->|"connects (ax25 linux), or telnet"| chain
   pat -->|"connects on cat&lt;n&gt; (ax25 linux)"| tnccat
   pat -->|"retunes on a connect with ?freq= (hamlib_rigs);<br/>never an HT with no CAT"| rigctld
+  pat -->|"connects on ser (ax25 linux);<br/>borrows the radio: the frequency on 4540"| serkiss
+  apkiss -->|"APRS frames, KISS<br/>/run/oasis-serkiss/aprs"| serkiss
+  serkiss -->|"Ferrite's link protocol (Hybrid), or KISS"| rt950
+  serkiss -->|"publish ax25.radio (retained),<br/>ax25.serial (logged)"| statebus
+  rest -->|"RETUNE; a CONNECT's checks (4540)"| serkiss
   rmsgw -->|"listens on the port; each session<br/>to a Winlink CMS (telnet)"| chain
 
   tnccat -->|"PTT RIG 2 (Hamlib), with CAT"| rigctld
@@ -585,6 +617,7 @@ One writer per table, but for the install ledger (below). Readers are anyone.
 | `survey/survey.db`: `survey`, `event` | **oasis-web** (the survey plugin's routes) | its own file, not `state.db` (synchronous=FULL): every press an event, appended, the station's time; the SURVEY panel derives the board from them; each change published retained as `survey.changed` {survey, seq}, so every open SURVEY page (the EOC's too) fetches what is new |
 | `traffic.db`: `heard`, `track` | **the recorder** (in oasis-traffic-sources) | its own file, not `state.db`; batches every 30 s; pruned to 72 h; oasis-web reads it for TRAFFIC |
 | `aprs/broadcasts.json`, `aprs/graywolf.json` | **oasis-web** (the operator's) | an alert's broadcast and the beacon GrayWolf holds for it; GrayWolf's login, 0600 |
+| `aprs/kiss.json` | **oasis-aprs-kiss** | the ids of its channel and KISS interface in GrayWolf |
 | `traffic/alerts.json`: placed alerts, cleared hazards, tracked callsigns and patterns (`tracked`, `excluded`), the `announce` switch | **oasis-web** (the operator's) | replaced whole on each change; the traffic plugin's alerts source reads it on `traffic.alerts.reload` and publishes it on the traffic bus |
 | `safety_threshold` | install seeds it from configuration/core/safety.json | oasis-safety reads it; editing is root-only, its interface to come |
 | `schema_version` | whichever process opens `state.db` first | migrations run on connect |
@@ -641,11 +674,12 @@ Files under `data/`, one writer each:
 | `oasis-traffic-sources.service` | operator | none: the reconciler, with the bus | — | built (2.40): the plugins' traffic sources and the recorder; the traffic plugin since 2.64 |
 | `graywolf.service` | GrayWolf's (its package) | none (an oasis drop-in): the reconciler; runs with nothing connected | 8080 | built (2.42, aprs plugin): set up in its own web UI |
 | `oasis-aprs-feed.service` | operator, on the system Python (python3-numpy) | none: the reconciler, while an RTL-SDR or the Pluto is connected to APRS FEED | UDP 7355 to GrayWolf | built (2.42): rtl_fm into GrayWolf, measured; the Pluto through the radio plugin's DSP (2.70); APRS's option FEED (2.69) |
-| `oasis-aprs-kiss.service` | operator, on the system Python | none: the reconciler, while a Bluetooth KISS radio is connected to APRS RADIO | KISS 8031 (127.0.0.1 only: GrayWolf dials it) | built (2.353, aprs plugin, its option RADIO): the radio's RFCOMM Serial Port (a plain socket, no rfcomm bind) as a loopback KISS port; it adds its own channel and tcp-client KISS interface in GrayWolf through its API (`tnc.py`, ids in `data/aprs/kiss.json`) and switches the interface off when the station stops it |
+| `oasis-aprs-kiss.service` | operator, on the system Python | none: the reconciler, while a KISS radio (Bluetooth, or an RT-950 on its cable) is connected to APRS RADIO | KISS 8031 (127.0.0.1 only: GrayWolf dials it) | built (2.353, aprs plugin, its option RADIO): the radio's RFCOMM Serial Port (a plain socket, no rfcomm bind) as a loopback KISS port; it adds its own channel and tcp-client KISS interface in GrayWolf through its API (`tnc.py`, ids in `data/aprs/kiss.json`) and switches the interface off when the station stops it |
 | `oasis-tnc-draws.service` | operator | none: the reconciler, with a service that runs a chain (Winlink) while it is connected to a DRAWS port | KISS 8001, 8002 (loopback only: Direwolf has no such setting, so the ax25 plugin's `oasis-kiss-guard` refuses them from the LAN) | built (2.108, ax25 plugin): direwolf for both DRAWS ports, its config from tnc.py before each start |
 | `oasis-kissbridge@<ch>`, `oasis-kissattach@<ch>` | root | none: the reconciler, with the TNC | — | built (2.108, ax25 plugin): socat KISS to a pty, kissattach: the kernel AX.25 port `drw<ch>` in /etc/ax25/axports (ax25-configure) |
 | `oasis-tnc-drapi.service`, `oasis-drapi-bridge`, `oasis-drapi-attach` | operator, root | none: the reconciler, with a service that runs a chain while it is connected to the DRA-Pi | KISS 8011 (loopback only: the KISS guard) | built (2.141, ax25 plugin): direwolf on the DRA-Pi's one port (PTT BCM 12, its carrier LED BCM 16 by DCD), socat to a pty, kissattach: the kernel AX.25 port `dra0` |
 | `oasis-btkiss`, `oasis-btkiss-attach` | operator, root | none: the reconciler, with Winlink on a Bluetooth TNC | — | built (2.109, ax25 plugin): the radio's RFCOMM Serial Port as a pty (a plain socket, no rfcomm bind), kissattach: the kernel AX.25 port `btk` |
+| `oasis-serkiss`, `oasis-serkiss-attach` | operator, root | none: the reconciler, with Winlink on a KISS radio's USB serial cable (the first alone with APRS RADIO) | 4540 (127.0.0.1 only: a small rigctld, Pat's tuning of an RT-950); `/run/oasis-serkiss/kiss` (the pty), `/run/oasis-serkiss/aprs` (APRS's frames, 0600) | built (2.370; 2.371 APRS and Winlink in turn on an RT-950 in Hybrid mode, `ax25.radio` retained): the cable's port (by its USB socket, 115200) as a pty that stays while the cable is gone; only well-formed frames pass from the radio; kissattach: the kernel AX.25 port `ser`. Its ways of working: part 3 |
 | `oasis-nwr.service` | operator, on the system Python (python3-numpy) | none: the reconciler, while an RTL-SDR or the Pluto is connected to NWR | 8089 (0.0.0.0: a channel's audio straight to the browser, GET only, this host's pages); `/run/oasis-nwr/same.sock` for the NWR source | built (2.59, nwr plugin): the weather watch; WEATHER is its panel; listening since 2.135 |
 | `oasis-bench.service` | operator | none: the reconciler, while the bench plugin is installed (its `keep_running`) | 8093 (0.0.0.0: the bench panel hears what TUNE's direwolf hears; GET only). Answers on oasis-state (`bench.start`, `bench.stop`, `bench.set`, `bench.keepalive`, `bench.identify`; publishes `bench.run`; calls `set_tuner`: a free RTL-SDR's tuner chip, kept on its device row) | built (2.70-2.78, bench plugin): SWEEP, TUNE and CALIBRATE on a free RTL-SDR or the Pluto (never a held one); BENCH is its panel, full (the whole board) with its own side column (2026-10-08). TUNE (2.208): every DCD direwolf started on (`-d o`), decoded or not, with OASIS's why from the tones over the hiss of each 0.1 s block; LISTEN on :8093 |
 | `oasis-cat@<slot>.service` | operator, on the system Python | none: the reconciler, one per radio connected to CAT in STATION (`cat@<device>`, its slot 0..7 in `assignment_service.slot`, 2.231); first of the two | 8094 + slot (0.0.0.0: the console reads the radio's state straight from it; POST /control from loopback only, with no Origin) | built (2.212; 2.214 the sharer; 2.231 one per radio; 2.235 a radio on a DigiRig): owns the radio's CAT port (named by the plugin's udev rule) and gives rigctld a pty at /run/oasis-cat/<slot>/civ; an Icom's CI-V routed by address (E0 rigctld's, E1 its own, the scope's frames kept), any other radio's bytes passed through; RTS and DTR lowered at open, rigctld's PTT turned into RTS for a model keyed by RTS (2.236); the radio's one poller; the model from configuration/cat/cat.json; /etc/default/oasis-cat-<slot> from cat-configure. RADIO (the cat plugin's panel) reads it |
@@ -675,7 +709,7 @@ Files under `data/`, one writer each:
 | 7681 | oasis-webssh (ttyd) |
 | 8001, 8002 | Direwolf's KISS for the DRAWS's two ports (loopback only: the KISS guard) |
 | 8011 | Direwolf's KISS for the DRA-Pi (loopback only: the KISS guard) |
-| 8031 | oasis-aprs-kiss: a Bluetooth KISS radio's link for GrayWolf (127.0.0.1 only, bound so by the daemon) |
+| 8031 | oasis-aprs-kiss: a KISS radio's link for GrayWolf (127.0.0.1 only, bound so by the daemon) |
 | 8080 | GrayWolf's web UI and management API (framed by `/services/frame/?card=gw`) |
 | 8082 | Pat's gate (winlink plugin, `gate.py`): the only door to Pat's web UI and API, framed by the WINLINK panel |
 | 8083 | oasis-web |
@@ -692,6 +726,7 @@ Files under `data/`, one writer each:
 | 8094-8101 | oasis-cat@0..7: each CAT radio's state, audio and scope straight to the console (8094 + its slot) |
 | 8102 | Pat itself (127.0.0.1 only): its gate and oasis-web reach it |
 | 4532-4539 | oasis-rigctld@0..7 (127.0.0.1 only): Hamlib's CAT for each radio, Direwolf's PTT and Pat's retune |
+| 4540 | oasis-serkiss (127.0.0.1 only): the rigctld Pat tunes an RT-950 through, and the station's own questions to it |
 | 8021-8028 | the CAT radio chain's KISS port (8021 + slot; loopback only: the KISS guard) |
 | 30002, 30003, 30005 | dump1090-fa's raw, SBS and Beast outputs (read-only); the ADS-B source reads 30003. Its inputs (30001, 30004, 30104) are closed: adsb-configure writes them 0 |
 | 30431 | the Pluto's IIO server (on the radio), probed by oasis-detect |

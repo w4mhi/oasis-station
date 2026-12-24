@@ -1355,3 +1355,17 @@ def test_rx_gain_is_set_at_once_and_only_where_the_card_is_oasiss():
 def test_a_browser_cannot_set_rx_gain_through_the_open_relay():
     from oasis.plugins.cat import routes
     assert "card_gain" in routes.OWN_OPS                         # only /api/cat/gain, master, sets and keeps it
+
+
+def test_a_kiss_radios_cable_is_never_tested_for_cat(monkeypatch):
+    # TEST would write CAT commands to a radio that takes packets on this cable.
+    import flask
+    from oasis.plugins.cat import probe, routes
+    monkeypatch.setattr(routes.client, "call", lambda name, args: [
+        {"id": "usb-serial-3-2", "kind": "usb-serial", "identity": "3-2", "params": {"tnc": "ferrite", "rig": 3073}, "assignments": {}}])
+    monkeypatch.setattr(probe, "on_port", lambda *a: pytest.fail("the port was opened"))
+    app = flask.Flask(__name__)
+    body = {"device": "usb-serial-3-2", "settings": {"rig": 3073, "baud": 115200, "serial": "8N1", "handshake": "none", "civ": "", "ptt": "cat"}}
+    with app.test_request_context("/api/cat/test", method="POST", json=body):
+        reply = app.make_response(routes.test())
+        assert reply.status_code == 409 and reply.get_json()["code"] == "cat.port_kiss"

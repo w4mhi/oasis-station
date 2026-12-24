@@ -1,0 +1,21 @@
+/* The RT-950's checklist, over STATION. */
+@layer plugin {
+  .rg-back { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .55);
+             display: flex; align-items: center; justify-content: center; padding: 1rem; }
+  .rg-card { width: min(760px, 100%); max-height: 88vh; overflow-y: auto; background: var(--panel);
+             border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; }
+  .rg-card h2 { font-size: var(--fs-base); margin: 0 0 .6rem; }
+  .rg-head { margin: 0 0 .7rem; }
+  .rg-head.rg-up { color: var(--green); }
+  .rg-head.rg-warn { color: var(--amber); }
+  .rg-head.rg-down { color: var(--red); }
+  .rg-list { list-style: none; margin: 0; padding: 0; }
+  .rg-list li { display: grid; grid-template-columns: 1.2em 4.5em 1fr auto; gap: .6rem; align-items: baseline;
+                padding: .3rem 0; border-top: 1px solid var(--border); }
+  .rg-mark { color: var(--text-dim); }
+  .rg-up .rg-mark { color: var(--green); }
+  .rg-warn .rg-mark, .rg-warn .rg-value { color: var(--amber); }
+  .rg-menu, .rg-value, .rg-note { color: var(--text-dim); font-size: var(--fs-small); }
+  .rg-foot { display: flex; align-items: center; gap: .8rem; }
+  .rg-said { flex: 1; margin: 0; color: var(--red); font-size: var(--fs-small); }
+}

@@ -18,9 +18,9 @@ the worker.
     aprs-feed-configure, which the reconciler runs before each start with the
     device and the station's APRS frequency. It needs SDR radio support.
 
-  - RADIO is an option too (decided 2026-12-20): oasis-aprs-kiss (a Bluetooth
-    KISS radio into GrayWolf, which it tells through its API), its unit, and
-    aprs-kiss-configure. It needs Bluetooth.
+  - RADIO is an option too (decided 2026-12-20): oasis-aprs-kiss (a KISS radio
+    into GrayWolf, which it tells through its API), its unit, and
+    aprs-kiss-configure. It needs a KISS radio: Bluetooth's, or a cable's (ax25).
 
 Remove stops and disables GrayWolf (its options are removed first) and
 deletes oasis's files; the packages stay.
@@ -68,7 +68,7 @@ ExecStart={SYSTEM_PYTHON} -m oasis.plugins.aprs.feed
 def kiss_unit(user, root):
     # No Restart=: the reconciler. EnvironmentFile: aprs-kiss-configure's.
     return HEADER + f"""[Unit]
-Description=OASIS APRS radio link (a Bluetooth KISS radio into GrayWolf)
+Description=OASIS APRS radio link (a KISS radio into GrayWolf)
 After=bluetooth.target {UNIT}
 
 [Service]

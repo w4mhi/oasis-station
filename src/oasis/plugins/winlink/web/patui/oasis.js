@@ -130,7 +130,7 @@
 
   // ── no CAT: Pat cannot tune the radio, and a connect with a frequency aborts
   // ("Unable to QSY"). Over AX.25 the frequency is emptied and locked, with a note. ──
-  var tunes = true;
+  var tunes = true, shared = false;                  // shared: APRS has the radio, so a CONNECT must name its frequency
   function ax25() { var s = document.getElementById('transportSelect'); return !!(s && /^ax25/.test(s.value)); }
   function lockFreq() {
     var f = document.getElementById('freqInput');
@@ -141,11 +141,19 @@
     f.placeholder = lock ? t('winlink.patui.no_cat') : '0000.00';
     f.title = lock ? t('winlink.patui.no_cat_tip') : '';
   }
+  function noFreq(e) {                       // refused by the gate too; here it says why
+    var f = document.getElementById('freqInput');
+    if (!shared || !ax25() || !f || Number(f.value) > 0) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    f.placeholder = t('winlink.patui.freq_first');
+    f.focus();
+  }
   function readRadio() {
     fetch('dist/oasis/radio.json', { cache: 'no-store' })
       .then(function (r) { return r.text().then(function (body) { return r.ok ? JSON.parse(body) : {}; }); })
       .catch(function () { return {}; })
-      .then(function (d) { tunes = !(d && d.radio && d.tunes === false); lockFreq(); });
+      .then(function (d) { tunes = !(d && d.radio && d.tunes === false); shared = !!(d && d.shared); lockFreq(); });
   }
   function freqGuard() {
     var modal = document.getElementById('connectModal');
@@ -157,10 +165,10 @@
     }
     // Before Pat reads the form (its handlers are on the elements; this one is on the document, first).
     document.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('#connect_btn')) lockFreq();
+      if (e.target.closest && e.target.closest('#connect_btn')) { lockFreq(); noFreq(e); }
     }, true);
     document.addEventListener('keypress', function (e) {
-      if (e.which === 13 && e.target.closest && e.target.closest('#connectForm')) lockFreq();
+      if (e.which === 13 && e.target.closest && e.target.closest('#connectForm')) { lockFreq(); noFreq(e); }
     }, true);
     var sel = document.getElementById('transportSelect');
     if (sel) sel.addEventListener('change', lockFreq);

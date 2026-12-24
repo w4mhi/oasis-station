@@ -84,20 +84,39 @@ export function routeFor(cat, kind, port, held, service) {
 // The service a route is drawn to: its first (Winlink, with the gateway beside it).
 export const targetOf = (route) => route[0];
 
+// The wires a route is drawn with: co-tenants (Winlink and its gateway) share one, meeting between
+// their boxes; a service that only runs with a link of the chain (APRS on an RT-950) has its own.
+export function wires(cat, kind, route) {
+  const own = Object.keys(((cat.kinds[kind] || {}).chain || {}).links || {});
+  const together = route.filter((s) => !own.includes(s));
+  return [...(together.length ? [together] : []), ...route.filter((s) => own.includes(s)).map((s) => [s])];
+}
+
 export function feeders(services) {
   const out = {};
   services.forEach((s) => { if (s.feeder && !s.via) out[s.id] = s.feeder; });
   return out;
 }
 
+// The other ports on the same wire (a serial cable's CAT and KISS), as common/hardware.py shared_ports.
+export function sharedPorts(cat, kind, port) {
+  const ports = (cat && cat.kinds[kind] && cat.kinds[kind].ports) || [];
+  const me = ports.find((p) => p.id === port);
+  return ports.filter((p) => p.id !== port && (p.shares === port || (me && me.shares === p.id))).map((p) => p.id);
+}
+
 // What connecting device:port to route would undo, so the operator reads it
 // before saying yes: [{what: 'loses'|'moves'|'excluded', service, from}].
-export function displaced(rows, services, device, port, route) {
+export function displaced(rows, services, device, port, route, cat = null) {
   const out = [];
   const row = rows.find((r) => r.id === device);
   const held = row && row.assignments ? row.assignments[port] : null;
   const lost = held ? held.filter((svc) => !route.includes(svc)) : [];
   if (lost.length) out.push({ what: 'loses', service: lost[0] });
+  sharedPorts(cat, row && row.kind, port).forEach((other) => {       // the same wire: one or the other
+    const there = row.assignments ? row.assignments[other] : null;
+    if (there) out.push({ what: 'loses', service: there[0] });
+  });
   const fed = feeders(services);
   route.forEach((svc) => {
     const f = fed[svc];

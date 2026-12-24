@@ -29,7 +29,7 @@ import urllib.parse
 import urllib.request
 
 from oasis.common import station_access, texts
-from oasis.plugins.winlink import config, connects, sessions
+from oasis.plugins.winlink import config, connects, sessions, shared
 
 HEAD_MAX = 64 * 1024
 HEAD_TIMEOUT_S = 30
@@ -37,6 +37,8 @@ CHUNK = 64 * 1024
 HOP = {"connection", "keep-alive", "proxy-connection"}
 BAD = b"HTTP/1.1 400 Bad Request\r\nConnection: close\r\nContent-Length: 0\r\n\r\n"
 DOWN = b"HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\nContent-Length: 0\r\n\r\n"
+NOT_YET = b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: 2\r\n\r\n{}"
+NO_RIG = b"HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\nContent-Length: 0\r\n\r\n"
 OPEN, APPROVED, MASTER = "open", "approved", "master"
 WEB_ACCESS = "http://127.0.0.1:8083/api/access"       # oasis-web: whether a cookie holds a master session
 DEVICE_COOKIE, MASTER_COOKIE = "oasis_device", "oasis_master"     # server/access.py's names
@@ -111,7 +113,8 @@ def connect_target(path):
 
 
 def refusal(code):
-    status = "403 Forbidden" if code == "access.needs_device" else "401 Unauthorized"
+    status = ("403 Forbidden" if code == "access.needs_device" else "401 Unauthorized" if code == "access.needs_pin"
+              else "409 Conflict")
     body = json.dumps({"ok": False, "code": code, "error": texts.render(f"error.{code}")}).encode()
     return (f"HTTP/1.1 {status}\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n"
             "Connection: close\r\n\r\n").encode() + body
@@ -177,18 +180,33 @@ async def handle(reader, writer, upstream, check=allowed):
     lvl = level(method, path)
     why, by = await asyncio.to_thread(check, lvl, peer, cookies(headers))
     if why:
-        writer.write(refusal(why))
+        writer.write(refusal(why.removeprefix("error.")))
+        await writer.drain()
+        return _close(writer)
+    on = await asyncio.to_thread(shared.where) if path.startswith(("/api/qsy", "/api/connect")) else None
+    if path.startswith("/api/qsy") and method == "POST" and on:
+        # Pat's dialog tunes as the frequency is typed: here the radio moves at the CONNECT, not before;
+        # in KISS mode never, and 503 is what Pat says of a radio with no CAT.
+        writer.write(NOT_YET if on == "hybrid" else NO_RIG)
         await writer.drain()
         return _close(writer)
     if path.startswith("/api/connect"):
+        if on == "kiss":
+            path = shared.untuned(path)
+            line = " ".join([method, path, *line.split(" ")[2:]])
         to, hz = connect_target(path)
+        why = await asyncio.to_thread(shared.ready, path, hz)
+        if why:
+            writer.write(refusal(why.removeprefix("error.")))
+            await writer.drain()
+            return _close(writer)
         await asyncio.to_thread(connects.record, "pat-gate", to, hz, by)
     try:
         up_reader, up_writer = await asyncio.open_connection(*upstream)
     except OSError:
         writer.write(DOWN)
         return _close(writer)
-    up_writer.write(passed(*head))
+    up_writer.write(passed(line, headers))
     back = asyncio.ensure_future(_pipe(up_reader, writer))      # Pat's answer: when it ends, all ends
     ahead = asyncio.ensure_future(_pipe(reader, up_writer))
     try:

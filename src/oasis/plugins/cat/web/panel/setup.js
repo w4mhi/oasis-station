@@ -95,7 +95,9 @@ function paintForm() {
     [t('cat.setup.sets'), SETS.filter((w) => c.sets.includes(w)).map((w) => t(WORD[w])).join(', ') || '—'],
   ]);
   paintMine();
-  const bad = S.problem(f), b = S.buttons({ form: f, saved: st.saved, connected: connected(), passed: st.passed });
+  const kiss = !!(port() && port().kiss);
+  const bad = kiss ? 'cat.setup.kiss' : S.problem(f);
+  const b = S.buttons({ form: f, saved: st.saved, connected: connected(), passed: st.passed, kiss });
   $('rd-setup-connect').textContent = t(CONNECT[b.connect.label]);
   $('rd-setup-connect').disabled = !st.device || !b.connect.enabled;
   $('rd-setup-test').disabled = !b.test;

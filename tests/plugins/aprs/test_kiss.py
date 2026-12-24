@@ -42,9 +42,9 @@ def test_a_bluetooth_tnc_feeds_aprs_radio_or_winlink_never_aprs_itself():
         assert sorted(hardware.excludes(svc)) == sorted({"aprs", "feed", "aprs-kiss"} - {svc})
 
 
-def test_radio_is_an_option_of_aprs_that_needs_bluetooth():
+def test_radio_is_an_option_of_aprs_that_needs_a_kiss_radio():
     opt = features.manifest("aprs.kiss")
-    assert opt["parent"] == "aprs" and opt["needs"] == ["aprs", "bluetooth"]
+    assert opt["parent"] == "aprs" and opt["needs"] == ["aprs", "kiss_radio"]       # Bluetooth's, or a cable's (ax25)
     prov = features.service_providers()["aprs-kiss"]
     assert prov["plugin"] == "aprs.kiss" and prov["units"] == ["oasis-aprs-kiss"]
     assert prov["configure"] == "aprs-kiss-configure"
@@ -281,3 +281,67 @@ def test_a_refusal_is_said_and_nothing_half_made_is_recorded_as_whole(data):
 
 def test_nothing_to_switch_off_before_anything_was_made(data):
     assert tnc.disable(Gray()) is False
+
+
+# -- an RT-950 on its USB cable: the link the ax25 plugin runs ------------------------------
+
+def test_a_cable_radio_runs_with_the_link_and_not_with_the_kernels_port(conn):
+    cable = devices.seen(conn, "usb-serial", "3-2")
+    devices.set_params(conn, cable, {"tnc": "ferrite"})
+    devices.assign(conn, cable, "kiss", ["winlink", "aprs-kiss"])
+    installed = {"aprs", "aprs.kiss", "ax25", "winlink", "traffic"}
+    docs = {d["id"]: d for d in services.picture(conn, {cable: True}, installed, {})}
+    assert docs["aprs-kiss"]["units"] == ["oasis-aprs-kiss", "oasis-serkiss"] and docs["aprs-kiss"]["chain"] is None
+    assert docs["aprs-kiss"]["links"] == {"plugin": "ax25", "units": ["oasis-serkiss"]}
+    assert "oasis-serkiss-attach" in docs["winlink"]["units"] and docs["winlink"]["links"] is None
+    ht = devices.seen(conn, "bt-kiss", MAC, model="th-d75")
+    devices.assign(conn, ht, "kiss", "aprs-kiss")
+    docs = {d["id"]: d for d in services.picture(conn, {ht: True}, installed, {})}
+    assert docs["aprs-kiss"]["units"] == ["oasis-aprs-kiss"] and docs["aprs-kiss"]["links"] is None
+
+
+def test_winlink_and_aprs_on_one_cable_stay_two_rows_in_setup():
+    assert hardware.cotenants()["winlink"] == {"winlink-gw"} and not hardware.cotenants()["aprs-kiss"]
+
+
+def test_the_helper_of_a_cable_names_the_links_socket_and_records_the_device(tmp_path, capsys):
+    h, env, dev = helper(), tmp_path / "oasis-aprs-kiss", tmp_path / "run" / "ser.device"
+    args = ["--device", "usb-serial-3-2", "--identity", "3-2", "--port", "kiss", "--params", "{}", "--station", "{}"]
+    assert h.main([*args, "--print"], env=str(env), device=str(dev)) == 0
+    assert set(json.loads(capsys.readouterr().out)["files"]) == {str(env), str(dev)} and not env.exists()
+    assert h.main(args, env=str(env), device=str(dev)) == 0
+    assert "LINK=/run/oasis-serkiss/aprs\nPORT=8031\n" in env.read_text() and "MAC=" not in env.read_text()
+    assert json.loads(dev.read_text()) == {"device": "usb-serial-3-2", "identity": "3-2"}
+    assert h.main(["--device", "x", "--identity", "3-2/../x"], env=str(env), device=str(dev)) == 2
+
+
+def test_a_cables_link_is_dialled_again_when_it_restarts_and_stops_at_once():
+    import tempfile
+    with tempfile.TemporaryDirectory(dir="/tmp") as folder:          # a Unix socket's path is short
+        path = f"{folder}/aprs"
+        srv, (wake, wake_w), out = kiss.listener(0), socket.socketpair(), []
+        t = threading.Thread(target=lambda: out.append(kiss.cable(path, srv, wake, redial_s=0.05)), daemon=True)
+        t.start()                                                    # nothing there yet
+        for n in range(2):                                           # the link, then the link restarted
+            gw = socket.create_connection(srv.getsockname(), timeout=5)      # GrayWolf dials again too
+            gw.settimeout(5)
+            Path(path).unlink(missing_ok=True)
+            link = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            link.bind(path)
+            link.listen(1)
+            link.settimeout(5)
+            far, _ = link.accept()
+            far.settimeout(5)
+            far.sendall(b"heard%d" % n)
+            assert gw.recv(64) == b"heard%d" % n
+            gw.sendall(b"send")
+            assert far.recv(64) == b"send"
+            far.close()
+            link.close()
+            assert gw.recv(64) == b""
+            gw.close()
+        wake_w.send(b"x")
+        t.join(5)
+        assert out == ["stopped"]
+        for s in (srv, wake, wake_w):
+            s.close()

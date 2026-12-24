@@ -8,15 +8,22 @@
   "install": "oasis.plugins.ax25.install:install",
   "remove": "oasis.plugins.ax25.install:remove",
   "refresh": "oasis.plugins.ax25.install:refresh",
+  "routes": "oasis.plugins.ax25.routes:bp",
+  "access": { "POST /api/ax25/radio/retune": "approved" },
   "apt": ["ax25-tools", "socat", "direwolf", "nftables"],
-  "capabilities": ["ax25"],
+  "capabilities": ["ax25", "kiss_radio"],
   "chain_units": [
     "oasis-tnc-draws",
     "oasis-kissbridge@0", "oasis-kissbridge@1",
     "oasis-kissattach@0", "oasis-kissattach@1",
     "oasis-tnc-drapi", "oasis-drapi-bridge", "oasis-drapi-attach",
-    "oasis-btkiss", "oasis-btkiss-attach"
+    "oasis-btkiss", "oasis-btkiss-attach",
+    "oasis-serkiss", "oasis-serkiss-attach"
   ],
+  "publishes": {
+    "logged": ["ax25.serial"],
+    "retained": ["ax25.radio"]
+  },
   "helpers": {
     "ax25-configure": {
       "source": "ax25-configure",

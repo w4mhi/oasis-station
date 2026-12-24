@@ -1,11 +1,12 @@
 #!/usr/bin/python3
-"""aprs-kiss-configure: the Bluetooth KISS radio oasis-aprs-kiss dials, from
-the radio connected to APRS RADIO in STATION. Run as root by the reconciler
+"""aprs-kiss-configure: the radio oasis-aprs-kiss dials (a Bluetooth KISS radio,
+or one on a USB cable whose link the ax25 plugin runs), from the radio connected to APRS RADIO in STATION. Run as root by the reconciler
 (through sudo, granted from the aprs plugin's manifest) before each start:
 
     aprs-kiss-configure --device ID --identity MAC --port kiss --params JSON --station JSON
 
-Writes /etc/default/oasis-aprs-kiss (MAC, PORT) and nothing else. A root-owned
+Writes /etc/default/oasis-aprs-kiss (MAC or LINK, PORT) and, for a cable, the
+record of its device its link reads (as ax25-configure does for Winlink). A root-owned
 copy: it imports nothing from the operator's tree.
 """
 import argparse
@@ -17,15 +18,27 @@ import tempfile
 
 ENV = "/etc/default/oasis-aprs-kiss"
 MAC = re.compile(r"([0-9A-F]{2}:){5}[0-9A-F]{2}")
+SOCKET = re.compile(r"[0-9]{1,3}-[0-9]{1,3}(\.[0-9]{1,3}){0,6}")     # a cable's USB socket: 3-2, 1-1.4
+LINK = "/run/oasis-serkiss/aprs"
+DEVICE = "/run/oasis-ax25/ser.device"
 PORT = 8031                                 # the link's KISS, loopback only: GrayWolf dials it
 
 
-def text(mac):
+def text(dial):
     return ("# Written by aprs-kiss-configure (the aprs plugin) before each start of oasis-aprs-kiss.\n"
-            f"MAC={mac}\nPORT={PORT}\n")
+            f"{dial}\nPORT={PORT}\n")
 
 
-def main(argv=None, env=ENV):
+def write(path, body):
+    os.makedirs(os.path.dirname(path), mode=0o755, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".oasis-aprs-kiss.")
+    with os.fdopen(fd, "w") as f:
+        f.write(body)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+
+
+def main(argv=None, env=ENV, device=DEVICE):
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", required=True)
     ap.add_argument("--identity", default="")
@@ -33,19 +46,19 @@ def main(argv=None, env=ENV):
     # Arguments it does not know are ignored: an older copy keeps working when the reconciler adds one.
     a, _unknown = ap.parse_known_args(argv)
     mac = a.identity.upper()
-    if not MAC.fullmatch(mac):
+    if MAC.fullmatch(mac):
+        files = {env: text(f"MAC={mac}")}
+    elif SOCKET.fullmatch(a.identity):
+        files = {env: text(f"LINK={LINK}"), device: json.dumps({"device": a.device, "identity": a.identity})}
+    else:
         print(f"{a.device}: refusing the address {a.identity!r}", file=sys.stderr)
         return 2
-    body = text(mac)
     if a.dry:
-        print(json.dumps({"files": {env: body}}))
+        print(json.dumps({"files": files}))
         return 0
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(env), prefix=".oasis-aprs-kiss.")
-    with os.fdopen(fd, "w") as f:
-        f.write(body)
-    os.chmod(tmp, 0o644)
-    os.replace(tmp, env)
-    print(f"oasis-aprs-kiss: {mac} on 127.0.0.1:{PORT}")
+    for path, body in files.items():
+        write(path, body)
+    print(f"oasis-aprs-kiss: {a.identity} on 127.0.0.1:{PORT}")
     return 0
 
 

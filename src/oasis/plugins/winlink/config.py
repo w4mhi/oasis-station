@@ -55,7 +55,8 @@ def rigctld(slot=0):
 
 
 RIGCTLD = rigctld(0)
-OURS = {rigctld(n) for n in range(hardware.SLOTS)}
+OURS = {rigctld(n) for n in range(hardware.SLOTS)} | {f"127.0.0.1:{(k.get('chain') or {}).get('rig')}"
+                                                         for k in hardware.kinds().values() if (k.get("chain") or {}).get("rig")}
 
 
 def radio(conn=None):
@@ -71,8 +72,15 @@ def radio(conn=None):
     # (with none, an HT on audio cables, the operator tunes it).
     if not (kind and (hardware.kinds().get(kind, {}).get("chain") or {}).get("plugin") == "cat"
             and _has_cat(devices.device(conn, row[1]))):
-        return port, None, 0
+        return port, kind if shared_rig(kind) else None, 0
     return port, kind, devices.slot_of(conn, row[1]) or 0
+
+
+def shared_rig(kind):
+    """The address of the rigctld the kind's own chain brings, or None: the
+    RT-950's link, which lends Winlink the radio APRS has."""
+    port = (hardware.kinds().get(kind, {}).get("chain") or {}).get("rig")
+    return f"127.0.0.1:{port}" if port else None
 
 
 def _has_cat(dev):
@@ -122,7 +130,7 @@ def build(existing, callsign, grid, password, ax25_port=None, rig=None, slot=0):
     rigs = {name: r for name, r in listed.items() if name == rig or name not in ours}
     ax25 = dict(out.get("ax25") or {})
     if rig:
-        rigs[rig] = {"address": rigctld(slot), "network": "tcp"}
+        rigs[rig] = {"address": shared_rig(rig) or rigctld(slot), "network": "tcp"}
         ax25["rig"] = rig
     elif ax25.get("rig") in ours:
         ax25["rig"] = ""                                    # ours, and Winlink left the radio

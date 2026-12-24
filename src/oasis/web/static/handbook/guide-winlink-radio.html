@@ -33,6 +33,8 @@
       <span class="see">Path reads the radio and its AX.25 port.</span></li>
   </ol>
 
+  <div class="note">A Radtel RT-950 Pro running Ferrite needs no radio interface: see <a href="/plugins/winlink/handbook/winlink.html#howto-rt950">Use an RT-950 Pro on its USB cable</a>. It has no audio levels to set, so skip step 3. With its KISS off OASIS tunes it, so give the gateway's frequency in step 5.</div>
+
   <h2 id="levels">3 · Set the audio levels</h2>
   <ol class="steps">
     <li>Tune the radio to a busy packet frequency and watch RX level in the Audio card: aim for about 50.</li>
@@ -52,7 +54,7 @@
   <ol class="steps">
     <li>In WINLINK, in Pat's screen, write a message to yourself and post it.
       <span class="see">it waiting in the Outbox.</span></li>
-    <li>In Pat, Action, Connect: choose the AX.25 transport, type the gateway's call and, with CAT, its frequency. Connect.
+    <li>In Pat, Action, Connect: choose the AX.25 transport, type the gateway's call and, when OASIS tunes the radio (CAT, or an RT-950 with KISS off), its frequency. Connect.
       <span class="see">the radio keying, the connection log filling line by line, and at the end "Disconnected".</span></li>
     <li>Your message moves to Sent. SYSLOG has the call: "Winlink: calling …, started from" your device, and how the session went.</li>
   </ol>

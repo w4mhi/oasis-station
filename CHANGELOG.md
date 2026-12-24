@@ -9,6 +9,144 @@ docs/architecture.md.
 
 Entries up to 2.49.0 were written from the commit messages of the time.
 
+## 2.371.5 — 2026-12-23
+
+### docs(ax25): The RT-950's handbook, texts and architecture brought up to the code
+
+- WINLINK's page: the radio's menus in a table, KISS off against KISS on, Winlink
+  and APRS RADIO connected one after the other, and what to do when the cable is
+  refused, drops off USB or takes the USB controller with it. It says what was
+  tried on the air and what was not (RETUNE, the cable pulled, more than Low
+  power, an SDR's place). STATION, TRAFFIC, RADIO and the Winlink guide point to it.
+- STATION's page said one port feeds one service, and that every
+  connection belongs to the device, not its socket; neither holds for a shared radio or a USB serial cable.
+- Texts: frequencies carry MHz; no answer may also be a radio switched off; a
+  missing cable is OASIS's wait, not only Winlink's.
+- docs/architecture.md: the cable's owner, its modes and how a CONNECT borrows the
+  radio, in part 3 and its diagram.
+
+## 2.371.4 — 2026-12-23
+
+### fix(winlink): A CONNECT with the RT-950's cable gone is refused, and says so
+
+On .46 at 18:34:58 the radio's cable dropped off USB while it transmitted on
+144.950 ("disabled by hub (EMI?)"); 11 s later the Pi's USB controller died and
+took the ADS-B stick with it. The next calls were let through as in KISS mode,
+reached nothing, and ended in "Dial timeout" as if the gateway had not answered
+(OASISSTATION-42). They are now refused at once, over AX.25 only.
+
+## 2.371.3 — 2026-12-23
+
+### fix(ax25): The second of two packets reaches the RT-950 in Hybrid mode
+
+Winlink sessions in Hybrid mode stood still for 20 to 40 s where KISS mode took
+3 (OASISSTATION-41). Two sessions recorded on .46 at the link's own reads and
+writes (18:20 and 18:22) show why: Ferrite holds one packet at a time and
+answers "busy" to the next, for up to 0.5 s. The link asked four times within
+40 to 150 ms and dropped it without a word: 7 packets of 41 in the two
+sessions. AX.25 then waited for its retry timer, 10 s and more each time.
+A refused packet now stays first in line and is offered again every 0.1 s,
+until it is 10 s old or the radio changes hands.
+
+## 2.371.2 — 2026-12-23
+
+### fix(winlink): In KISS mode Pat is not asked to tune the RT-950
+
+On .46 with KISS on, Pat's dialog said "QSY failed: unable to get rig
+frequency" four times and no connect was made. The dialog tunes as soon as a
+frequency is chosen, and Pat gives a connect up when it cannot set the one it
+was given; the lock on the page's field was the only guard. Pat's gate now
+answers the dialog as for a radio with no CAT, and takes the frequency out of a
+CONNECT: it is the one set on the radio. RADIO's call button does the same.
+
+## 2.371.1 — 2026-12-23
+
+### fix(ax25): A Winlink session keeps the RT-950 to its end
+
+Two faults of 2.371.0, seen on .46 the same evening with the first sessions:
+
+- The radio went to APRS in the middle of a session (17:35, a minute after the
+  connect; two packets never acknowledged). Hybrid mode is renewed every few
+  seconds; a renewal that reaches the radio while it transmits is answered
+  "spoiled", and that was taken for a restart. Now it is asked again, and a
+  radio that did restart goes back to the session's frequency. That this was
+  the cause is read from the code and reproduced on the simulated radio: the
+  link's journal said nothing, as oasis-state drops a repeated value. It now
+  logs every change of hands.
+- The radio went back to APRS before the disconnect was over. Pat restores the
+  frequency 1 s after it hangs up; the link moved at once. The next connect
+  (17:25) got "FF" from the gateway and no banner: most likely the session it
+  still held. The link now waits for the answer to the disconnect, 15 s at most.
+
+A session silent for 3 minutes, whose radio APRS took back, is said in SYSLOG:
+Pat still reads connected until its operator disconnects.
+
+STATION (OASISSTATION-40): a port on Winlink and APRS RADIO is drawn with a
+wire to each, not one grey line between the two; it names both, and the
+question says the second is added.
+
+## 2.371.0 — 2026-12-23
+
+### feat(ax25): APRS and Winlink in turn on one RT-950 Pro
+
+With KISS off, Ferrite 0.9.17 or newer lets OASIS tune the radio and pass
+packets over the same cable (its Hybrid mode). STATION's KISS end now feeds
+Winlink, APRS RADIO or both. APRS has the radio; a CONNECT borrows it: Pat
+tunes it through a small rigctld in `oasis-serkiss` (127.0.0.1:4540), and puts
+the APRS frequency back when the session ends. Nothing is sent until the radio
+reads back the frequency; APRS packets due in a session are dropped, not sent
+late. A frequency changed on the radio stops all sending until RETUNE. With
+KISS on, Winlink works as in 2.370 (the maintainer: keep what was tested).
+
+- A CONNECT with no frequency is refused: it would call on the APRS channel.
+  RADIO's own call button passes the same check as Pat's gate.
+- STATION opens the radio's checklist when the setting is made: the menus to
+  set, and what OASIS reads turning green. The setting's `guide` in
+  hardware.json names the plugin's module; core knows nothing of the radio.
+- `links` in a kind's chain: a service that runs with part of it (APRS needs
+  the cable's link, not the kernel's port). Stopping one of two services leaves
+  the units the other runs on, and an update of ax25 holds APRS RADIO too.
+- `aprs.kiss` needs the capability `kiss_radio` (bluetooth or ax25).
+
+Measured on .46: after each packet it sends, the radio puts about 3,500 bytes
+of junk on the cable, stuck to its next message. The decoder finds the message
+behind it: 4,000 of 4,000 on the recorded junk (4 without), 0 false in 2,338
+tries. Three beacons of three were heard through Hybrid mode. In an on-air test
+of three connects one was not answered; every byte the radio sent was accounted
+for, so the cable did not lose it, and why is not known. This build itself has
+not run on the radio yet, and weak signals on an outside antenna are untested.
+
+## 2.370.1 — 2026-12-23
+
+### fix(ax25): The KISS cable's coming and going reaches SYSLOG
+
+On .46 the link said its cable was open and SYSLOG had no line: `ax25.serial`
+was not declared in the manifest's `publishes.logged`, and oasis-state drops an
+undeclared topic without a word. Winlink's own CONNECT through the cable worked
+there the same morning (a 17 s session with the gateway, no error on `ser`).
+
+## 2.370.0 — 2026-12-23
+
+### feat(ax25): Winlink through an RT-950 Pro on its USB cable
+
+A Radtel RT-950 Pro running Ferrite is a KISS modem on its programming cable:
+no radio interface, no audio. STATION's USB serial port gains the setting KISS
+radio and a KISS end that feeds Winlink; its CAT end is the same wire, so
+connecting one releases the other, and RADIO SETUP refuses such a cable.
+
+`oasis-serkiss` makes the cable a pty, `oasis-serkiss-attach` the kernel port
+`ser`. The cable is found by its USB socket and may come and go under the link:
+on .46 it dropped off USB in 3 of 3 transmissions (the radio's signal in the
+cable) until the radio was moved, on Low, with chokes and in another socket, and
+came back as another ttyUSBn. What was to be sent meanwhile is dropped. The link
+does not end with the cable, as Winlink runs without a radio too and the
+reconciler would have climbed its ladder to 30 minutes.
+
+Only well-formed AX.25 frames pass from the radio. A recorded session
+(2026-12-23) had 14 of 14 frames intact and 10 bursts of junk, mostly 0xff, one
+for each time the radio transmitted. Proven by hand before the code: 1 message
+sent, 6 received. Ferrite's code is not used (PolyForm Noncommercial).
+
 ## 2.369.8 — 2026-12-23
 
 ### fix(languages): Address the operator informally in all the Romanian

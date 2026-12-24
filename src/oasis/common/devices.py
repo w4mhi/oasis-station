@@ -225,6 +225,11 @@ def assign(conn, device_id, port, services):
             if held and tuple(held) != (device_id, port):
                 released.append({"device": held[0], "port": held[1]})
                 _release(conn, *held)
+        held = {p for (p,) in conn.execute("SELECT port FROM assignment WHERE device_id = ?", (device_id,))}
+        for other in hardware.shared_ports(me["kind"], port):      # the same wire: one or the other
+            if other in held:
+                released.append({"device": device_id, "port": other})
+                _release(conn, device_id, other)
         _release(conn, device_id, port)
         _write_route(conn, device_id, port, route_key(services), _now())
         for svc in services:                       # connect = run

@@ -774,3 +774,55 @@ def test_a_co_tenant_restarting_the_chain_never_restarts_an_updating_service(st,
     gw = next(i for i in rec.items if i["id"] == "winlink-gw")
     events = asyncio.run(rec._cotenants(gw))
     assert events == [] and ("restart", "pat.service") not in system.calls
+
+
+# -- an RT-950's cable: one link, Winlink's chain and APRS RADIO on it -----------------------
+
+def _cable(st):
+    for f in ("winlink", "ax25", "aprs", "aprs.kiss", "traffic"):
+        db.record_installed(st.conn, f, __version__)
+    cable = devices.seen(st.conn, "usb-serial", "3-2")
+    devices.set_params(st.conn, cable, {"tnc": "ferrite"})
+    st.presence[cable] = True
+    system = FakeSystemd()
+    rec = Reconciler(st, lambda e: None, system, Clock())
+    st.call("assign", {"device": cable, "port": "kiss", "route": ["winlink", "aprs-kiss"]}, "oasis-web")
+    run(rec)
+    assert {u: system.units.get(u) for u in LINKED} == dict.fromkeys(LINKED, "active")
+    return system, rec
+
+
+LINKED = ("pat.service", "oasis-serkiss.service", "oasis-serkiss-attach.service", "oasis-aprs-kiss.service")
+
+
+@pytest.mark.parametrize("stopped,left", [
+    ("winlink", {"oasis-serkiss.service", "oasis-aprs-kiss.service"}),
+    ("aprs-kiss", {"oasis-serkiss.service", "oasis-serkiss-attach.service", "pat.service"})])
+def test_stopping_one_of_the_two_leaves_the_link_to_the_other(st, stopped, left):
+    system, rec = _cable(st)
+    st.call("set_intent", {"service": stopped, "running": False}, "oasis-web")
+    run(rec)
+    assert {u for u in LINKED if system.units[u] == "active"} == left
+    other = "aprs-kiss" if stopped == "winlink" else "winlink"
+    st.call("set_intent", {"service": other, "running": False}, "oasis-web")
+    run(rec)
+    assert not [u for u in LINKED if system.units[u] == "active"]
+
+
+def test_starting_aprs_again_does_not_cut_winlinks_link(st):
+    system, rec = _cable(st)
+    st.call("set_intent", {"service": "aprs-kiss", "running": False}, "oasis-web")
+    run(rec)
+    system.calls.clear()
+    st.call("set_intent", {"service": "aprs-kiss", "running": True}, "oasis-web")
+    run(rec)
+    assert ("restart", "oasis-serkiss.service") not in system.calls and system.units["oasis-aprs-kiss.service"] == "active"
+
+
+def test_an_update_of_ax25_holds_aprs_radio_on_its_link_too(st):
+    system, rec = _cable(st)
+    _update(st, "ax25")
+    run(rec)
+    assert system.units["oasis-serkiss.service"] == "inactive" and system.units["oasis-aprs-kiss.service"] == "inactive"
+    run(rec)
+    assert _update(st, "ax25")["down"] is True

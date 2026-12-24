@@ -17,7 +17,8 @@
 
   <h2 id="for"><span class="n">1</span>What it's for</h2>
   <p>STATION is where you decide which device does what. An SDR dongle can feed ADS-B, the weather radio, APRS or the
-    receiver; a radio interface can feed Winlink or APRS. One port feeds one service at a time, and STATION draws
+    receiver; a radio interface can feed Winlink or APRS. One port feeds one service at a time, except the few
+    pairs made to share a radio (Winlink with the RMS gateway, or with APRS RADIO on an RT-950). STATION draws
     them all as wires from the devices at the left to the services in the middle and what they run at the right.</p>
   <p>It is also where you start and stop a service by hand, and where a device the station recognises but cannot
     drive yet offers the feature it needs.</p>
@@ -102,6 +103,9 @@
     <li>Press <b class="ui ok" data-key="station.view.btn.connect">CONNECT</b>, or <b class="ui bad" data-key="station.view.btn.cancel">CANCEL</b>.
       <span class="see">the wire drawn solid; the service starts when the device is present.</span></li>
   </ol>
+  <p>On a port two services can share, connect them one after the other: the question says the second
+    <b>is added</b>, and the first stays connected. A USB serial cable has two ends, CAT and KISS, on one wire: connecting one
+    disconnects the other. Its KISS end is for an <a href="/plugins/winlink/handbook/winlink.html#howto-rt950">RT-950 Pro</a>.</p>
   <h3 id="howto-drop">Drop a connection</h3>
   <ol class="steps">
     <li>Click the port, then <b class="ui bad" data-key="station.view.btn.drop">DROP CONNECTION</b>.</li>
@@ -143,12 +147,13 @@
     <p>It keeps stopping. <a href="syslog.html">SYSLOG</a> has a line for each try, and DIAG says why.</p></div>
 
   <h2 id="settings"><span class="n">6</span>Settings</h2>
-  <p>A device's own settings are in the strip when its port is chosen. An RTL-SDR's (gain, ppm, FIR, volume) are set in BENCH.</p>
+  <p>A device's own settings are in the strip when its port is chosen. An RTL-SDR's (gain, ppm, FIR, volume) are set in BENCH.
+    A USB serial cable set as an RT-950 Pro also has <b class="ui nav" data-key="station.view.params.guide">CHECKLIST</b>: what the radio is doing, and which of its menus to change.</p>
 
   <h2 id="know"><span class="n">7</span>Good to know</h2>
   <ul>
     <li>Nothing in STATION is polled: the drawing changes the moment the station sees a device come or go.</li>
-    <li>Connections belong to the device, not the socket: move a dongle to another USB socket and it keeps feeding the same service.</li>
+    <li>Connections belong to the device, not the socket: move a dongle to another USB socket and it keeps feeding the same service. A device with no serial of its own (a USB serial cable, a DigiRig Lite) is known by its socket: in another one it is a new device.</li>
     <li>Every GPS plugged in feeds the GPS service on its own; there is nothing to connect.</li>
     <li>Every connect, drop, start and stop is a line in <a href="syslog.html">SYSLOG</a>.</li>
   </ul>

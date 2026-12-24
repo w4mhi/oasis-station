@@ -62,7 +62,7 @@
     },
     "kiss": {
       "needs": [
-        "bluetooth"
+        "kiss_radio"
       ],
       "services": [
         "aprs-kiss"
@@ -108,7 +108,7 @@
     "aprs-kiss-configure": {
       "source": "aprs-kiss-configure",
       "args": "*",
-      "_why": "Writes /etc/default/oasis-aprs-kiss: the Bluetooth address of the radio connected to APRS RADIO."
+      "_why": "Writes /etc/default/oasis-aprs-kiss: the radio connected to APRS RADIO (a Bluetooth address, or a cable's link, whose device it records for it)."
     }
   },
   "provides": {

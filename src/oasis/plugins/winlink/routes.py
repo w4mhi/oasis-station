@@ -16,7 +16,7 @@ import urllib.request
 from flask import Blueprint, Response, jsonify, request, send_file
 
 from oasis.common import db, privileges, texts
-from oasis.plugins.winlink import audio, config, connects, patui, recent, settings
+from oasis.plugins.winlink import audio, config, connects, patui, recent, settings, shared
 from oasis.server import access
 from oasis.server.errors import fail, refused
 from oasis.state import client
@@ -64,7 +64,8 @@ def patui_file(path):
 
 
 def _tunes():
-    """{"radio": Winlink is on a radio port, "tunes": Pat can set its frequency (CAT)}."""
+    """{"radio": Winlink is on a radio port, "tunes": Pat can set its frequency
+    (CAT), "shared": and must, as APRS has the radio otherwise}."""
     try:
         conn = db.connect_readonly()
     except (sqlite3.Error, OSError):
@@ -75,6 +76,9 @@ def _tunes():
         return {"radio": None, "tunes": None}
     finally:
         conn.close()
+    if rig and config.shared_rig(rig):              # an RT-950 in KISS mode is tuned by hand
+        lent = shared.hybrid()
+        return {"radio": True, "tunes": lent, "shared": lent}
     return {"radio": port is not None, "tunes": rig is not None}
 
 
@@ -117,7 +121,14 @@ def call_station():
         doc = {}
     if doc.get("connected") or doc.get("dialing"):
         return fail(409, "winlink.busy")
-    target = PAT + "/api/connect?url=" + urllib.parse.quote(recent.url(station), safe="")
+    path = "/api/connect?url=" + urllib.parse.quote(recent.url(station), safe="")
+    hz = station.get("hz")
+    if shared.where() == "kiss":                            # on the frequency set on the radio
+        path, hz = shared.untuned(path), None
+    why = shared.ready(path, hz)             # Pat's gate asks the same of its own CONNECT
+    if why:
+        return fail(409, why.removeprefix("error."))
+    target = PAT + path
 
     def dial():
         try:
@@ -126,7 +137,7 @@ def call_station():
         except (urllib.error.URLError, OSError):
             pass                                            # Pat's own log and STATUS say how it went
     threading.Thread(target=dial, daemon=True, name="winlink-call").start()
-    connects.record("oasis-web", station["call"], station.get("hz"), access.who())
+    connects.record("oasis-web", station["call"], hz, access.who())
     return jsonify({"ok": True, "calling": station["call"]})
 
 

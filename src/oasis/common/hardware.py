@@ -110,6 +110,9 @@ def _check_param(where, name, spec, problems):
     # editor: the panel whose own page edits it (RADIO's SETUP); STATION only shows it, with a way there.
     if "editor" in spec and not (isinstance(spec["editor"], str) and re.fullmatch(r"[a-z0-9_]{1,40}", spec["editor"])):
         problems.append(f"{where}: param {name} editor names a panel")
+    # guide: the plugin's module with the setting's instructions (open()): STATION opens it once a choice is made.
+    if "guide" in spec and not (isinstance(spec["guide"], str) and re.fullmatch(r"/plugins/[a-z0-9_]+/[a-z0-9-]+\.js", spec["guide"])):
+        problems.append(f"{where}: param {name} guide is a plugin's module")
     # labels: a choice's name on screen where the value is an id (a radio model); names stay English.
     labels = spec.get("labels", {})
     if not isinstance(labels, dict) or set(labels) - set(spec.get("choices", [])) or \
@@ -191,6 +194,10 @@ def check(doc):
                                       and audio["card"][7:] not in {p.get("id") for p in kind.get("ports", [])})):
             problems.append(f"{where}: audio needs a chain and exactly {sorted(AUDIO_KEYS)}, "
                             f"and may have {sorted(AUDIO_OPTIONAL)}")
+        # links: a service that is no AX.25 one, and the chain's units it runs with (APRS on a cable's link).
+        for svc, linked in ((kind.get("chain") or {}).get("links") or {}).items():
+            if svc not in services or not linked or not set(linked) <= set(kind["chain"].get("units", [])):
+                problems.append(f"{where}: links name a service and units of its chain")
         usb = set(kind.get("detect", {})) & {"usb", "usb_tree"}
         # rename: its plugin can write a new identity into the device (STATION's RENAME).
         if "rename" in kind and (kind["rename"] is not True or not kind.get("plugin") or kind.get("identity") != "usb.serial"):
@@ -200,6 +207,9 @@ def check(doc):
             # with: a route on this port runs only while the named port's service runs.
             if "with" in port and (port["with"] not in port_ids or port["with"] == port.get("id")):
                 problems.append(f"{where} port {port.get('id')}: with must name another of its ports")
+            # shares: one wire, so connecting either port releases the other (a serial cable's CAT and KISS).
+            if "shares" in port and (port["shares"] not in port_ids or port["shares"] == port.get("id")):
+                problems.append(f"{where} port {port.get('id')}: shares must name another of its ports")
             # requires: the port is used once that parameter is set off its default (a DigiRig's rig).
             req = port.get("requires")
             if req is not None and "default" not in kind.get("params", {}).get(req, {}):
@@ -322,10 +332,12 @@ def routes(kind):
 
 
 def cotenants():
-    """{service: {the services one route feeds with it}} (Winlink and the RMS gateway)."""
+    """{service: {the services one route feeds with it}} (Winlink and the RMS
+    gateway); one that only shares a link (APRS on an RT-950) is no co-tenant."""
     out = {}
     for kind in kinds():
         for _, names, _ in routes(kind):
+            names = [n for n in names if not links(kind, n)]
             for svc in names:
                 out.setdefault(svc, set()).update(n for n in names if n != svc)
     return out
@@ -340,6 +352,13 @@ def with_port(kind, port, values=None):
     if other and values is not None and not port_ready(kind, other, values):
         return None
     return other
+
+
+def shared_ports(kind, port):
+    """The kind's other ports on the same wire as this one."""
+    ports = kinds().get(kind, {}).get("ports", [])
+    return [p["id"] for p in ports if p["id"] != port
+            and (p.get("shares") == port or any(q["id"] == port and q.get("shares") == p["id"] for q in ports))]
 
 
 def slotted(kind):
@@ -391,6 +410,15 @@ def chain(kind, port, slot=0):
     files = {path.format(ax25_port=port_name, **fill): unit.format(**fill) for path, unit in spec.get("files", {}).items()}
     return {"plugin": spec["plugin"], "units": [u.format(**fill) for u in spec["units"]],
             "ax25_port": port_name, "files": files}
+
+
+def links(kind, service):
+    """{"plugin", "units"} of the kind's chain that a service which is not an
+    AX.25 one runs with, or None: APRS takes the RT-950's cable from the link
+    Winlink's chain begins with."""
+    spec = kinds().get(kind, {}).get("chain") or {}
+    units = (spec.get("links") or {}).get(service) or []
+    return {"plugin": spec["plugin"], "units": list(units)} if units else None
 
 
 def excludes(service):

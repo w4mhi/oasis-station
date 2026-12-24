@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 
-const { automaticOnly, lanes, routesOf, routeFor, displaced, pathClass, settingsLine, BENCH_SET } = await import('../../src/oasis/web/panels/station/model.js');
+const { automaticOnly, lanes, routesOf, routeFor, displaced, pathClass, settingsLine, wires, BENCH_SET } = await import('../../src/oasis/web/panels/station/model.js');
 
 const CAT = {
   kinds: {
@@ -122,4 +122,19 @@ test('a CAT port waits on RADIO until its radio is set up, then offers its route
   assert.equal(waitsOn(cat, 'digirig', 'audio', {}), null);                 // its audio needs no radio
   assert.equal(waitsOn(cat, 'ic-705', 'cat', {}), null);                    // its own radio: nothing to wait on
   assert.equal(waitsOn(cat, 'nope', 'cat', {}), null);
+});
+
+test('a serial cable is one wire: connecting its KISS end names the CAT it stops, and the other way round', () => {
+  const cat = { kinds: { 'usb-serial': { ports: [{ id: 'cat' }, { id: 'kiss', shares: 'cat' }] } } };
+  const cable = (assignments) => [{ id: 'c', kind: 'usb-serial', assignments }];
+  assert.deepStrictEqual(displaced(cable({ cat: ['cat'] }), [], 'c', 'kiss', ['winlink'], cat), [{ what: 'loses', service: 'cat' }]);
+  assert.deepStrictEqual(displaced(cable({ kiss: ['winlink'] }), [], 'c', 'cat', ['cat'], cat), [{ what: 'loses', service: 'winlink' }]);
+  assert.deepStrictEqual(displaced(cable({}), [], 'c', 'kiss', ['winlink'], cat), []);
+});
+
+test('co-tenants share a wire; a service with a link of its own has its own', () => {
+  const cat = { kinds: { cable: { chain: { links: { 'aprs-kiss': ['link'] } } }, 'draws-audio': {} } };
+  assert.deepEqual(wires(cat, 'draws-audio', ['winlink', 'winlink-gw']), [['winlink', 'winlink-gw']]);
+  assert.deepEqual(wires(cat, 'cable', ['winlink', 'aprs-kiss']), [['winlink'], ['aprs-kiss']]);
+  assert.deepEqual(wires(cat, 'cable', ['aprs-kiss']), [['aprs-kiss']]);
 });

@@ -16,7 +16,7 @@ import { deviceName as named } from '/js/devices.js';
 import { flowText } from '/js/flow.js';
 import { getJson, sendJson } from '/layout/api.js';
 import * as renameUi from './rename.js';
-import { BENCH_SET, automaticOnly, displaced, lanes, pathClass, routeFor, routesOf, settingsLine, targetOf, waitsOn } from './model.js';
+import { BENCH_SET, automaticOnly, displaced, lanes, pathClass, routeFor, routesOf, settingsLine, targetOf, waitsOn, wires } from './model.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const DX = 12, DW = 400, RH = 28, RG = 4, SX = 640, SW = 310, SH = 50, SP = 60, CX = SX + SW + 26, CW = 118;
@@ -210,6 +210,9 @@ function portClasses(p) {
   return `${st.sel === key ? ' st-sel' : ''}${h ? ` st-${pathClass(svcOf(targetOf(h), p.device))}` : ''}`;
 }
 
+// What a port feeds, by name: the first of its co-tenants, and every service with a wire of its own.
+const feeds = (p, h) => wires(st.cat, p.kind || row(p.device).kind, h).map((w) => svcName(targetOf(w))).join(' + ');
+
 function feedText(p) {
   if (autoOnly(p)) {
     const r = row(p.device);
@@ -217,7 +220,7 @@ function feedText(p) {
     return `→ ${svcName(targetOf(routesOf(st.cat, p.kind, p.port)[0]))} \u00b7 ${t(inUse(p.device) ? 'station.view.in_use' : 'station.view.clock_only')}`;
   }
   const h = held(p);
-  return h ? `→ ${svcName(targetOf(h))}` : t('station.view.port.free');
+  return h ? `→ ${feeds(p, h)}` : t('station.view.port.free');
 }
 
 function drawPort(g, edges, anchor, p, ry, x0) {
@@ -228,21 +231,21 @@ function drawPort(g, edges, anchor, p, ry, x0) {
   st.portAt[key] = { x: ax, y: ay };
   if (autoOnly(p)) return;                               // its wire is drawAutomatic's; nothing to click
   clickable(el('rect', { x: x0, y: ry, width: DX + DW - x0, height: RH }, g),
-    `${portLabel(p.device, p.port)}: ${h ? svcName(targetOf(h)) : t('station.view.port.free')}`, () => clickPort(p));
-  if (h) {
-    const svc = svcOf(targetOf(h), p.device);
-    const gone = row(p.device) && row(p.device).present === false;
+    `${portLabel(p.device, p.port)}: ${h ? feeds(p, h) : t('station.view.port.free')}`, () => clickPort(p));
+  const gone = row(p.device) && row(p.device).present === false;
+  (h ? wires(st.cat, p.kind, h) : []).forEach((wire) => {
+    const svc = svcOf(targetOf(wire), p.device), ids = wire.map((id) => idOf(id, p.device));
     let cls = `st-edge st-${gone ? 'gone' : pathClass(svc)}`;
     if (st.sel && st.sel !== key) cls += ' st-dim';
-    if (st.focus && h.map((id) => idOf(id, p.device)).includes(st.focus)) cls += ' st-focus';
-    const to = anchor.to(h.map((id) => idOf(id, p.device)));
+    if (st.focus && ids.includes(st.focus)) cls += ' st-focus';
+    const to = anchor.to(ids);
     el('path', { class: cls, d: curve(ax, ay, to.x, to.y) }, edges);
     if (svc && svc.transmits === true) {
       const mx = ax + (to.x - ax) * 0.42, my = ay + (to.y - ay) * 0.42;
       el('rect', { class: 'st-txbg', x: mx - 14, y: my - 8, width: 28, height: 15, rx: 3 }, edges);
       el('text', { x: mx, y: my + 3, class: 'st-tx', 'text-anchor': 'middle' }, edges, t('station.view.tx'));
     }
-  }
+  });
   if (st.sel === key && !waits(p.device, p.port)) {
     routesOf(st.cat, p.kind, p.port).forEach((route) => {
       if (route.length > 1 || (h && h.includes(route[0])) || isAuto(route)) return;
@@ -427,9 +430,15 @@ function settings(strip, deviceId) {
     input.addEventListener('change', () => {
       const v = p.type === 'int' ? Number.parseInt(input.value, 10) : p.type === 'number' ? Number(input.value) : input.value;
       if ((p.type === 'int' || p.type === 'number') && !Number.isFinite(v)) { input.value = value; return; }
-      saveParams(deviceId, { [name]: v });
+      const first = p.guide && v !== p.default;
+      saveParams(deviceId, { [name]: v }).then(() => { if (first && !st.error) guide(p.guide); });
     });
     label.append(span, input);
+    if (p.guide && value !== String(p.default)) {
+      const go = Object.assign(document.createElement('button'), { type: 'button', className: 'sbtn nav', textContent: t('station.view.params.guide') });
+      go.addEventListener('click', (e) => { e.preventDefault(); guide(p.guide); });
+      label.append(go);
+    }
     if (Array.isArray(p.db)) {                           // its dB beside the step (a CM108's RX gain: -12 + n)
       const db = Object.assign(document.createElement('span'), { className: 'st-hint' });
       const show = () => { const v = p.db[0] + Number(input.value) * p.db[1]; db.textContent = `${v > 0 ? '+' : ''}${v} ${t('station.view.param.db')}`; };
@@ -445,6 +454,8 @@ function settings(strip, deviceId) {
   box.append(note);
   zone(strip, 'say').append(box);
 }
+// A setting's instructions, live, from the plugin that knows the device.
+const guide = (module) => import(module).then((m) => m.open()).catch((err) => { st.error = err.message; draw(); });
 async function saveParams(device, params) {
   try {
     await sendJson('POST', '/api/hardware/params', { device, params });
@@ -526,7 +537,7 @@ function paintStrip() {
     const svc = svcOf(target, pd.device);
     const parts = [[t('station.view.connect', { port: portWho(pd.device, pd.port), service: svcName(target) }), 'st-ask']];
     parts.push([svc && svc.installed ? t('station.view.connect.runs') : t('station.view.connect.not_installed', { service: svcName(target) })]);
-    displaced(st.rows, st.services, pd.device, pd.port, pd.route).forEach((d) => parts.push([t(DISPLACED_TEXT[d.what],
+    displaced(st.rows, st.services, pd.device, pd.port, pd.route, st.cat).forEach((d) => parts.push([t(DISPLACED_TEXT[d.what],
       { service: svcName(d.service), port: d.from ? portLabel(d.from.device, d.from.port) : '' }), 'st-warn']));
     if (pd.route.length > 1) {
       parts.push([t('station.view.connect.shares', { service: svcName(target),
@@ -553,7 +564,7 @@ function paintStrip() {
     return;
   }
   if (pd && pd.kind === 'drop') {
-    msg(strip, [[t('station.view.drop', { port: portWho(pd.device, pd.port), service: svcName(pd.service) }), 'st-ask']]);
+    msg(strip, [[t('station.view.drop', { port: portWho(pd.device, pd.port), service: feeds(pd, pd.held) }), 'st-ask']]);
     btn(strip, 'station.view.btn.drop_yes', 'cancel', () => send('/api/hardware/drop', { device: pd.device, port: pd.port }));
     btn(strip, 'station.view.btn.keep', 'close', () => { st.pending = null; draw(); });
     return;
@@ -562,7 +573,7 @@ function paintStrip() {
     const [device, port] = st.sel.split(':');
     const h = held({ device, port });
     const waiting = !h && waits(device, port);
-    msg(strip, [[h ? t('station.view.port.feeds', { port: portWho(device, port), service: svcName(targetOf(h)) })
+    msg(strip, [[h ? t('station.view.port.feeds', { port: portWho(device, port), service: feeds({ device, port }, h) })
       : waiting ? t('station.view.port.waits', { port: portWho(device, port), panel: t(`layout.panel.${waiting}`) })
         : t('station.view.port.free_hint', { port: portWho(device, port) })]]);
     const kindFeature = (st.cat.kinds[(row(device) || {}).kind] || {}).plugin;
@@ -571,7 +582,7 @@ function paintStrip() {
     }
     settings(strip, device);
     if (missing(kindFeature)) btn(strip, 'station.view.btn.install', 'ok', () => offer(kindFeature));
-    if (h) btn(strip, 'station.view.btn.drop', 'cancel', () => { st.pending = { kind: 'drop', device, port, service: targetOf(h) }; draw(); });
+    if (h) btn(strip, 'station.view.btn.drop', 'cancel', () => { st.pending = { kind: 'drop', device, port, held: h }; draw(); });
     const rename = renameUi.offerFor(row(device), renamePlugin());
     if (rename) btn(strip, 'station.view.btn.rename', 'nav', () => { st.pending = { ...rename, name: deviceName(row(device), row(device).kind) }; draw(); });
     btn(strip, 'station.view.btn.close', 'close', () => { st.sel = null; draw(); });

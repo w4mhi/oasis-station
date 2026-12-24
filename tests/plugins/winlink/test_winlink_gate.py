@@ -140,3 +140,28 @@ def test_a_refused_connect_never_reaches_pat():
         return answer, seen
     answer, seen = asyncio.run(run())
     assert answer.startswith(b"HTTP/1.1 403") and b'"access.needs_device"' in answer and seen == []
+
+
+def test_on_a_shared_radio_a_connect_without_its_frequency_never_reaches_pat(monkeypatch):
+    asked = []
+    monkeypatch.setattr(gate.shared, "where", lambda: "hybrid")
+    monkeypatch.setattr(gate.shared, "ready", lambda path, hz: asked.append(hz) or ("error.winlink.needs_frequency" if hz is None else None))
+    answer, seen = asyncio.run(_through(b"GET /api/connect?url=ax25%3A%2F%2F%2FN0CALL-10 HTTP/1.1\r\nHost: pi\r\n\r\n"))
+    assert answer.startswith(b"HTTP/1.1 409 ") and b"winlink.needs_frequency" in answer and seen == [] and asked == [None]
+    answer, seen = asyncio.run(_through(b"POST /api/qsy HTTP/1.1\r\nHost: pi\r\nContent-Length: 2\r\n\r\n{}"))
+    assert answer.startswith(b"HTTP/1.1 200 ") and seen == []            # the radio moves at the CONNECT, not while typing
+
+
+def test_in_kiss_mode_pat_is_never_asked_to_tune(monkeypatch):
+    # .46, 2026-12-23: "QSY failed: unable to get rig frequency", from a frequency Pat's dialog remembered.
+    monkeypatch.setattr(gate.shared, "where", lambda: "kiss")
+    monkeypatch.setattr(gate.shared, "lent", lambda: False)
+    said = []
+    monkeypatch.setattr(gate.connects, "record", lambda *a: said.append(a))
+    answer, seen = asyncio.run(_through(b"POST /api/qsy HTTP/1.1\r\nHost: pi\r\nContent-Length: 2\r\n\r\n{}"))
+    assert answer.startswith(b"HTTP/1.1 503 ") and seen == []
+    answer, seen = asyncio.run(_through(
+        b"GET /api/connect?url=ax25%2Blinux%3A%2F%2F%2FN0CALL-10%3Ffreq%3D144920 HTTP/1.1\r\nHost: pi\r\n\r\n"))
+    assert answer.startswith(b"HTTP/1.1 200 ")
+    assert seen[0].startswith(b"GET /api/connect?url=ax25%2Blinux%3A%2F%2F%2FN0CALL-10 HTTP/1.1\r\n")
+    assert said[0][1:3] == ("N0CALL-10", None)                          # not known here: set on the radio

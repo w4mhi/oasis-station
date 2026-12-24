@@ -163,6 +163,7 @@
   "cat.setup.handshake": "Control flux",
   "cat.setup.handshake.hardware": "Hardware (RTS/CTS)",
   "cat.setup.handshake.none": "Fără",
+  "cat.setup.kiss": "Cablul este al unui radio KISS, deci CAT nu îl folosește. Ca să îl folosești pentru CAT, pune Radio KISS pe NICIUNA în STATION.",
   "cat.setup.less": "MAI PUȚIN",
   "cat.setup.load": "ÎNCARCĂ",
   "cat.setup.loaded": "ÎNCĂRCATĂ",
@@ -213,6 +214,7 @@
   "error.cat.no_port": "Dispozitivul nu are port CAT, sau a dispărut.",
   "error.cat.no_rig": "Hamlib-ul acestei stații nu cunoaște stația aleasă.",
   "error.cat.port_absent": "Portul nu este conectat.",
+  "error.cat.port_kiss": "Cablul este al unui radio KISS, deci CAT nu îl folosește. Ca să îl folosești pentru CAT, pune Radio KISS pe NICIUNA în STATION.",
   "error.cat.refused": "Radioul nu a acceptat: {detail}",
   "error.cat.test_running": "CAT rulează pe acest port cu alte setări: APLICĂ-le întâi, apoi TEST."
 }

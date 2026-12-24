@@ -177,6 +177,10 @@
   <div class="trouble"><div class="sym">A card stays dim on a radio that has the control</div>
     <p>Hamlib said the radio had it, but the radio kept refusing it: RADIO stops asking until CAT restarts. Use the
       radio's own knob.</p></div>
+  <div class="trouble"><div class="sym">"This cable is a KISS radio's, so CAT stays off it"</div>
+    <p>The cable is set as an RT-950 Pro (WINLINK's page tells how to use it), which has no CAT:
+      OASIS tunes it for Winlink and APRS only. For another radio on that cable, set
+      <b class="ui" data-key="hardware.usb-serial.tnc">KISS radio</b> to <b class="ui" data-key="station.view.param.none">NONE</b> in STATION.</p></div>
   <div class="trouble"><div class="sym">NO DEVICE</div>
     <p>The radio is unplugged or off its USB. Plug it back in: RADIO finds it again by itself.</p></div>
   <div class="trouble"><div class="sym">AUDIO ONLY</div>

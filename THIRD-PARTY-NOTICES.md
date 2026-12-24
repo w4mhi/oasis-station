@@ -226,6 +226,13 @@ carries the attribution above.
 - **smittix**: *intercept*, which inspired the ADS-B feature concept.
   https://github.com/smittix/intercept
 
+### Works with
+
+- **Ferrite** (https://ferritefw.dev/), firmware for the Radtel RT-950 Pro:
+  OASIS talks to it over the public KISS protocol and its published link
+  protocol, with a client written from that description. None of its code is used or
+  shipped here (its licence is PolyForm Noncommercial 1.0.0).
+
 ### Who made it
 
 - **Mihai, W4MHI**: design, architecture, test.

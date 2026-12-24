@@ -164,6 +164,7 @@ def _cat_devices():
         out.append({"device": row["id"], "kind": row["kind"], "label": row.get("label"),
                     "identity": row.get("identity"), "present": os.path.exists(names.cat_tty(dev)),
                     "connected": "cat" in ((row.get("assignments") or {}).get("cat") or []),
+                    "kiss": dev["params"].get("tnc", "none") != "none",      # a KISS radio's cable: CAT stays off it
                     "settings": models.settings(dev), "tty": names.cat_tty(dev)})
     return out
 
@@ -208,6 +209,8 @@ def test():
         return fail(503, "state.unavailable")
     if found is None:
         return fail(404, "cat.no_port")
+    if found["kiss"]:                           # CAT commands would go to a radio that takes packets here
+        return fail(409, "cat.port_kiss")
     running = next((r for r in radios() if r["device"] == found["device"]), None)
     if running is not None:                     # connected: CAT owns the port, TEST goes through it
         if found["settings"] != s:

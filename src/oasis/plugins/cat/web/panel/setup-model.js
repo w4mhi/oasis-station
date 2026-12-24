@@ -53,9 +53,10 @@ export const same = (a, b) => !!a && !!b && ['rig', 'baud', 'serial', 'handshake
 /** The three buttons, each one job. CONNECT puts the form on the port and connects it (APPLY
  *  when it is connected and the form differs: CAT restarts); TEST asks the radio; SAVE keeps it
  *  in MY RADIOS, only after a TEST that answered with exactly these settings.
- *  saved: what the port holds; passed: the settings of the last TEST that answered. */
-export function buttons({ form, saved, connected, passed }) {
-  const f = form || {}, bad = !!problem(f), changed = !same(f, saved);
+ *  saved: what the port holds; passed: the settings of the last TEST that answered.
+ *  kiss: the cable is a KISS radio's (STATION): CAT stays off it. */
+export function buttons({ form, saved, connected, passed, kiss = false }) {
+  const f = form || {}, bad = kiss || !!problem(f), changed = !same(f, saved);
   return {
     connect: { label: connected && changed ? 'apply' : 'connect', enabled: !bad && (connected ? changed : f.rig > 0) },
     test: f.rig > 0 && !bad,

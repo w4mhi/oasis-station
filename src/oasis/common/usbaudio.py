@@ -61,6 +61,18 @@ def card_at(port, sys_root="/sys"):
     return None
 
 
+def tty_at(port, sys_root="/sys"):
+    """The /dev/tty* of the serial port on this USB socket, or None: ttyUSBn's
+    number changes when a cable drops while its port is open."""
+    for node in sorted((Path(sys_root) / "class" / "tty").glob("tty[UA]*")):
+        try:
+            if port and _at(port, os.path.realpath(node / "device")):
+                return f"/dev/{node.name}"
+        except OSError:
+            continue
+    return None
+
+
 def hidraw_at(port, sys_root="/sys"):
     """The /dev/hidrawN of the HID interface on this USB socket (a CM108's GPIO), or None."""
     for node in sorted((Path(sys_root) / "class" / "hidraw").glob("hidraw*")):
